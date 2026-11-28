@@ -1,0 +1,12 @@
+<Project>
+  <!-- The programs under design/registry/verification are design-side cross-checks, not engine
+       code. This file stops them inheriting the repository-root Directory.Build.props (engine
+       analyzers, warnings-as-errors and the banned-API package, which their sandbox-only
+       nuget.config cannot restore). See docs/decisions-log.md, ENG-015. -->
+  <PropertyGroup>
+    <!-- Integer overflow still throws, never wraps (hard rule 2). -->
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <!-- They target net8.0 but CI installs only the SDK pinned in global.json; run on the newest runtime present. -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>
