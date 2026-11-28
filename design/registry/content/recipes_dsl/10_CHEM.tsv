@@ -1,0 +1,50 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+soap_boiling	CHEM	traditional	empirical_chemistry	MFG	L1	vegetable_oil@CRUDE|meat@FRESH=0.7,potash@ANY|caustic_soda=0.15,fuelwood@ANY=0.5	soap@SOAP=1	-	chemist=1	-	30	2	1.0	B	tallow or oil saponification
+ochre_pigment_grinding	CHEM	traditional	ochre_pigments	BEN	L1	pigment@OCHRE=1.1	pigment@MINERAL=1	hand_toolkit	-	-	20	2	1.0	B	washed and ground earth pigment
+natural_dye_extraction	CHEM	traditional	natural_dyes	REF	L1	produce@FRESH=20	dyestuff@NATURAL=1000	-	chemist=1	svc_water_industrial	40	10	1.0	B	plant and insect dye classes, abstracted
+bark_tannin_extraction	CHEM	traditional	leatherworking	REF	L1	timber@FUEL=0.5	tannin@VEGETABLE=100	-	-	svc_water_industrial	20	5	1.0	B	-
+wood_ash_potash	CHEM	traditional	alkali_industry	REF	L1	fuelwood@ANY=10	potash@ANY=0.08	-	-	svc_water_industrial	40	5	1.0	B	leached ash potash; woodland draw is large
+hide_glue_making	CHEM	traditional	adhesives_natural	REF	L1	hide@RAW=1.5,fuelwood@ANY=0.3	adhesive@NATURAL=0.4	-	-	-	30	3	1.0	B	-
+alum_mordant	CHEM	traditional	mineral_acids	REF	L1	clay@KAOLIN=1,sulfuric_acid=0.5	tannin@MINERAL=600	chemical_reactor	chemist=1	-	6	2	1.0	B	mordant and mineral tanning salts
+lead_chamber_acid	CHEM	bulk	mineral_acids	REF	L1	sulfur@ANY=0.35,nitric_acid=0.01	sulfuric_acid=1	chemical_reactor	chemist=2	-	4	1	1.0	C	historical chamber route
+contact_process_acid	CHEM	bulk	continuous_process	REF	L1	sulfur@ANY=0.33,catalyst@ANY=0.01	sulfuric_acid=1,catalyst@SPENT=0.01	chemical_reactor	process_chemistry=2	svc_electricity_lv	0.2	1	1.0	C	catalytic route; heat recovered as steam
+ostwald_nitric_acid	CHEM	bulk	high_pressure_synthesis	REF	L1	ammonia=0.29,catalyst@ANY=0.0002	nitric_acid=1	chemical_reactor	process_chemistry=3	svc_electricity_hv	0.2	1	1.0	C	-
+hydrochloric_synthesis	CHEM	bulk	mineral_acids	REF	L1	salt@ANY=1.7,sulfuric_acid=1.4	hydrochloric_acid=1	chemical_reactor	chemist=2	-	2	1	1.0	B	salt-cake route; sodium sulfate residue to glass
+chlor_alkali_cell	CHEM	bulk	electrochemistry	REF	L1	salt@ANY=1.7	chlorine=1,caustic_soda=1.1,hydrogen@GREY=0.03	electrochemical_cell	process_chemistry=2	svc_electricity_hv,svc_water_industrial	0.5	1	1.0	C	membrane cell; joint products in fixed ratio
+leblanc_soda	CHEM	bulk	alkali_industry	REF	L1	salt@ANY=2,sulfuric_acid=1.7,limestone_mat@ANY=1.5,coal@STEAM=1	soda_ash=1,hydrochloric_acid=0.6	reverberatory_furnace_eq	chemist=2	-	20	2	1.0	B	historical soda route with heavy residues
+ammonia_synthesis	CHEM	bulk	high_pressure_synthesis	REF	L1	hydrogen@GREY|hydrogen@GREEN=0.18,process_gases@INDUSTRIAL=0.85,catalyst@ANY=0.0005	ammonia=1	chemical_reactor	process_chemistry=3	svc_electricity_hv	0.1	1	1.0	C	nitrogen from air separation; hydrogen route decides emissions
+methanol_synthesis	CHEM	bulk	high_pressure_synthesis	REF	L1	syngas=1.5,catalyst@ANY=0.0005	methanol=1	chemical_reactor	process_chemistry=3	svc_electricity_lv	0.1	1	1.0	C	-
+industrial_alcohol_fermentation	CHEM	bulk	controlled_fermentation	BIO	L1	sugar@RAW|grain@FEED=2.2,yeast_culture@PRODUCTION_STRAIN=0.2	industrial_alcohol=1	fermenter,distillation_column	bioprocess=1	svc_heat_industrial	2	3	1.0	B	-
+industrial_alcohol_synthesis	CHEM	bulk	petrochemistry	REF	L1	olefins@ETHYLENE=0.65,sulfuric_acid=0.02	industrial_alcohol=1	chemical_reactor,distillation_column	process_chemistry=2	svc_heat_industrial	0.2	1	1.0	C	ethylene hydration route
+urea_fertiliser	CHEM	agricultural	synthetic_fertiliser	REF	L1	ammonia=0.58	fertiliser_n@ANY=1	chemical_reactor	process_chemistry=2	svc_electricity_lv	0.1	1	1.0	C	carbon dioxide from ammonia plant
+nitrate_fertiliser	CHEM	agricultural	synthetic_fertiliser	REF	L1	ammonia=0.22,nitric_acid=0.78	fertiliser_n@ANY=1	chemical_reactor	process_chemistry=2	svc_electricity_lv	0.1	1	1.0	C	granulated fertiliser class; security handling is an institutional rule
+phosphate_rock_mining	CHEM	agricultural	mechanised_mining	EXT	L0	refined_fuel@MOTOR_FUEL=0.2	phosphate@ANY=50	quarry_eq	surveying=1	-	20	1	1.0	C	-
+potash_mining	CHEM	agricultural	mechanised_mining	EXT	L0	-	potash@ANY=30	mine_hoist	surveying=1	svc_electricity_hv	30	1	1.0	C	evaporite shaft mine
+guano_phosphate	CHEM	agricultural	manuring	EXT	L0	-	fertiliser_pk=5	hand_toolkit	-	-	100	2	1.0	B	island guano and bone meal class
+agricultural_lime	CHEM	agricultural	soil_testing_labs	BEN	L1	limestone_mat@ANY=1.05	fertiliser_pk=0.3,aggregate@CRUSHED=0.7	crusher	agronomy=1	-	0.3	1	1.0	C	ground limestone soil amendment; coarse fraction to aggregate
+crop_protection_formulation	CHEM	agricultural	crop_protection_chemistry	MFG	L1	pharma_precursors@TECHNICAL=0.3,solvent@ANY=0.5,process_chemicals@INDUSTRIAL=0.2	crop_protection_agent=1	chemical_reactor	process_chemistry=3	svc_lab_testing,svc_regulatory_release	3	1	0.98	B	regulated product class; no active-ingredient detail
+integrated_pest_biocontrol	CHEM	agricultural	integrated_pest_management	BIO	L1	culture_media=20	crop_protection_agent=0.2	fermenter	plant_breeding=2	svc_lab_testing	10	10	1.0	B	biological control agents as a crop protection class
+lacquer_resin_making	CHEM	formulation	lacquer_resins	MFG	L1	wood_chemicals@RESIN=0.8,vegetable_oil@CRUDE=0.3	coating@LACQUER=1	-	chemist=1	-	20	3	1.0	B	natural resin varnishes
+vitreous_enamel	CHEM	formulation	glazes	MFG	L1	glaze=900,silica_sand@COMMON=0.2	coating@ENAMEL=1	kiln	potting=2	-	6	1	1.0	B	enamel frit for steel and cast iron
+anticorrosion_coating	CHEM	formulation	corrosion_science	MFG	L1	polymer@ENGINEERING=0.5,zinc@ANY|pigment@TITANIA=0.3,solvent@ANY=0.25	coating@ANTICORROSION=1	chemical_reactor	process_chemistry=2	-	2	1	1.0	B	-
+synthetic_adhesive	CHEM	formulation	industrial_polymers	MFG	L1	methanol=0.4,polymer@COMMODITY=0.6	adhesive@SYNTHETIC=1	chemical_reactor	process_chemistry=2	-	1	1	1.0	B	formaldehyde-resin and epoxy classes
+sealant_compounding	CHEM	formulation	synthetic_rubber	MFG	L1	synthetic_rubber_mat=0.6,carbon_black=0.2,solvent@ANY=0.2	adhesive@SEALANT=1	chemical_reactor	process_chemistry=1	-	2	1	1.0	B	-
+detergent_making	CHEM	formulation	organic_synthesis	MFG	L1	aromatics|olefins@ETHYLENE=0.4,sulfuric_acid=0.3,caustic_soda=0.2,soda_ash=0.3	soap@DETERGENT=1	chemical_reactor	process_chemistry=2	-	1	1	1.0	C	-
+electroplating_bath	CHEM	formulation	electroplating	FIN	L1	steel_product@SHEET=1,nickel|zinc@ANY=0.02,sulfuric_acid=0.01	steel_product@SHEET=1.01	electrochemical_cell	chemist=2	svc_electricity_lv,svc_wastewater	3	1	1.0	B	plated mass gain accounted; bath effluent treated
+cleaning_formulation	CHEM	formulation	hand_hygiene	MFG	L1	soap@SOAP=0.3,industrial_alcohol=0.2,chlorine|caustic_soda=0.05	soap@DETERGENT=0.55	-	chemist=1	-	1	1	1.0	B	household and clinical cleaning products
+catalyst_manufacture	CHEM	specialty	reaction_kinetics	MFG	L1	alumina=0.8,nickel|rare_metals@REFINED=0.1	catalyst@ANY=900	chemical_reactor,kiln	process_chemistry=3	svc_lab_testing	10	2	0.95	B	supported metal catalysts
+carbon_black_furnace	CHEM	specialty	petrochemistry	REF	L1	refined_fuel@FUEL_OIL|coal_tar=1.8	carbon_black=1	cracker_unit	process_chemistry=2	-	0.5	1	1.0	C	tyre and ink pigment
+titania_pigment	CHEM	specialty	pollution_control	REF	L1	titanium_ore=1.4,chlorine|sulfuric_acid=0.2	pigment@TITANIA=1	chemical_reactor	process_chemistry=3	svc_wastewater	2	1	1.0	C	white pigment; route choice decides residue class
+photoresist_formulation	CHEM	specialty	photolithography	MFG	L1	aromatics=0.0005,solvent@ANY=0.0005,process_chemicals@ELECTRONIC=0.0002	photoresist=1	chemical_reactor,cleanroom_suite	process_chemistry=4,semiconductor_process=1	svc_water_ultrapure,svc_lab_testing	2	2	0.95	B	-
+battery_electrolyte	CHEM	specialty	lithium_battery	REF	L1	lithium_compounds@BATTERY=0.15,solvent@ANY=0.85	process_chemicals@BATTERY=1	chemical_reactor,cleanroom_suite	process_chemistry=3	svc_lab_testing	2	1	0.98	B	-
+water_treatment_chemicals	CHEM	specialty	water_treatment	REF	L1	alumina|chlorine=0.4,sulfuric_acid=0.3,caustic_soda=0.3	process_chemicals@WATER_TREATMENT=1	chemical_reactor	chemist=2	-	1	1	1.0	C	coagulants and disinfectants
+blasting_agent_formulation	CHEM	specialty	quarry_blasting	MFG	L1	nitric_acid|ammonia=0.8,refined_fuel@FUEL_OIL=0.06	blasting_agent=1	chemical_reactor	process_chemistry=2	svc_regulatory_release	1	1	1.0	B	commercial blasting agent as an abstract licensed commodity; no formulation detail
+solvent_synthesis	CHEM	specialty	organic_synthesis	REF	L1	aromatics|olefins@PROPYLENE=1.05	solvent@ANY=1	chemical_reactor,distillation_column	process_chemistry=2	-	0.3	1	1.0	C	-
+syngas_from_coal	CHEM	specialty	coal_gas	REF	L1	coal@STEAM=1.2,process_gases@INDUSTRIAL=0.6	syngas=1.5	autoclave_vessel	process_chemistry=2	svc_steam_power|svc_heat_industrial	0.3	1	1.0	C	gasification route
+syngas_reforming	CHEM	specialty	high_pressure_synthesis	REF	L1	natural_gas@ANY=0.6,catalyst@ANY=0.0002	syngas=1.4	chemical_reactor	process_chemistry=2	svc_heat_industrial	0.1	1	1.0	C	-
+solvent_recovery	CHEM	recovery	distillation_columns	REC	L1	solvent@ANY=1.1	solvent@RECOVERED=1	distillation_column	process_chemistry=1	svc_heat_industrial	0.3	1	1.0	C	spent solvent redistilled; still bottoms disposed
+acid_regeneration	CHEM	recovery	solvent_extraction	REC	L1	hydrochloric_acid=1.1	hydrochloric_acid=1	chemical_reactor	process_chemistry=2	svc_heat_industrial	0.3	1	1.0	C	-
+neutralisation_treatment	CHEM	recovery	wastewater_treatment	REC	L1	quicklime=0.4,sulfuric_acid=0.6	gypsum=0.9	chemical_reactor	chemist=1	svc_wastewater	1	1	1.0	C	spent acid neutralised to gypsum for plaster
+sulfur_recovery	CHEM	recovery	pollution_control	REC	L1	natural_gas@ANY=2	sulfur@ANY=0.05,natural_gas@ANY=1.95	chemical_reactor	process_chemistry=2	-	0.1	1	1.0	C	sour gas sweetened; recovered sulfur feeds acid plants
+flue_gas_gypsum	CHEM	recovery	smoke_abatement	REC	L1	limestone_mat@ANY=1.2	gypsum=1.6	chemical_reactor	environmental_engineering=1	-	0.2	1	1.0	C	scrubber gypsum from power-station sulfur, sulfur drawn from the flue gas boundary
+brine_salt_recovery	CHEM	recovery	desalination	REC	L1	-	salt@ANY=5	-	environmental_engineering=1	svc_electricity_hv	1	1	1.0	C	desalination reject brine evaporated

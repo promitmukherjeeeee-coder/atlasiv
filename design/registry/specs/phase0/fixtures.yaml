@@ -1,0 +1,54 @@
+# Phase 0 reference fixtures (WP 1D), 28 Nov 2026. Values are synthetic test values, not calibrated parameters.
+# executable_now: checked by tools/phase0_validate.py against reference algorithms; runtime: assigned to the named pass and NOT reported as passed.
+schema: atlasiv.phase0_fixtures/0.1.0
+worked_examples:
+  FX0-ALLOC:
+    description: "two proposals for one site and three requests exceeding steel, labour and network capacity (directive s40)"
+    site_contest: {site: SITE-1, exclusive: true, proposals: [{id: PR-A, sponsor: STATE, priority_basis: statutory_public_use}, {id: PR-B, sponsor: FIRM, priority_basis: market_bid}], rule: statutory public use outranks market bid under synthetic law L-1; stable id tie-break only if bases equal, expected_award: PR-A, expected_rejected: [PR-B]}
+    available: {steel_t: 100, labour_ph: 12000, network_MW: 50}
+    requests:
+      - {id: RQ-1, steel_t: 60, labour_ph: 6000, network_MW: 30, priority: 1}
+      - {id: RQ-2, steel_t: 45, labour_ph: 5000, network_MW: 20, priority: 2}
+      - {id: RQ-3, steel_t: 35, labour_ph: 4000, network_MW: 15, priority: 2}
+    policy: "priority classes served in order; within a class proportional with largest remainder"
+    expected: {RQ-1: {steel_t: 60, labour_ph: 6000, network_MW: 30}, RQ-2: {steel_t: 23, labour_ph: 3333, network_MW: 11}, RQ-3: {steel_t: 17, labour_ph: 2667, network_MW: 9}}
+    events: [EV-RESERVATION-GRANTED (RQ-1 full), EV-RESERVATION-GRANTED (RQ-2 partial), EV-RESERVATION-GRANTED (RQ-3 partial), EV-RIGHT-GRANTED (PR-A), EV-RESERVATION-REJECTED (PR-B)]
+  FX0-APPROVAL: {description: "multi-party approval: charter needs governing council majority and ministry consent", votes: {council: ["yes", "yes", "no"], ministry: "yes"}, rule: council majority AND ministry consent, expected: approved}
+  FX0-UNLAWFUL: {description: "permitted unlawful attempt: seizure of a warehouse without title", physical_capability: true, legal_title: false, expected: {effective_control: changed, legal_title: unchanged, events: [EV-UNLAWFUL-ATTEMPT], invariants_hold: true}}
+  FX0-SALE: {description: "atomic ownership and settlement transfer", buyer_balance: 1000, price: 800, seller_share_ppm: 1000000, expected: {buyer_balance: 200, seller_balance_delta: 800, buyer_share_ppm: 1000000, seller_share_ppm: 0}, failure_case: {buyer_balance: 500, expected: rejected_no_mutation}}
+  FX0-INTERRUPT: {description: "interrupted multi-year construction with sunk costs", work_required_ph: 100000, work_done_before_suspension_ph: 40000, materials_consumed_t: 120, cancel_after_suspension: true, expected: {work_done_ph: 40000, materials_refunded_t: 0, salvage_stock_t: "<= 120 by salvage recipe yield only", project_state: cancelled}}
+vertical_slices:   # directive s43 A-E; structural references now, runtime per pass
+  VS-A: {name: Prehistoric agricultural settlement, owners: [OS-POP, OS-SETTLE, OS-HYDRO, OS-ECOLOGY, OS-PROD, OS-INFO, OS-POLITY], commands: [CMD-LAND-SURVEY, CMD-POP-MIGRATE, CMD-SETTLE-FOUND, CMD-PROD-SCHEDULE], edges: [IC-HYDRO-PROD-01, IC-ECOLOGY-PROD-01, IC-POP-PROD-01, IC-POP-SETTLE-01], invariants: [INV-POP-01, INV-MAT-01, INV-LAND-01], recipes: [seed_selection, cereal_field_season, granary_drying], runtime: Gate 1 prototype P1}
+  VS-B: {name: Railway-industrial corridor, owners: [OS-PROJ, OS-LEDGER, OS-PROD, OS-TRANSPORT, OS-POLITY, OS-SETTLE, OS-MARKET], commands: [CMD-PROJ-PROPOSE, CMD-PROJ-PERMIT, CMD-LAND-ACQUIRE, CMD-PROJ-COMMIT, CMD-FACILITY-COMMISSION, CMD-SVC-CONTRACT, CMD-TRADE-SHIP, CMD-PROJ-CANCEL], edges: [IC-PROD-PROJ-01, IC-PROJ-PROD-01, IC-POP-PROJ-01, IC-LEDGER-PROJ-01, IC-PROJ-SETTLE-01, IC-PROD-TRANSPORT-02, IC-TRANSPORT-PROD-01], invariants: [INV-MAT-02, INV-PROJ-01, INV-RIGHT-01, INV-SVC-01], recipes: [rail_rolling, track_panel_making, steam_locomotive_build], runtime: Pass 3 then Pass 7b}
+  VS-C: {name: University under concurrent institutional control, owners: [OS-INST, OS-LEDGER, OS-KNOW, OS-POLITY, OS-CHAR], commands: [CMD-OFFICE-APPOINT, CMD-ORG-NATIONALISE, CMD-RESEARCH-ESTABLISH, CMD-ASSET-LEASE, CMD-ORG-RESTRUCTURE], edges: [IC-INST-TIME-01, IC-CHAR-INST-01, IC-POLITY-INST-01, IC-INST-LEDGER-01], invariants: [INV-INST-01, INV-INST-02, INV-KNOW-02], recipes: [electron_microscope_building], runtime: Pass 5 and Pass 7a}
+  VS-D: {name: Archaeology and recovery of lost knowledge, owners: [OS-RECORD, OS-KNOW, OS-CULTURE, OS-LEDGER, OS-EVENT], commands: [CMD-ARCH-EXCAVATE, CMD-WORK-TRANSLATE, CMD-HERITAGE-PROTECT], edges: [IC-EVENT-RECORD-01, IC-RECORD-KNOW-01, IC-CULTURE-KNOW-01], invariants: [INV-KNOW-02, INV-INFO-01], recipes: [], runtime: Pass 7a knowledge prototype}
+  VS-E: {name: International FTL consortium (fictional), owners: [OS-DIPLO, OS-INST, OS-PROJ, OS-LEDGER, OS-KNOW, OS-PROD, OS-CAMPAIGN], commands: [CMD-DIPLO-RATIFY, CMD-ORG-FOUND, CMD-PROJ-PROPOSE, CMD-PROJ-COMMIT, CMD-FIN-BUDGET], edges: [IC-DIPLO-LEDGER-01, IC-LEDGER-PROJ-01, IC-PROD-PROJ-01, IC-KNOW-CAMPAIGN-01], invariants: [INV-FIN-01, INV-PROJ-01], recipes: [ftl_drive_core_integration, ftl_demonstrator_integration], runtime: Pass 7e}
+adversarial:   # directive s44; each maps to an invariant or command rule; runtime test pass in parentheses
+  - {id: AX-01, case: free city capacity through subdivision, guard: INV-LAND-01, pass: Pass 3}
+  - {id: AX-02, case: duplicate population through travel, office or notable representation, guard: INV-POP-01, pass: Pass 3}
+  - {id: AX-03, case: duplicate resources via parent and child projects, guard: INV-MAT-02, pass: Pass 3}
+  - {id: AX-04, case: transfer ownership and replicate competence or knowledge, guard: INV-KNOW-02, pass: Pass 7a}
+  - {id: AX-05, case: concurrent officeholding merges funds or evades approvals, guard: INV-INST-01, pass: Pass 5}
+  - {id: AX-06, case: commission without utilities, guard: CMD-FACILITY-COMMISSION rule, pass: Pass 5}
+  - {id: AX-07, case: sell installed machinery and keep it as stock, guard: INV-ASSET-01, pass: Pass 3}
+  - {id: AX-08, case: assign a full-time workforce twice, guard: INV-POP-03, pass: Pass 3}
+  - {id: AX-09, case: count same adjacency or network benefit twice, guard: INV-SVC-02, pass: Pass 3}
+  - {id: AX-10, case: duplicate exclusive land grants, guard: INV-RIGHT-01, pass: Pass 3}
+  - {id: AX-11, case: remote asset without access or rights, guard: placement class PC-REM rule, pass: Pass 4}
+  - {id: AX-12, case: blueprint becomes building without work, guard: IC-PROJ-SETTLE-01 constraint, pass: Pass 5}
+  - {id: AX-13, case: proposed funding treated as cash, guard: INV-FIN-03, pass: Pass 7b}
+  - {id: AX-14, case: full refund of consumed inputs on cancellation, guard: INV-PROJ-01, pass: Pass 3}
+  - {id: AX-15, case: respawn artifacts by inspection, guard: INV-INFO-01 and OS-RECORD find-once rule, pass: Pass 7a}
+  - {id: AX-16, case: erase liabilities by dissolving a corporation, guard: INV-FIN-02, pass: Pass 7b}
+  - {id: AX-17, case: revive extinct lineage from records alone, guard: biology rule (viable material required), pass: Pass 7d}
+  - {id: AX-18, case: manipulate turn length to reroll hazard or accelerate work, guard: INV-KNOW-01 and INV-RNG-01, pass: Pass 1}
+  - {id: AX-19, case: condition restored by budget approval, guard: INV-ASSET-02, pass: Pass 3}
+  - {id: AX-20, case: save reload rerolls committed events, guard: INV-TIME-02 and INV-RNG-01, pass: Pass 2}
+  - {id: AX-21, case: hidden facts through UI, preview, AI, trace, error, trigger or export, guard: INV-INFO-01, pass: Pass 2 and Pass 10}
+  - {id: AX-22, case: old branch or definition mutates another timeline, guard: INV-BRANCH-01, pass: Pass 2}
+  - {id: AX-23, case: unknown-to-actor interpreted as zero or truth, guard: INV-INFO-01, pass: Pass 2}
+  - {id: AX-24, case: repeated request or queue rebuild duplicates effects, guard: INV-TIME-02, pass: Pass 1}
+  - {id: AX-25, case: inconsistent scenario imported into normal play, guard: INV-DIAG-01, pass: Pass 2}
+  - {id: AX-26, case: feedback loop emits infinite repeated events, guard: scheduling SCC rule (stage lag or bounded solver), pass: Pass 3}
+  - {id: AX-27, case: rounding or overflow creates stock, guard: INV-ARITH-01, pass: Pass 1}
+  - {id: AX-28, case: zoom or dossier improves simulation fidelity, guard: aggregation_rules.never_triggers, pass: Pass 2}

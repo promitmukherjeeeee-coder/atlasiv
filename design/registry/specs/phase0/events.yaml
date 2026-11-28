@@ -1,0 +1,722 @@
+schema: atlasiv.events/0.1.0
+note: Initial records generated 28 Nov 2026 from the command and process registries and then reviewed; this file is now canonical. Events are committed occurrences or scheduled work, not UI notifications.
+ordering_key: (timestamp, resolution stage, priority, stable event id) per Pass 1; provisional Pass 1 ids become permanent Pass 2 identities without changing order
+common_fields:
+- event_type_id
+- version
+- event_id
+- creating_owner
+- cause (command request, process or prior event)
+- correlation_id
+- affected entities, fields and relationships
+- timestamp
+- stage
+- priority
+- delta_ref or delta
+- quantities with units
+- provenance
+- visibility scope
+- observed_at and reported_at per observer (OS-INFO)
+- interruption class
+- retention class
+events:
+  EV-ACHIEVEMENT:
+    producer: OS-OBS
+    category: transition
+    source: PROC-SCORING
+    interruption: none
+    retention: S
+  EV-ASSET-FAILED:
+    producer: OS-PROD
+    category: damage
+    source: PROC-ASSET-WEAR
+    interruption: informational
+    retention: S
+  EV-ASSET-INSTALLED:
+    producer: OS-PROD
+    category: transition
+    source: CMD-ASSET-INSTALL
+    interruption: none
+    retention: S
+  EV-ASSET-MAINTAINED:
+    producer: OS-PROD
+    category: repair
+    source: CMD-ASSET-MAINTAIN
+    interruption: none
+    retention: S
+  EV-ASSET-RESTORED:
+    producer: OS-PROD
+    category: repair
+    source: CMD-ASSET-REPAIR
+    interruption: none
+    retention: S
+  EV-ASSET-RETIRED:
+    producer: OS-PROD
+    category: dissolution
+    source: CMD-ASSET-DECOMMISSION
+    interruption: none
+    retention: S
+  EV-ASSET-STATE-CHANGED:
+    producer: OS-PROD
+    category: transition
+    source: CMD-ASSET-OPERATE
+    interruption: none
+    retention: S
+  EV-BUDGET-SET:
+    producer: OS-LEDGER
+    category: allocation
+    source: CMD-FIN-BUDGET
+    interruption: none
+    retention: R
+  EV-CAMPAIGN-BRANCHED:
+    producer: OS-CAMPAIGN
+    category: campaign
+    source: CMD-CAMPAIGN-BRANCH
+    interruption: none
+    retention: R
+  EV-CAMPAIGN-ENDED:
+    producer: OS-CAMPAIGN
+    category: campaign
+    source: CMD-CAMPAIGN-END
+    interruption: decision_critical
+    retention: R
+  EV-CAMPAIGN-STARTED:
+    producer: OS-CAMPAIGN
+    category: campaign
+    source: CMD-CAMPAIGN-START
+    interruption: none
+    retention: R
+  EV-CENSUS-REPORTED:
+    producer: OS-INFO
+    category: demographic
+    source: CMD-POP-CENSUS
+    interruption: none
+    retention: R
+  EV-CHARACTER-BORN:
+    producer: OS-CHAR
+    category: demographic
+    source: PROC-CHARACTER
+    interruption: none
+    retention: R
+  EV-CHARACTER-DIED:
+    producer: OS-CHAR
+    category: demographic
+    source: PROC-CHARACTER
+    interruption: none
+    retention: R
+  EV-CLAIM-CREATED:
+    producer: OS-LEDGER
+    category: financial
+    source: CMD-FIN-BORROW
+    interruption: none
+    retention: R
+  EV-CLAIM-SETTLED:
+    producer: OS-LEDGER
+    category: financial
+    source: CMD-FIN-REPAY
+    interruption: none
+    retention: R
+  EV-CLIMATE-UPDATED:
+    producer: OS-CLIMATE
+    category: environmental
+    source: PROC-CLIMATE
+    interruption: none
+    retention: S
+  EV-CONNECTION-CHANGED:
+    producer: OS-TRANSPORT
+    category: transition
+    source: CMD-NET-CONNECT
+    interruption: none
+    retention: S
+  EV-CONTRACT-SIGNED:
+    producer: OS-LEDGER
+    category: rights
+    source: CMD-TRADE-CONTRACT
+    interruption: none
+    retention: R
+  EV-CONTROL-CHANGED:
+    producer: OS-CAMPAIGN
+    category: campaign
+    source: CMD-CAMPAIGN-SET_CONTROL
+    interruption: none
+    retention: R
+  EV-CULTURE-SHIFT:
+    producer: OS-CULTURE
+    category: cultural
+    source: PROC-CULTURE
+    interruption: none
+    retention: S
+  EV-ECOLOGY-CHANGED:
+    producer: OS-ECOLOGY
+    category: environmental
+    source: PROC-ECOLOGY
+    interruption: none
+    retention: S
+  EV-EVIDENCE-RECOVERED:
+    producer: OS-RECORD
+    category: knowledge
+    source: CMD-ARCH-EXCAVATE
+    interruption: none
+    retention: S
+  EV-FACILITY-COMMISSIONED:
+    producer: OS-SETTLE
+    category: commissioning
+    source: CMD-FACILITY-COMMISSION
+    interruption: none
+    retention: S
+  EV-FACILITY-RETIRED:
+    producer: OS-SETTLE
+    category: dissolution
+    source: CMD-FACILITY-DEMOLISH
+    interruption: none
+    retention: S
+  EV-FORMATION-DEMOBILISED:
+    producer: OS-MIL
+    category: military
+    source: CMD-MIL-DEMOBILISE
+    interruption: none
+    retention: S
+  EV-FORMATION-MOBILISED:
+    producer: OS-MIL
+    category: military
+    source: CMD-MIL-MOBILISE
+    interruption: none
+    retention: S
+  EV-FORMATION-MOVED:
+    producer: OS-MIL
+    category: military
+    source: CMD-MIL-DEPLOY
+    interruption: none
+    retention: S
+  EV-HAZARD-REALISED:
+    producer: OS-HAZARD
+    category: damage
+    source: PROC-HAZARD
+    interruption: decision_critical
+    retention: S
+  EV-INSTITUTION-DISSOLVED:
+    producer: OS-INST
+    category: dissolution
+    source: CMD-ORG-DISSOLVE
+    interruption: none
+    retention: S
+  EV-INSTITUTION-FOUNDED:
+    producer: OS-INST
+    category: transition
+    source: CMD-ORG-FOUND
+    interruption: none
+    retention: S
+  EV-INSTITUTION-RESTRUCTURED:
+    producer: OS-INST
+    category: transition
+    source: CMD-ORG-RESTRUCTURE
+    interruption: none
+    retention: S
+  EV-ISSUANCE:
+    producer: OS-LEDGER
+    category: financial
+    source: CMD-FIN-ISSUE
+    interruption: none
+    retention: R
+  EV-LABOUR-ASSIGNED:
+    producer: OS-POP
+    category: allocation
+    source: CMD-POP-ASSIGN_LABOUR
+    interruption: none
+    retention: R
+  EV-LAND-USE-CHANGED:
+    producer: OS-SETTLE
+    category: transition
+    source: CMD-LAND-DESIGNATE
+    interruption: none
+    retention: S
+  EV-LAW-ENACTED:
+    producer: OS-POLITY
+    category: authority
+    source: CMD-LANG-POLICY
+    interruption: none
+    retention: R
+  EV-LAW-REPEALED:
+    producer: OS-POLITY
+    category: authority
+    source: CMD-LAW-REPEAL
+    interruption: none
+    retention: R
+  EV-LOT-DISPOSITION:
+    producer: OS-PROD
+    category: transfer
+    source: CMD-TRADE-ACCEPT_DELIVERY
+    interruption: none
+    retention: R
+  EV-MANDATE-ENDED:
+    producer: OS-INST
+    category: authority
+    source: CMD-OFFICE-REVOKE
+    interruption: none
+    retention: R
+  EV-MANDATE-GRANTED:
+    producer: OS-INST
+    category: authority
+    source: CMD-OFFICE-DELEGATE
+    interruption: none
+    retention: R
+  EV-MARKET-CLEARED:
+    producer: OS-MARKET
+    category: allocation
+    source: PROC-MARKET
+    interruption: none
+    retention: R
+  EV-MIGRATION:
+    producer: OS-POP
+    category: demographic
+    source: CMD-POP-MIGRATE
+    interruption: none
+    retention: R
+  EV-OFFER-POSTED:
+    producer: OS-MARKET
+    category: allocation
+    source: CMD-TRADE-OFFER
+    interruption: none
+    retention: R
+  EV-OFFICE-FILLED:
+    producer: OS-INST
+    category: authority
+    source: CMD-OFFICE-APPOINT
+    interruption: none
+    retention: R
+  EV-OFFICE-VACATED:
+    producer: OS-INST
+    category: authority
+    source: CMD-OFFICE-DISMISS
+    interruption: decision_critical
+    retention: R
+  EV-ORDER-ENDED:
+    producer: OS-TIME
+    category: transition
+    source: CMD-ORDER-CANCEL
+    interruption: none
+    retention: S
+  EV-ORDER-ISSUED:
+    producer: OS-TIME
+    category: transition
+    source: CMD-ORDER-ISSUE
+    interruption: none
+    retention: S
+  EV-ORDER-REVISED:
+    producer: OS-TIME
+    category: transition
+    source: CMD-ORDER-REVISE
+    interruption: none
+    retention: S
+  EV-PLACE-RESTRUCTURED:
+    producer: OS-SETTLE
+    category: transition
+    source: CMD-DISTRICT-RESTRUCTURE
+    interruption: none
+    retention: S
+  EV-POP-RECONCILED:
+    producer: OS-POP
+    category: demographic
+    source: PROC-DEMOGRAPHY
+    interruption: none
+    retention: R
+  EV-PRIVILEGED-EDIT:
+    producer: OS-CAMPAIGN
+    category: campaign
+    source: CMD-DEBUG-EDIT
+    interruption: none
+    retention: R
+  EV-PROGRAMME-ESTABLISHED:
+    producer: OS-KNOW
+    category: research
+    source: CMD-RESEARCH-ESTABLISH
+    interruption: none
+    retention: S
+  EV-PROGRAMME-REVISED:
+    producer: OS-KNOW
+    category: research
+    source: CMD-RESEARCH-REVISE
+    interruption: none
+    retention: S
+  EV-PROJ-DEMONSTRATION:
+    producer: OS-PROJ
+    category: transition
+    source: project completion of FTL demonstrator article
+    interruption: decision_critical
+    retention: S
+  EV-PROJECT-CANCELLED:
+    producer: OS-PROJ
+    category: transition
+    source: CMD-PROJ-CANCEL
+    interruption: none
+    retention: S
+  EV-PROJECT-PERMITTED:
+    producer: OS-POLITY
+    category: transition
+    source: CMD-PROJ-PERMIT
+    interruption: none
+    retention: S
+  EV-PROJECT-PROPOSED:
+    producer: OS-PROJ
+    category: transition
+    source: CMD-PROJ-PROPOSE
+    interruption: none
+    retention: S
+  EV-PROJECT-RESUMED:
+    producer: OS-PROJ
+    category: transition
+    source: CMD-PROJ-RESUME
+    interruption: none
+    retention: S
+  EV-PROJECT-SUSPENDED:
+    producer: OS-PROJ
+    category: transition
+    source: CMD-PROJ-SUSPEND
+    interruption: none
+    retention: S
+  EV-RECOGNITION:
+    producer: OS-DIPLO
+    category: authority
+    source: CMD-DIPLO-RECOGNISE
+    interruption: none
+    retention: R
+  EV-REMAIN-DETERIORATED:
+    producer: OS-RECORD
+    category: heritage
+    source: PROC-DECAY
+    interruption: none
+    retention: S
+  EV-RESERVATION-GRANTED:
+    producer: OS-PROJ
+    category: allocation
+    source: CMD-PROJ-COMMIT
+    interruption: none
+    retention: R
+  EV-RESERVATION-REJECTED:
+    producer: OS-PROJ
+    category: allocation
+    source: CMD-PROJ-COMMIT
+    interruption: informational
+    retention: R
+  EV-RIGHT-GRANTED:
+    producer: OS-LEDGER
+    category: rights
+    source: CMD-ASSET-LEASE
+    interruption: none
+    retention: R
+  EV-RIGHT-TRANSFERRED:
+    producer: OS-LEDGER
+    category: rights
+    source: CMD-LAND-ACQUIRE
+    interruption: none
+    retention: R
+  EV-RUN-RECONFIGURED:
+    producer: OS-PROD
+    category: transition
+    source: CMD-PROD-SELECT_RECIPE
+    interruption: none
+    retention: S
+  EV-RUN-SCHEDULED:
+    producer: OS-PROD
+    category: transition
+    source: CMD-PROD-SCHEDULE
+    interruption: none
+    retention: S
+  EV-SERVICE-CONTRACTED:
+    producer: OS-TRANSPORT
+    category: rights
+    source: CMD-SVC-CONTRACT
+    interruption: none
+    retention: R
+  EV-SERVICE-RATIONED:
+    producer: OS-TRANSPORT
+    category: allocation
+    source: CMD-SVC-RATION
+    interruption: none
+    retention: R
+  EV-SETTLEMENT-FOUNDED:
+    producer: OS-SETTLE
+    category: transition
+    source: CMD-SETTLE-FOUND
+    interruption: none
+    retention: S
+  EV-SHIPMENT-DELIVERED:
+    producer: OS-PROD
+    category: transfer
+    source: CMD-TRADE-ACCEPT_DELIVERY
+    interruption: none
+    retention: R
+  EV-SHIPMENT-DISPATCHED:
+    producer: OS-TRANSPORT
+    category: transfer
+    source: CMD-TRADE-SHIP
+    interruption: none
+    retention: R
+  EV-STOCK-EXTRACTED:
+    producer: OS-PROD
+    category: transfer
+    source: CMD-PROD-EXTRACT
+    interruption: none
+    retention: R
+  EV-STOCK-RECOVERED:
+    producer: OS-PROD
+    category: transfer
+    source: CMD-PROD-RECOVER
+    interruption: none
+    retention: R
+  EV-STOCK-TRANSFERRED:
+    producer: OS-PROD
+    category: transfer
+    source: CMD-STOCK-TRANSFER
+    interruption: none
+    retention: R
+  EV-SURVEY-REPORTED:
+    producer: OS-INFO
+    category: research
+    source: CMD-LAND-SURVEY
+    interruption: none
+    retention: S
+  EV-TAX-COLLECTED:
+    producer: OS-LEDGER
+    category: financial
+    source: CMD-FIN-TAX
+    interruption: none
+    retention: R
+  EV-TECH-ADOPTED:
+    producer: OS-KNOW
+    category: research
+    source: PROC-DIFFUSION
+    interruption: none
+    retention: S
+  EV-TECH-DISCOVERED:
+    producer: OS-KNOW
+    category: research
+    source: PROC-DISCOVERY
+    interruption: informational
+    retention: S
+  EV-TIME-ADVANCED:
+    producer: OS-TIME
+    category: campaign
+    source: CMD-CAMPAIGN-ADVANCE
+    interruption: none
+    retention: R
+  EV-TRAINING-COMPLETED:
+    producer: OS-POP
+    category: demographic
+    source: CMD-POP-TRAIN
+    interruption: none
+    retention: R
+  EV-TREATY-ENDED:
+    producer: OS-DIPLO
+    category: diplomatic
+    source: CMD-DIPLO-TERMINATE
+    interruption: none
+    retention: S
+  EV-TREATY-IN-FORCE:
+    producer: OS-DIPLO
+    category: diplomatic
+    source: CMD-DIPLO-RATIFY
+    interruption: none
+    retention: S
+  EV-TREATY-PROPOSED:
+    producer: OS-DIPLO
+    category: diplomatic
+    source: CMD-DIPLO-PROPOSE
+    interruption: decision_critical
+    retention: S
+  EV-UNLAWFUL-ATTEMPT:
+    producer: OS-POLITY
+    category: authority
+    source: CMD-LAW-ATTEMPT_UNLAWFUL
+    interruption: decision_critical
+    retention: R
+  EV-WATER-ALLOCATED:
+    producer: OS-HYDRO
+    category: allocation
+    source: CMD-ENV-WITHDRAW_WATER
+    interruption: none
+    retention: R
+  EV-WORK-CREATED:
+    producer: OS-KNOW
+    category: knowledge
+    source: CMD-WORK-TRANSLATE
+    interruption: none
+    retention: S
+  EV-OPERATOR-CHANGED:
+    producer: OS-INST
+    category: authority
+    source: CMD-FACILITY-SET_OPERATOR
+    interruption: none
+    retention: S
+  EV-TERRAIN-CHANGED:
+    producer: OS-TERRAIN
+    category: environmental
+    source: PROC-TERRAIN
+    interruption: none
+    retention: S
+  EV-AI-PLAN-UPDATED:
+    producer: OS-AI
+    category: transition
+    source: PROC-AI-PLANNING
+    interruption: none
+    retention: S
+  EV-SERVICE-DELIVERED:
+    producer: OS-TRANSPORT
+    category: allocation
+    source: PROC-NETWORK-DELIVERY
+    interruption: none
+    retention: S
+  EV-CONTRACT-PERFORMED:
+    producer: OS-LEDGER
+    category: rights
+    source: PROC-CONTRACT-PERFORMANCE
+    interruption: none
+    retention: S
+  EV-ENTITY-CHANGED:
+    producer: OS-ENTITY
+    category: authority
+    source: PROC-ENTITY
+    interruption: none
+    retention: S
+  EV-UI-ACKNOWLEDGED:
+    producer: OS-UI
+    category: transition
+    source: PROC-UI
+    interruption: none
+    retention: D
+transition_tables:
+  ENT-FACILITY:
+    proposed:
+    - authorised
+    - removed
+    authorised:
+    - under_construction
+    - removed
+    under_construction:
+    - partially_commissioned
+    - commissioned
+    - ruin
+    partially_commissioned:
+    - commissioned
+    - damaged
+    commissioned:
+    - operating
+    - idle
+    operating:
+    - idle
+    - mothballed
+    - damaged
+    - converting
+    - decommissioning
+    idle:
+    - operating
+    - mothballed
+    - decommissioning
+    mothballed:
+    - operating
+    - decommissioning
+    - ruin
+    damaged:
+    - under_repair
+    - ruin
+    - decommissioning
+    under_repair:
+    - operating
+    - damaged
+    converting:
+    - commissioned
+    decommissioning:
+    - removed
+    - ruin
+    ruin:
+    - under_construction
+    - removed
+    removed: []
+  ENT-PROJECT:
+    proposed:
+    - authorised
+    - cancelled
+    authorised:
+    - funded
+    - cancelled
+    funded:
+    - scheduled
+    - cancelled
+    scheduled:
+    - executing
+    - suspended
+    - cancelled
+    executing:
+    - suspended
+    - partially_commissioned
+    - completed
+    - failed
+    - cancelled
+    suspended:
+    - executing
+    - cancelled
+    partially_commissioned:
+    - executing
+    - completed
+    completed: []
+    cancelled: []
+    failed: []
+  ENT-STANDING_ORDER:
+    issued:
+    - active
+    - cancelled
+    active:
+    - suspended
+    - expired
+    - cancelled
+    - superseded
+    suspended:
+    - active
+    - expired
+    - cancelled
+    expired: []
+    cancelled: []
+    superseded: []
+  ENT-ASSET:
+    inventory:
+    - in_transit
+    - installed
+    - retired
+    in_transit:
+    - inventory
+    installed:
+    - commissioned
+    - inventory
+    commissioned:
+    - operating
+    - idle
+    operating:
+    - idle
+    - under_repair
+    - retired
+    idle:
+    - operating
+    - under_repair
+    - retired
+    under_repair:
+    - operating
+    - idle
+    - retired
+    retired:
+    - salvaged
+    salvaged: []
+  ENT-CLAIM:
+    created:
+    - active
+    active:
+    - defaulted
+    - restructured
+    - settled
+    defaulted:
+    - restructured
+    - extinguished
+    - settled
+    restructured:
+    - active
+    settled: []
+    extinguished: []

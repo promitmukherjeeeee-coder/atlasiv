@@ -1,0 +1,133 @@
+{
+ "counts": {
+  "entities": 57,
+  "fields": 235,
+  "relationships": 10,
+  "interactions": 76,
+  "interactions_by_status": {
+   "deferred_model": 14,
+   "specified": 62
+  },
+  "commands": 89,
+  "autonomous_processes": 21,
+  "events": 94,
+  "invariants": 36,
+  "facility_families": 32,
+  "vertical_slices": 5,
+  "adversarial_cases": 28,
+  "mechanics_traced": 489
+ },
+ "traceability": {
+  "entity_linked": 193,
+  "engine_or_static": 12,
+  "owner_linked": 284
+ },
+ "fields_without_writer": [],
+ "sccs": [
+  {
+   "owners": [
+    "OS-AI",
+    "OS-CAMPAIGN",
+    "OS-CLIMATE",
+    "OS-CULTURE",
+    "OS-ECOLOGY",
+    "OS-EVENT",
+    "OS-HYDRO",
+    "OS-INFO",
+    "OS-INST",
+    "OS-KNOW",
+    "OS-LEDGER",
+    "OS-MARKET",
+    "OS-MIL",
+    "OS-OBS",
+    "OS-POLITY",
+    "OS-POP",
+    "OS-PROD",
+    "OS-PROJ",
+    "OS-RECORD",
+    "OS-SETTLE",
+    "OS-TIME",
+    "OS-TRANSPORT"
+   ],
+   "edges": 64,
+   "declared_coupling_resolution": [
+    "IC-HYDRO-PROD-01",
+    "IC-ECOLOGY-PROD-01",
+    "IC-POP-SETTLE-01",
+    "IC-SETTLE-POP-01",
+    "IC-PROD-KNOW-01",
+    "IC-TRANSPORT-PROD-01",
+    "IC-LEDGER-PROD-01",
+    "IC-POLITY-LEDGER-01",
+    "IC-LEDGER-MIL-01"
+   ],
+   "lagged_by_stage_order": [
+    "IC-POP-MIL-01",
+    "IC-PROJ-PROD-01",
+    "IC-KNOW-PROD-01",
+    "IC-PROD-TRANSPORT-03",
+    "IC-LEDGER-POLITY-01",
+    "IC-INST-TIME-01",
+    "IC-PROD-MIL-01",
+    "IC-CULTURE-KNOW-01",
+    "IC-RECORD-KNOW-01",
+    "IC-INFO-AI-01"
+   ],
+   "needs_pass3_solver_choice": [
+    "IC-CLIMATE-PROD-01"
+   ]
+  }
+ ],
+ "fixtures_executed": [
+  {
+   "fixture": "FX0-ALLOC",
+   "check": "steel_t",
+   "result": {
+    "RQ-1": 60,
+    "RQ-2": 23,
+    "RQ-3": 17
+   },
+   "pass": true
+  },
+  {
+   "fixture": "FX0-ALLOC",
+   "check": "labour_ph",
+   "result": {
+    "RQ-1": 6000,
+    "RQ-2": 3333,
+    "RQ-3": 2667
+   },
+   "pass": true
+  },
+  {
+   "fixture": "FX0-ALLOC",
+   "check": "network_MW",
+   "result": {
+    "RQ-1": 30,
+    "RQ-2": 11,
+    "RQ-3": 9
+   },
+   "pass": true
+  },
+  {
+   "fixture": "FX0-SALE",
+   "check": "atomic settlement arithmetic and rejection precondition",
+   "result": null,
+   "pass": true
+  },
+  {
+   "fixture": "FX0-INTERRUPT",
+   "check": "sunk work preserved, no refund",
+   "result": null,
+   "pass": true
+  },
+  {
+   "fixture": "FX0-APPROVAL",
+   "check": "majority and consent",
+   "result": null,
+   "pass": true
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

@@ -1,0 +1,14 @@
+# id	name	occupation	acquire	initial	tacit	training_years
+animal_husbandry	Animal husbandry	P12.craft	animal_herding	N	high	2-6
+joinery	Carpentry and woodworking	P12.craft	wood_shaping;carpentry	Y	high	2-6
+weaving	Spinning and weaving	P12.craft	spinning;loom_weaving;cordage	N	high	2-6
+food_processing	Food preparation and processing	P12.craft	quern_grinding;fermentation_food;drying_smoking	N	medium	1-4
+civil_engineering	Civil engineering	P12.professional	structural_mechanics;masonry	N	medium	4-6
+instrument_making	Instrument making	P12.skilled_industrial	lens_grinding;mechanical_clock;balance_scales	N	high	4-8
+electronics_assembly	Electronics assembly and test	P12.skilled_industrial	vacuum_tube;transistor	N	medium	2-4
+bioprocess	Bioprocess operation	P12.skilled_industrial	bioprocess_engineering;controlled_fermentation	N	medium	3-5
+naval_architecture	Shipwrighting and naval architecture	P12.professional	plank_boats;ocean_going_ships	N	high	4-8
+aeronautical_engineering	Aeronautical engineering	P12.professional	aerodynamics;powered_flight	N	medium	4-6
+automotive_engineering	Vehicle engineering	P12.professional	motor_vehicle;internal_combustion_engine	N	medium	3-5
+telecom_engineering	Telecommunications engineering	P12.professional	electric_telegraph;radio_communication	N	medium	3-5
+environmental_engineering	Environmental engineering	P12.professional	water_treatment;wastewater_treatment;pollution_control	N	medium	4-6

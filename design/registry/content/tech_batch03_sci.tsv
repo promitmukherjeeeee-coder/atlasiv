@@ -1,0 +1,161 @@
+# TIDR technology nodes, batch 03: thin-subtree fill for FOR, PHY, EAR, BIO (27 Nov 2026). Same columns as batch 01.
+# ---- FOR
+group_theory	Group theory	FOR.ALG.ADV	MATH	EST	H4	THEORY_EFFORT	th: t:algebraic_methods ; t:deductive_proof	N	
+abstract_algebra	Abstract algebra	FOR.ALG.ADV	MATH	EST	H5	THEORY_EFFORT	th: t:group_theory ; t:linear_algebra	N	
+topology	Topology	FOR.ALG.ADV	MATH	EST	H5	THEORY_EFFORT	th: t:analytic_geometry ; t:calculus ; t:deductive_proof	N	
+calculus_of_variations	Calculus of variations	FOR.ALG.CAL	MATH	EST	H4	THEORY_EFFORT	th: t:calculus	N	
+partial_differential_equations	Partial differential equations	FOR.ALG.CAL	MATH	EST	H4	THEORY_EFFORT	th: t:differential_equations	N	
+rhetorical_algebra	Rhetorical algebra and problem texts	FOR.ALG.EQN	MATH	EST	H2	THEORY_EFFORT	th: t:fractions_ratio ; t:written_record	N	
+symbolic_algebra_notation	Symbolic algebraic notation	FOR.ALG.EQN	MATH	EST	H3	THEORY_EFFORT	th: t:algebraic_methods ; t:printing_press|t:paper_making	N	
+logarithms	Logarithms	FOR.ALG.EQN	MATH	EST	H3	THEORY_EFFORT	th: t:algebraic_methods ; t:place_value ; w:t:decimal_fractions	N	
+matrix_computation	Computational linear algebra	FOR.ALG.LIN	COMPM	EST	H6	THEORY_EFFORT	th: t:linear_algebra ; t:electronic_computer	N	
+finite_element_method	Finite element method	FOR.ALG.LIN	COMPM	EST	H6	THEORY_EFFORT	th: t:numerical_methods ; t:continuum_mechanics ; t:electronic_computer ; w:t:matrix_computation	N	terminal: engineering design analysis (R33, K25)
+number_words_bases	Number words and counting bases	FOR.ARI.CNT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:speech_communities	Y	
+body_counting	Body-part and finger counting systems	FOR.ARI.CNT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:speech_communities	Y	
+calendrical_counting	Calendrical counting of days and moons	FOR.ARI.CNT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:tally_counting ; t:calendar_astronomy	R	
+unit_fractions	Unit fractions	FOR.ARI.FRA	MATH	EST	H1	THEORY_EFFORT	th: t:fractions_ratio ; t:numeral_notation	N	
+proportion_rule	Rule of three and proportion	FOR.ARI.FRA	MATH	EST	H2	THEORY_EFFORT	th: t:fractions_ratio ; t:written_record ; w:t:unit_fractions	N	
+decimal_fractions	Decimal fractions	FOR.ARI.FRA	MATH	EST	H3	THEORY_EFFORT	th: t:place_value ; t:fractions_ratio	N	
+number_theory	Number theory	FOR.ARI.NOT	MATH	EST	H2	THEORY_EFFORT	th: t:deductive_proof ; t:numeral_notation	N	
+arithmetic_algorithms	Written arithmetic algorithms	FOR.ARI.NOT	MATH	EST	H3	THEORY_EFFORT	th: t:place_value ; t:paper_making|t:writing_media	N	
+projective_geometry	Perspective and projective geometry	FOR.GEO.ANA	MATH	EST	H3	THEORY_EFFORT	th: t:deductive_geometry ; t:geometrical_optics	N	
+descriptive_geometry	Descriptive geometry	FOR.GEO.ANA	MATH	EST	H4	THEORY_EFFORT	th: t:analytic_geometry ; t:projective_geometry	N	
+differential_geometry	Differential geometry	FOR.GEO.ANA	MATH	EST	H4	THEORY_EFFORT	th: t:calculus ; t:analytic_geometry	N	
+area_volume_rules	Area and volume rules	FOR.GEO.PRA	MATH	EST	H1	CRAFT_EXPOSURE	emp: t:practical_geometry ; t:fractions_ratio	N	
+conic_sections	Conic sections	FOR.GEO.PRA	MATH	EST	H2	THEORY_EFFORT	th: t:deductive_geometry	N	
+spherical_trigonometry	Spherical trigonometry	FOR.GEO.TRI	MATH	EST	H2	THEORY_EFFORT	th: t:trigonometry ; t:astronomical_records	N	
+printed_math_tables	Printed mathematical tables	FOR.GEO.TRI	MATH	EST	H3	THEORY_EFFORT	th: t:trigonometry ; t:printing_press ; t:logarithms	N	
+fourier_analysis	Fourier analysis	FOR.GEO.TRI	MATH	EST	H4	THEORY_EFFORT	th: t:trigonometry ; t:calculus ; t:partial_differential_equations	N	
+information_theory	Information theory	FOR.LOG.COM	MATH	EST	H5	THEORY_EFFORT	th: t:probability_theory ; t:boolean_logic ; t:telephone|t:radio_communication	N	
+complexity_theory	Computational complexity	FOR.LOG.COM	MATH	EST	H6	THEORY_EFFORT	th: t:computability_theory ; t:algorithms_programming	N	
+formal_verification	Formal verification	FOR.LOG.COM	COMPM	EST	H7	THEORY_EFFORT	th: t:boolean_logic ; t:algorithms_programming ; t:complexity_theory ; w:t:automated_theorem_proving	N	
+syllogistic_logic	Syllogistic logic	FOR.LOG.DED	MATH	EST	H2	THEORY_EFFORT	th: t:deductive_proof ; t:written_record	N	
+axiomatic_method	Axiomatic method	FOR.LOG.DED	MATH	EST	H2	THEORY_EFFORT	th: t:deductive_geometry ; t:syllogistic_logic	N	
+set_theory	Set theory	FOR.LOG.DED	MATH	EST	H5	THEORY_EFFORT	th: t:axiomatic_method ; t:abstract_algebra|t:calculus	N	
+predicate_logic	Predicate logic	FOR.LOG.SYM	MATH	EST	H5	THEORY_EFFORT	th: t:boolean_logic ; t:set_theory	N	
+proof_theory	Proof theory	FOR.LOG.SYM	MATH	EST	H5	THEORY_EFFORT	th: t:predicate_logic	N	
+switching_algebra	Switching-circuit algebra	FOR.LOG.SYM	MATH	EST	H5	THEORY_EFFORT	th: t:boolean_logic ; t:electric_telegraph|t:telephone	N	
+dynamical_systems	Dynamical systems and chaos	FOR.OPT.CPX	MATH	EST	H6	THEORY_EFFORT	th: t:differential_equations ; t:numerical_methods	N	
+network_science	Network science	FOR.OPT.CPX	MATH	EST	H7	THEORY_EFFORT	th: t:complex_systems|t:network_analysis ; t:linear_algebra ; w:t:topology	N	
+agent_based_modelling	Agent-based modelling	FOR.OPT.CPX	COMPM	EST	H7	THEORY_EFFORT	th: t:complex_systems ; t:algorithms_programming	N	
+frequency_domain_control	Frequency-domain control	FOR.OPT.CTL	MATH	EST	H5	THEORY_EFFORT	th: t:control_theory ; t:fourier_analysis	N	
+optimal_control	Optimal control	FOR.OPT.CTL	MATH	EST	H6	THEORY_EFFORT	th: t:control_theory ; t:calculus_of_variations	N	
+robust_control	Robust and adaptive control	FOR.OPT.CTL	MATH	EST	H7	THEORY_EFFORT	th: t:optimal_control ; t:statistical_inference	N	
+operations_research	Operations research	FOR.OPT.LPN	MATH	EST	H6	THEORY_EFFORT	th: t:linear_programming ; t:probability_theory ; w:t:decision_theory	N	
+integer_programming	Integer and combinatorial optimisation	FOR.OPT.LPN	MATH	EST	H6	THEORY_EFFORT	th: t:linear_programming ; t:algorithms_programming	N	
+queueing_theory	Queueing theory	FOR.OPT.LPN	MATH	EST	H5	THEORY_EFFORT	th: t:probability_theory ; t:telephone	N	
+sampling_surveys	Sampling surveys	FOR.STA.INF	MATH	EST	H5	THEORY_EFFORT	th: t:statistical_inference ; t:census_registers	N	
+combinatorics	Combinatorics	FOR.STA.PRB	MATH	EST	H3	THEORY_EFFORT	th: t:algebraic_methods ; t:number_theory	N	
+law_of_large_numbers	Laws of large numbers	FOR.STA.PRB	MATH	EST	H3	THEORY_EFFORT	th: t:probability_theory	N	
+actuarial_science	Actuarial science	FOR.STA.PRB	MATH	EST	H4	THEORY_EFFORT	th: t:probability_theory ; t:census_registers ; t:double_entry ; w:t:law_of_large_numbers	N	terminal: insurance pricing (E16)
+bayes_theorem	Inverse probability	FOR.STA.UNC	MATH	EST	H3	THEORY_EFFORT	th: t:probability_theory	N	
+decision_theory	Decision theory	FOR.STA.UNC	MATH	EST	H5	THEORY_EFFORT	th: t:bayes_theorem ; t:statistical_inference	N	
+monte_carlo_methods	Monte Carlo methods	FOR.STA.UNC	COMPM	EST	H6	THEORY_EFFORT	th: t:probability_theory ; t:electronic_computer	N	
+# ---- PHY
+heliocentric_model	Heliocentric planetary model	PHY.AST.ORB	THEORY	EST	H3	THEORY_EFFORT	th: t:astronomical_records ; t:trigonometry ; t:deductive_geometry	N	
+perturbation_theory	Celestial perturbation theory	PHY.AST.ORB	THEORY	EST	H4	THEORY_EFFORT	th: t:celestial_mechanics ; t:differential_equations	N	
+astrodynamics	Astrodynamics	PHY.AST.ORB	THEORY	EST	H6	THEORY_EFFORT	th: t:celestial_mechanics ; t:numerical_methods ; t:electronic_computer ; w:t:perturbation_theory	N	
+special_relativity	Special relativity	PHY.AST.REL	THEORY	EST	H5	THEORY_EFFORT	th: t:field_theory ; t:classical_dynamics	N	
+gravitational_wave_astronomy	Gravitational-wave astronomy	PHY.AST.REL	OBS	EST	H8	OBSERVATION	obs: t:relativity ; t:interferometric_metrology ; t:laser	N	
+corrosion_science	Corrosion science	PHY.CHM.ELC	THEORY	EST	H5	THEORY_EFFORT	th: t:electrochemistry ; t:metallography	N	
+fuel_cells	Fuel cells	PHY.CHM.ELC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:electrochemistry ; t:membrane_separation|t:technical_ceramics	N	
+alchemical_practice	Alchemical laboratory practice	PHY.CHM.EMP	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:empirical_chemistry ; t:distillation|t:glassblowing	N	
+mineral_acids	Mineral acids	PHY.CHM.EMP	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:distillation ; t:glassblowing ; o:sulfur_deposits|o:salt_deposits	N	
+periodic_system	Periodic system of elements	PHY.CHM.QNT	THEORY	EST	H4	THEORY_EFFORT	th: t:atomic_theory ; t:spectroscopy|t:quantitative_chemistry	N	
+analytical_instrumentation	Instrumental chemical analysis	PHY.CHM.QNT	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:spectroscopy ; t:electronic_instrumentation	N	
+alkali_industry	Alkali and acid industry	PHY.CHM.RXN	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:mineral_acids ; t:continuous_process|t:lime_burning ; o:salt_deposits	N	
+petrochemistry	Petrochemistry	PHY.CHM.RXN	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:petroleum_refining ; t:organic_synthesis ; t:reaction_kinetics ; w:t:fluidised_bed_reactors	N	
+microwave_engineering	Microwave engineering	PHY.EMG.FLD	ENGM	EST	H6	ENGINEERING_WORK	eng: t:em_waves ; t:vacuum_tube	N	
+magnetic_materials	Magnetic materials science	PHY.EMG.FLD	THEORY	EST	H5	THEORY_EFFORT	th: t:field_theory ; t:solid_state_physics|t:metallography	N	
+eddy_current_theory	Eddy currents and core losses	PHY.EMG.IND	THEORY	EST	H5	THEORY_EFFORT	th: t:electromagnetic_induction ; t:field_theory	N	
+impetus_kinematics	Kinematics and impetus theory	PHY.MEC.DYN	THEORY	EST	H2	THEORY_EFFORT	th: t:statics_theory ; t:deductive_proof	N	
+analytical_mechanics	Analytical mechanics	PHY.MEC.DYN	THEORY	EST	H4	THEORY_EFFORT	th: t:classical_dynamics ; t:calculus_of_variations	N	
+rigid_body_dynamics	Rigid-body dynamics	PHY.MEC.DYN	THEORY	EST	H4	THEORY_EFFORT	th: t:classical_dynamics ; t:linear_algebra|t:calculus	N	
+acoustics	Acoustics	PHY.MEC.FLU	THEORY	EST	H4	THEORY_EFFORT	th: t:classical_dynamics ; t:differential_equations	N	
+turbulence_theory	Turbulence theory	PHY.MEC.FLU	THEORY	EST	H6	THEORY_EFFORT	th: t:fluid_mechanics ; t:statistical_inference ; t:numerical_methods	N	
+lever_law	Law of the lever	PHY.MEC.STA	THEORY	EST	H2	THEORY_EFFORT	th: t:lever_use ; t:deductive_geometry	N	
+hydrostatics	Hydrostatics and buoyancy	PHY.MEC.STA	THEORY	EST	H2	THEORY_EFFORT	th: t:lever_law ; t:balance_scales	N	
+strength_of_materials	Strength of materials	PHY.MEC.STA	THEORY	EST	H4	THEORY_EFFORT	th: t:statics_theory ; t:calculus ; t:iron_smithing|t:carpentry	N	
+maser	Maser	PHY.OPX.LAS	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:quantum_theory ; t:microwave_engineering	N	
+fibre_lasers	Fibre lasers	PHY.OPX.LAS	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:laser ; t:optical_fibre_glass	N	
+optical_interferometry	Optical interferometry	PHY.OPX.WAV	OBS	EST	H4	OBSERVATION	obs: t:wave_optics ; t:telescope	N	
+polarisation_optics	Polarisation optics	PHY.OPX.WAV	THEORY	EST	H4	THEORY_EFFORT	th: t:wave_optics ; t:mineralogy	N	
+quantum_mechanics_formal	Formal quantum mechanics	PHY.QSS.QNT	THEORY	EST	H5	THEORY_EFFORT	th: t:quantum_theory ; t:linear_algebra	N	
+quantum_electrodynamics	Quantum electrodynamics	PHY.QSS.QNT	THEORY	EST	H6	THEORY_EFFORT	th: t:quantum_mechanics_formal ; t:special_relativity	N	
+particle_physics	Particle physics	PHY.QSS.QNT	THEORY	EST	H6	THEORY_EFFORT	th: t:quantum_electrodynamics ; t:cathode_rays ; t:superconducting_magnets|t:vacuum_tube	N	
+band_theory	Band theory of solids	PHY.QSS.SOL	THEORY	EST	H6	THEORY_EFFORT	th: t:quantum_mechanics_formal ; t:solid_state_physics	N	
+nanoscience	Nanoscience	PHY.QSS.SOL	THEORY	EST	H7	THEORY_EFFORT	th: t:band_theory ; t:electron_microscopy	N	
+refrigeration_cycles	Refrigeration cycle theory	PHY.THE.CYC	THEORY	EST	H5	THEORY_EFFORT	th: t:thermodynamics_cycles ; t:gas_laws	N	
+combustion_science	Combustion science	PHY.THE.CYC	THEORY	EST	H5	THEORY_EFFORT	th: t:thermodynamics_cycles ; t:reaction_kinetics	N	
+exergy_analysis	Exergy analysis	PHY.THE.CYC	THEORY	EST	H6	THEORY_EFFORT	th: t:thermodynamics_cycles ; t:heat_transfer	N	
+latent_heat	Latent and specific heat	PHY.THE.HEA	OBS	EST	H3	OBSERVATION	obs: t:thermometry ; t:distillation	N	
+kinetic_theory_gases	Kinetic theory of gases	PHY.THE.STM	THEORY	EST	H4	THEORY_EFFORT	th: t:gas_laws ; t:classical_dynamics ; t:probability_theory	N	
+low_temperature_physics	Low-temperature physics	PHY.THE.STM	OBS	EST	H5	OBSERVATION	obs: t:cryogenics ; t:statistical_thermo	N	
+# ---- EAR
+paleoclimate_proxies	Palaeoclimate proxies	EAR.ATM.CLM	OBS	EST	H6	OBSERVATION	obs: t:radiometric_dating ; t:geochemistry	N	
+greenhouse_effect_theory	Greenhouse effect theory	EAR.ATM.CLM	THEORY	EST	H5	THEORY_EFFORT	th: t:spectroscopy ; t:heat_transfer	N	
+climate_impact_assessment	Climate impact assessment	EAR.ATM.CLM	SYNTH	EST	H7	SYNTHESIS	syn: t:climate_modelling ; t:ecosystem_science ; t:econometrics	N	terminal: climate policy evidence (D13)
+atmospheric_circulation	Atmospheric circulation theory	EAR.ATM.DYN	THEORY	EST	H4	THEORY_EFFORT	th: t:fluid_mechanics ; t:weather_network|t:weather_instruments	N	
+upper_air_soundings	Upper-air soundings	EAR.ATM.DYN	OBS	EST	H5	OBSERVATION	obs: t:weather_instruments ; t:radio_communication ; t:lighter_than_air	N	
+weather_radar	Weather radar	EAR.ATM.DYN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:radar ; t:weather_network	N	
+weather_satellites	Weather satellites	EAR.ATM.OBS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:satellite_remote_sensing ; t:numerical_weather	N	
+earth_measurement	Measurement of the Earth's size	EAR.GDS.GDS	OBS	EST	H2	OBSERVATION	obs: t:astronomical_records ; t:practical_geometry	N	
+gravimetry	Gravimetry	EAR.GDS.GDS	OBS	EST	H5	OBSERVATION	obs: t:geodesy ; t:precision_metrology_mech	N	
+satellite_geodesy	Satellite geodesy	EAR.GDS.GDS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:satellite_navigation ; t:geodesy ; w:t:precision_timing_networks	N	
+photogrammetry	Photogrammetry	EAR.GDS.RSN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:photography ; t:triangulation_survey	N	
+multispectral_imaging	Multispectral imaging	EAR.GDS.RSN	ENGM	EST	H7	ENGINEERING_WORK	eng: t:satellite_remote_sensing ; t:spectroscopy	N	
+seismology	Seismology	EAR.GEO.GPH	OBS	EST	H5	OBSERVATION	obs: t:electronic_instrumentation|t:precision_metrology_mech ; t:geological_mapping	N	terminal: earthquake hazard knowledge (W27)
+plate_tectonics_theory	Plate tectonics theory	EAR.GEO.GPH	THEORY	EST	H6	THEORY_EFFORT	th: t:seismology ; t:bathymetry ; t:geochemistry	N	
+crystallography	Crystallography	EAR.GEO.MIN	THEORY	EST	H4	THEORY_EFFORT	th: t:mineralogy ; t:deductive_geometry	N	
+palaeontology	Palaeontology	EAR.GEO.STR	SYNTH	EST	H4	SYNTHESIS	syn: t:stratigraphy ; t:comparative_anatomy	N	
+petroleum_geology	Petroleum geology	EAR.GEO.STR	THEORY	EST	H5	THEORY_EFFORT	th: t:stratigraphy ; t:oil_drilling ; t:geophysical_survey	N	
+deep_well_drilling	Deep water-well drilling	EAR.HYD.GWT	ENGM	EST	H4	ENGINEERING_WORK	eng: t:oil_drilling|t:fire_setting_mining ; t:piston_pump|t:steam_pump	N	
+aquifer_management	Aquifer management	EAR.HYD.GWT	PRACT	EST	H6	SYNTHESIS	syn: t:groundwater_science ; t:hydrometry ; t:bureaucratic_administration	N	
+managed_aquifer_recharge	Managed aquifer recharge	EAR.HYD.GWT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:aquifer_management ; t:water_treatment	N	
+river_gauges	River gauges and nilometers	EAR.HYD.OBS	OBS	EST	H1	OBSERVATION	obs: t:flood_observation ; t:measure_standards|t:numeral_notation	N	
+stream_gauging_networks	Stream-gauging networks	EAR.HYD.OBS	INTEG	EST	H5	ENGINEERING_WORK	eng: t:hydrometry ; t:electric_telegraph|t:telephone	N	
+tide_tables	Tide tables	EAR.OCN.CUR	OBS	EST	H3	OBSERVATION	obs: t:astronomical_records ; t:coastal_survey	N	
+oceanography	Oceanography	EAR.OCN.CUR	SYNTH	EST	H5	SYNTHESIS	syn: t:ocean_currents ; t:thermometry ; t:steamship	N	
+ocean_observing	Ocean observing systems	EAR.OCN.CUR	INTEG	EST	H7	ENGINEERING_WORK	eng: t:oceanography ; t:satellite_remote_sensing|t:radio_communication	N	
+hydrographic_charting	Hydrographic charting	EAR.OCN.SUR	ENGM	EST	H4	ENGINEERING_WORK	eng: t:coastal_survey ; t:triangulation_survey ; t:printing_press	N	
+sonar	Sonar	EAR.OCN.SUR	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:acoustics ; t:electronic_instrumentation|t:vacuum_tube	N	
+soil_survey	Soil survey and mapping	EAR.SOI.CLS	ENGM	EST	H5	ENGINEERING_WORK	eng: t:soil_chemistry ; t:mapmaking|t:geological_mapping	N	
+pedology	Pedology	EAR.SOI.CLS	THEORY	EST	H5	THEORY_EFFORT	th: t:soil_chemistry ; t:geochemistry|t:mineralogy	N	
+soil_testing_labs	Soil testing laboratories	EAR.SOI.MON	INTEG	EST	H5	ENGINEERING_WORK	eng: t:soil_chemistry ; t:quantitative_chemistry	N	
+salinity_management	Salinity management	EAR.SOI.MON	PRACT	EST	H5	SYNTHESIS	syn: t:soil_chemistry ; t:lift_irrigation|t:canal_irrigation ; t:drainage_channels	N	
+# ---- BIO
+plant_tissue_culture	Plant tissue culture	BIO.BPE.AGB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:cell_physiology ; t:microbiology_culture	N	
+marker_assisted_breeding	Marker-assisted breeding (abstract)	BIO.BPE.AGB	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:molecular_biology ; t:scientific_breeding ; t:genomics	N	
+biofertilisers	Biofertilisers	BIO.BPE.AGB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:environmental_microbiology ; t:controlled_fermentation	N	
+closed_habitat_experiments	Closed habitat experiments	BIO.BPE.CES	INTEG	EST	H7	ENGINEERING_WORK	eng: t:controlled_ecology ; t:systems_engineering	N	
+bioregenerative_life_support	Bioregenerative life support	BIO.BPE.CES	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:closed_habitat_experiments ; t:hydroponics	N	
+space_bioscience	Space bioscience	BIO.BPE.CES	OBS	EST	H7	OBSERVATION	obs: t:orbital_research_platform ; t:cell_physiology	N	
+enzyme_technology	Enzyme technology	BIO.BPE.FER	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:controlled_fermentation ; t:molecular_biology|t:cell_physiology	N	
+industrial_biocatalysis	Industrial biocatalysis	BIO.BPE.FER	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:enzyme_technology ; t:continuous_process	N	
+histological_staining	Histological staining	BIO.CEL.MIC	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:microscope ; t:synthetic_dyes|t:natural_dyes	N	
+electron_microscopy	Electron microscopy	BIO.CEL.MIC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:cathode_rays ; t:quantum_mechanics_formal ; t:vacuum_pump	N	
+biochemistry	Biochemistry	BIO.CEL.MOL	THEORY	EST	H5	THEORY_EFFORT	th: t:organic_synthesis ; t:cell_physiology	N	
+structural_biology	Structural biology	BIO.CEL.MOL	OBS	EST	H6	OBSERVATION	obs: t:xray_diffraction ; t:biochemistry	N	
+protected_areas	Protected areas	BIO.ECO.CON	PRACT	EST	H5	SYNTHESIS	syn: t:natural_history ; t:codified_law ; t:mapmaking	N	
+ex_situ_conservation	Ex situ conservation and seed banks	BIO.ECO.CON	PRACT	EST	H6	SYNTHESIS	syn: t:conservation_science ; t:refrigeration|t:seed_systems	N	
+ecological_restoration	Ecological restoration	BIO.ECO.CON	PRACT	EST	H6	SYNTHESIS	syn: t:conservation_science ; t:ecosystem_science	N	
+wildlife_census	Wildlife census methods	BIO.ECO.POP	PRACT	EST	H5	SYNTHESIS	syn: t:statistical_inference ; t:natural_history	N	
+disease_ecology_science	Disease ecology	BIO.ECO.POP	THEORY	EST	H6	THEORY_EFFORT	th: t:population_ecology ; t:germ_theory	N	
+invasive_species_science	Invasion biology	BIO.ECO.POP	SYNTH	EST	H6	SYNTHESIS	syn: t:population_ecology ; t:biogeography	N	
+biogeography	Biogeography	BIO.ECO.SYS	SYNTH	EST	H4	SYNTHESIS	syn: t:natural_history ; t:ocean_navigation|t:mapmaking	N	
+nutrient_cycling	Nutrient cycling science	BIO.ECO.SYS	THEORY	EST	H5	THEORY_EFFORT	th: t:soil_chemistry ; t:environmental_microbiology	N	
+ecosystem_valuation	Ecosystem services valuation	BIO.ECO.SYS	SYNTH	EST	H7	SYNTHESIS	syn: t:ecosystem_science ; t:econometrics	N	
+chromosome_theory	Chromosome theory of heredity	BIO.EVO.INH	OBS	EST	H5	OBSERVATION	obs: t:heredity_laws ; t:histological_staining	N	
+mutation_studies	Mutation studies	BIO.EVO.INH	OBS	EST	H5	OBSERVATION	obs: t:chromosome_theory ; t:radioactivity|t:medical_xray	N	
+modern_synthesis	Modern evolutionary synthesis	BIO.EVO.POP	SYNTH	EST	H5	SYNTHESIS	syn: t:population_genetics ; t:evolution_theory	N	
+molecular_evolution	Molecular evolution	BIO.EVO.POP	THEORY	EST	H7	THEORY_EFFORT	th: t:modern_synthesis ; t:genomics	N	
+phylogenetics	Computational phylogenetics	BIO.EVO.POP	COMPM	EST	H6	THEORY_EFFORT	th: t:modern_synthesis|t:taxonomy_system ; t:electronic_computer	N	
+nitrogen_fixation_biology	Biological nitrogen fixation	BIO.MCB.ENV	THEORY	EST	H5	THEORY_EFFORT	th: t:environmental_microbiology ; t:legume_rotation	N	
+bioremediation	Bioremediation	BIO.MCB.ENV	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:environmental_microbiology ; t:environmental_remediation	N	
+microbial_community_genomics	Microbial community genomics	BIO.MCB.ENV	THEORY	EST	H8	THEORY_EFFORT	th: t:environmental_microbiology ; t:genomics	N	
+pasteurisation	Pasteurisation	BIO.MCB.GEN	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:germ_theory ; t:thermometry	N	
+autoclave_sterilisation	Autoclave sterilisation	BIO.MCB.GEN	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:germ_theory ; t:pressure_digester	N	
+herbaria_collections	Herbaria and natural history collections	BIO.NAT.OBS	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:natural_history ; t:paper_making	N	
+naturalist_expeditions	Naturalist expeditions	BIO.NAT.OBS	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:natural_history ; t:ocean_going_ships|t:built_roads	N	
+binomial_nomenclature	Binomial nomenclature	BIO.NAT.TAX	THEORY	EST	H3	THEORY_EFFORT	th: t:taxonomy_system ; t:printing_press	N	
+botanical_gardens	Botanical gardens	BIO.NAT.TAX	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:herbaria_collections ; t:orchard_grafting|t:cultivation	N	

@@ -1,0 +1,215 @@
+# id	name	family	grade	unit	rating_value	rating_unit	final
+garment	Clothing	textiles	G1	unit	1	garment	household
+footwear	Footwear	textiles	G1	pair	1	pair	household
+bedding_furnishing	Bedding and furnishings	textiles	G1	unit	1	set	household
+rope_coil	Fibre rope	textiles	G1	unit	100	m	transport
+sack_bale	Sacks and bale cloth	textiles	G1	unit	100	sack	agriculture
+filter_fabric	Filter fabric	textiles	G1	unit	10	m2	-
+protective_garment	Protective garment	textiles	G1	unit	1	garment	institutional
+basket	Basket and woven container	textiles	G1	unit	1	container	household
+furniture	Furniture	forestry	G1	unit	1	piece	household
+wooden_container	Barrel and wooden container	forestry	G1	unit	0.2	m3	household
+precast_element	Precast concrete element	construction_materials	G1	unit	2	t	construction
+structural_assembly	Fabricated steel structural assembly	construction_materials	G2	unit	5	t	construction
+window_unit	Glazed window unit	construction_materials	G1	unit	2	m2	construction
+cladding_panel	Cladding panel	construction_materials	G1	unit	10	m2	construction
+steel_forging	Steel forging	mechanical_components	G1	unit	50	kg	-
+iron_casting	Grey-iron casting	mechanical_components	G1	unit	100	kg	-
+fastener_lot	Fastener lot	mechanical_components	G1	unit	1000	piece	construction
+spring_set	Spring set	mechanical_components	G1	unit	100	piece	-
+axle_wheel	Axle and wheel set (road)	mechanical_components	G1	unit	1	set	-
+pulley_block	Pulley block	mechanical_components	G1	unit	2	t_lift	construction
+belt_drive	Belt drive	mechanical_components	G1	unit	10	kW	-
+roller_chain	Roller chain	mechanical_components	G1	unit	10	m	-
+shaft_coupling	Shaft coupling	mechanical_components	G1	unit	50	kW	-
+pipe_fitting_set	Pipe and fitting set	mechanical_components	G1	unit	100	m	construction
+valve_set	Valve set	mechanical_components	G1	unit	10	valve	-
+seal_gasket_kit	Seal and gasket kit	mechanical_components	G1	unit	1	kit	-
+piston_pump_unit	Piston pump	mechanical_components	G2	unit	5	kW	agriculture
+hydraulic_cylinder	Hydraulic cylinder	mechanical_components	G2	unit	50	kN	-
+compressor_unit	Compressor	mechanical_components	G2	unit	50	kW	-
+gearbox_unit	Industrial gearbox	mechanical_components	G2	unit	100	kW	-
+heat_exchanger	Heat exchanger	mechanical_components	G2	unit	500	kW_th	-
+precision_mechanism	Precision mechanism	mechanical_components	G2	unit	1	assembly	-
+mechanical_clockwork	Clock movement	mechanical_components	G2	unit	1	movement	household
+hand_tool_set	Hand tool set (metal)	machine_tools	G1	unit	1	set	household
+cutting_tool_set	Cutting tool set	machine_tools	G1	unit	10	tool	-
+carbide_insert	Cemented carbide insert lot	machine_tools	G1	unit	100	insert	-
+abrasive_wheel	Abrasive grinding wheel	machine_tools	G1	unit	1	wheel	-
+jig_fixture	Jig and fixture set	machine_tools	G1	unit	1	set	-
+gauge_set	Production gauge set	machine_tools	G1	unit	1	set	-
+motion_controller	CNC and motion controller	machine_tools	G2	unit	1	axis_set	-
+copper_conductor	Bare copper conductor	electrical_equipment	G1	unit	1000	m	-
+busbar_set	Busbar assembly	electrical_equipment	G1	unit	1	assembly	-
+connector_set	Electrical connector set	electrical_equipment	G1	unit	100	piece	-
+passive_components	Passive component lot	electrical_equipment	G1	unit	1000	piece	-
+capacitor_bank	Power capacitor bank	electrical_equipment	G2	unit	1	MVAr	-
+relay_set	Electromechanical relay set	electrical_equipment	G1	unit	10	relay	-
+fuse_set	Fuse set	electrical_equipment	G1	unit	10	fuse	household
+circuit_breaker	Circuit breaker	electrical_equipment	G2	unit	1	breaker	-
+switchgear_unit	Switchgear panel	electrical_equipment	G2	unit	1	panel	-
+protection_relay	Protective relay	electrical_equipment	G2	unit	1	relay	-
+electricity_meter_unit	Electricity meter	electrical_equipment	G1	unit	1	meter	household
+dc_motor	DC motor	electrical_equipment	G2	unit	5	kW	-
+dynamo_unit	Dynamo	electrical_equipment	G2	unit	50	kW	-
+alternator_unit	Alternator	electrical_equipment	G2	unit	1000	kW	-
+permanent_magnet	Permanent magnet set	electrical_equipment	G1	unit	1	kg	-
+lead_acid_battery_unit	Lead-acid battery	electrical_equipment	G2	unit	1	kWh	transport
+power_converter	Power electronic converter	electrical_equipment	G2	unit	100	kW	-
+rectifier_unit	Rectifier	electrical_equipment	G2	unit	500	kW	-
+hvdc_valve_module	HVDC converter valve module	electrical_equipment	G3	unit	100	MW	energy
+sc_cable_section	Superconducting cable section	electrical_equipment	G3	unit	1	km	energy
+electric_heater	Electric heater	electrical_equipment	G1	unit	2	kW	household
+household_appliance	Household electrical appliance	electrical_equipment	G2	unit	1	appliance	household
+ev_charger	Vehicle charger	electrical_equipment	G2	unit	50	kW	transport
+smart_meter	Smart meter	electrical_equipment	G2	unit	1	meter	household
+diode_lot	Semiconductor diode lot	semiconductor	G1	unit	1000	device	-
+discrete_transistor	Discrete transistor lot	semiconductor	G1	unit	1000	device	-
+power_semiconductor	Power semiconductor device	semiconductor	G1	unit	100	device	-
+compound_wafer	Compound semiconductor wafer	semiconductor	L1	unit	1	wafer	-
+led_die	LED die lot	semiconductor	G1	unit	10000	die	-
+mems_sensor	MEMS sensor lot	semiconductor	G1	unit	1000	device	-
+analogue_ic_die	Analogue and mixed-signal IC die lot	semiconductor	G1	unit	1000	die	-
+microprocessor_die	Microprocessor die lot	semiconductor	G1	unit	100	die	-
+advanced_logic_die	Advanced-node logic die lot	semiconductor	G1	unit	100	die	-
+flash_die	Flash memory die lot	semiconductor	G1	unit	1000	die	-
+photomask_set	Photomask set	semiconductor	G1	unit	1	set	-
+quartz_ware	Fused-quartz process ware	semiconductor	G1	unit	1	set	-
+punched_card_lot	Punched cards	computing	G1	unit	10000	card	institutional
+abacus_unit	Abacus and counting board	computing	G1	unit	1	unit	household
+calculator_unit	Mechanical calculator	computing	G2	unit	1	unit	institutional
+tabulator	Electromechanical tabulator	computing	G3	unit	1	unit	institutional
+pcb_bare	Bare printed circuit board	computing	G1	unit	10	board	-
+pcb_assembly	Circuit board assembly	computing	G2	unit	1	board	-
+memory_module	Memory module	computing	G2	unit	1	module	-
+storage_device	Storage device	computing	G2	unit	1	drive	-
+display_panel	Display panel	computing	G2	unit	1	panel	household
+plc_unit	Programmable logic controller	computing	G2	unit	1	controller	-
+electronic_computer_unit	Valve or transistor computer	computing	G3	unit	1	system	institutional
+personal_computer	Personal computer	computing	G3	unit	1	system	household
+server_unit	Server	computing	G3	unit	1	server	institutional
+accelerator_card	Parallel or AI accelerator card	computing	G2	unit	1	card	-
+hpc_rack	HPC rack	computing	G3	unit	1	rack	research
+smartphone	Smartphone	computing	G3	unit	1	handset	household
+quantum_processor	Quantum processor module (experimental)	computing	G4	unit	1	module	research
+neuromorphic_module	Neuromorphic module (experimental)	computing	G4	unit	1	module	research
+signal_apparatus	Optical signal apparatus (beacon, semaphore, lamp)	communications	G1	unit	1	station	institutional
+telegraph_set	Telegraph instrument	communications	G2	unit	1	set	communications
+telephone_set	Telephone set	communications	G2	unit	1	set	household
+switching_equipment	Exchange switching equipment	communications	G3	unit	1000	lines	communications
+coax_cable	Coaxial and multi-pair cable	communications	G1	unit	1	km	communications
+submarine_cable	Submarine cable section	communications	G2	unit	1	km	communications
+radio_transmitter	Radio transmitter	communications	G2	unit	1	kW	communications
+radio_receiver	Radio receiver	communications	G2	unit	1	set	household
+television_set	Television receiver	communications	G2	unit	1	set	household
+radar_set	Radar set (civil, abstract)	communications	G3	unit	1	set	transport
+fibre_optic_cable	Fibre-optic cable	communications	G1	unit	1	km	communications
+optical_transceiver	Optical transceiver	communications	G2	unit	1	link	-
+network_router	Network router and switch	communications	G2	unit	1	chassis	communications
+base_station	Cellular base station	communications	G3	unit	1	site	communications
+teleprinter_unit	Teleprinter	communications	G2	unit	1	set	institutional
+satellite_transponder	Satellite transponder payload	communications	G3	unit	1	payload	-
+harness_set	Animal harness and collar	energy	G1	unit	1	set	agriculture
+treadwheel	Treadwheel and capstan	energy	G1	unit	1	unit	construction
+windmill_unit	Windmill	energy	G2	unit	10	kW_shaft	agriculture
+waterwheel_unit	Water wheel	energy	G2	unit	10	kW_shaft	-
+steam_turbine_unit	Steam turbine	energy	G3	unit	10	MW	-
+gas_turbine_unit	Gas turbine	energy	G3	unit	20	MW	-
+ic_engine_unit	Internal combustion engine	energy	G2	unit	50	kW	-
+diesel_engine_unit	Diesel engine	energy	G2	unit	500	kW	-
+hydro_turbine_unit	Hydraulic turbine	energy	G3	unit	10	MW	-
+industrial_burner	Industrial furnace burner	energy	G1	unit	1	MW_th	-
+solar_collector	Solar thermal collector	energy	G2	unit	10	m2	household
+cookstove	Improved cookstove	energy	G1	unit	1	stove	household
+refrigeration_unit	Refrigeration and cooling unit	energy	G2	unit	50	kW_cool	-
+fuel_cell_stack	Fuel cell stack	energy	G3	unit	100	kW	-
+flow_battery_module	Flow battery module	energy	G3	unit	100	kWh	energy
+flywheel_storage	Flywheel or compressed-air storage module	energy	G3	unit	1	MWh	energy
+geothermal_plant_module	Geothermal power module	energy	G3	unit	5	MW	energy
+reactor_module_abstract	Fission reactor plant module (strategic abstraction)	energy	G3	unit	300	MW	energy
+fusion_magnet_module	Fusion confinement magnet module (experimental)	energy	G4	unit	1	module	research
+sledge_travois	Sledge and travois	transport	G1	unit	1	unit	transport
+cart	Cart and wagon	transport	G2	unit	1	t_payload	transport
+small_boat	Dugout or plank boat	transport	G1	unit	2	t_payload	transport
+sailing_ship	Sailing ship	transport	G3	unit	200	t_payload	transport
+steamship_hull	Steel ship hull	transport	G2	unit	2000	dwt	-
+steamship_unit	Steamship	transport	G3	unit	3000	dwt	transport
+motor_ship	Motor ship or tanker	transport	G3	unit	20000	dwt	transport
+ship_propeller	Ship propeller	transport	G1	unit	1	unit	-
+barge	River barge	transport	G2	unit	300	t_payload	transport
+rail_track	Rail track panel	transport	G1	unit	1	km	transport
+steam_locomotive_unit	Steam locomotive	transport	G3	unit	1	MW	transport
+electric_locomotive	Electric or diesel locomotive	transport	G3	unit	4	MW	transport
+rolling_stock	Railway wagon and coach	transport	G2	unit	50	t_payload	transport
+tram_car	Tram or metro car	transport	G3	unit	1	car	transport
+bicycle	Bicycle	transport	G2	unit	1	unit	household
+tyre_set	Pneumatic tyre set	transport	G1	unit	4	tyre	transport
+vehicle_chassis	Motor vehicle chassis and body	transport	G2	unit	1	unit	-
+motor_car	Motor car	transport	G3	unit	1	vehicle	household
+motor_truck	Motor truck	transport	G3	unit	10	t_payload	transport
+electric_car	Electric vehicle	transport	G3	unit	1	vehicle	household
+traction_engine_unit	Traction engine and tractor	transport	G3	unit	50	kW	agriculture
+aircraft_light	Light aircraft	transport	G3	unit	1	aircraft	transport
+jet_engine	Jet engine	transport	G3	unit	100	kN	-
+jet_airliner	Jet airliner	transport	G3	unit	150	seat	transport
+airship	Airship	transport	G3	unit	1	airship	transport
+glider	Glider	transport	G2	unit	1	aircraft	transport
+container_box	Shipping container	transport	G1	unit	1	TEU	transport
+measure_set	Weights and measures set	scientific_instruments	G1	unit	1	set	institutional
+survey_instrument	Surveying instrument	scientific_instruments	G2	unit	1	instrument	institutional
+navigation_instrument	Navigation instrument (compass, astrolabe, sextant)	scientific_instruments	G2	unit	1	instrument	transport
+chronometer_unit	Marine chronometer	scientific_instruments	G2	unit	1	unit	transport
+thermometer_barometer	Thermometer and barometer	scientific_instruments	G1	unit	1	set	research
+microscope_unit	Optical microscope	scientific_instruments	G2	unit	1	unit	research
+telescope_unit	Telescope	scientific_instruments	G2	unit	1	unit	research
+spectacle_lenses	Spectacles and corrective lenses	scientific_instruments	G1	unit	1	pair	household
+electrical_instrument	Electrical measuring instrument	scientific_instruments	G2	unit	1	unit	research
+materials_tester	Materials testing machine	scientific_instruments	G3	unit	1	unit	research
+lab_glassware	Laboratory glassware set	scientific_instruments	G1	unit	1	set	research
+lab_apparatus	General laboratory apparatus	scientific_instruments	G2	unit	1	set	research
+spectrometer	Spectrometer	scientific_instruments	G3	unit	1	unit	research
+chromatograph	Chromatograph	scientific_instruments	G3	unit	1	unit	medical
+xray_unit	X-ray unit	scientific_instruments	G3	unit	1	unit	medical
+ultrasound_unit	Ultrasound imaging unit	scientific_instruments	G3	unit	1	unit	medical
+electron_microscope	Electron microscope	scientific_instruments	G3	unit	1	unit	research
+atomic_clock_unit	Atomic clock	scientific_instruments	G3	unit	1	unit	research
+seismometer	Seismometer and geophysical sensor	scientific_instruments	G2	unit	1	unit	research
+reference_standard	Calibration reference standard	scientific_instruments	G2	unit	1	set	institutional
+particle_detector	Particle detector module	scientific_instruments	G4	unit	1	module	research
+medical_consumables	Medical consumables lot	pharmaceuticals	G1	unit	1000	item	medical
+surgical_instrument_set	Surgical instrument set	pharmaceuticals	G1	unit	1	set	medical
+diagnostic_kit	Diagnostic test kit lot	pharmaceuticals	G1	unit	1000	test	medical
+vaccine_batch	Vaccine batch (abstract regulated class)	pharmaceuticals	G1	unit	10000	dose	medical
+advanced_therapy_batch	Advanced therapy batch (abstract regulated class)	pharmaceuticals	G1	unit	10	treatment	medical
+medical_device	Medical device	pharmaceuticals	G2	unit	1	device	medical
+water_filter_unit	Water filtration unit	environmental	G2	unit	1	ML_per_day	energy
+membrane_module	Membrane module	environmental	G2	unit	1	module	-
+treatment_plant_module	Water or wastewater treatment module	environmental	G3	unit	10	ML_per_day	energy
+desal_module	Desalination module	environmental	G3	unit	10	ML_per_day	energy
+sanitation_fixture	Sanitation fixture	environmental	G1	unit	1	fixture	household
+concrete_pipe	Concrete pipe section	environmental	G1	unit	10	m	construction
+emission_filter	Emission control filter or scrubber	environmental	G2	unit	1	unit	-
+catalytic_converter	Catalytic converter	environmental	G2	unit	1	unit	-
+electrostatic_precipitator	Electrostatic precipitator	environmental	G3	unit	1	unit	energy
+carbon_capture_module	Carbon capture module	environmental	G3	unit	100	kt_CO2_per_year	energy
+env_sensor_kit	Environmental monitoring sensor kit	environmental	G2	unit	1	station	institutional
+flood_gate	Flood gate and sluice assembly	environmental	G2	unit	1	gate	construction
+airframe_section	Lightweight airframe section	aerospace	G2	unit	1	section	-
+avionics_unit	Avionics and flight control unit	aerospace	G3	unit	1	unit	-
+rocket_engine_abstract	Rocket propulsion unit (strategic abstraction)	aerospace	G3	unit	1	unit	-
+launch_vehicle	Launch vehicle (strategic abstraction)	aerospace	G3	unit	1	vehicle	-
+satellite_bus	Satellite bus	aerospace	G3	unit	1	bus	-
+earth_satellite	Earth-facing satellite	aerospace	G3	unit	1	satellite	communications
+ground_station	Ground tracking and control station	aerospace	G3	unit	1	station	communications
+station_module	Orbital station module	aerospace	G3	unit	1	module	research
+space_telescope_unit	Space telescope	aerospace	G4	unit	1	unit	research
+cryostat_unit	Cryostat and cryogenic assembly	aerospace	G3	unit	1	unit	-
+accelerator_section	Accelerator section	aerospace	G4	unit	1	section	research
+plasma_source	Plasma source and diagnostics assembly	aerospace	G3	unit	1	unit	research
+ftl_power_conditioner	FTL power-conditioning assembly (fictional)	aerospace	G4	unit	1	unit	-
+ftl_containment_vessel	FTL containment vessel (fictional)	aerospace	G4	unit	1	unit	-
+ftl_metric_sensor	FTL metric-sensing array (fictional)	aerospace	G4	unit	1	unit	-
+ftl_drive_core	FTL drive core (fictional)	aerospace	G4	unit	1	unit	-
+ftl_demonstrator	FTL demonstration article (fictional)	aerospace	G4	unit	1	unit	frontier
+antenna_panel	Engineered antenna panel	communications	G2	unit	1	panel	communications
+laser_source	Laser source	scientific_instruments	G2	unit	1	kW	research

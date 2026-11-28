@@ -1,0 +1,4293 @@
+{
+ "content_hash": "sha256:16a7a6b55a98bcfaa22555ba1b3a97bed8c8f87fc3ba7b32b688ee0ea9e48a48",
+ "schema": "atlasiv.tidr/0.1.0",
+ "counts": {
+  "domains": 12,
+  "disciplines": 80,
+  "subtrees": 252,
+  "techs": 1202,
+  "initial_techs": 51,
+  "observations": 55,
+  "competences": 46,
+  "materials": 191,
+  "material_bands": 400,
+  "parts": 254,
+  "equipment": 104,
+  "facilities": 22,
+  "services": 33,
+  "standards": 9,
+  "recipes": 1026,
+  "discovery_models": 9,
+  "calibration_records": 10,
+  "pathways": 13,
+  "development_styles": 5,
+  "fixtures": 5,
+  "dependency_rows": 9693,
+  "tech_edges": 3598
+ },
+ "planning_ranges": {
+  "nodes": [
+   1200,
+   2000
+  ],
+  "recipes": [
+   1000,
+   2500
+  ],
+  "edges": [
+   15000,
+   40000
+  ]
+ },
+ "coverage": {
+  "subtrees_with_nodes": 252,
+  "subtrees_empty": [],
+  "nodes_per_domain": {
+   "AGR": 99,
+   "BIO": 56,
+   "EAR": 61,
+   "ENG": 94,
+   "ENR": 169,
+   "FOR": 76,
+   "FRO": 64,
+   "HUM": 86,
+   "IND": 184,
+   "INF": 140,
+   "MED": 85,
+   "PHY": 88
+  },
+  "nodes_per_discipline": {
+   "AGR.BRD": 10,
+   "AGR.CRP": 33,
+   "AGR.FOO": 20,
+   "AGR.FOR": 8,
+   "AGR.FSH": 12,
+   "AGR.LIV": 16,
+   "BIO.BPE": 12,
+   "BIO.CEL": 8,
+   "BIO.ECO": 12,
+   "BIO.EVO": 8,
+   "BIO.MCB": 8,
+   "BIO.NAT": 8,
+   "EAR.ATM": 12,
+   "EAR.GDS": 8,
+   "EAR.GEO": 12,
+   "EAR.HYD": 13,
+   "EAR.OCN": 8,
+   "EAR.SOI": 8,
+   "ENG.CHE": 12,
+   "ENG.CIV": 21,
+   "ENG.CTL": 12,
+   "ENG.ELE": 19,
+   "ENG.ENV": 12,
+   "ENG.MCH": 18,
+   "ENR.ELG": 15,
+   "ENR.MUS": 16,
+   "ENR.NUC": 12,
+   "ENR.REN": 22,
+   "ENR.STO": 17,
+   "ENR.THM": 32,
+   "ENR.TRN": 34,
+   "ENR.WAT": 21,
+   "FOR.ALG": 16,
+   "FOR.ARI": 12,
+   "FOR.GEO": 12,
+   "FOR.LOG": 12,
+   "FOR.OPT": 12,
+   "FOR.STA": 12,
+   "FRO.ADV": 16,
+   "FRO.AER": 8,
+   "FRO.FTL": 15,
+   "FRO.INS": 13,
+   "FRO.SPC": 12,
+   "HUM.ADM": 17,
+   "HUM.CAR": 8,
+   "HUM.ECO": 14,
+   "HUM.EDU": 11,
+   "HUM.HIS": 12,
+   "HUM.LNG": 12,
+   "HUM.SOC": 12,
+   "IND.CER": 32,
+   "IND.EXT": 13,
+   "IND.FER": 35,
+   "IND.MFG": 32,
+   "IND.NFM": 21,
+   "IND.POL": 12,
+   "IND.PRC": 15,
+   "IND.QAR": 12,
+   "IND.TEX": 12,
+   "INF.AIX": 16,
+   "INF.AUT": 12,
+   "INF.CMP": 30,
+   "INF.COM": 19,
+   "INF.HPC": 12,
+   "INF.NET": 14,
+   "INF.REC": 23,
+   "INF.SFT": 14,
+   "MED.CLN": 14,
+   "MED.FRT": 13,
+   "MED.LAB": 13,
+   "MED.PHA": 17,
+   "MED.PUB": 15,
+   "MED.SUR": 13,
+   "PHY.AST": 12,
+   "PHY.CHM": 16,
+   "PHY.EMG": 12,
+   "PHY.MEC": 12,
+   "PHY.OPX": 12,
+   "PHY.QSS": 12,
+   "PHY.THE": 12
+  },
+  "min_nodes_in_subtree": 4,
+  "type_counts": {
+   "CRAFT": 106,
+   "MATH": 70,
+   "THEORY": 110,
+   "COMPM": 59,
+   "PRACT": 141,
+   "OBS": 45,
+   "DESIGN": 248,
+   "ENGM": 44,
+   "SYNTH": 22,
+   "INTEG": 143,
+   "PROCESS": 187,
+   "FRONT": 27
+  },
+  "sci_status_counts": {
+   "EST": 1151,
+   "EXT": 34,
+   "SPEC": 2,
+   "FIC": 15
+  },
+  "horizon_counts": {
+   "H0": 51,
+   "H1": 95,
+   "H2": 122,
+   "H3": 97,
+   "H4": 197,
+   "H5": 231,
+   "H6": 200,
+   "H7": 153,
+   "H8": 56
+  },
+  "multi_route_nodes": [
+   "antibiotics_production",
+   "double_entry",
+   "dynamo",
+   "electric_motor_induction",
+   "heredity_laws",
+   "internal_combustion_engine",
+   "microscope",
+   "optical_glass_making",
+   "portland_cement",
+   "powered_flight",
+   "radio_communication",
+   "semiconductor_diode",
+   "steam_engine_rotary",
+   "synthetic_fertiliser",
+   "telescope",
+   "triangulation_survey"
+  ]
+ },
+ "status_counts": {
+  "planned": 0,
+  "drafted": 1202,
+  "valid": 1202,
+  "reviewed": 0,
+  "provisional": 1202,
+  "calibrated": 0,
+  "implemented": 0,
+  "benchmarked": 0
+ },
+ "bootstrap": {
+  "reachable": 1202,
+  "unreachable": [],
+  "rounds": 10,
+  "recipes_runnable": 1026,
+  "recipes_not_runnable": [],
+  "material_band_gaps": [],
+  "equipment_gaps": [],
+  "part_gaps": [],
+  "max_depth": 10
+ },
+ "first_producer": {
+  "e:additive_printer": [
+   "manufacture_state",
+   5
+  ],
+  "e:aircraft_jig": [
+   "manufacture_state",
+   4
+  ],
+  "e:aquaculture_eq": [
+   "manufacture_state",
+   2
+  ],
+  "e:arc_furnace": [
+   "manufacture_state",
+   5
+  ],
+  "e:assembly_line": [
+   "manufacture_state",
+   6
+  ],
+  "e:autoclave_vessel": [
+   "manufacture_state",
+   5
+  ],
+  "e:bakery_oven": [
+   "manufacture_state",
+   1
+  ],
+  "e:bioreactor": [
+   "manufacture_state",
+   6
+  ],
+  "e:blast_furnace_eq": [
+   "manufacture_state",
+   2
+  ],
+  "e:bloomery_furnace": [
+   "manufacture_state",
+   2
+  ],
+  "e:boring_mill_eq": [
+   "manufacture_state",
+   3
+  ],
+  "e:cable_line": [
+   "manufacture_state",
+   3
+  ],
+  "e:chemical_reactor": [
+   "manufacture_state",
+   3
+  ],
+  "e:cleanroom_suite": [
+   "manufacture_state",
+   6
+  ],
+  "e:cmm_machine": [
+   "manufacture_state",
+   5
+  ],
+  "e:cnc_machine": [
+   "manufacture_state",
+   5
+  ],
+  "e:coil_winder": [
+   "manufacture_state",
+   3
+  ],
+  "e:cold_store": [
+   "manufacture_state",
+   6
+  ],
+  "e:combine_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:composite_autoclave": [
+   "manufacture_state",
+   5
+  ],
+  "e:continuous_caster": [
+   "manufacture_state",
+   5
+  ],
+  "e:converter": [
+   "manufacture_state",
+   5
+  ],
+  "e:cracker_unit": [
+   "manufacture_state",
+   6
+  ],
+  "e:crusher": [
+   "crusher_building",
+   5
+  ],
+  "e:crystal_puller": [
+   "manufacture_state",
+   5
+  ],
+  "e:dairy_plant": [
+   "manufacture_state",
+   6
+  ],
+  "e:deposition_tool": [
+   "manufacture_state",
+   5
+  ],
+  "e:digging_stick_hoe": [
+   "manufacture_state",
+   1
+  ],
+  "e:distillation_column": [
+   "manufacture_state",
+   6
+  ],
+  "e:drawing_bench": [
+   "manufacture_state",
+   2
+  ],
+  "e:dri_furnace": [
+   "manufacture_state",
+   4
+  ],
+  "e:drill_press": [
+   "manufacture_state",
+   4
+  ],
+  "e:edm_machine": [
+   "manufacture_state",
+   6
+  ],
+  "e:electrical_test_bench": [
+   "manufacture_state",
+   3
+  ],
+  "e:electrochemical_cell": [
+   "manufacture_state",
+   7
+  ],
+  "e:electrolyser": [
+   "manufacture_state",
+   6
+  ],
+  "e:etch_deposition_tools": [
+   "manufacture_state",
+   5
+  ],
+  "e:extrusion_press": [
+   "manufacture_state",
+   6
+  ],
+  "e:fermenter": [
+   "manufacture_state",
+   5
+  ],
+  "e:fishing_vessel": [
+   "manufacture_state",
+   2
+  ],
+  "e:flotation_cell": [
+   "manufacture_state",
+   6
+  ],
+  "e:food_line": [
+   "manufacture_state",
+   5
+  ],
+  "e:forge": [
+   "forge_building",
+   2
+  ],
+  "e:forge_press": [
+   "manufacture_state",
+   5
+  ],
+  "e:ftl_field_rig": [
+   "manufacture_state",
+   8
+  ],
+  "e:gear_hobber": [
+   "manufacture_state",
+   4
+  ],
+  "e:generator_set": [
+   "manufacture_state",
+   4
+  ],
+  "e:greenhouse_eq": [
+   "manufacture_state",
+   3
+  ],
+  "e:grid_transformer": [
+   "manufacture_state",
+   6
+  ],
+  "e:industrial_robot": [
+   "industrial_robot_building",
+   8
+  ],
+  "e:injection_moulder": [
+   "manufacture_state",
+   6
+  ],
+  "e:instrument_workshop": [
+   "manufacture_state",
+   2
+  ],
+  "e:integration_hall": [
+   "manufacture_state",
+   6
+  ],
+  "e:kiln": [
+   "manufacture_state",
+   1
+  ],
+  "e:lamination_press": [
+   "manufacture_state",
+   4
+  ],
+  "e:lens_grinding_bench": [
+   "manufacture_state",
+   3
+  ],
+  "e:lithography_stepper": [
+   "manufacture_state",
+   6
+  ],
+  "e:lng_train": [
+   "manufacture_state",
+   4
+  ],
+  "e:loom": [
+   "manufacture_state",
+   1
+  ],
+  "e:metal_lathe": [
+   "manufacture_state",
+   3
+  ],
+  "e:mill_press": [
+   "manufacture_state",
+   2
+  ],
+  "e:milling_machine_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:mine_hoist": [
+   "manufacture_state",
+   4
+  ],
+  "e:oil_rig": [
+   "manufacture_state",
+   5
+  ],
+  "e:optical_melt_furnace": [
+   "manufacture_state",
+   1
+  ],
+  "e:panel_press": [
+   "baling_press_building",
+   5
+  ],
+  "e:paper_machine": [
+   "manufacture_state",
+   4
+  ],
+  "e:pcb_line": [
+   "manufacture_state",
+   5
+  ],
+  "e:pharma_qa_lab": [
+   "manufacture_state",
+   3
+  ],
+  "e:pick_and_place": [
+   "manufacture_state",
+   6
+  ],
+  "e:plough_set": [
+   "manufacture_state",
+   2
+  ],
+  "e:power_loom_eq": [
+   "manufacture_state",
+   3
+  ],
+  "e:power_press": [
+   "manufacture_state",
+   6
+  ],
+  "e:precast_yard": [
+   "manufacture_state",
+   6
+  ],
+  "e:precision_grinder": [
+   "manufacture_state",
+   4
+  ],
+  "e:pv_line_eq": [
+   "manufacture_state",
+   6
+  ],
+  "e:quarry_eq": [
+   "manufacture_state",
+   6
+  ],
+  "e:reaper_drill": [
+   "manufacture_state",
+   3
+  ],
+  "e:reverberatory_furnace_eq": [
+   "manufacture_state",
+   1
+  ],
+  "e:roller_mill_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:rolling_stand": [
+   "manufacture_state",
+   3
+  ],
+  "e:sawmill_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:screw_lathe": [
+   "manufacture_state",
+   3
+  ],
+  "e:sewing_machine": [
+   "manufacture_state",
+   5
+  ],
+  "e:shaper_planer": [
+   "manufacture_state",
+   4
+  ],
+  "e:shipyard_eq": [
+   "manufacture_state",
+   3
+  ],
+  "e:sinter_plant": [
+   "manufacture_state",
+   3
+  ],
+  "e:sorting_line": [
+   "manufacture_state",
+   6
+  ],
+  "e:spinning_frame": [
+   "manufacture_state",
+   3
+  ],
+  "e:steam_engine_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:steel_shipyard": [
+   "manufacture_state",
+   5
+  ],
+  "e:sugar_mill": [
+   "manufacture_state",
+   2
+  ],
+  "e:superconducting_magnet_set": [
+   "manufacture_state",
+   5
+  ],
+  "e:synthetic_fibre_line": [
+   "manufacture_state",
+   4
+  ],
+  "e:tractor_eq": [
+   "manufacture_state",
+   7
+  ],
+  "e:tunnel_kiln_eq": [
+   "manufacture_state",
+   4
+  ],
+  "e:vacuum_system": [
+   "vacuum_system_building",
+   5
+  ],
+  "e:wafer_test_rig": [
+   "manufacture_state",
+   5
+  ],
+  "e:water_wheel_set": [
+   "manufacture_state",
+   2
+  ],
+  "e:wind_tunnel": [
+   "manufacture_state",
+   4
+  ],
+  "e:wind_turbine_set": [
+   "manufacture_state",
+   5
+  ],
+  "e:wood_lathe_eq": [
+   "manufacture_state",
+   1
+  ],
+  "e:woodworking_bench": [
+   "manufacture_state",
+   1
+  ],
+  "m:abrasive@FUSED": [
+   "fused_abrasive",
+   5
+  ],
+  "m:abrasive@SUPERHARD": [
+   "synthetic_diamond",
+   7
+  ],
+  "m:adhesive@NATURAL": [
+   "hide_glue_making",
+   1
+  ],
+  "m:adhesive@SEALANT": [
+   "sealant_compounding",
+   7
+  ],
+  "m:adhesive@SYNTHETIC": [
+   "synthetic_adhesive",
+   5
+  ],
+  "m:advanced_alloy@HIGH_ENTROPY": [
+   "high_entropy_alloy_melt",
+   7
+  ],
+  "m:advanced_alloy@MAGNETIC_SOFT": [
+   "soft_magnetic_alloy",
+   7
+  ],
+  "m:advanced_alloy@SHAPE_MEMORY": [
+   "shape_memory_alloy",
+   7
+  ],
+  "m:aggregate@CRUSHED": [
+   "stone_crushing",
+   6
+  ],
+  "m:aggregate@RECYCLED": [
+   "recycled_aggregate",
+   6
+  ],
+  "m:alloy_steel_mat@BEARING": [
+   "alloy_bearing_steel",
+   5
+  ],
+  "m:alloy_steel_mat@ENGINEERING": [
+   "alloy_steel_crucible",
+   4
+  ],
+  "m:alloy_steel_mat@HIGH_TEMPERATURE": [
+   "high_temp_steel",
+   5
+  ],
+  "m:alloy_steel_mat@STAINLESS": [
+   "stainless_melt",
+   5
+  ],
+  "m:alumina@METALLURGICAL": [
+   "bauxite_to_alumina",
+   4
+  ],
+  "m:aluminium@AEROSPACE_ALLOY": [
+   "aerospace_aluminium",
+   5
+  ],
+  "m:aluminium@COMMERCIAL": [
+   "alumina_to_aluminium",
+   4
+  ],
+  "m:ammonia@ANY": [
+   "ammonia_synthesis",
+   5
+  ],
+  "m:aromatics@ANY": [
+   "steam_cracking",
+   6
+  ],
+  "m:asphalt@ANY": [
+   "asphalt_mixing",
+   6
+  ],
+  "m:bakery_products@BREAD": [
+   "hearth_baking",
+   1
+  ],
+  "m:bakery_products@NOODLE": [
+   "noodle_making",
+   1
+  ],
+  "m:bakery_products@PREPARED": [
+   "prepared_cereals_line",
+   7
+  ],
+  "m:beverage_crop@CURED": [
+   "tea_coffee_curing",
+   3
+  ],
+  "m:beverage_crop@RAW": [
+   "tea_coffee_plantation",
+   3
+  ],
+  "m:beverages@BOTTLED": [
+   "juice_concentrate",
+   5
+  ],
+  "m:beverages@JUICE": [
+   "fruit_pressing",
+   2
+  ],
+  "m:beverages@TEA_COFFEE": [
+   "beverage_preparation",
+   5
+  ],
+  "m:biofertiliser@ANY": [
+   "rhizobium_biofertiliser",
+   5
+  ],
+  "m:biomaterial@BIOFIBRE": [
+   "chitin_biomaterial",
+   7
+  ],
+  "m:biomaterial@BIOPLASTIC": [
+   "pla_bioplastic",
+   6
+  ],
+  "m:bitumen@REFINED": [
+   "lamp_oil_refining",
+   3
+  ],
+  "m:blasting_agent@ANY": [
+   "blasting_agent_formulation",
+   5
+  ],
+  "m:bloom_iron@REFINED": [
+   "bloom_refine",
+   3
+  ],
+  "m:bloom_iron@SLAGGY": [
+   "bloomery_smelt",
+   2
+  ],
+  "m:brass@ANY": [
+   "brass_cementation",
+   2
+  ],
+  "m:brick@COMMON": [
+   "brick_firing",
+   1
+  ],
+  "m:brick@ENGINEERING": [
+   "engineering_brick",
+   2
+  ],
+  "m:bronze@ARSENICAL": [
+   "arsenical_bronze",
+   2
+  ],
+  "m:bronze@BEARING": [
+   "bronze_bearing_metal",
+   3
+  ],
+  "m:bronze@TIN": [
+   "bronze_alloy",
+   2
+  ],
+  "m:building_insulation@FOAM": [
+   "foam_insulation",
+   6
+  ],
+  "m:building_insulation@MINERAL_WOOL": [
+   "mineral_wool_line",
+   6
+  ],
+  "m:building_insulation@NATURAL": [
+   "natural_insulation",
+   1
+  ],
+  "m:building_stone@CRUSHED_RECLAIMED": [
+   "reclaimed_masonry",
+   5
+  ],
+  "m:carbon_black@ANY": [
+   "carbon_black_furnace",
+   6
+  ],
+  "m:carbon_fibre_mat@HIGH_MODULUS": [
+   "high_modulus_graphitising",
+   5
+  ],
+  "m:carbon_fibre_mat@STANDARD": [
+   "pan_carbon_fibre",
+   4
+  ],
+  "m:catalyst@ANY": [
+   "catalyst_manufacture",
+   4
+  ],
+  "m:catalyst@SPENT": [
+   "contact_process_acid",
+   5
+  ],
+  "m:caustic_soda@ANY": [
+   "chlor_alkali_cell",
+   7
+  ],
+  "m:cement_clinker@HIGH_STRENGTH": [
+   "high_strength_cement",
+   3
+  ],
+  "m:cement_clinker@ORDINARY": [
+   "hydraulic_lime",
+   2
+  ],
+  "m:ceramic_ware@EARTHENWARE": [
+   "kiln_pottery",
+   1
+  ],
+  "m:ceramic_ware@ELECTRICAL_PORCELAIN": [
+   "porcelain_insulators",
+   3
+  ],
+  "m:ceramic_ware@PORCELAIN": [
+   "porcelain_firing",
+   2
+  ],
+  "m:ceramic_ware@STONEWARE": [
+   "reduction_fired_ware",
+   1
+  ],
+  "m:ceramic_ware@TECHNICAL": [
+   "technical_ceramic_firing",
+   4
+  ],
+  "m:ceramic_ware@TILE": [
+   "glazed_tile_making",
+   1
+  ],
+  "m:charcoal@ANY": [
+   "charcoal_clamp",
+   1
+  ],
+  "m:chlorine@ANY": [
+   "magnesium_electrolysis",
+   7
+  ],
+  "m:cloth@COARSE": [
+   "hand_loom_weaving",
+   1
+  ],
+  "m:cloth@FELT": [
+   "felt_making",
+   4
+  ],
+  "m:cloth@FINE": [
+   "hand_loom_weaving",
+   1
+  ],
+  "m:cloth@INDUSTRIAL": [
+   "geotextile_making",
+   4
+  ],
+  "m:cloth@KNIT": [
+   "knitting",
+   3
+  ],
+  "m:cloth@TECHNICAL": [
+   "technical_weaving",
+   7
+  ],
+  "m:coal_tar@ANY": [
+   "gasworks_carbonisation",
+   4
+  ],
+  "m:coating@ANTICORROSION": [
+   "anticorrosion_coating",
+   7
+  ],
+  "m:coating@ENAMEL": [
+   "vitreous_enamel",
+   1
+  ],
+  "m:coating@LACQUER": [
+   "lacquer_resin_making",
+   3
+  ],
+  "m:coating@PAINT": [
+   "paint_application_prep",
+   3
+  ],
+  "m:coke@METALLURGICAL": [
+   "coke_ovens",
+   2
+  ],
+  "m:composite@CARBON_FIBRE": [
+   "carbon_fibre_composite",
+   5
+  ],
+  "m:composite@CERAMIC_MATRIX": [
+   "cmc_fabrication",
+   5
+  ],
+  "m:composite@GLASS_FIBRE": [
+   "composite_layup",
+   5
+  ],
+  "m:concrete@MASS": [
+   "mass_concrete",
+   3
+  ],
+  "m:concrete@REINFORCED_GRADE": [
+   "concrete_batch",
+   6
+  ],
+  "m:copper@BLISTER": [
+   "copper_smelt_crude",
+   2
+  ],
+  "m:copper@COMMERCIAL": [
+   "copper_fire_refine",
+   2
+  ],
+  "m:copper@ELECTROLYTIC": [
+   "copper_electrolytic",
+   4
+  ],
+  "m:cork@ANY": [
+   "cork_stripping",
+   3
+  ],
+  "m:cotton@LINT": [
+   "cotton_ginning",
+   3
+  ],
+  "m:cotton@SEED": [
+   "cotton_season",
+   3
+  ],
+  "m:critical_minerals@CONCENTRATE": [
+   "critical_byproduct_recovery",
+   5
+  ],
+  "m:critical_minerals@REFINED": [
+   "critical_mineral_refining",
+   7
+  ],
+  "m:crop_protection_agent@ANY": [
+   "integrated_pest_biocontrol",
+   6
+  ],
+  "m:culture_media@ANY": [
+   "culture_media_preparation",
+   5
+  ],
+  "m:dairy_products@BUTTER": [
+   "butter_churning",
+   1
+  ],
+  "m:dairy_products@CHEESE": [
+   "cheese_making_batch",
+   7
+  ],
+  "m:dairy_products@FERMENTED": [
+   "fermented_dairy",
+   7
+  ],
+  "m:dairy_products@POWDER": [
+   "milk_powder_drying",
+   6
+  ],
+  "m:dyestuff@NATURAL": [
+   "natural_dye_extraction",
+   4
+  ],
+  "m:dyestuff@SYNTHETIC": [
+   "coal_tar_distillation",
+   6
+  ],
+  "m:earth_material@ADOBE": [
+   "adobe_making",
+   1
+  ],
+  "m:earth_material@COMPRESSED_BLOCK": [
+   "compressed_earth_block",
+   6
+  ],
+  "m:earth_material@RAMMED": [
+   "rammed_earth_prep",
+   1
+  ],
+  "m:eggs@ANY": [
+   "poultry_flock",
+   1
+  ],
+  "m:electrical_steel@GRAIN_ORIENTED": [
+   "grain_oriented_steel",
+   6
+  ],
+  "m:electrical_steel@SILICON_STEEL": [
+   "silicon_steel_crucible",
+   5
+  ],
+  "m:electrical_steel@SOFT_IRON": [
+   "soft_iron_laminations_roll",
+   4
+  ],
+  "m:electronic_silicon@ELECTRONIC_GRADE": [
+   "silicon_purify",
+   6
+  ],
+  "m:electronic_silicon@SOLAR_GRADE": [
+   "silicon_purify",
+   6
+  ],
+  "m:enzymes@FOOD": [
+   "enzyme_fermentation",
+   7
+  ],
+  "m:enzymes@INDUSTRIAL": [
+   "enzyme_fermentation",
+   7
+  ],
+  "m:exotic_field_substrate@EXPERIMENTAL": [
+   "exotic_substrate_fictional",
+   7
+  ],
+  "m:feed_compound@ANY": [
+   "feed_milling",
+   4
+  ],
+  "m:ferroalloy@FERROCHROME": [
+   "ferrochrome_smelt",
+   5
+  ],
+  "m:ferroalloy@FERROMANGANESE": [
+   "ferromanganese_smelt",
+   5
+  ],
+  "m:ferroalloy@FERROSILICON": [
+   "ferrosilicon_smelt",
+   5
+  ],
+  "m:fertiliser_n@ANY": [
+   "haber_fertiliser",
+   5
+  ],
+  "m:fertiliser_pk@ANY": [
+   "guano_phosphate",
+   1
+  ],
+  "m:fibre_glass_ultrapure@TELECOM": [
+   "optical_fibre_preform",
+   6
+  ],
+  "m:fish@CHILLED": [
+   "ice_packed_fish",
+   3
+  ],
+  "m:flour@REFINED": [
+   "quern_flour",
+   1
+  ],
+  "m:flour@WHOLEMEAL": [
+   "quern_flour",
+   1
+  ],
+  "m:fodder@HAY": [
+   "fodder_season",
+   1
+  ],
+  "m:fodder@SILAGE": [
+   "silage_clamp",
+   2
+  ],
+  "m:food_products@CANNED": [
+   "glass_jar_preserving",
+   4
+  ],
+  "m:food_products@FERMENTED": [
+   "wine_brewing_batch",
+   1
+  ],
+  "m:food_products@FROZEN": [
+   "hydroponic_greens",
+   5
+  ],
+  "m:food_products@PRESERVED": [
+   "drying_salting_batch",
+   1
+  ],
+  "m:glass_cullet@MIXED": [
+   "cullet_collection",
+   2
+  ],
+  "m:glass_cullet@SORTED": [
+   "cullet_sorting",
+   4
+  ],
+  "m:glass_fibre_mat@E_GLASS": [
+   "glass_fibre_draw",
+   4
+  ],
+  "m:glaze@ANY": [
+   "glaze_preparation",
+   1
+  ],
+  "m:gold@ANY": [
+   "placer_gold_panning",
+   4
+  ],
+  "m:grain@FEED": [
+   "cereal_field_season",
+   1
+  ],
+  "m:grain@MILLING": [
+   "cereal_field_season",
+   1
+  ],
+  "m:graphite@NUCLEAR_ABSTRACT": [
+   "graphite_purification",
+   5
+  ],
+  "m:graphite@SYNTHETIC": [
+   "synthetic_graphite",
+   5
+  ],
+  "m:herbal_extract@CRUDE": [
+   "herbal_remedy_preparation",
+   3
+  ],
+  "m:herbal_extract@STANDARDISED": [
+   "standardised_botanical",
+   3
+  ],
+  "m:honey_wax@ANY": [
+   "beekeeping_season",
+   1
+  ],
+  "m:hydrochloric_acid@ANY": [
+   "hydrochloric_synthesis",
+   4
+  ],
+  "m:hydrogen@GREEN": [
+   "electrolysis_run",
+   6
+  ],
+  "m:hydrogen@GREY": [
+   "steam_reforming_hydrogen",
+   4
+  ],
+  "m:ice@MANUFACTURED": [
+   "ice_manufacture",
+   6
+  ],
+  "m:industrial_alcohol@ANY": [
+   "industrial_alcohol_synthesis",
+   6
+  ],
+  "m:ink@ANY": [
+   "ink_making_batch",
+   2
+  ],
+  "m:insulation@CLASS_B": [
+   "winding_insulation",
+   3
+  ],
+  "m:insulation@CLASS_F": [
+   "insulation_class_f",
+   4
+  ],
+  "m:insulation@ORGANIC": [
+   "winding_insulation",
+   3
+  ],
+  "m:iron_ore@PELLET": [
+   "ore_pelletising",
+   4
+  ],
+  "m:iron_ore@SINTER": [
+   "ore_sintering",
+   3
+  ],
+  "m:lead@ANY": [
+   "lead_smelt",
+   2
+  ],
+  "m:lithium_compounds@BATTERY": [
+   "lithium_compound_refine",
+   5
+  ],
+  "m:lithium_compounds@TECHNICAL": [
+   "lithium_brine",
+   4
+  ],
+  "m:livestock@IMPROVED": [
+   "livestock_breeding_programme",
+   1
+  ],
+  "m:lubricant@ANIMAL_VEG": [
+   "tallow_lubricant",
+   1
+  ],
+  "m:lubricant@MINERAL": [
+   "vacuum_base_oil",
+   6
+  ],
+  "m:lubricant@RECOVERED": [
+   "used_oil_rerefining",
+   6
+  ],
+  "m:lubricant@SYNTHETIC": [
+   "synthetic_lubricant",
+   5
+  ],
+  "m:magnesium@ANY": [
+   "magnesium_thermal",
+   5
+  ],
+  "m:meat@CHILLED": [
+   "meat_chilling",
+   6
+  ],
+  "m:meat@FRESH": [
+   "pastoral_herding",
+   1
+  ],
+  "m:meat@FROZEN": [
+   "meat_freezing",
+   7
+  ],
+  "m:metal_powder@ALLOY": [
+   "alloy_powder_making",
+   5
+  ],
+  "m:metal_powder@IRON": [
+   "powder_atomisation",
+   5
+  ],
+  "m:metal_powder@TITANIUM": [
+   "titanium_powder_atomisation",
+   7
+  ],
+  "m:metallurgical_silicon@MG": [
+   "mg_silicon_smelt",
+   5
+  ],
+  "m:methanol@ANY": [
+   "methanol_synthesis",
+   5
+  ],
+  "m:milk@PASTEURISED": [
+   "milk_pasteurisation",
+   6
+  ],
+  "m:milk@RAW": [
+   "pastoral_herding",
+   1
+  ],
+  "m:mortar@CEMENT": [
+   "cement_mortar_mixing",
+   4
+  ],
+  "m:mortar@LIME": [
+   "lime_mortar_mixing",
+   2
+  ],
+  "m:nanomaterial@GRAPHENE": [
+   "graphene_synthesis",
+   6
+  ],
+  "m:nanomaterial@NANOTUBE": [
+   "nanotube_synthesis",
+   6
+  ],
+  "m:naphtha@ANY": [
+   "naphtha_cut",
+   6
+  ],
+  "m:nickel@ANY": [
+   "nickel_matte_refining",
+   7
+  ],
+  "m:nitric_acid@ANY": [
+   "ostwald_nitric_acid",
+   6
+  ],
+  "m:nonferrous_product@ALU_EXTRUSION": [
+   "aluminium_extrusion",
+   6
+  ],
+  "m:nonferrous_product@ALU_FOIL": [
+   "aluminium_foil_rolling",
+   4
+  ],
+  "m:nonferrous_product@ALU_SHEET": [
+   "aluminium_sheet_rolling",
+   4
+  ],
+  "m:nonferrous_product@BUSBAR": [
+   "busbar_drawing",
+   6
+  ],
+  "m:nonferrous_product@COPPER_SHEET": [
+   "copper_sheet_rolling",
+   4
+  ],
+  "m:nonferrous_product@COPPER_TUBE": [
+   "copper_tube_drawing",
+   6
+  ],
+  "m:nonferrous_product@LEAD_SHEET": [
+   "lead_sheet_casting",
+   2
+  ],
+  "m:nonferrous_scrap@ALUMINIUM": [
+   "nonferrous_scrap_sorting",
+   6
+  ],
+  "m:nonferrous_scrap@COPPER": [
+   "nonferrous_scrap_sorting",
+   6
+  ],
+  "m:nonferrous_scrap@LEAD": [
+   "nonferrous_scrap_sorting",
+   6
+  ],
+  "m:nonferrous_scrap@MIXED": [
+   "ship_breaking",
+   3
+  ],
+  "m:oilseed@ANY": [
+   "oilseed_season",
+   3
+  ],
+  "m:oilseed_meal@ANY": [
+   "oil_pressing",
+   3
+  ],
+  "m:olefins@ETHYLENE": [
+   "methanol_to_olefins",
+   5
+  ],
+  "m:olefins@PROPYLENE": [
+   "methanol_to_olefins",
+   5
+  ],
+  "m:optical_glass@OPTICAL_PRECISION": [
+   "optical_glass_precision",
+   5
+  ],
+  "m:optical_glass@OPTICAL_STD": [
+   "optical_glass_melt",
+   5
+  ],
+  "m:organic_fertiliser@COMPOST": [
+   "wine_from_grapes",
+   1
+  ],
+  "m:organic_fertiliser@MANURE": [
+   "dairy_herd_season",
+   1
+  ],
+  "m:paper_mat@CRUDE": [
+   "clay_tablets",
+   2
+  ],
+  "m:paper_mat@PRINTING": [
+   "paper_vat",
+   2
+  ],
+  "m:paper_mat@WRITING": [
+   "paper_vat",
+   2
+  ],
+  "m:paperboard@ANY": [
+   "paperboard_line",
+   6
+  ],
+  "m:pharma_api@RELEASED": [
+   "batch_release",
+   6
+  ],
+  "m:pharma_api@UNRELEASED": [
+   "api_batch_chem",
+   6
+  ],
+  "m:pharma_precursors@PHARMA": [
+   "pharma_grade_reagents",
+   5
+  ],
+  "m:pharma_precursors@TECHNICAL": [
+   "technical_precursors",
+   4
+  ],
+  "m:photoresist@ANY": [
+   "photoresist_formulation",
+   7
+  ],
+  "m:pig_iron@BASIC": [
+   "coke_blast_furnace_day",
+   4
+  ],
+  "m:pig_iron@FOUNDRY": [
+   "charcoal_blast_furnace_campaign",
+   2
+  ],
+  "m:pigment@TITANIA": [
+   "titania_pigment",
+   5
+  ],
+  "m:plaster@BOARD": [
+   "plasterboard_line",
+   6
+  ],
+  "m:plaster@GYPSUM": [
+   "gypsum_calcining",
+   1
+  ],
+  "m:plaster@LIME": [
+   "earthen_plaster",
+   1
+  ],
+  "m:plastic_goods@FILM": [
+   "polyethylene_film",
+   6
+  ],
+  "m:plastic_goods@MOULDED": [
+   "early_plastic_moulding",
+   5
+  ],
+  "m:plastic_goods@PACKAGING": [
+   "plastic_packaging_line",
+   6
+  ],
+  "m:plastic_goods@PIPE": [
+   "plastic_pipe_extrusion",
+   6
+  ],
+  "m:plastic_scrap@MIXED": [
+   "pharma_waste_treatment",
+   5
+  ],
+  "m:plastic_scrap@SORTED": [
+   "lead_battery_recycling",
+   4
+  ],
+  "m:polymer@BIO": [
+   "bio_polymer_resin",
+   6
+  ],
+  "m:polymer@COMMODITY": [
+   "polymer_plant",
+   4
+  ],
+  "m:polymer@ENGINEERING": [
+   "polymer_plant",
+   4
+  ],
+  "m:polymer@MEDICAL": [
+   "medical_polymer",
+   6
+  ],
+  "m:process_chemicals@BATTERY": [
+   "battery_electrolyte",
+   7
+  ],
+  "m:process_chemicals@ELECTRONIC": [
+   "electronic_reagents",
+   5
+  ],
+  "m:process_chemicals@INDUSTRIAL": [
+   "industrial_reagents",
+   4
+  ],
+  "m:process_chemicals@PHARMA": [
+   "pharma_grade_reagents",
+   5
+  ],
+  "m:process_chemicals@WATER_TREATMENT": [
+   "water_treatment_chemicals",
+   7
+  ],
+  "m:process_gases@ELECTRONIC": [
+   "gas_purification",
+   5
+  ],
+  "m:process_gases@INDUSTRIAL": [
+   "air_separation",
+   4
+  ],
+  "m:produce@DRIED": [
+   "produce_drying",
+   1
+  ],
+  "m:pulses@ANY": [
+   "pulse_field_season",
+   3
+  ],
+  "m:quicklime@ANY": [
+   "lime_burn",
+   1
+  ],
+  "m:rare_earths@METAL": [
+   "rare_earth_metal_reduction",
+   7
+  ],
+  "m:rare_earths@OXIDE": [
+   "rare_earth_separation_run",
+   6
+  ],
+  "m:rare_metals@CONCENTRATE": [
+   "rare_metal_concentrate",
+   4
+  ],
+  "m:rare_metals@REFINED": [
+   "rare_metal_refine",
+   4
+  ],
+  "m:refined_fuel@AVIATION": [
+   "aviation_fuel",
+   6
+  ],
+  "m:refined_fuel@FUEL_OIL": [
+   "crude_distil",
+   4
+  ],
+  "m:refined_fuel@KEROSENE": [
+   "lamp_oil_refining",
+   3
+  ],
+  "m:refined_fuel@LPG": [
+   "gas_processing",
+   6
+  ],
+  "m:refined_fuel@MOTOR_FUEL": [
+   "crude_distil",
+   4
+  ],
+  "m:refined_fuel@SYNTHETIC": [
+   "fischer_tropsch",
+   4
+  ],
+  "m:refractory@FIRECLAY": [
+   "refractory_firing",
+   1
+  ],
+  "m:refractory@HIGH_ALUMINA": [
+   "high_alumina_refractory",
+   4
+  ],
+  "m:refractory@MAGNESITE": [
+   "magnesite_refractory",
+   4
+  ],
+  "m:roofing@MEMBRANE": [
+   "roofing_membrane",
+   5
+  ],
+  "m:roofing@SHEET": [
+   "roofing_sheet_line",
+   6
+  ],
+  "m:roofing@THATCH": [
+   "thatching_material",
+   1
+  ],
+  "m:roofing@TILE": [
+   "roof_tile_firing",
+   1
+  ],
+  "m:root_crops@ANY": [
+   "wild_tuber_gathering",
+   1
+  ],
+  "m:sawn_timber@GRADED": [
+   "timber_grading",
+   4
+  ],
+  "m:sawn_timber@GREEN": [
+   "hewing_squaring",
+   1
+  ],
+  "m:sawn_timber@SEASONED": [
+   "air_seasoning",
+   1
+  ],
+  "m:scrap_steel@MIXED": [
+   "scrap_collection",
+   3
+  ],
+  "m:scrap_steel@SORTED": [
+   "induction_motor_recover",
+   3
+  ],
+  "m:seed_stock@CERTIFIED": [
+   "seed_certification_lot",
+   4
+  ],
+  "m:seed_stock@CLONAL": [
+   "tissue_culture_propagation",
+   6
+  ],
+  "m:seed_stock@HYBRID": [
+   "hybrid_seed_production",
+   7
+  ],
+  "m:seed_stock@IMPROVED": [
+   "landrace_selection_plot",
+   3
+  ],
+  "m:seed_stock@LANDRACE": [
+   "seed_selection",
+   3
+  ],
+  "m:silk@COCOON": [
+   "sericulture_season",
+   3
+  ],
+  "m:silk@REELED": [
+   "silk_reeling",
+   3
+  ],
+  "m:silver@ANY": [
+   "silver_cupellation",
+   2
+  ],
+  "m:single_cell_protein@ANY": [
+   "single_cell_protein_run",
+   6
+  ],
+  "m:slag@AIR_COOLED": [
+   "sintered_burden_blast",
+   4
+  ],
+  "m:slag@GRANULATED": [
+   "slag_granulation",
+   6
+  ],
+  "m:soap@DETERGENT": [
+   "detergent_making",
+   7
+  ],
+  "m:soap@SOAP": [
+   "soap_boiling",
+   3
+  ],
+  "m:soda_ash@ANY": [
+   "plant_ash_flux",
+   1
+  ],
+  "m:soda_lime_glass@CLEAR": [
+   "glass_melt_clear",
+   2
+  ],
+  "m:soda_lime_glass@COLOURED": [
+   "glass_melt_common",
+   2
+  ],
+  "m:soda_lime_glass@OPTICAL_LOW": [
+   "crown_cylinder_glass",
+   2
+  ],
+  "m:solder@ANY": [
+   "solder_alloying",
+   2
+  ],
+  "m:solvent@ANY": [
+   "solvent_synthesis",
+   6
+  ],
+  "m:solvent@RECOVERED": [
+   "pharma_waste_treatment",
+   5
+  ],
+  "m:special_glass@BOROSILICATE": [
+   "borosilicate_melt",
+   4
+  ],
+  "m:special_glass@GLASS_CERAMIC": [
+   "glass_ceramic_blank",
+   4
+  ],
+  "m:special_glass@LEAD_CRYSTAL": [
+   "lead_crystal_melt",
+   2
+  ],
+  "m:sponge_iron@ANY": [
+   "gas_dri_run",
+   4
+  ],
+  "m:steel@CRUCIBLE": [
+   "crucible_tool_steel",
+   3
+  ],
+  "m:steel@HSS": [
+   "crucible_hss",
+   6
+  ],
+  "m:steel@STRUCTURAL": [
+   "converter_heat",
+   5
+  ],
+  "m:steel@TOOL": [
+   "crucible_tool_steel",
+   3
+  ],
+  "m:steel_product@BILLET": [
+   "ingot_casting",
+   5
+  ],
+  "m:steel_product@GALVANISED": [
+   "hot_dip_galvanising",
+   5
+  ],
+  "m:steel_product@PIPE": [
+   "welded_pipe_making",
+   5
+  ],
+  "m:steel_product@PLATE": [
+   "plate_rolling",
+   5
+  ],
+  "m:steel_product@RAIL": [
+   "rail_rolling",
+   5
+  ],
+  "m:steel_product@REBAR": [
+   "rebar_cutting_bending",
+   6
+  ],
+  "m:steel_product@SECTION": [
+   "billet_rolling_sections",
+   5
+  ],
+  "m:steel_product@SHEET": [
+   "cold_rolled_sheet",
+   5
+  ],
+  "m:steel_product@TINPLATE": [
+   "tinplate_line",
+   5
+  ],
+  "m:steel_product@WIRE_ROD": [
+   "wire_rod_rolling",
+   5
+  ],
+  "m:sugar@RAW": [
+   "cane_sugar_milling",
+   3
+  ],
+  "m:sugar@REFINED": [
+   "sugar_refining_batch",
+   3
+  ],
+  "m:sugar_crop@BEET": [
+   "sugar_beet_season",
+   3
+  ],
+  "m:sugar_crop@CANE": [
+   "sugar_crop_season",
+   3
+  ],
+  "m:sulfuric_acid@ANY": [
+   "lead_battery_recycling",
+   4
+  ],
+  "m:superalloy@CAST": [
+   "superalloy_cast",
+   5
+  ],
+  "m:superalloy@SINGLE_CRYSTAL": [
+   "superalloy_cast",
+   5
+  ],
+  "m:superconductor@HTS": [
+   "hts_tape_deposition",
+   7
+  ],
+  "m:superconductor@LTS": [
+   "lts_superconductor_wire",
+   7
+  ],
+  "m:syngas@ANY": [
+   "syngas_reforming",
+   4
+  ],
+  "m:synthetic_fibre@NYLON": [
+   "nylon_polymerisation",
+   6
+  ],
+  "m:synthetic_fibre@POLYESTER": [
+   "polyester_polymerisation",
+   6
+  ],
+  "m:synthetic_rubber_mat@ANY": [
+   "synthetic_rubber_polymerisation",
+   5
+  ],
+  "m:tannin@MINERAL": [
+   "alum_mordant",
+   4
+  ],
+  "m:tannin@VEGETABLE": [
+   "bark_tannin_extraction",
+   4
+  ],
+  "m:technical_fibre@ARAMID": [
+   "aramid_spinning",
+   7
+  ],
+  "m:technical_fibre@CERAMIC": [
+   "ceramic_fibre_making",
+   5
+  ],
+  "m:textile_waste@MIXED": [
+   "rag_recovery",
+   3
+  ],
+  "m:textile_waste@SORTED": [
+   "rag_recovery",
+   3
+  ],
+  "m:thermal_protection@ABLATIVE": [
+   "ablative_tps",
+   5
+  ],
+  "m:thermal_protection@CERAMIC_TILE": [
+   "ceramic_tps_tile",
+   5
+  ],
+  "m:timber@RECLAIMED": [
+   "reclaimed_timber",
+   5
+  ],
+  "m:tin_metal@ANY": [
+   "tin_smelt",
+   2
+  ],
+  "m:titanium@ALLOY": [
+   "titanium_alloy_melt",
+   7
+  ],
+  "m:titanium@SPONGE": [
+   "titanium_sponge",
+   7
+  ],
+  "m:vegetable_oil@CRUDE": [
+   "oil_pressing",
+   3
+  ],
+  "m:vegetable_oil@REFINED": [
+   "oil_refining",
+   8
+  ],
+  "m:wood_chemicals@RESIN": [
+   "resin_tapping",
+   3
+  ],
+  "m:wood_chemicals@TAR": [
+   "tar_pitch_kiln",
+   1
+  ],
+  "m:wood_panel@FIBREBOARD": [
+   "fibreboard_line",
+   6
+  ],
+  "m:wood_panel@LAMINATED": [
+   "glulam_laminating",
+   6
+  ],
+  "m:wood_panel@PLYWOOD": [
+   "plywood_pressing",
+   6
+  ],
+  "m:wood_panel@VENEER": [
+   "veneer_peeling",
+   1
+  ],
+  "m:wood_pulp@CHEMICAL": [
+   "kraft_pulping",
+   8
+  ],
+  "m:wood_pulp@MECHANICAL": [
+   "mechanical_pulping",
+   4
+  ],
+  "m:wood_pulp@RECOVERED": [
+   "paper_recycling",
+   4
+  ],
+  "m:wood_residue@ANY": [
+   "hewing_squaring",
+   1
+  ],
+  "m:wool@RAW": [
+   "transhumant_herding",
+   1
+  ],
+  "m:wool@SCOURED": [
+   "wool_scouring",
+   4
+  ],
+  "m:wrought_iron@ANY": [
+   "puddling_furnace",
+   5
+  ],
+  "m:yarn@COTTON": [
+   "machine_spinning_cotton",
+   3
+  ],
+  "m:yarn@LINEN": [
+   "hand_spinning_linen",
+   1
+  ],
+  "m:yarn@SILK": [
+   "silk_throwing",
+   3
+  ],
+  "m:yarn@SYNTHETIC": [
+   "synthetic_staple_prep",
+   7
+  ],
+  "m:yarn@WOOL": [
+   "shoddy_respinning",
+   3
+  ],
+  "m:yeast_culture@PRODUCTION_STRAIN": [
+   "production_strain_banking",
+   6
+  ],
+  "m:yeast_culture@STARTER": [
+   "starter_culture_production",
+   6
+  ],
+  "m:yeast_culture@YEAST": [
+   "yeast_propagation",
+   1
+  ],
+  "m:zinc@ANY": [
+   "zinc_distil",
+   3
+  ],
+  "p:abacus_unit": [
+   "counting_board_making",
+   1
+  ],
+  "p:abrasive_wheel": [
+   "abrasive_wheel_bonding",
+   1
+  ],
+  "p:accelerator_card": [
+   "ai_accelerator_die",
+   7
+  ],
+  "p:accelerator_section": [
+   "accelerator_section_build",
+   7
+  ],
+  "p:advanced_logic_die": [
+   "advanced_node_line",
+   7
+  ],
+  "p:advanced_therapy_batch": [
+   "plasma_fractionation",
+   6
+  ],
+  "p:aircraft_light": [
+   "light_aircraft_building",
+   8
+  ],
+  "p:airframe_section": [
+   "sandwich_panel",
+   5
+  ],
+  "p:airship": [
+   "airship_building",
+   7
+  ],
+  "p:alternator_unit": [
+   "alternator_building",
+   5
+  ],
+  "p:analogue_ic_die": [
+   "analogue_ic_line",
+   7
+  ],
+  "p:antenna_panel": [
+   "metamaterial_panel",
+   8
+  ],
+  "p:arrow_set": [
+   "bow_making",
+   1
+  ],
+  "p:atomic_clock_unit": [
+   "atomic_clock_building",
+   7
+  ],
+  "p:avionics_unit": [
+   "avionics_assembly",
+   7
+  ],
+  "p:axle_wheel": [
+   "solid_wheel_making",
+   2
+  ],
+  "p:ball_bearing": [
+   "ball_bearing_line",
+   5
+  ],
+  "p:barge": [
+   "river_barge_building",
+   3
+  ],
+  "p:base_station": [
+   "base_station_building",
+   8
+  ],
+  "p:basket": [
+   "basket_weaving",
+   1
+  ],
+  "p:battery_cell": [
+   "battery_cell_line",
+   6
+  ],
+  "p:battery_pack": [
+   "battery_pack_assembly",
+   6
+  ],
+  "p:bedding_furnishing": [
+   "bedding_upholstery",
+   1
+  ],
+  "p:belt_drive": [
+   "leather_belt_drive",
+   3
+  ],
+  "p:bicycle": [
+   "bicycle_assembly",
+   6
+  ],
+  "p:boiler_shell": [
+   "boiler_shell_make",
+   4
+  ],
+  "p:bone_tool": [
+   "bone_tool_working",
+   1
+  ],
+  "p:book": [
+   "codex_binding",
+   2
+  ],
+  "p:busbar_set": [
+   "busbar_assembly",
+   6
+  ],
+  "p:calculator_unit": [
+   "calculator_building",
+   5
+  ],
+  "p:capacitor_bank": [
+   "power_capacitor_bank",
+   7
+  ],
+  "p:carbide_insert": [
+   "cemented_carbide_pressing",
+   6
+  ],
+  "p:carbon_capture_module": [
+   "carbon_capture_build",
+   5
+  ],
+  "p:cart": [
+   "cart_building",
+   3
+  ],
+  "p:cast_housing": [
+   "housing_casting",
+   2
+  ],
+  "p:catalytic_converter": [
+   "catalytic_converter_making",
+   6
+  ],
+  "p:centrifugal_pump": [
+   "centrifugal_pump_build",
+   5
+  ],
+  "p:chromatograph": [
+   "chromatograph_building",
+   7
+  ],
+  "p:chronometer_unit": [
+   "chronometer_making",
+   5
+  ],
+  "p:circuit_breaker": [
+   "circuit_breaker_making",
+   5
+  ],
+  "p:cladding_panel": [
+   "cladding_panel_making",
+   6
+  ],
+  "p:clay_pipe": [
+   "terracotta_pipe_firing",
+   1
+  ],
+  "p:coax_cable": [
+   "multi_pair_cable",
+   4
+  ],
+  "p:compound_wafer": [
+   "compound_wafer_growth",
+   7
+  ],
+  "p:compressor_unit": [
+   "reciprocating_compressor_build",
+   5
+  ],
+  "p:concrete_pipe": [
+   "concrete_pipe_casting",
+   6
+  ],
+  "p:connector_set": [
+   "cable_accessory_making",
+   6
+  ],
+  "p:container_box": [
+   "container_box_making",
+   7
+  ],
+  "p:cookstove": [
+   "improved_cookstove",
+   1
+  ],
+  "p:copper_conductor": [
+   "bare_conductor_drawing",
+   4
+  ],
+  "p:copper_tool": [
+   "cast_copper_tools",
+   2
+  ],
+  "p:cryostat_unit": [
+   "cryostat_building",
+   6
+  ],
+  "p:cutting_tool_set": [
+   "carbon_steel_cutting_tools",
+   3
+  ],
+  "p:dc_motor": [
+   "dc_motor_building",
+   5
+  ],
+  "p:desal_module": [
+   "msf_desal_module",
+   5
+  ],
+  "p:diagnostic_kit": [
+   "diagnostic_kit_assembly",
+   6
+  ],
+  "p:diesel_engine_unit": [
+   "ship_breaking",
+   3
+  ],
+  "p:diode_lot": [
+   "silicon_diode_line",
+   6
+  ],
+  "p:discrete_transistor": [
+   "germanium_transistor",
+   7
+  ],
+  "p:display_panel": [
+   "crt_display_line",
+   6
+  ],
+  "p:dynamo_unit": [
+   "dynamo_building",
+   5
+  ],
+  "p:earth_satellite": [
+   "earth_observation_satellite",
+   7
+  ],
+  "p:electric_car": [
+   "electric_car_assembly",
+   8
+  ],
+  "p:electric_heater": [
+   "electric_heater_making",
+   6
+  ],
+  "p:electric_locomotive": [
+   "electric_locomotive_build",
+   6
+  ],
+  "p:electrical_instrument": [
+   "galvanometer_meter_making",
+   6
+  ],
+  "p:electricity_meter_unit": [
+   "induction_meter_making",
+   5
+  ],
+  "p:electron_microscope": [
+   "electron_microscope_building",
+   7
+  ],
+  "p:electronic_computer_unit": [
+   "relay_computer_building",
+   5
+  ],
+  "p:electrostatic_precipitator": [
+   "esp_building",
+   6
+  ],
+  "p:emission_filter": [
+   "bag_filter_making",
+   5
+  ],
+  "p:env_sensor_kit": [
+   "weather_station_making",
+   5
+  ],
+  "p:ev_charger": [
+   "ev_charger_assembly",
+   8
+  ],
+  "p:fastener_lot": [
+   "smith_fasteners",
+   3
+  ],
+  "p:fibre_optic_cable": [
+   "cable_splicing_repair",
+   6
+  ],
+  "p:field_coil_fictional": [
+   "ftl_coil_fabrication",
+   9
+  ],
+  "p:filter_fabric": [
+   "filter_fabric_making",
+   5
+  ],
+  "p:flash_die": [
+   "flash_memory_line",
+   7
+  ],
+  "p:flood_gate": [
+   "timber_sluice_gate",
+   3
+  ],
+  "p:flow_battery_module": [
+   "flow_battery_build",
+   7
+  ],
+  "p:flywheel_storage": [
+   "flywheel_caes_build",
+   6
+  ],
+  "p:footwear": [
+   "footwear_making",
+   1
+  ],
+  "p:ftl_containment_vessel": [
+   "ftl_containment_build",
+   7
+  ],
+  "p:ftl_demonstrator": [
+   "ftl_demonstrator_integration",
+   10
+  ],
+  "p:ftl_drive_core": [
+   "ftl_drive_core_integration",
+   10
+  ],
+  "p:ftl_metric_sensor": [
+   "ftl_metric_sensor_build",
+   7
+  ],
+  "p:ftl_power_conditioner": [
+   "ftl_power_conditioner_build",
+   9
+  ],
+  "p:fuel_cell_stack": [
+   "fuel_cell_stack_build",
+   7
+  ],
+  "p:furniture": [
+   "furniture_making",
+   2
+  ],
+  "p:fuse_set": [
+   "fuse_making",
+   3
+  ],
+  "p:fusion_magnet_module": [
+   "fusion_magnet_build",
+   7
+  ],
+  "p:garment": [
+   "hand_tailoring",
+   1
+  ],
+  "p:gas_turbine_unit": [
+   "gas_turbine_build",
+   7
+  ],
+  "p:gauge_set": [
+   "precision_reference_blocks",
+   4
+  ],
+  "p:gear_set": [
+   "gear_cutting",
+   2
+  ],
+  "p:gearbox_unit": [
+   "mill_drive_train",
+   5
+  ],
+  "p:geothermal_plant_module": [
+   "geothermal_module_build",
+   5
+  ],
+  "p:glider": [
+   "glider_building",
+   4
+  ],
+  "p:ground_station": [
+   "ground_station_building",
+   8
+  ],
+  "p:hand_tool_set": [
+   "smith_hand_tool_set",
+   3
+  ],
+  "p:harness_set": [
+   "pack_saddle_making",
+   1
+  ],
+  "p:heat_exchanger": [
+   "shell_tube_exchanger",
+   5
+  ],
+  "p:heat_pump_unit": [
+   "heat_pump_assembly",
+   6
+  ],
+  "p:household_appliance": [
+   "appliance_assembly",
+   6
+  ],
+  "p:hpc_rack": [
+   "vector_processor_system",
+   7
+  ],
+  "p:hvdc_valve_module": [
+   "hvdc_valve_assembly",
+   8
+  ],
+  "p:hydraulic_cylinder": [
+   "hydraulic_cylinder_making",
+   5
+  ],
+  "p:hydro_turbine_unit": [
+   "hydro_turbine_build",
+   5
+  ],
+  "p:ic_engine_unit": [
+   "ic_engine_build",
+   5
+  ],
+  "p:induction_motor": [
+   "induction_motor_rewind",
+   5
+  ],
+  "p:industrial_burner": [
+   "burner_making",
+   5
+  ],
+  "p:insulator": [
+   "porcelain_insulators",
+   3
+  ],
+  "p:integrated_circuit_die": [
+   "ic_wafer_process",
+   6
+  ],
+  "p:iron_casting": [
+   "sand_casting_iron",
+   2
+  ],
+  "p:iron_tool": [
+   "forge_tools",
+   4
+  ],
+  "p:jet_airliner": [
+   "airliner_final_assembly",
+   8
+  ],
+  "p:jet_engine": [
+   "jet_engine_build",
+   8
+  ],
+  "p:jig_fixture": [
+   "jig_fixture_making",
+   5
+  ],
+  "p:lab_apparatus": [
+   "lab_apparatus_making",
+   6
+  ],
+  "p:lab_glassware": [
+   "blown_glassware",
+   2
+  ],
+  "p:lamination_stack": [
+   "lamination_stack_press",
+   4
+  ],
+  "p:lamp_incandescent": [
+   "incandescent_lamp_line",
+   4
+  ],
+  "p:laser_source": [
+   "laser_source_making",
+   6
+  ],
+  "p:launch_vehicle": [
+   "reusable_stage_refurbish",
+   6
+  ],
+  "p:lead_acid_battery_unit": [
+   "lead_acid_battery_making",
+   4
+  ],
+  "p:led_die": [
+   "led_epitaxy_line",
+   7
+  ],
+  "p:led_lamp": [
+   "led_lamp_line",
+   6
+  ],
+  "p:lens": [
+   "lens_grind",
+   3
+  ],
+  "p:magnet_wire": [
+   "copper_wire_draw",
+   5
+  ],
+  "p:materials_tester": [
+   "materials_tester_building",
+   6
+  ],
+  "p:measure_set": [
+   "balance_weights_making",
+   1
+  ],
+  "p:mechanical_clockwork": [
+   "clock_movement_making",
+   5
+  ],
+  "p:medical_consumables": [
+   "tissue_scaffold_biofab",
+   6
+  ],
+  "p:medical_device": [
+   "medical_device_assembly",
+   8
+  ],
+  "p:medicine_batch": [
+   "apothecary_compounding",
+   4
+  ],
+  "p:membrane_module": [
+   "membrane_module_making",
+   6
+  ],
+  "p:memory_module": [
+   "server_harvesting",
+   5
+  ],
+  "p:mems_sensor": [
+   "mems_fabrication",
+   7
+  ],
+  "p:microprocessor_die": [
+   "microprocessor_line",
+   7
+  ],
+  "p:microscope_unit": [
+   "microscope_making",
+   3
+  ],
+  "p:motion_controller": [
+   "motion_controller_assembly",
+   8
+  ],
+  "p:motor_car": [
+   "motor_car_assembly",
+   7
+  ],
+  "p:motor_ship": [
+   "ship_refit",
+   5
+  ],
+  "p:motor_truck": [
+   "motor_truck_assembly",
+   7
+  ],
+  "p:navigation_instrument": [
+   "navigation_instrument_making",
+   4
+  ],
+  "p:network_router": [
+   "router_assembly",
+   7
+  ],
+  "p:neuromorphic_module": [
+   "memristive_array",
+   6
+  ],
+  "p:optical_transceiver": [
+   "optical_transceiver_assembly",
+   7
+  ],
+  "p:packaged_chip": [
+   "chip_package_test",
+   6
+  ],
+  "p:particle_detector": [
+   "particle_detector_building",
+   7
+  ],
+  "p:passive_components": [
+   "passive_component_line",
+   6
+  ],
+  "p:pcb_assembly": [
+   "pcb_assembly_line",
+   7
+  ],
+  "p:pcb_bare": [
+   "pcb_fabrication",
+   7
+  ],
+  "p:permanent_magnet": [
+   "ferrite_magnet_making",
+   6
+  ],
+  "p:personal_computer": [
+   "computer_refurbishment",
+   6
+  ],
+  "p:photomask_set": [
+   "photomask_writing",
+   7
+  ],
+  "p:pipe_fitting_set": [
+   "pipe_fitting_fabrication",
+   5
+  ],
+  "p:piston_pump_unit": [
+   "wooden_pump_making",
+   3
+  ],
+  "p:plain_bearing": [
+   "plain_bearing_cast",
+   3
+  ],
+  "p:plasma_source": [
+   "plasma_source_build",
+   7
+  ],
+  "p:plc_unit": [
+   "plc_assembly",
+   7
+  ],
+  "p:pottery_vessel": [
+   "open_fire_pottery",
+   1
+  ],
+  "p:power_cable": [
+   "power_cable_line",
+   4
+  ],
+  "p:power_converter": [
+   "server_harvesting",
+   5
+  ],
+  "p:power_semiconductor": [
+   "power_device_line",
+   7
+  ],
+  "p:precast_element": [
+   "masonry_block_making",
+   6
+  ],
+  "p:precision_mechanism": [
+   "screw_mechanism_making",
+   2
+  ],
+  "p:printed_sheets": [
+   "press_printing",
+   2
+  ],
+  "p:protection_relay": [
+   "protection_relay_making",
+   5
+  ],
+  "p:protective_garment": [
+   "protective_garment_making",
+   7
+  ],
+  "p:pulley_block": [
+   "pulley_block_making",
+   2
+  ],
+  "p:punched_card_lot": [
+   "punched_card_printing",
+   6
+  ],
+  "p:pv_cell": [
+   "pv_cell_line",
+   6
+  ],
+  "p:pv_module": [
+   "pv_module_assembly",
+   6
+  ],
+  "p:quantum_processor": [
+   "quantum_processor_build",
+   7
+  ],
+  "p:quartz_ware": [
+   "fused_quartz_ware",
+   5
+  ],
+  "p:radar_set": [
+   "civil_radar_building",
+   8
+  ],
+  "p:radio_receiver": [
+   "radio_receiver_valve",
+   6
+  ],
+  "p:radio_transmitter": [
+   "spark_valve_transmitter",
+   6
+  ],
+  "p:rail_track": [
+   "wagonway_track",
+   3
+  ],
+  "p:reactor_module_abstract": [
+   "reactor_module_strategic",
+   6
+  ],
+  "p:rectifier_unit": [
+   "mercury_arc_rectifier",
+   6
+  ],
+  "p:reference_standard": [
+   "interferometer_making",
+   6
+  ],
+  "p:refrigeration_unit": [
+   "refrigeration_compressor_pack",
+   5
+  ],
+  "p:relay_set": [
+   "relay_assembly",
+   5
+  ],
+  "p:rocket_engine_abstract": [
+   "rocket_engine_strategic",
+   6
+  ],
+  "p:roller_chain": [
+   "roller_chain_making",
+   6
+  ],
+  "p:rolling_stock": [
+   "rolling_stock_build",
+   5
+  ],
+  "p:rope_coil": [
+   "ropewalk",
+   1
+  ],
+  "p:sack_bale": [
+   "sack_weaving",
+   1
+  ],
+  "p:sailing_ship": [
+   "sailing_ship_building",
+   3
+  ],
+  "p:sanitation_fixture": [
+   "latrine_slab_casting",
+   3
+  ],
+  "p:satellite_bus": [
+   "satellite_bus_build",
+   7
+  ],
+  "p:satellite_transponder": [
+   "transponder_payload_build",
+   8
+  ],
+  "p:sc_cable_section": [
+   "sc_cable_manufacture",
+   7
+  ],
+  "p:seal_gasket_kit": [
+   "packing_gasket_making",
+   4
+  ],
+  "p:seismometer": [
+   "seismometer_making",
+   6
+  ],
+  "p:server_unit": [
+   "industrial_pc_rugged",
+   7
+  ],
+  "p:shaft_coupling": [
+   "coupling_making",
+   4
+  ],
+  "p:ship_propeller": [
+   "propeller_casting",
+   4
+  ],
+  "p:signal_apparatus": [
+   "signal_lamp_making",
+   3
+  ],
+  "p:silicon_wafer": [
+   "wafer_grow",
+   6
+  ],
+  "p:sledge_travois": [
+   "sledge_travois_making",
+   1
+  ],
+  "p:small_boat": [
+   "dugout_carving",
+   1
+  ],
+  "p:smart_meter": [
+   "smart_meter_assembly",
+   8
+  ],
+  "p:smartphone": [
+   "smartphone_refurbishment",
+   6
+  ],
+  "p:solar_collector": [
+   "solar_collector_making",
+   6
+  ],
+  "p:space_telescope_unit": [
+   "space_telescope_build",
+   7
+  ],
+  "p:spectacle_lenses": [
+   "spectacle_lens_making",
+   3
+  ],
+  "p:spectrometer": [
+   "spectrometer_building",
+   7
+  ],
+  "p:spring_set": [
+   "spring_coiling",
+   5
+  ],
+  "p:station_module": [
+   "station_module_build",
+   7
+  ],
+  "p:steam_engine_unit": [
+   "steam_engine_build",
+   4
+  ],
+  "p:steam_locomotive_unit": [
+   "locomotive_overhaul",
+   4
+  ],
+  "p:steam_turbine_unit": [
+   "steam_turbine_build",
+   5
+  ],
+  "p:steamship_hull": [
+   "steel_hull_fabrication",
+   7
+  ],
+  "p:steamship_unit": [
+   "steamship_fitting",
+   7
+  ],
+  "p:steel_forging": [
+   "open_die_forging",
+   5
+  ],
+  "p:steel_shaft": [
+   "shaft_regrinding",
+   4
+  ],
+  "p:sterile_dose_batch": [
+   "sterile_fill",
+   6
+  ],
+  "p:stone_blade": [
+   "knap_blades",
+   1
+  ],
+  "p:storage_device": [
+   "server_harvesting",
+   5
+  ],
+  "p:structural_assembly": [
+   "steel_fabrication",
+   8
+  ],
+  "p:submarine_cable": [
+   "gutta_percha_submarine_cable",
+   5
+  ],
+  "p:surgical_instrument_set": [
+   "surgical_instrument_making",
+   5
+  ],
+  "p:survey_instrument": [
+   "simple_survey_tools",
+   2
+  ],
+  "p:switchgear_unit": [
+   "switchgear_refurbishment",
+   5
+  ],
+  "p:switching_equipment": [
+   "exchange_switch_building",
+   5
+  ],
+  "p:tabulator": [
+   "tabulator_building",
+   5
+  ],
+  "p:telegraph_set": [
+   "telegraph_instrument_making",
+   5
+  ],
+  "p:telephone_set": [
+   "telephone_set_making",
+   6
+  ],
+  "p:teleprinter_unit": [
+   "teleprinter_making",
+   6
+  ],
+  "p:telescope_unit": [
+   "telescope_making",
+   3
+  ],
+  "p:television_set": [
+   "television_set_assembly",
+   7
+  ],
+  "p:thermometer_barometer": [
+   "glass_thermometer_barometer",
+   4
+  ],
+  "p:traction_engine_unit": [
+   "traction_engine_build",
+   5
+  ],
+  "p:tram_car": [
+   "tram_metro_build",
+   6
+  ],
+  "p:transformer_unit": [
+   "transformer_build",
+   5
+  ],
+  "p:treadwheel": [
+   "treadwheel_building",
+   2
+  ],
+  "p:treatment_plant_module": [
+   "treatment_plant_assembly",
+   7
+  ],
+  "p:tyre_set": [
+   "tyre_retreading",
+   6
+  ],
+  "p:ultrasound_unit": [
+   "ultrasound_unit_building",
+   7
+  ],
+  "p:vaccine_batch": [
+   "veterinary_biologics",
+   6
+  ],
+  "p:vacuum_tube_part": [
+   "tube_assembly",
+   4
+  ],
+  "p:valve_set": [
+   "bronze_valve_casting",
+   3
+  ],
+  "p:vehicle_chassis": [
+   "chassis_body_line",
+   6
+  ],
+  "p:vsd_unit": [
+   "vsd_assembly",
+   6
+  ],
+  "p:water_filter_unit": [
+   "ceramic_water_filter",
+   4
+  ],
+  "p:waterwheel_unit": [
+   "noria_building",
+   2
+  ],
+  "p:windmill_unit": [
+   "windmill_building",
+   2
+  ],
+  "p:window_unit": [
+   "window_glazing",
+   8
+  ],
+  "p:wire_rope_coil": [
+   "wire_rope_laying",
+   5
+  ],
+  "p:wooden_container": [
+   "cooperage",
+   6
+  ],
+  "p:xray_unit": [
+   "xray_unit_building",
+   6
+  ]
+ },
+ "recipe_round": {
+  "ablative_tps": 5,
+  "abrasive_wheel_bonding": 1,
+  "accelerator_card_assembly": 7,
+  "accelerator_section_build": 7,
+  "achromat_lens_making": 5,
+  "acid_regeneration": 4,
+  "activated_sludge_module": 7,
+  "additive_metal_printing": 6,
+  "additive_printer_building": 8,
+  "adobe_making": 1,
+  "advanced_node_line": 7,
+  "advanced_packaging": 6,
+  "advanced_therapy_manufacture": 6,
+  "aerospace_aluminium": 5,
+  "agricultural_lime": 6,
+  "ai_accelerator_die": 7,
+  "ai_cluster_integration": 8,
+  "air_seasoning": 1,
+  "air_separation": 4,
+  "aircraft_heavy_check": 8,
+  "airliner_final_assembly": 8,
+  "airship_building": 7,
+  "alloy_bearing_steel": 5,
+  "alloy_powder_making": 5,
+  "alloy_steel_crucible": 4,
+  "alloy_steel_heat": 5,
+  "alternator_building": 5,
+  "alternator_rewind": 5,
+  "alum_mordant": 4,
+  "alumina_substrate": 4,
+  "alumina_to_aluminium": 4,
+  "aluminium_alloy_casting": 4,
+  "aluminium_conductor_stranding": 5,
+  "aluminium_extrusion": 6,
+  "aluminium_foil_rolling": 4,
+  "aluminium_sheet_rolling": 4,
+  "amino_acid_feed_additive": 6,
+  "ammonia_synthesis": 5,
+  "analogue_ic_line": 7,
+  "anticorrosion_coating": 7,
+  "api_batch_chem": 6,
+  "api_batch_ferment": 6,
+  "apothecary_compounding": 4,
+  "appliance_assembly": 6,
+  "aqueduct_km": 3,
+  "aramid_spinning": 7,
+  "arc_fixation_fertiliser": 5,
+  "arch_dam_build": 6,
+  "arsenical_bronze": 2,
+  "artificial_insemination_programme": 4,
+  "asphalt_mixing": 6,
+  "asphalt_recycling": 6,
+  "assembly_line_building": 8,
+  "atmospheric_engine_build": 4,
+  "atomic_clock_building": 7,
+  "autoclave_prepreg_layup": 5,
+  "aviation_fuel": 6,
+  "avionics_assembly": 7,
+  "bag_filter_making": 5,
+  "bakery_oven_batch": 2,
+  "balance_weights_making": 1,
+  "baling_press_building": 5,
+  "ball_bearing_line": 5,
+  "bamboo_harvest": 1,
+  "bare_conductor_drawing": 4,
+  "bark_tannin_extraction": 4,
+  "base_station_building": 8,
+  "basket_weaving": 1,
+  "batch_release": 6,
+  "battery_cell_line": 6,
+  "battery_electrolyte": 7,
+  "battery_pack_assembly": 6,
+  "battery_second_life": 8,
+  "bauxite_mining": 6,
+  "bauxite_to_alumina": 4,
+  "beacon_semaphore_station": 4,
+  "bearing_reconditioning": 6,
+  "bedding_upholstery": 1,
+  "beekeeping_season": 1,
+  "beer_brewing": 1,
+  "beet_sugar_factory": 3,
+  "beverage_preparation": 5,
+  "bicycle_assembly": 6,
+  "billet_rolling_sections": 5,
+  "bio_adhesive": 7,
+  "bio_polymer_resin": 6,
+  "biocatalytic_solvent": 7,
+  "biodiesel_transesterification": 7,
+  "bioethanol_dehydration": 6,
+  "biofibre_yarn": 8,
+  "biofuel_distillery": 5,
+  "biogas_digestion": 4,
+  "biologic_batch": 6,
+  "biologic_sterile_formulation": 6,
+  "bioreagent_production": 7,
+  "bitumen_upgrading": 6,
+  "blade_layup": 6,
+  "blasting_agent_formulation": 5,
+  "block_quarrying_run": 4,
+  "bloom_refine": 3,
+  "bloomery_smelt": 2,
+  "blown_glassware": 2,
+  "bof_heat": 5,
+  "bog_ore_gathering": 2,
+  "boiler_shell_make": 4,
+  "bone_tool_working": 1,
+  "boring_mill_building": 4,
+  "borosilicate_melt": 4,
+  "botanical_api_isolation": 6,
+  "bow_making": 1,
+  "brass_cementation": 2,
+  "brick_firing": 1,
+  "brine_salt_recovery": 5,
+  "bronze_alloy": 2,
+  "bronze_bearing_metal": 3,
+  "bronze_valve_casting": 3,
+  "brushless_motor_line": 8,
+  "burn_in_qualification": 6,
+  "burner_making": 5,
+  "busbar_assembly": 6,
+  "busbar_drawing": 6,
+  "butchery_dressing": 5,
+  "butter_churning": 1,
+  "cable_accessory_making": 6,
+  "cable_recovery": 6,
+  "cable_splicing_repair": 6,
+  "calculator_building": 5,
+  "canal_km": 2,
+  "cane_sugar_milling": 3,
+  "capsule_filling": 6,
+  "carbon_black_furnace": 6,
+  "carbon_capture_build": 5,
+  "carbon_fibre_composite": 5,
+  "carbon_steel_cutting_tools": 3,
+  "cart_building": 3,
+  "cart_wheel_making": 3,
+  "cast_copper_tools": 2,
+  "cast_iron_range": 2,
+  "cast_tooth_gears": 3,
+  "catalyst_manufacture": 4,
+  "catalytic_converter_making": 6,
+  "catalytic_cracking": 6,
+  "catalytic_reforming": 6,
+  "cement_mortar_mixing": 4,
+  "cement_rotary": 3,
+  "cementation_furnace": 3,
+  "cemented_carbide_pressing": 6,
+  "centrifugal_pump_build": 5,
+  "ceramic_fibre_making": 5,
+  "ceramic_grog_recovery": 6,
+  "ceramic_tps_tile": 5,
+  "ceramic_water_filter": 4,
+  "cereal_field_season": 1,
+  "charcoal_blast_furnace_campaign": 2,
+  "charcoal_clamp": 1,
+  "chassis_body_line": 6,
+  "cheese_making_batch": 7,
+  "chip_package_test": 6,
+  "chitin_biomaterial": 7,
+  "chlor_alkali_cell": 7,
+  "chromatograph_building": 7,
+  "chromatographic_release": 6,
+  "chronometer_making": 5,
+  "circuit_breaker_making": 5,
+  "civil_radar_building": 8,
+  "cladding_panel_making": 6,
+  "clay_tablets": 2,
+  "cleaning_formulation": 7,
+  "cleanroom_build": 8,
+  "clock_movement_making": 5,
+  "closed_loop_crop_module": 6,
+  "cloth_dyeing": 5,
+  "cloth_roller_printing": 5,
+  "cmc_fabrication": 5,
+  "cmm_building": 8,
+  "cmos_wafer_process": 6,
+  "cnc_building": 9,
+  "cnc_retrofit": 8,
+  "coal_tar_distillation": 6,
+  "coastal_vessel_fishing": 2,
+  "codex_binding": 2,
+  "coil_winder_building": 5,
+  "coke_blast_furnace_day": 4,
+  "coke_ovens": 2,
+  "cold_chain_produce": 6,
+  "cold_heading_fasteners": 6,
+  "cold_rolled_sheet": 5,
+  "combine_assembly": 7,
+  "combine_harvest_season": 7,
+  "composite_layup": 5,
+  "composite_recycling": 6,
+  "compound_engine_build": 5,
+  "compound_steam_operate": 5,
+  "compound_wafer_growth": 7,
+  "compressed_earth_block": 6,
+  "compressor_overhaul": 5,
+  "computer_refurbishment": 6,
+  "comsat_integration": 8,
+  "concentrated_solar_build": 5,
+  "concrete_batch": 6,
+  "concrete_pipe_casting": 6,
+  "connector_stamping": 6,
+  "contact_process_acid": 5,
+  "container_box_making": 7,
+  "container_glass_machine": 6,
+  "continuous_cast_run": 5,
+  "controlled_dehydration": 5,
+  "converter_heat": 5,
+  "converter_relining": 5,
+  "cooperage": 6,
+  "copper_electrolytic": 4,
+  "copper_fire_refine": 2,
+  "copper_flotation": 6,
+  "copper_leach_ew": 7,
+  "copper_ore_mining": 2,
+  "copper_scrap_refining": 7,
+  "copper_sheet_rolling": 4,
+  "copper_smelt_crude": 2,
+  "copper_tube_drawing": 6,
+  "copper_wire_draw": 5,
+  "coppice_rotation": 2,
+  "cork_stripping": 3,
+  "cotton_ginning": 3,
+  "cotton_season": 3,
+  "counting_board_making": 1,
+  "coupling_making": 4,
+  "critical_byproduct_recovery": 5,
+  "critical_mineral_refining": 7,
+  "crop_protection_formulation": 7,
+  "cross_laminated_panel": 6,
+  "crown_cylinder_glass": 2,
+  "crt_display_line": 6,
+  "crucible_hss": 6,
+  "crucible_tool_steel": 3,
+  "crude_distil": 4,
+  "crude_oil_drilling": 5,
+  "crusher_building": 5,
+  "cryostat_building": 6,
+  "crystal_puller_build": 6,
+  "cullet_collection": 2,
+  "cullet_sorting": 4,
+  "culture_media_preparation": 5,
+  "cupola_remelting": 3,
+  "dairy_cold_chain": 7,
+  "dairy_herd_season": 1,
+  "datacentre_module": 7,
+  "dc_motor_building": 5,
+  "delayed_coking": 6,
+  "deposition_tool_build": 8,
+  "detergent_making": 7,
+  "diagnostic_kit_assembly": 6,
+  "diesel_electric_build": 6,
+  "diesel_engine_build": 5,
+  "digestate_biofertiliser": 5,
+  "digging_tool_making": 1,
+  "digital_instrument_assembly": 7,
+  "display_panel_line": 7,
+  "dose_finishing": 6,
+  "dram_wafer_process": 6,
+  "drawing_bench_building": 3,
+  "drill_press_building": 4,
+  "drip_irrigated_horticulture": 7,
+  "drying_salting_batch": 1,
+  "dugout_carving": 1,
+  "dynamo_building": 5,
+  "eaf_dri_heat": 5,
+  "eaf_scrap_heat": 5,
+  "early_plastic_moulding": 5,
+  "earth_observation_satellite": 7,
+  "earthen_plaster": 1,
+  "edm_building": 8,
+  "elastomer_compounding": 6,
+  "electric_car_assembly": 8,
+  "electric_heater_making": 6,
+  "electric_locomotive_build": 6,
+  "electrolyser_build": 7,
+  "electrolysis_run": 6,
+  "electron_microscope_building": 7,
+  "electronic_reagents": 5,
+  "electroplating_bath": 7,
+  "enamel_wire_insulation": 5,
+  "enclosed_livestock_unit": 4,
+  "engine_rebuild": 5,
+  "engineering_brick": 2,
+  "env_sensor_kit_making": 7,
+  "enzyme_fermentation": 7,
+  "epitaxial_wafer": 6,
+  "esp_building": 6,
+  "essential_medicines_packaging": 6,
+  "etch_tool_set_build": 8,
+  "ev_charger_assembly": 8,
+  "ewaste_metal_recovery": 7,
+  "exchange_modernisation": 7,
+  "exchange_switch_building": 5,
+  "exchanger_retubing": 5,
+  "exotic_substrate_fictional": 7,
+  "extrusion_press_building": 7,
+  "fab_solvent_precious_recovery": 7,
+  "fallow_rotation_season": 3,
+  "farm_tractor_assembly": 7,
+  "feed_milling": 4,
+  "felt_making": 4,
+  "fermented_dairy": 7,
+  "ferrite_magnet_making": 6,
+  "ferrochrome_smelt": 5,
+  "ferromanganese_smelt": 5,
+  "ferrosilicon_smelt": 5,
+  "fibre_amplifier": 7,
+  "fibre_draw_cable": 7,
+  "fibreboard_line": 6,
+  "filament_winding": 5,
+  "filter_fabric_making": 5,
+  "finery_refining": 3,
+  "fireclay_crucibles": 1,
+  "first_lathe_bootstrap": 4,
+  "fischer_tropsch": 4,
+  "fish_pond_season": 2,
+  "fish_processing_line": 5,
+  "fishmeal_rendering": 5,
+  "flash_memory_line": 7,
+  "flax_hackling": 1,
+  "flax_hemp_season": 3,
+  "flint_heat_treat": 1,
+  "float_glass_line": 4,
+  "flood_gate_fabrication": 5,
+  "flow_battery_build": 7,
+  "flue_gas_gypsum": 4,
+  "flywheel_caes_build": 6,
+  "foam_insulation": 6,
+  "fodder_season": 1,
+  "food_canning_line": 5,
+  "footwear_making": 1,
+  "forge_building": 2,
+  "forge_press_building": 5,
+  "forge_tools": 4,
+  "forged_shaft": 5,
+  "forged_steel_valves": 5,
+  "forged_tool_steel_set": 3,
+  "forging_reclamation": 5,
+  "foundry_shuttle_run": 7,
+  "frontier_cryoplant_run": 5,
+  "frozen_food_line": 5,
+  "fruit_pressing": 2,
+  "ftl_coil_fabrication": 9,
+  "ftl_containment_build": 7,
+  "ftl_demonstrator_integration": 10,
+  "ftl_drive_core_integration": 10,
+  "ftl_metric_sensor_build": 7,
+  "ftl_power_conditioner_build": 9,
+  "ftl_test_rig_build": 9,
+  "fuel_cell_stack_build": 7,
+  "furniture_making": 2,
+  "fuse_making": 3,
+  "fused_abrasive": 5,
+  "fused_quartz_ware": 5,
+  "fusion_magnet_build": 7,
+  "galvanometer_meter_making": 6,
+  "garment_factory": 6,
+  "garment_repair": 1,
+  "gas_dri_run": 4,
+  "gas_processing": 6,
+  "gas_purification": 5,
+  "gas_turbine_build": 7,
+  "gas_well_production": 5,
+  "gasworks_carbonisation": 4,
+  "gear_cutting": 2,
+  "gear_hobber_building": 5,
+  "gearbox_assembly": 6,
+  "gearbox_rebuild": 6,
+  "generator_set_building": 6,
+  "generator_set_overhaul": 5,
+  "generic_api_synthesis": 6,
+  "geotextile_making": 4,
+  "geothermal_module_build": 5,
+  "germanium_point_contact": 7,
+  "germanium_transistor": 7,
+  "glass_ceramic_blank": 4,
+  "glass_cullet_crushing": 6,
+  "glass_fibre_draw": 4,
+  "glass_jar_preserving": 4,
+  "glass_melt_clear": 2,
+  "glass_melt_common": 2,
+  "glass_thermometer_barometer": 4,
+  "glaze_preparation": 1,
+  "glazed_tableware": 1,
+  "glazed_tile_making": 1,
+  "glider_building": 4,
+  "glulam_laminating": 6,
+  "gold_refining": 7,
+  "governor_regulator": 5,
+  "grain_oriented_steel": 6,
+  "granary_drying": 1,
+  "graphene_synthesis": 6,
+  "graphite_purification": 5,
+  "gravel_winning": 1,
+  "greenhouse_vegetables": 7,
+  "grid_transformer_building": 6,
+  "grind_axes": 1,
+  "ground_station_building": 8,
+  "guano_phosphate": 1,
+  "gutta_percha_submarine_cable": 5,
+  "gypsum_calcining": 1,
+  "haber_fertiliser": 5,
+  "hand_cotton_cleaning": 3,
+  "hand_loom_weaving": 1,
+  "hand_spinning_linen": 1,
+  "hand_spinning_wool": 4,
+  "hand_tailoring": 1,
+  "harness_collar_making": 3,
+  "hearth_baking": 1,
+  "heat_pump_assembly": 6,
+  "hepa_filter_making": 7,
+  "herbal_remedy_preparation": 3,
+  "hewing_squaring": 1,
+  "hide_glue_making": 1,
+  "high_alumina_refractory": 4,
+  "high_entropy_alloy_melt": 7,
+  "high_modulus_graphitising": 5,
+  "high_speed_trainset": 8,
+  "high_strength_cement": 3,
+  "high_temp_steel": 5,
+  "high_yield_season": 6,
+  "honey_processing": 1,
+  "hot_blast_furnace_day": 4,
+  "hot_dip_galvanising": 5,
+  "household_garden": 2,
+  "housing_casting": 2,
+  "hpc_rack_integration": 8,
+  "hss_cutting_tools": 6,
+  "hts_tape_deposition": 7,
+  "human_vaccine_manufacture": 6,
+  "hvdc_valve_assembly": 8,
+  "hybrid_seed_production": 7,
+  "hydraulic_actuator_pack": 5,
+  "hydraulic_cylinder_making": 5,
+  "hydraulic_lime": 2,
+  "hydraulic_reseal": 5,
+  "hydro_station_build": 7,
+  "hydro_turbine_build": 5,
+  "hydrochloric_synthesis": 4,
+  "hydrogen_dri_run": 7,
+  "hydroponic_greens": 5,
+  "hydrotreating": 4,
+  "ic_engine_build": 5,
+  "ic_wafer_process": 6,
+  "ice_manufacture": 6,
+  "ice_packed_fish": 3,
+  "image_sensor_line": 7,
+  "improved_cookstove": 1,
+  "incandescent_lamp_line": 4,
+  "induction_melting": 5,
+  "induction_meter_making": 5,
+  "induction_motor_assembly": 6,
+  "induction_motor_recover": 3,
+  "induction_motor_rewind": 5,
+  "industrial_alcohol_fermentation": 7,
+  "industrial_alcohol_synthesis": 6,
+  "industrial_cheese_plant": 8,
+  "industrial_composting": 6,
+  "industrial_pc_rugged": 7,
+  "industrial_reagents": 4,
+  "industrial_robot_building": 8,
+  "infusion_fluid_production": 6,
+  "ingot_casting": 5,
+  "injection_engine_line": 7,
+  "injection_moulded_goods": 6,
+  "injection_moulder_building": 8,
+  "ink_making_batch": 2,
+  "instrument_refurbishment": 6,
+  "insulation_class_f": 4,
+  "integrated_frontier_cooling": 7,
+  "integrated_pest_biocontrol": 6,
+  "interferometer_making": 6,
+  "irrigated_field_season": 2,
+  "irrigation_tank_build": 2,
+  "jacquard_weaving": 7,
+  "jet_engine_build": 8,
+  "jig_fixture_making": 5,
+  "juice_concentrate": 5,
+  "kiln_building": 1,
+  "kiln_drying": 4,
+  "kiln_pottery": 1,
+  "knap_blades": 1,
+  "knitting": 3,
+  "kraft_pulping": 8,
+  "lab_apparatus_making": 6,
+  "lab_glassware_lampworking": 4,
+  "lacquer_resin_making": 3,
+  "ladle_refining": 6,
+  "lamination_stack_press": 4,
+  "lamp_oil_refining": 3,
+  "landrace_selection_plot": 3,
+  "laser_source_making": 6,
+  "lathe_from_lathe": 4,
+  "lathe_rebuild": 5,
+  "latrine_slab_casting": 3,
+  "launch_vehicle_integration": 7,
+  "lead_acid_battery_making": 4,
+  "lead_battery_recycling": 4,
+  "lead_chamber_acid": 7,
+  "lead_crystal_melt": 2,
+  "lead_sheet_casting": 2,
+  "lead_smelt": 2,
+  "leather_belt_drive": 3,
+  "leblanc_soda": 4,
+  "led_epitaxy_line": 7,
+  "led_lamp_line": 6,
+  "lens_grind": 3,
+  "lfp_cell_line": 7,
+  "light_aircraft_building": 8,
+  "lime_burn": 1,
+  "lime_mortar_mixing": 2,
+  "lithium_battery_recycling": 6,
+  "lithium_brine": 4,
+  "lithium_compound_refine": 5,
+  "lithography_stepper_build": 8,
+  "livestock_breeding_programme": 1,
+  "lng_liquefaction": 4,
+  "locomotive_overhaul": 4,
+  "lode_gold_milling": 6,
+  "loom_making": 1,
+  "lts_superconductor_wire": 7,
+  "lubricant_blending": 6,
+  "lyophilised_injectable": 6,
+  "machine_spinning_cotton": 3,
+  "machine_spinning_wool": 4,
+  "machine_tool_reclamation": 5,
+  "magnesite_refractory": 4,
+  "magnesium_electrolysis": 7,
+  "magnesium_thermal": 5,
+  "magnet_recycling": 6,
+  "magnetic_concentration": 6,
+  "magnetic_drive_assembly": 7,
+  "malting": 1,
+  "managed_felling": 1,
+  "manure_composting": 3,
+  "marine_aquaculture": 5,
+  "marker_assisted_seed": 5,
+  "masonry_block_making": 6,
+  "masonry_dam_build": 2,
+  "mass_concrete": 3,
+  "materials_tester_building": 6,
+  "meat_chilling": 6,
+  "meat_freezing": 7,
+  "meat_salting_smoking": 1,
+  "mechanical_pulping": 4,
+  "mechanised_field_season": 7,
+  "mechanised_quarry_run": 6,
+  "medical_device_assembly": 8,
+  "medical_polymer": 6,
+  "membrane_module_making": 6,
+  "memory_module_assembly": 7,
+  "memristive_array": 6,
+  "mems_fabrication": 7,
+  "mercury_arc_rectifier": 6,
+  "metamaterial_panel": 8,
+  "methanol_synthesis": 5,
+  "methanol_to_olefins": 5,
+  "mg_silicon_smelt": 5,
+  "microprocessor_line": 7,
+  "microscope_making": 3,
+  "milk_pasteurisation": 6,
+  "milk_powder_drying": 6,
+  "mill_drive_train": 5,
+  "mill_sawing": 4,
+  "milling_machine_building": 4,
+  "mineral_sands_mining": 6,
+  "mineral_tanning": 5,
+  "mineral_wool_line": 6,
+  "modem_cpe_line": 7,
+  "molecular_diagnostic_kit": 7,
+  "motion_controller_assembly": 8,
+  "motor_car_assembly": 7,
+  "motor_ship_fitting": 8,
+  "motor_truck_assembly": 7,
+  "msf_desal_module": 5,
+  "multi_pair_cable": 4,
+  "mycelium_material": 6,
+  "nanotube_synthesis": 6,
+  "naphtha_cut": 6,
+  "native_copper_working": 2,
+  "natural_dye_extraction": 4,
+  "natural_insulation": 1,
+  "natural_rubber_tapping": 1,
+  "navigation_instrument_making": 4,
+  "navigation_satellite": 7,
+  "ndfeb_magnet_making": 7,
+  "neuromorphic_module_build": 7,
+  "neutralisation_treatment": 4,
+  "nickel_matte_refining": 7,
+  "nickel_ore_mining": 6,
+  "nitrate_fertiliser": 6,
+  "nonferrous_scrap_sorting": 6,
+  "nonwoven_bonding": 7,
+  "noodle_making": 1,
+  "noria_building": 2,
+  "nylon_polymerisation": 6,
+  "obsidian_blade_knapping": 1,
+  "ochre_pigment_grinding": 1,
+  "offset_print_run": 4,
+  "offshore_turbine_build": 6,
+  "oil_pressing": 3,
+  "oil_refining": 8,
+  "oilseed_season": 3,
+  "open_die_forging": 5,
+  "open_fire_pottery": 1,
+  "open_hearth_heat": 5,
+  "open_pit_iron_mining": 6,
+  "ophthalmic_sterile_fill": 6,
+  "optical_coating_run": 6,
+  "optical_fibre_preform": 6,
+  "optical_glass_melt": 5,
+  "optical_glass_precision": 5,
+  "optical_transceiver_assembly": 7,
+  "oral_liquid_formulation": 6,
+  "orchard_season": 3,
+  "ore_hand_sorting": 4,
+  "ore_pelletising": 4,
+  "ore_sintering": 3,
+  "ostwald_nitric_acid": 6,
+  "pack_saddle_making": 1,
+  "packing_gasket_making": 4,
+  "paint_application_prep": 3,
+  "pan_carbon_fibre": 4,
+  "paper_foil_capacitor": 6,
+  "paper_machine_run": 4,
+  "paper_recycling": 4,
+  "paper_vat": 2,
+  "paperboard_line": 6,
+  "particle_detector_building": 7,
+  "passive_component_line": 6,
+  "pastoral_herding": 1,
+  "pcb_assembly_line": 7,
+  "pcb_fabrication": 7,
+  "pellet_dri_shaft": 4,
+  "perovskite_cell_line": 6,
+  "personal_computer_assembly": 7,
+  "pewter_tableware": 2,
+  "pharma_grade_reagents": 5,
+  "pharma_waste_treatment": 5,
+  "phosphate_rock_mining": 6,
+  "photomask_writing": 7,
+  "photonic_interconnect": 8,
+  "photoresist_formulation": 7,
+  "pick_and_place_building": 8,
+  "pickling_preserves": 1,
+  "piezo_ceramic": 7,
+  "pipe_fitting_fabrication": 5,
+  "piston_pump_making": 5,
+  "pit_sawing": 1,
+  "pk_fertiliser_blend": 5,
+  "pla_bioplastic": 6,
+  "placer_gold_panning": 4,
+  "plain_bearing_cast": 3,
+  "planar_transistor_line": 7,
+  "plank_boat_building": 1,
+  "plant_ash_flux": 1,
+  "plantation_harvest": 7,
+  "plasma_fractionation": 6,
+  "plasma_source_build": 7,
+  "plasterboard_line": 6,
+  "plastic_mechanical_recycling": 6,
+  "plastic_packaging_line": 6,
+  "plastic_pipe_extrusion": 6,
+  "plastic_pyrolysis": 6,
+  "plastic_scrap_sorting": 6,
+  "plate_exchanger_pressing": 6,
+  "plate_rolling": 5,
+  "plc_assembly": 7,
+  "plough_making": 3,
+  "plywood_pressing": 6,
+  "polder_reclamation": 2,
+  "polyester_polymerisation": 6,
+  "polyethylene_film": 6,
+  "polymer_plant": 4,
+  "porcelain_firing": 2,
+  "porcelain_insulators": 3,
+  "potash_mining": 4,
+  "poultry_flock": 1,
+  "powder_atomisation": 5,
+  "power_cable_line": 4,
+  "power_capacitor_bank": 7,
+  "power_converter_assembly": 8,
+  "power_device_line": 7,
+  "power_loom_weaving": 4,
+  "power_press_building": 6,
+  "precast_casting": 6,
+  "precision_ag_season": 7,
+  "precision_bearing_line": 5,
+  "precision_fermentation": 6,
+  "precision_gear_hobbing": 4,
+  "precision_grinder_building": 5,
+  "precision_reference_blocks": 4,
+  "precision_slide_mechanism": 5,
+  "prepared_cereals_line": 7,
+  "press_printing": 2,
+  "printed_books": 2,
+  "produce_drying": 1,
+  "produce_sorting_packing": 7,
+  "production_gauge_making": 4,
+  "production_strain_banking": 6,
+  "propeller_casting": 4,
+  "protection_relay_making": 5,
+  "protective_garment_making": 7,
+  "puddling_furnace": 5,
+  "pulley_block_making": 2,
+  "pulse_field_season": 3,
+  "pump_overhaul": 5,
+  "punched_card_printing": 6,
+  "pv_cell_cast_wafer": 6,
+  "pv_cell_line": 6,
+  "pv_module_assembly": 6,
+  "pv_module_recycling": 6,
+  "quantum_processor_build": 7,
+  "quern_flour": 1,
+  "radiation_hardened_parts": 6,
+  "radio_receiver_transistor": 7,
+  "radio_receiver_valve": 6,
+  "rag_paper_feedstock": 3,
+  "rag_recovery": 3,
+  "rail_reclamation": 5,
+  "rail_rolling": 5,
+  "raised_field_season": 1,
+  "rammed_earth_prep": 1,
+  "rapid_filter_module": 5,
+  "rare_earth_metal_reduction": 7,
+  "rare_earth_separation_run": 6,
+  "rare_metal_concentrate": 4,
+  "rare_metal_refine": 4,
+  "reaction_wheel_making": 6,
+  "reactor_module_strategic": 6,
+  "ready_meal_line": 7,
+  "ready_mix_concrete": 6,
+  "reaper_harvest_season": 3,
+  "rebar_cutting_bending": 6,
+  "rebar_rolling": 6,
+  "reciprocating_compressor_build": 5,
+  "reclaimed_masonry": 5,
+  "reclaimed_timber": 5,
+  "recombinant_protein_batch": 6,
+  "recycled_aggregate": 6,
+  "reduction_fired_ware": 1,
+  "reference_standard_making": 6,
+  "refractory_firing": 1,
+  "refrigeration_compressor_pack": 5,
+  "relay_assembly": 5,
+  "relay_computer_building": 5,
+  "resin_tapping": 3,
+  "reusable_stage_refurbish": 6,
+  "rhizobium_biofertiliser": 5,
+  "rice_milling": 4,
+  "rice_paddy_season": 2,
+  "river_barge_building": 3,
+  "river_gauge_making": 6,
+  "riveted_alloy_airframe": 7,
+  "ro_desal_module": 6,
+  "rocket_engine_strategic": 6,
+  "roller_chain_making": 6,
+  "roller_milling": 4,
+  "rolling_stand_building": 5,
+  "rolling_stock_build": 5,
+  "roof_tile_firing": 1,
+  "roofing_membrane": 5,
+  "roofing_sheet_line": 6,
+  "root_crop_season": 3,
+  "ropewalk": 1,
+  "router_assembly": 7,
+  "rubber_belt_drive": 6,
+  "rubber_insulated_wire": 4,
+  "rubber_vulcanise": 1,
+  "sack_weaving": 1,
+  "saggar_fine_firing": 2,
+  "sailing_ship_building": 3,
+  "salt_evaporation": 1,
+  "sand_casting_iron": 2,
+  "sand_washing": 4,
+  "sandwich_panel": 5,
+  "sanitary_ware_firing": 4,
+  "sanitation_fixture_making": 5,
+  "satellite_bus_build": 7,
+  "sc_cable_manufacture": 7,
+  "scrap_collection": 3,
+  "scrap_sorting": 3,
+  "screw_compressor_build": 5,
+  "screw_lathe_building": 4,
+  "screw_mechanism_making": 2,
+  "sealant_compounding": 7,
+  "secondary_aluminium": 7,
+  "secondary_lead_smelting": 6,
+  "seed_certification_lot": 4,
+  "seed_selection": 3,
+  "seep_oil_collection": 6,
+  "seismometer_making": 6,
+  "septic_digester_unit": 6,
+  "sericulture_season": 3,
+  "server_assembly": 7,
+  "server_harvesting": 5,
+  "sewing_machine_building": 5,
+  "shaft_regrinding": 4,
+  "shaft_turning": 5,
+  "shape_memory_alloy": 7,
+  "shaper_planer_building": 4,
+  "shell_tube_exchanger": 5,
+  "ship_breaking": 3,
+  "ship_refit": 5,
+  "shoddy_respinning": 3,
+  "signal_lamp_making": 3,
+  "silage_clamp": 2,
+  "silicon_diode_line": 6,
+  "silicon_purify": 6,
+  "silicon_rectifier_assembly": 8,
+  "silicon_steel_crucible": 5,
+  "silicon_steel_rolling": 6,
+  "silk_reeling": 3,
+  "silk_throwing": 3,
+  "silver_cupellation": 2,
+  "simple_survey_tools": 2,
+  "single_cell_protein_run": 6,
+  "sintered_burden_blast": 4,
+  "sintered_parts": 6,
+  "slag_cement_blend": 7,
+  "slag_granulation": 6,
+  "sledge_travois_making": 1,
+  "slip_ware_firing": 1,
+  "slow_sand_filter_module": 6,
+  "sludge_drying_reuse": 4,
+  "small_hydro_set": 5,
+  "small_wind_turbine": 6,
+  "smart_meter_assembly": 8,
+  "smartphone_assembly": 7,
+  "smartphone_refurbishment": 6,
+  "smith_fasteners": 3,
+  "smith_hand_tool_set": 3,
+  "soap_boiling": 3,
+  "soda_ash_process": 5,
+  "soft_iron_laminations_roll": 4,
+  "soft_magnetic_alloy": 7,
+  "soil_bioremediation": 7,
+  "solar_collector_making": 6,
+  "solar_farm_operate": 6,
+  "solar_wafer_casting": 6,
+  "solder_alloying": 2,
+  "solid_state_drive_assembly": 7,
+  "solid_state_transmitter": 7,
+  "solid_wheel_making": 2,
+  "solvent_oil_extraction": 7,
+  "solvent_recovery": 6,
+  "solvent_synthesis": 6,
+  "sorting_line_building": 7,
+  "sounding_rocket_build": 7,
+  "soy_condiment_fermentation": 7,
+  "space_telescope_build": 7,
+  "spark_plug_insulators": 5,
+  "spark_valve_transmitter": 6,
+  "spectacle_lens_making": 3,
+  "spectrometer_building": 7,
+  "spent_catalyst_recovery": 6,
+  "spinning_frame_building": 5,
+  "spring_coiling": 5,
+  "stainless_melt": 5,
+  "standard_measures_issue": 4,
+  "standardised_botanical": 3,
+  "starch_wet_milling": 7,
+  "starter_culture_production": 6,
+  "station_module_build": 7,
+  "steam_cracking": 6,
+  "steam_engine_build": 4,
+  "steam_locomotive_build": 5,
+  "steam_power_operate": 4,
+  "steam_reforming_hydrogen": 4,
+  "steam_turbine_build": 5,
+  "steamship_fitting": 7,
+  "steel_fabrication": 8,
+  "steel_hull_fabrication": 7,
+  "steel_wheelset_forging": 5,
+  "sterile_consumables": 6,
+  "sterile_fill": 6,
+  "stone_crushing": 6,
+  "stone_dressing": 2,
+  "stoneware_firing": 2,
+  "structural_concrete": 7,
+  "structural_steel_reuse": 8,
+  "submarine_fibre_cable": 7,
+  "subsistence_fishing": 1,
+  "sugar_beet_season": 3,
+  "sugar_crop_season": 3,
+  "sugar_refining_batch": 3,
+  "sulfur_recovery": 5,
+  "superabrasive_wheel": 7,
+  "superalloy_cast": 5,
+  "superalloy_revert": 6,
+  "superconducting_magnet_set_build": 7,
+  "superheated_generation_day": 5,
+  "surgical_instrument_making": 5,
+  "survey_instrument_making": 5,
+  "switchgear_assembly": 7,
+  "switchgear_refurbishment": 5,
+  "syngas_from_coal": 5,
+  "syngas_reforming": 4,
+  "synthetic_adhesive": 5,
+  "synthetic_diamond": 7,
+  "synthetic_graphite": 5,
+  "synthetic_lubricant": 5,
+  "synthetic_rubber_polymerisation": 5,
+  "synthetic_staple_prep": 7,
+  "tablet_compression": 6,
+  "tabulator_building": 5,
+  "tallow_lubricant": 1,
+  "tar_pitch_kiln": 1,
+  "tea_coffee_curing": 3,
+  "tea_coffee_plantation": 3,
+  "technical_ceramic_firing": 4,
+  "technical_precursors": 4,
+  "technical_weaving": 7,
+  "telegraph_instrument_making": 5,
+  "telegraph_line_wire": 5,
+  "telegraph_refurbishment": 5,
+  "telephone_set_making": 6,
+  "teleprinter_making": 6,
+  "telescope_making": 3,
+  "television_set_assembly": 7,
+  "terraced_field_season": 1,
+  "terracotta_pipe_firing": 1,
+  "test_bench_building": 7,
+  "textile_machinery_building": 4,
+  "thatching_material": 1,
+  "thermal_generation_day": 4,
+  "thin_film_module_line": 6,
+  "three_d_stacking": 7,
+  "threshing_winnowing_batch": 1,
+  "tidal_wave_module": 6,
+  "timber_grading": 4,
+  "timber_sluice_gate": 3,
+  "tin_smelt": 2,
+  "tin_streaming": 4,
+  "tincture_extraction": 3,
+  "tinplate_line": 5,
+  "tissue_culture_propagation": 6,
+  "tissue_scaffold_biofab": 6,
+  "titania_pigment": 5,
+  "titanium_alloy_melt": 7,
+  "titanium_powder_atomisation": 7,
+  "titanium_sponge": 7,
+  "titanium_structure_machining": 7,
+  "tool_refurbishment_semi": 8,
+  "tool_regrinding": 4,
+  "topical_formulation": 6,
+  "track_panel_making": 5,
+  "traction_engine_build": 5,
+  "tram_metro_build": 6,
+  "transformer_build": 5,
+  "transformer_core_stacking": 6,
+  "transformer_refurbishment": 6,
+  "transgenic_seed_line": 7,
+  "transhumant_herding": 1,
+  "transistor_computer_building": 8,
+  "transponder_payload_build": 8,
+  "trawler_fishing": 4,
+  "treadwheel_building": 2,
+  "treatment_plant_assembly": 7,
+  "tube_assembly": 4,
+  "tunnel_kiln_bricks": 4,
+  "turbine_overhaul": 5,
+  "tyre_building": 7,
+  "tyre_retreading": 6,
+  "ultrasound_unit_building": 7,
+  "underground_iron_mining": 4,
+  "urea_fertiliser": 5,
+  "used_oil_rerefining": 6,
+  "vaccine_cold_chain_fill": 6,
+  "vacuum_base_oil": 6,
+  "vacuum_system_building": 5,
+  "valve_computer_building": 6,
+  "valve_refurbishment": 5,
+  "vector_processor_system": 7,
+  "vegetable_tanning": 5,
+  "vehicle_remanufacture": 7,
+  "vehicle_shredding": 6,
+  "veneer_peeling": 1,
+  "veterinary_biologics": 6,
+  "vinegar_fermentation": 1,
+  "viscose_lyocell_fibre": 8,
+  "vitreous_enamel": 1,
+  "vsd_assembly": 6,
+  "wafer_grow": 6,
+  "wafer_probe_test": 7,
+  "wafer_reclaim": 6,
+  "wafer_test_rig_build": 8,
+  "wagonway_track": 3,
+  "watch_movement_line": 5,
+  "water_treatment_chemicals": 7,
+  "water_tube_boiler_make": 5,
+  "water_wheel_building": 2,
+  "watermill_flour": 3,
+  "weather_station_making": 5,
+  "welded_pipe_making": 5,
+  "wet_scrubber_making": 5,
+  "wheel_thrown_ware": 1,
+  "wild_tuber_gathering": 1,
+  "wind_blade_recycling": 6,
+  "wind_tunnel_build": 6,
+  "wind_turbine_build": 6,
+  "winding_insulation": 3,
+  "windmill_building": 2,
+  "window_glazing": 8,
+  "windpump_building": 5,
+  "wine_brewing_batch": 1,
+  "wine_from_grapes": 1,
+  "wire_bond_packaging": 6,
+  "wire_rod_rolling": 5,
+  "wire_rope_laying": 5,
+  "wood_ash_potash": 4,
+  "wood_chipping": 4,
+  "wood_lathe_building": 4,
+  "wood_pulp_mill": 4,
+  "wooden_fabric_airframe": 5,
+  "wooden_pump_making": 3,
+  "woodworking_bench_making": 4,
+  "wool_flock_season": 2,
+  "wool_scouring": 4,
+  "wrought_superalloy": 7,
+  "xray_unit_building": 6,
+  "yeast_propagation": 1,
+  "zinc_distil": 3,
+  "zinc_electrowinning": 7,
+  "zone_refine_silicon": 6
+ },
+ "cycles": [
+  {
+   "members": [
+    "internal_combustion_engine",
+    "oil_drilling",
+    "petroleum_refining"
+   ],
+   "status": "bootstrapped_loop",
+   "science_only": false
+  },
+  {
+   "members": [
+    "ac_grid",
+    "alloy_steel",
+    "circuit_breakers",
+    "dynamo_power_station",
+    "electric_arc_furnace",
+    "milling_machine",
+    "silicon_steel",
+    "steam_turbine",
+    "transformer"
+   ],
+   "status": "bootstrapped_loop",
+   "science_only": false
+  },
+  {
+   "members": [
+    "atmospheric_steam_engine",
+    "boiler_making",
+    "boring_mill",
+    "rolling_mill",
+    "steam_engine_rotary"
+   ],
+   "status": "bootstrapped_loop",
+   "science_only": false
+  },
+  {
+   "members": [
+    "dynamo",
+    "electric_motor_dc"
+   ],
+   "status": "bootstrapped_loop",
+   "science_only": false
+  }
+ ],
+ "orphans": [],
+ "terminal_by_channel": {
+  "acceptance_sampling": "IND",
+  "advanced_prosthetics": "MED",
+  "agricultural_extension": "AGR.BRD",
+  "agrivoltaics": "ENR.REN",
+  "air_traffic_control": "ENR.TRN",
+  "alphabetic_script": "INF.REC",
+  "animal_healing_lore": "AGR.LIV",
+  "arc_lighting": "ENR.ELG",
+  "archimedes_screw": "ENR.WAT",
+  "atmospheric_circulation": "EAR",
+  "auscultation": "MED",
+  "autonomous_drones": "INF.AUT",
+  "autonomous_systems": "INF.AUT",
+  "binomial_nomenclature": "BIO",
+  "biobanks": "MED",
+  "bioprinting_research": "IND",
+  "bone_setting": "MED",
+  "botanical_gardens": "BIO",
+  "bow_drill": "IND",
+  "brain_computer_interfaces": "MED",
+  "canal_inclines": "ENR.TRN",
+  "case_records": "MED",
+  "catch_quotas": "AGR.FSH",
+  "cisterns": "ENR.WAT",
+  "clinical_decision_support": "MED",
+  "clinical_thermometry": "MED",
+  "cold_storage_warehouses": "AGR.FOO",
+  "collaborative_robots": "INF.AUT",
+  "combined_heat_power": "ENR.THM",
+  "community_microgrids": "ENR.STO",
+  "compilers": "INF.SFT",
+  "contact_tracing": "MED",
+  "content_distribution": "INF.NET",
+  "control_charts": "IND",
+  "controlled_environment_ag": "AGR.CRP",
+  "crucible_furnaces": "ENR.THM",
+  "crystallography": "EAR",
+  "dialysis": "MED",
+  "digital_storage": "INF.REC",
+  "disease_ecology_science": "BIO",
+  "disease_notification": "MED",
+  "distance_learning": "HUM.EDU",
+  "driver_assistance": "INF.AUT",
+  "earth_measurement": "EAR",
+  "ecosystem_valuation": "BIO",
+  "electric_trams": "ENR.TRN",
+  "electronic_messaging": "INF.NET",
+  "emergency_medical_services": "MED",
+  "enhanced_geothermal": "ENR.REN",
+  "ex_situ_conservation": "BIO",
+  "fax_transmission": "INF.COM",
+  "fire_beacons": "INF.COM",
+  "fish_finding_sonar": "AGR.FSH",
+  "fish_hatcheries": "AGR.FSH",
+  "fisheries_management": "AGR.FSH",
+  "fishing_rights_customs": "AGR.FSH",
+  "floating_wind": "ENR.REN",
+  "flood_control_works": "EAR",
+  "forest_fire_management": "AGR.FOR",
+  "forest_inventory": "AGR.FOR",
+  "gas_lighting": "ENR.THM",
+  "genetic_testing_services": "MED",
+  "geotechnical_engineering": "ENG.CIV",
+  "geothermal_heat": "ENR.REN",
+  "gravimetry": "EAR",
+  "greenhouse_effect_theory": "EAR",
+  "ground_source_heat": "ENR.REN",
+  "haematology_analysers": "MED",
+  "health_insurance": "MED",
+  "hearing_aids": "MED",
+  "horizontal_windmill": "ENR.MUS",
+  "hydraulic_modelling": "EAR",
+  "hydrogen_storage": "ENR.STO",
+  "hydrographic_charting": "EAR",
+  "invasive_species_science": "BIO",
+  "inverted_siphon": "ENR.WAT",
+  "ion_implantation": "IND",
+  "irrigation_water_rights": "AGR.CRP",
+  "local_anaesthesia": "MED",
+  "long_distance_telephony": "INF.COM",
+  "longevity_research": "MED",
+  "longwall_mining": "IND",
+  "managed_aquifer_recharge": "EAR",
+  "maser": "PHY.OPX",
+  "mass_immunisation": "MED",
+  "mechanical_automata": "INF.AUT",
+  "mechanical_typesetting": "INF.REC",
+  "medical_imaging_digital": "MED",
+  "meteoritic_iron": "IND",
+  "microbial_community_genomics": "BIO",
+  "microfilm": "INF.REC",
+  "midwifery": "MED",
+  "minimally_invasive_surgery": "MED",
+  "molecular_evolution": "BIO",
+  "multispectral_imaging": "EAR",
+  "mutation_studies": "BIO",
+  "nitrogen_fixation_biology": "BIO",
+  "nondestructive_testing": "IND",
+  "nuclear_medicine_imaging": "MED",
+  "nursing_profession": "MED",
+  "nutrient_cycling": "BIO",
+  "ocean_observing": "EAR",
+  "office_software": "INF.SFT",
+  "open_source_development": "INF.SFT",
+  "optical_discs": "INF.REC",
+  "oral_rehydration": "MED",
+  "organ_transplantation": "MED",
+  "palaeontology": "EAR",
+  "paleoclimate_proxies": "EAR",
+  "passive_solar": "ENR.REN",
+  "pathogen_sequencing_surveillance": "MED",
+  "pharmacogenomics": "MED",
+  "photocopying": "INF.REC",
+  "phylogenetics": "BIO",
+  "piling_foundations": "ENG.CIV",
+  "plate_tectonics_theory": "EAR",
+  "polarisation_optics": "PHY.OPX",
+  "programmable_mechanical": "INF.CMP",
+  "protected_areas": "BIO",
+  "protocol_standardisation": "INF.NET",
+  "public_fountains": "ENR.WAT",
+  "public_libraries": "HUM.EDU",
+  "pulse_urine_diagnosis": "MED",
+  "pumped_storage": "ENR.STO",
+  "qanat": "ENR.WAT",
+  "quarantine_practice": "MED",
+  "rapid_prototyping": "IND",
+  "rotary_converters": "ENR.ELG",
+  "rural_electrification": "ENR.ELG",
+  "salinity_management": "EAR",
+  "satellite_geodesy": "EAR",
+  "search_engines": "INF.SFT",
+  "seasonal_thermal_storage": "ENR.STO",
+  "security_operations": "INF.NET",
+  "seed_drill": "AGR.CRP",
+  "seed_exchange_networks": "AGR.BRD",
+  "seismic_engineering": "ENG.CIV",
+  "shellfish_culture": "AGR.FSH",
+  "sickle_harvest": "AGR.CRP",
+  "six_sigma_quality": "IND",
+  "soil_conservation": "EAR",
+  "soil_survey": "EAR",
+  "solar_cookers": "ENR.REN",
+  "space_bioscience": "BIO",
+  "spear_thrower": "IND",
+  "standardised_examinations": "HUM.EDU",
+  "stone_adze_hafting": "IND",
+  "storm_drainage": "ENG.ENV",
+  "stream_gauging_networks": "EAR",
+  "structural_biology": "BIO",
+  "suspension_bridge": "ENG.CIV",
+  "sutures_ligatures": "MED",
+  "systematic_reviews": "MED",
+  "telemedicine": "MED",
+  "teleoperators": "INF.AUT",
+  "thermocouple_sensors": "ENG.CTL",
+  "tide_tables": "EAR",
+  "timber_bridge": "ENG.CIV",
+  "ultrapure_water_systems": "IND",
+  "unit_commitment": "ENR.STO",
+  "upper_air_soundings": "EAR",
+  "vector_control": "MED",
+  "veterinary_schools": "AGR.LIV",
+  "virtual_power_plants": "ENR.STO",
+  "vocational_training": "HUM.EDU",
+  "waste_heat_boilers": "ENR.THM",
+  "watershed_modelling": "EAR",
+  "weather_radar": "EAR",
+  "weather_satellites": "EAR",
+  "wildlife_census": "BIO"
+ },
+ "fixtures": [
+  {
+   "fixture": "FX-INDUCTION-MOTOR",
+   "check": "two discovery routes (theory, empirical)",
+   "pass": true
+  },
+  {
+   "fixture": "FX-INDUCTION-MOTOR",
+   "check": "assembly, rewind and recovery recipes exist",
+   "pass": true
+  },
+  {
+   "fixture": "FX-INDUCTION-MOTOR",
+   "check": "assembly runnable from bootstrap",
+   "pass": true
+  },
+  {
+   "fixture": "FX-INDUCTION-MOTOR",
+   "check": "imported operation never grants manufacture (route template)",
+   "pass": true
+  },
+  {
+   "fixture": "FX-INDUCTION-MOTOR",
+   "check": "grid-constrained: assembly books svc_electricity_lv",
+   "pass": true
+  },
+  {
+   "fixture": "FX-GLASS-QUALITY",
+   "check": "clear glass requires LOW_IRON sand",
+   "pass": true
+  },
+  {
+   "fixture": "FX-GLASS-QUALITY",
+   "check": "COMMON sand cannot satisfy LOW_IRON",
+   "pass": true
+  },
+  {
+   "fixture": "FX-SITE-FEASIBILITY",
+   "check": "mill_site has a hydro-head range",
+   "pass": true
+  },
+  {
+   "fixture": "FX-SITE-FEASIBILITY",
+   "check": "fab requires very low vibration",
+   "pass": true
+  },
+  {
+   "fixture": "FX-STANDARDS",
+   "check": "50/60 Hz declared incompatible with conversion",
+   "pass": true
+  },
+  {
+   "fixture": "FX-IMPORTED-STEPPER",
+   "check": "reproduce needs domestic advanced lithography",
+   "pass": true
+  },
+  {
+   "fixture": "FX-IMPORTED-STEPPER",
+   "check": "repair needs vendor service or competence",
+   "pass": true
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

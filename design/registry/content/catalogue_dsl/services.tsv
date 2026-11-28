@@ -1,0 +1,13 @@
+# id	name	provider	unit	needs	kind
+svc_mechanical_power	Shaft power delivery (water, wind, animal, steam)	OS-PROD	kWh_shaft	t:water_wheel|t:windmill|t:animal_power_mills|t:steam_engine_rotary	service
+svc_heat_industrial	Delivered industrial heat	OS-PROD	MJ_th	t:boiler_making|t:combined_heat_power	service
+svc_cooling	Delivered cooling	OS-PROD	MJ_cool	t:refrigeration	service
+svc_cold_storage	Refrigerated storage	OS-TRANSPORT	t_day	t:cold_storage_warehouses	service
+svc_storage_bulk	Bulk storage	OS-TRANSPORT	t_day	t:granary_storage	service
+svc_water_potable	Potable water delivery	OS-TRANSPORT	ML	t:water_treatment;t:pipe_networks	service
+svc_wastewater	Wastewater treatment	OS-TRANSPORT	ML	t:wastewater_treatment	service
+svc_metrology	Metrology and calibration	OS-PROD	calibration	t:gauge_blocks|t:national_standards_bodies	service
+svc_inspection	Inspection and non-destructive testing	OS-PROD	inspection	t:quality_inspection|t:nondestructive_testing	service
+svc_maintenance	Industrial maintenance	OS-PROD	maintenance_ph	t:planned_maintenance|t:iron_smithing	service
+svc_engineering_design	Professional engineering design	OS-PROD	design_ph	t:engineering_drawing	service
+svc_launch	Orbital launch service	OS-TRANSPORT	launch	t:orbital_launch	service

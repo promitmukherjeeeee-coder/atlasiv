@@ -1,0 +1,345 @@
+# level	path	name	scope
+D	FOR	Formal sciences	Mathematics, logic, statistics, optimisation; improves only the requirements it feeds
+B	FOR.ARI	Arithmetic and number systems
+S	FOR.ARI.CNT	Counting and tallying
+S	FOR.ARI.NOT	Numeral notation and place value
+S	FOR.ARI.FRA	Fractions and ratio
+B	FOR.GEO	Geometry and measurement
+S	FOR.GEO.PRA	Practical geometry and surveying mathematics
+S	FOR.GEO.TRI	Trigonometry
+S	FOR.GEO.ANA	Analytic geometry
+B	FOR.ALG	Algebra and analysis
+S	FOR.ALG.EQN	Equations and algebraic methods
+S	FOR.ALG.CAL	Calculus and differential equations
+S	FOR.ALG.LIN	Linear algebra and numerical methods
+S	FOR.ALG.ADV	Tensor methods and advanced analysis
+B	FOR.LOG	Logic and theory of computation
+S	FOR.LOG.DED	Deduction and proof
+S	FOR.LOG.SYM	Symbolic and Boolean logic
+S	FOR.LOG.COM	Theory of computation
+B	FOR.STA	Probability and statistics
+S	FOR.STA.PRB	Probability
+S	FOR.STA.INF	Inference and experimental design
+S	FOR.STA.UNC	Bayesian reasoning and uncertainty quantification
+B	FOR.OPT	Optimisation and systems science
+S	FOR.OPT.LPN	Linear and network optimisation
+S	FOR.OPT.CTL	Control theory
+S	FOR.OPT.CPX	Complex systems
+D	PHY	Physical sciences	Formal explanation may follow working technique
+B	PHY.MEC	Mechanics
+S	PHY.MEC.STA	Statics and hydrostatics
+S	PHY.MEC.DYN	Classical dynamics
+S	PHY.MEC.FLU	Fluid and continuum mechanics
+B	PHY.THE	Thermodynamics
+S	PHY.THE.HEA	Heat measurement and gas laws
+S	PHY.THE.CYC	Energy conversion and thermodynamic cycles
+S	PHY.THE.STM	Statistical thermodynamics and heat transfer
+B	PHY.EMG	Electromagnetism
+S	PHY.EMG.STA	Electrostatics and circuits
+S	PHY.EMG.IND	Magnetism and induction
+S	PHY.EMG.FLD	Field theory and electromagnetic waves
+B	PHY.OPX	Optics and photonics
+S	PHY.OPX.GEO	Lenses and geometrical optics
+S	PHY.OPX.WAV	Wave optics and spectroscopy
+S	PHY.OPX.LAS	Lasers and photonics
+B	PHY.CHM	Chemistry
+S	PHY.CHM.EMP	Empirical chemical practice
+S	PHY.CHM.QNT	Quantitative analysis and atomic theory
+S	PHY.CHM.RXN	Reaction chemistry, kinetics and catalysis
+S	PHY.CHM.ELC	Electrochemistry
+B	PHY.QSS	Atomic, quantum and solid-state physics
+S	PHY.QSS.ATM	Atomic and nuclear structure
+S	PHY.QSS.QNT	Quantum theory
+S	PHY.QSS.SOL	Solid-state physics
+B	PHY.AST	Astronomy and cosmology
+S	PHY.AST.OBS	Observational astronomy and calendars
+S	PHY.AST.ORB	Orbital mechanics
+S	PHY.AST.REL	Relativity and cosmology
+D	EAR	Earth and planetary sciences	Detection never creates resources
+B	EAR.GEO	Geology and mineralogy
+S	EAR.GEO.MIN	Mineralogy and prospecting
+S	EAR.GEO.STR	Stratigraphy and geological mapping
+S	EAR.GEO.GPH	Geochemistry and geophysical survey
+B	EAR.HYD	Hydrology
+S	EAR.HYD.OBS	Hydrological observation
+S	EAR.HYD.GWT	Groundwater science
+S	EAR.HYD.FLD	Watershed modelling and flood forecasting
+B	EAR.ATM	Meteorology and climate
+S	EAR.ATM.OBS	Weather observation
+S	EAR.ATM.DYN	Atmospheric dynamics and numerical forecasting
+S	EAR.ATM.CLM	Climate modelling
+B	EAR.OCN	Oceanography
+S	EAR.OCN.SUR	Coastal survey and bathymetry
+S	EAR.OCN.CUR	Currents and ocean chemistry
+B	EAR.SOI	Soil science
+S	EAR.SOI.CLS	Soil classification and fertility
+S	EAR.SOI.MON	Nutrient analysis and soil monitoring
+B	EAR.GDS	Geodesy and remote sensing
+S	EAR.GDS.GDS	Geodesy
+S	EAR.GDS.RSN	Earth observation and remote sensing
+D	BIO	Biological sciences	Aggregate strategic representation; no operational protocols (ADR-071)
+B	BIO.NAT	Natural history and taxonomy
+S	BIO.NAT.OBS	Natural history
+S	BIO.NAT.TAX	Taxonomy and comparative anatomy
+B	BIO.EVO	Evolution and genetics
+S	BIO.EVO.INH	Inheritance
+S	BIO.EVO.POP	Population genetics and adaptation
+B	BIO.CEL	Cell and molecular biology
+S	BIO.CEL.MIC	Microscopy and cell science
+S	BIO.CEL.MOL	Molecular biology and genomics (abstract)
+B	BIO.MCB	Microbiology
+S	BIO.MCB.GEN	General microbiology
+S	BIO.MCB.ENV	Environmental microbiology
+B	BIO.ECO	Ecology and conservation
+S	BIO.ECO.POP	Population ecology
+S	BIO.ECO.SYS	Ecosystem models
+S	BIO.ECO.CON	Conservation and restoration science
+B	BIO.BPE	Biological process engineering
+S	BIO.BPE.FER	Fermentation and bioprocess
+S	BIO.BPE.AGB	Agricultural biotechnology (abstract)
+S	BIO.BPE.CES	Controlled ecological systems
+D	AGR	Agricultural sciences	Domestication is biological (W35); these nodes are practices and explanations
+B	AGR.CRP	Crop cultivation
+S	AGR.CRP.DOM	Cultivation and seed selection
+S	AGR.CRP.ROT	Rotation, fallow and soil fertility
+S	AGR.CRP.IRR	Irrigation
+S	AGR.CRP.MEC	Mechanisation and precision agriculture
+B	AGR.BRD	Plant breeding
+S	AGR.BRD.SEL	Selection and landraces
+S	AGR.BRD.CUL	Cultivar evaluation and seed systems
+B	AGR.LIV	Livestock
+S	AGR.LIV.DOM	Animal management and husbandry
+S	AGR.LIV.BRD	Breeding and feed management
+S	AGR.LIV.VET	Veterinary services
+B	AGR.FOR	Forestry
+S	AGR.FOR.WDL	Woodland management
+S	AGR.FOR.SIL	Silviculture and sustainable harvest
+B	AGR.FSH	Fisheries and aquaculture
+S	AGR.FSH.CAP	Capture fishing
+S	AGR.FSH.MGT	Fisheries management
+S	AGR.FSH.AQU	Aquaculture
+B	AGR.FOO	Food processing
+S	AGR.FOO.PRS	Preservation and fermentation
+S	AGR.FOO.MIL	Milling and baking
+S	AGR.FOO.CLD	Refrigeration and cold chain
+S	AGR.FOO.IFP	Industrial food processing and nutrition
+D	MED	Medical and health sciences	Strategic and non-procedural; discovery is not care delivery
+B	MED.CLN	Clinical knowledge
+S	MED.CLN.OBS	Systematic observation and anatomy
+S	MED.CLN.DIA	Diagnostic practice
+S	MED.CLN.EBM	Clinical evaluation and evidence-based treatment
+B	MED.SUR	Surgery and medical devices
+S	MED.SUR.INS	Surgical instrumentation
+S	MED.SUR.ANS	Anaesthesia and sterile care
+S	MED.SUR.DEV	Medical devices and rehabilitation
+B	MED.PHA	Pharmacy and pharmaceuticals
+S	MED.PHA.HER	Materia medica
+S	MED.PHA.CHE	Pharmaceutical chemistry
+S	MED.PHA.MFG	Standardised manufacture and therapeutic evaluation
+B	MED.PUB	Public health
+S	MED.PUB.SAN	Sanitation practice
+S	MED.PUB.SRV	Health records and surveillance
+S	MED.PUB.VAC	Vaccination capability (abstract)
+B	MED.LAB	Laboratory medicine
+S	MED.LAB.MIC	Clinical microscopy and laboratory diagnostics
+S	MED.LAB.IMG	Medical imaging
+S	MED.LAB.MOL	Molecular diagnostics (abstract)
+B	MED.FRT	Frontier medicine
+S	MED.FRT.REG	Regenerative and tissue research
+S	MED.FRT.PRC	Precision medicine
+S	MED.FRT.SPC	Speculative future therapies
+D	ENG	Engineering sciences	Design competence enables recipes and projects, never installed equipment
+B	ENG.MCH	Mechanical engineering
+S	ENG.MCH.MEC	Simple mechanisms
+S	ENG.MCH.BRG	Bearings, gears and machine design
+S	ENG.MCH.REC	Reciprocating machinery
+S	ENG.MCH.TRB	Fluid machinery and turbines
+B	ENG.CIV	Civil engineering
+S	ENG.CIV.SRV	Surveying and foundations
+S	ENG.CIV.MAS	Masonry and arches
+S	ENG.CIV.BRD	Bridges and structural mechanics
+S	ENG.CIV.CON	Concrete and reinforced construction
+B	ENG.ELE	Electrical engineering
+S	ENG.ELE.CIR	Circuits and components
+S	ENG.ELE.MAC	Electrical machines
+S	ENG.ELE.TRN	Transformers and power conversion
+S	ENG.ELE.PRT	Protection and switchgear
+B	ENG.CHE	Chemical process engineering
+S	ENG.CHE.SEP	Separation processes
+S	ENG.CHE.HEX	Heat exchange and continuous processing
+S	ENG.CHE.PCN	Process control
+B	ENG.ENV	Environmental engineering
+S	ENG.ENV.DRN	Drainage and water treatment
+S	ENG.ENV.POL	Pollution control
+S	ENG.ENV.DES	Desalination and remediation
+B	ENG.CTL	Control and systems engineering
+S	ENG.CTL.FBK	Feedback and governors
+S	ENG.CTL.INS	Instrumentation and sensors
+S	ENG.CTL.INT	System integration and reliability
+D	IND	Industrial and materials sciences	Grades G1 to G4 per chain; quality is a specification, not a tier
+B	IND.EXT	Extraction
+S	IND.EXT.QRY	Quarrying
+S	IND.EXT.MIN	Mining and mine drainage
+S	IND.EXT.BEN	Beneficiation
+B	IND.FER	Ferrous metallurgy
+S	IND.FER.BLM	Bloomery and wrought iron
+S	IND.FER.BLF	Blast furnace and cast iron
+S	IND.FER.STL	Steelmaking
+S	IND.FER.ALY	Alloy steels
+B	IND.NFM	Non-ferrous metallurgy
+S	IND.NFM.CUB	Copper and bronze
+S	IND.NFM.LTM	Light metals
+S	IND.NFM.RAR	Rare and specialty metals
+B	IND.CER	Ceramics and glass
+S	IND.CER.POT	Pottery and kilns
+S	IND.CER.REF	Refractories
+S	IND.CER.GLS	Glass
+S	IND.CER.OPG	Optical materials
+B	IND.POL	Polymers and composites
+S	IND.POL.NAT	Natural polymers
+S	IND.POL.IPL	Industrial polymers
+S	IND.POL.CMP	Composites
+B	IND.MFG	Manufacturing methods
+S	IND.MFG.CRF	Craft specialisation
+S	IND.MFG.STC	Standard components and interchangeability
+S	IND.MFG.MTL	Machine tools
+S	IND.MFG.MSP	Mass production and numerical control
+S	IND.MFG.ADD	Additive manufacturing
+B	IND.PRC	Precision and microfabrication
+S	IND.PRC.MET	Precision metrology
+S	IND.PRC.CLN	Clean production
+S	IND.PRC.MFB	Microfabrication
+B	IND.QAR	Quality, reliability and recovery
+S	IND.QAR.INS	Inspection and nondestructive testing
+S	IND.QAR.SPC	Statistical process control
+S	IND.QAR.MNT	Maintenance and recycling
+B	IND.TEX	Textiles
+S	IND.TEX.FIB	Fibre preparation and spinning
+S	IND.TEX.WEA	Weaving and looms
+S	IND.TEX.DYE	Dyeing and finishing
+D	ENR	Energy and infrastructure	Infrastructure supplies constrained services; nuclear content stays strategic
+B	ENR.MUS	Muscle, water and wind power
+S	ENR.MUS.ANM	Human and animal work
+S	ENR.MUS.WTR	Water power
+S	ENR.MUS.WND	Wind power
+S	ENR.MUS.TRM	Mechanical power transmission
+B	ENR.THM	Thermal energy
+S	ENR.THM.BIO	Biomass and fuel systems
+S	ENR.THM.FUR	Furnaces
+S	ENR.THM.STM	Steam power
+S	ENR.THM.ICE	Internal combustion
+S	ENR.THM.REC	Heat recovery
+B	ENR.ELG	Electrical generation and grids
+S	ENR.ELG.GEN	Generation
+S	ENR.ELG.GRD	Grids and interconnection
+S	ENR.ELG.CNV	AC and DC conversion
+B	ENR.REN	Renewable energy
+S	ENR.REN.HYD	Hydroelectricity
+S	ENR.REN.SOL	Solar thermal and photovoltaic
+S	ENR.REN.WND	Wind turbines
+S	ENR.REN.GTH	Geothermal energy
+B	ENR.STO	Storage and dispatch
+S	ENR.STO.MST	Mechanical and thermal storage
+S	ENR.STO.ECH	Electrochemical storage
+S	ENR.STO.DSP	Dispatch and demand response
+B	ENR.NUC	Civilian nuclear energy and fusion research
+S	ENR.NUC.FIS	Fission power (strategic level)
+S	ENR.NUC.SAF	Nuclear safety and waste
+S	ENR.NUC.FUS	Fusion research
+B	ENR.TRN	Transport
+S	ENR.TRN.ROD	Roads and vehicles
+S	ENR.TRN.CAN	Canals and river navigation
+S	ENR.TRN.RAI	Railways
+S	ENR.TRN.SEA	Maritime transport
+S	ENR.TRN.AIR	Aviation
+B	ENR.WAT	Water infrastructure
+S	ENR.WAT.AQD	Aqueducts and conveyance
+S	ENR.WAT.PMP	Pumping
+S	ENR.WAT.SAN	Sanitation and treatment
+S	ENR.WAT.UTL	Integrated utilities
+D	INF	Information and computational sciences	Cyber content is abstract service and risk only
+B	INF.REC	Recording and publication
+S	INF.REC.WRT	Writing and recording media
+S	INF.REC.PAP	Paper
+S	INF.REC.PRT	Printing
+S	INF.REC.DIG	Digital media
+B	INF.COM	Communications
+S	INF.COM.OPT	Optical signalling
+S	INF.COM.TEL	Telegraph and telephone
+S	INF.COM.RAD	Radio
+S	INF.COM.FIB	Optical fibre and wireless networks
+B	INF.CMP	Computing hardware
+S	INF.CMP.MCH	Mechanical calculation
+S	INF.CMP.PRG	Programmable machines
+S	INF.CMP.ELC	Electronic computing
+S	INF.CMP.SEM	Semiconductor devices and integrated circuits
+S	INF.CMP.ADV	Advanced processors
+B	INF.SFT	Software
+S	INF.SFT.ALG	Algorithms and programming
+S	INF.SFT.OSD	Operating systems and databases
+S	INF.SFT.DST	Distributed software
+B	INF.NET	Networks and information security
+S	INF.NET.PRT	Protocols and networking
+S	INF.NET.SEC	Information security (strategic)
+S	INF.NET.INT	Interoperability and resilient services
+B	INF.AUT	Automation and robotics
+S	INF.AUT.SEN	Sensors and control
+S	INF.AUT.ROB	Robotics
+S	INF.AUT.AUT	Autonomous systems
+B	INF.AIX	Machine intelligence
+S	INF.AIX.SYM	Symbolic AI
+S	INF.AIX.STA	Statistical learning
+S	INF.AIX.NEU	Neural methods
+S	INF.AIX.ADV	Advanced machine intelligence
+B	INF.HPC	Specialised computation
+S	INF.HPC.PAR	Parallel and specialised computation
+S	INF.HPC.QNT	Quantum computation
+S	INF.HPC.NMR	Neuromorphic computation
+D	HUM	Human and social sciences	Studying an order never enacts it
+B	HUM.HIS	History and archaeology
+S	HUM.HIS.DOC	Historical documentation
+S	HUM.HIS.ARC	Archaeology and stratigraphic analysis
+S	HUM.HIS.DAT	Dating and conservation
+B	HUM.LNG	Linguistics
+S	HUM.LNG.GRM	Grammar and lexicography
+S	HUM.LNG.CMP	Comparative linguistics and decipherment
+S	HUM.LNG.CPL	Computational linguistics
+B	HUM.ECO	Economics and accounting
+S	HUM.ECO.ACC	Accounting
+S	HUM.ECO.STA	Economic statistics and national accounts
+S	HUM.ECO.MOD	Econometrics and economic modelling
+B	HUM.ADM	Administration, law and politics
+S	HUM.ADM.REC	Administrative recordkeeping
+S	HUM.ADM.JUR	Jurisprudence
+S	HUM.ADM.PAD	Public administration and comparative politics
+B	HUM.EDU	Education
+S	HUM.EDU.TCH	Teaching methods and apprenticeship
+S	HUM.EDU.ACR	Curricula, accreditation and evaluation
+B	HUM.SOC	Social sciences
+S	HUM.SOC.DEM	Demography
+S	HUM.SOC.SOC	Sociology and anthropology
+S	HUM.SOC.NET	Network analysis
+B	HUM.CAR	Surveying and cartography
+S	HUM.CAR.SUR	Surveying and mapping
+S	HUM.CAR.GIS	Geographic information systems
+D	FRO	Frontier and Earth-facing space sciences	Established, extrapolated and fictional content always labelled
+B	FRO.AER	Aerodynamics and flight
+S	FRO.AER.AER	Aerodynamics
+S	FRO.AER.FLT	Flight systems
+B	FRO.SPC	Earth-facing space
+S	FRO.SPC.LCH	Launch and spacecraft engineering
+S	FRO.SPC.OBS	Earth observation and orbital communications
+S	FRO.SPC.PLT	Orbital research platforms
+B	FRO.ADV	Advanced energy and materials
+S	FRO.ADV.PLS	Plasma and advanced energy research
+S	FRO.ADV.SCN	Superconducting systems
+S	FRO.ADV.HPM	High-performance materials
+S	FRO.ADV.EXT	Extreme-environment engineering
+B	FRO.INS	Frontier instrumentation and computation
+S	FRO.INS.PIN	Precision frontier instrumentation
+S	FRO.INS.SCC	Scientific computation at scale
+S	FRO.INS.INT	Integrated frontier systems
+B	FRO.FTL	Speculative spacetime research (fictional)
+S	FRO.FTL.THE	Theoretical framework (fictional)
+S	FRO.FTL.EXP	Experimental validation (fictional)
+S	FRO.FTL.ENG	Drive engineering and demonstration (fictional)

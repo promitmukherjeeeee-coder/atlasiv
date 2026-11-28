@@ -1,0 +1,84 @@
+# Phase 0 Master Content Architecture and AMCR index (WP 0B), 28 Nov 2026.
+# Existing registries stay canonical; AMCR links them and adds the facility grammar. Records here are definitions, not runtime state.
+schema: atlasiv.amcr/0.1.0
+representation_classes:   # directive s5
+  - {id: RC-AGG, name: aggregate cohort or stock, examples: [households, farms, shops, routine vehicles, ordinary components]}
+  - {id: RC-IND, name: individual significant entity, examples: [characters, formations, institutions, great works, significant assets, artifacts]}
+  - {id: RC-DEF, name: static definition, examples: [technologies, recipes, materials, facility archetypes]}
+  - {id: RC-REL, name: typed relationship, examples: [ownership, custody, office tenure, contract party]}
+  - {id: RC-REC, name: historical record, examples: [committed events, snapshots, provenance]}
+  - {id: RC-OBS, name: actor observation, examples: [census estimates, reports, maps]}
+modules:   # AMCR modules: canonical source file, runtime owner of instances
+  - {id: AMCR-TECH, name: Technologies and discovery, canonical: content/tech_batch*.tsv + discovery.yaml, runtime_owner: OS-KNOW}
+  - {id: AMCR-IND, name: Industry (recipes, materials, parts, equipment, services), canonical: content/recipes*.yaml + recipes_dsl + catalogue_dsl + industry.yaml + resources.yaml, runtime_owner: OS-PROD}
+  - {id: AMCR-FAC, name: Facility archetypes and functional grammar, canonical: specs/phase0/amcr.yaml#facility_families, runtime_owner: OS-SETTLE}
+  - {id: AMCR-GEO, name: Terrain, deposits, biomes and hydrology classes, canonical: content/resources.yaml#observations + OS-TERRAIN defs, runtime_owner: OS-TERRAIN}
+  - {id: AMCR-ECO, name: Species, cultivars and ecological classes, canonical: pending (Pass 7d), runtime_owner: OS-ECOLOGY}
+  - {id: AMCR-POP, name: Occupations, competences and demographic classes, canonical: content/resources.yaml#competences + P12 occupations, runtime_owner: OS-POP}
+  - {id: AMCR-INST, name: Institution, office and authority archetypes, canonical: specs/phase0/amcr.yaml#institution_archetypes, runtime_owner: OS-INST}
+  - {id: AMCR-LAW, name: Rights, contracts, instruments and legal forms, canonical: specs/phase0/amcr.yaml#rights_forms, runtime_owner: OS-LEDGER}
+  - {id: AMCR-CUL, name: Languages, cultures, religions and scripts, canonical: pending (Pass 7a), runtime_owner: OS-CULTURE}
+  - {id: AMCR-MIL, name: Formation, doctrine and military equipment classes, canonical: pending (Pass 7c), runtime_owner: OS-MIL}
+  - {id: AMCR-PROJ, name: Project, programme and package types, canonical: specs/phase0/amcr.yaml#project_types, runtime_owner: OS-PROJ}
+  - {id: AMCR-HIST, name: Event, heritage, artifact and record classes, canonical: specs/phase0/events.yaml + OS-RECORD defs, runtime_owner: OS-EVENT}
+  - {id: AMCR-CAMP, name: Campaign modes, scenarios and objectives, canonical: specs/phase0/amcr.yaml#campaign_modes, runtime_owner: OS-CAMPAIGN}
+  - {id: AMCR-UI, name: Interface views and analyses, canonical: Interface Architecture Registry (not in this workspace), runtime_owner: OS-UI}
+facility_grammar:   # directive s10: a facility is a composition, not a monolithic building type
+  composition: [site (land rights, footprint), structure (floor area, condition), modules (functional capacity units), installed equipment (AMCR-IND equipment), connections (network interfaces), operator (institution or household), permits]
+  capacity_rule: capacity = min over required functions of (installed module capacity x condition x accessible service share x staffed competence share); each term an authoritative field of its owner; no stacking multiplier
+  functions: [shelter, storage, processing, assembly, generation, conversion, distribution, treatment, education, care, research, administration, worship, exhibition, defence, exchange, finance, communication, computing, transport_terminal, repair]
+  lifecycle: [proposed, authorised, under_construction, partially_commissioned, commissioned, operating, idle, mothballed, damaged, under_repair, converting, decommissioning, ruin, removed]
+  lifecycle_owner: OS-SETTLE (structure and site), OS-PROD (installed equipment), OS-PROJ (construction work), OS-RECORD (ruins and surviving remains)
+placement_classes:   # directive s13 proposal; P8 preserved exactly
+  - {id: PC-URB, name: settlement-dependent urban}
+  - {id: PC-LOC, name: settlement-associated local}
+  - {id: PC-REG, name: regional or city-authorised}
+  - {id: PC-REM, name: geography-dependent remote, note: needs rights, geography, access, materials, services and authority; does not create a settlement by itself}
+  - {id: PC-NET, name: network-dependent (rail, pipeline, cable, transmission)}
+  - {id: PC-MOB, name: mobile or temporary occupation}
+p8_adjacency: {status: DC1 preserved, rule: one fixed bonus per eligible neighbour type (settlement, district, building, landmark, natural feature); same type counts once; distinct types add; no compounding; +3 city, +1 town; active while the neighbour exists and operates, interpretation: local development suitability statistic, not physical service; physical deliveries (electricity, water, freight) are accounted separately and never double-count the pair under R33}
+facility_families:   # directive s9; archetype counts are coverage targets for the content pass, records are representative
+  - {id: FF01, name: Housing and community, functions: [shelter], placement: [PC-URB, PC-LOC, PC-MOB], representative: [seasonal_shelter, rural_home, courtyard_house, tenement, apartment_block, mixed_use_block]}
+  - {id: FF02, name: Agriculture and husbandry, functions: [processing, storage], placement: [PC-LOC, PC-REM], representative: [farmstead, granary, barn, dairy, mill, greenhouse_complex]}
+  - {id: FF03, name: Forestry and fisheries, functions: [processing, storage], placement: [PC-REM, PC-LOC], representative: [timber_yard, sawmill, fishing_harbour, cold_store, hatchery]}
+  - {id: FF04, name: Extraction and mining, functions: [processing], placement: [PC-REM], representative: [quarry, mine_shaft, beneficiation_plant, oil_field]}
+  - {id: FF05, name: Crafts and manufacturing, functions: [processing, assembly, repair], placement: [PC-URB, PC-LOC, PC-REG], representative: [pottery_workshop, smithy, guild_workshop, textile_mill, assembly_plant, precision_works]}
+  - {id: FF06, name: Metallurgy and materials, functions: [processing], placement: [PC-REG, PC-REM], representative: [bloomery_site, ironworks, integrated_steelworks, smelter, glassworks, cement_works]}
+  - {id: FF07, name: Chemical and biological industry, functions: [processing], placement: [PC-REG], representative: [chemical_works, fertiliser_plant, refinery, fermentation_plant, pharma_plant]}
+  - {id: FF08, name: Energy generation, functions: [generation], placement: [PC-REM, PC-REG, PC-NET], representative: [watermill_head, windmill, thermal_station, hydro_station, solar_farm, wind_farm, reactor_station_abstract]}
+  - {id: FF09, name: Energy distribution and storage, functions: [distribution, conversion, storage], placement: [PC-NET], representative: [substation, fuel_depot, district_heating_plant, battery_station]}
+  - {id: FF10, name: Water and hydrology, functions: [treatment, distribution, storage], placement: [PC-NET, PC-REM, PC-LOC], representative: [well, cistern, aqueduct, reservoir, waterworks, desalination_plant]}
+  - {id: FF11, name: Sanitation and waste, functions: [treatment], placement: [PC-URB, PC-NET], representative: [latrine_block, sewer_works, wastewater_plant, composting_yard, recycling_centre]}
+  - {id: FF12, name: Roads and terrestrial transport, functions: [transport_terminal, storage], placement: [PC-NET], representative: [caravanserai, depot, freight_terminal, bridge, tunnel]}
+  - {id: FF13, name: Rail, functions: [transport_terminal, repair], placement: [PC-NET], representative: [station, marshalling_yard, locomotive_works]}
+  - {id: FF14, name: Maritime, functions: [transport_terminal, repair], placement: [PC-NET, PC-REM], representative: [landing, harbour, shipyard, dry_dock, container_terminal]}
+  - {id: FF15, name: Aviation and Earth-facing orbital, functions: [transport_terminal, research], placement: [PC-REG, PC-REM], representative: [airfield, airport, launch_site, ground_station]}
+  - {id: FF16, name: Trade and commerce, functions: [exchange, storage], placement: [PC-URB, PC-LOC], representative: [market, bazaar, warehouse, exchange_hall]}
+  - {id: FF17, name: Finance, functions: [finance], placement: [PC-URB], representative: [mint, bank, stock_exchange, clearing_house]}
+  - {id: FF18, name: Government, functions: [administration], placement: [PC-URB, PC-REG], representative: [council_hall, tax_office, ministry, assembly]}
+  - {id: FF19, name: Law and judiciary, functions: [administration], placement: [PC-URB], representative: [court, archive_of_law, prison]}
+  - {id: FF20, name: Education, functions: [education], placement: [PC-URB, PC-LOC], representative: [school, academy, university]}
+  - {id: FF21, name: Research, functions: [research], placement: [PC-URB, PC-REM, PC-REG], representative: [observatory, laboratory, field_station, national_laboratory]}
+  - {id: FF22, name: Healthcare, functions: [care], placement: [PC-URB, PC-LOC], representative: [healer_house, clinic, hospital, teaching_hospital]}
+  - {id: FF23, name: Knowledge and archaeology, functions: [storage, exhibition, research], placement: [PC-URB, PC-REM], representative: [archive, library, museum, excavation_station, conservation_lab]}
+  - {id: FF24, name: Religion, functions: [worship, education], placement: [PC-URB, PC-LOC, PC-REM], representative: [shrine, temple, monastery, pilgrimage_site]}
+  - {id: FF25, name: Arts and culture, functions: [exhibition], placement: [PC-URB], representative: [theatre, gallery, publisher, conservatory]}
+  - {id: FF26, name: Communications and media, functions: [communication], placement: [PC-URB, PC-NET], representative: [post_station, printing_house, telegraph_office, broadcast_station, network_hub]}
+  - {id: FF27, name: Digital and computing, functions: [computing], placement: [PC-REG, PC-URB], representative: [computing_centre, data_centre, semiconductor_fab, supercomputer_site]}
+  - {id: FF28, name: Military administration and training, functions: [administration, education], placement: [PC-URB, PC-REG], representative: [barracks, academy, headquarters]}
+  - {id: FF29, name: Military support, functions: [storage, repair, care], placement: [PC-REG, PC-REM], representative: [depot, repair_yard, field_hospital, defence_works]}
+  - {id: FF30, name: Fortifications and security, functions: [defence], placement: [PC-URB, PC-REM], representative: [wall, watchtower, fort]}
+  - {id: FF31, name: Environment and civil protection, functions: [treatment, administration], placement: [PC-REG, PC-REM], representative: [weather_station, fire_station, flood_barrier, nature_reserve_station]}
+  - {id: FF32, name: Landmarks, great works and frontier, functions: [exhibition, research], placement: [PC-REG, PC-URB, PC-REM], representative: [palace, great_library, monumental_complex, ftl_programme_site_fictional]}
+support_functions: [construction_contractor_yard, prefabrication_yard, materials_yard, municipal_works, maintenance_depot, emergency_services]
+institution_archetypes: [household, kin_group, informal_band, village_council, guild, firm, cooperative, corporation, holding_company, state, ministry, municipality, court, university, academy, hospital_trust, religious_order, military_formation_command, international_organisation, consortium, foundation, trade_union, bank, exchange]
+rights_forms: [ownership_share, lease, usufruct, customary_access, concession, licence, permit, easement, water_right, mineral_right, development_right, patent_or_licence_of_work, contract_obligation, debt_claim, equity_claim, insurance_claim, custody, guardianship]
+project_types: [construction, expansion, retrofit, demolition, research_programme, reform, excavation, conservation, restoration, development_package, campaign_logistics, grand_project]
+campaign_modes: [grand_campaign_10000bce, generated_bookmark, reconstructed_bookmark, imported_snapshot, authored_scenario, simulated_prelude, event_triggered_start, custom_end_conditions]
+coverage_register:   # content still to author, by planned pass; never reported as complete here
+  - {module: AMCR-FAC, done: 32 families with representative archetypes, remaining: full archetype catalogue with module capacities, pass: Pass 4 (settlement prototype) then Pass 7b/7d}
+  - {module: AMCR-ECO, done: none, remaining: species, cultivar and biome classes, pass: Pass 7d}
+  - {module: AMCR-CUL, done: none, remaining: language, culture, religion and script classes, pass: Pass 7a}
+  - {module: AMCR-MIL, done: none, remaining: formation and equipment classes (strategic abstraction), pass: Pass 7c}
+  - {module: AMCR-INST, done: 24 archetypes, remaining: office and power catalogues, pass: Pass 5}
+  - {module: AMCR-IND, done: 1,008 canonical recipes (TIDR 0.3.0), remaining: calibration only, pass: data pass after Pass 9}

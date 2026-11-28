@@ -1,0 +1,184 @@
+version: 0.1.0
+known_owners_source: registries/state_ownership.yaml (29 owner systems)
+channels:
+  AGR.CRP:
+    owner: OS-PROD
+    effect: agricultural yield
+    land and labour per output (recipe set): null
+    mechanics:
+    - R17
+    - P10
+  AGR.BRD:
+    owner: OS-ECOLOGY
+    effect: cultivar population traits (W34
+    ADR-069): null
+    mechanics:
+    - R34
+    - W34
+  AGR.LIV:
+    owner: OS-ECOLOGY
+    effect: livestock population traits and losses
+    mechanics:
+    - W17
+    - R17
+  AGR.FOR:
+    owner: OS-ECOLOGY
+    effect: sustained forest yield
+    mechanics:
+    - R25
+  AGR.FSH:
+    owner: OS-ECOLOGY
+    effect: fish harvest and stock dynamics
+    mechanics:
+    - W15
+  AGR.FOO:
+    owner: OS-PROD
+    effect: food processing recipes and storage loss rates
+    mechanics:
+    - R2
+    - R18
+  BIO:
+    owner: OS-ECOLOGY
+    effect: ecological management options and knowledge quality
+    mechanics:
+    - W19
+    - W36
+  MED:
+    owner: OS-POP
+    effect: morbidity
+    mortality and epidemic response (P39): null
+    mechanics:
+    - P19
+    - P27
+  EAR:
+    owner: OS-INFO
+    effect: forecast and survey information quality
+    mechanics:
+    - W6
+    - W26
+    - K11
+  ENG.CIV:
+    owner: OS-SETTLE
+    effect: construction options and durability
+    mechanics:
+    - R8
+    - P9
+  ENG.ELE:
+    owner: OS-TRANSPORT
+    effect: grid capability and losses
+    mechanics:
+    - R11
+  ENG.ENV:
+    owner: OS-HYDRO
+    effect: water quality
+    supply and pollution control: null
+    mechanics:
+    - R19
+    - W18
+  ENG.CTL:
+    owner: OS-PROD
+    effect: reliability and availability of installed capacity
+    mechanics:
+    - R33
+  ENR.TRN:
+    owner: OS-TRANSPORT
+    effect: transport services
+    speed and cost: null
+    mechanics:
+    - P17
+    - R24
+  ENR.WAT:
+    owner: OS-HYDRO
+    effect: water conveyance and sanitation services
+    mechanics:
+    - R19
+    - P16
+  ENR.REN:
+    owner: OS-PROD
+    effect: energy generation recipes and siting
+    mechanics:
+    - R10
+  ENR.STO:
+    owner: OS-TRANSPORT
+    effect: storage and dispatch of energy services
+    mechanics:
+    - R12
+  ENR.ELG:
+    owner: OS-TRANSPORT
+    effect: electricity conversion and delivery
+    mechanics:
+    - R11
+    - R13
+  ENR.MUS:
+    owner: OS-PROD
+    effect: mechanical power supply
+    mechanics:
+    - R5
+  IND:
+    owner: OS-PROD
+    effect: production recipes
+    quality bands and capacity: null
+    mechanics:
+    - R21
+    - R27
+  INF.COM:
+    owner: OS-INFO
+    effect: information latency and reach
+    mechanics:
+    - P18
+  INF.REC:
+    owner: OS-INFO
+    effect: record durability and copy cost
+    mechanics:
+    - K46
+  INF.CMP:
+    owner: OS-INST
+    effect: administrative and analytic capacity
+    mechanics:
+    - S28
+    - S15
+  INF.SFT:
+    owner: OS-INST
+    effect: administrative and analytic capacity
+    mechanics:
+    - E26
+    - S15
+  INF.NET:
+    owner: OS-INFO
+    effect: network services
+    security and interoperability: null
+    mechanics:
+    - P18
+    - E13
+  INF.AUT:
+    owner: OS-PROD
+    effect: labour per output and automation share
+    mechanics:
+    - R27
+    - E14
+  HUM.EDU:
+    owner: OS-INST
+    effect: accreditation and training throughput
+    mechanics:
+    - S11
+  PHY.OPX:
+    owner: OS-PROD
+    effect: optical and photonic production recipes
+    mechanics:
+    - R21
+  ENR.THM:
+    owner: OS-PROD
+    effect: fuel production recipes
+    mechanics:
+    - R15
+    - R5
+  ENR.NUC:
+    owner: OS-PROD
+    effect: nuclear generation and fuel accounting (strategic level)
+    mechanics:
+    - R6
+    - R10
+    - R15
+review:
+  status: reviewed 27 Nov 2026
+  rule: every leaf node inherits its channel; the 76 leaves were checked against their channel and accepted (RP-T13)

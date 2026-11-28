@@ -1,0 +1,64 @@
+# id	name	family	manufacture	operate	repair	tolerance	bootstrap
+digging_stick_hoe	Digging stick and hoe	agriculture	t:cultivation	-	-	-	-
+plough_set	Plough set (ard or mouldboard)	agriculture	t:ard_plough;e:forge|e:hand_toolkit	c:animal_husbandry	e:forge|e:hand_toolkit	-	-
+reaper_drill	Mechanical reaper and seed drill	agriculture	t:mechanical_reaper;e:forge	c:animal_husbandry	c:millwright	-	-
+tractor_eq	Farm tractor	agriculture	t:tractor_mechanisation;p:ic_engine_unit|p:diesel_engine_unit	c:mechanical_engineering|c:machinist	c:machinist	-	-
+combine_eq	Combine harvester	agriculture	t:combine_harvester;p:diesel_engine_unit	c:machinist	c:machinist	-	-
+greenhouse_eq	Greenhouse and controlled-environment house	agriculture	t:greenhouse_cultivation;m:soda_lime_glass@CLEAR|m:plastic_goods@FILM	c:agronomy	c:agronomy	-	-
+fishing_vessel	Fishing vessel and gear	agriculture	t:fishing_vessels;e:hand_toolkit	c:mariner	c:mariner	-	-
+aquaculture_eq	Aquaculture pond and pen system	agriculture	t:fish_ponds	c:animal_husbandry	c:animal_husbandry	-	-
+mill_press	Mill and press (oil, cider, cane)	food_processing	t:oil_presses;e:hand_toolkit	c:food_processing	c:millwright|c:food_processing	-	-
+roller_mill_eq	Roller flour mill	food_processing	t:roller_mill;e:metal_lathe	c:millwright	c:millwright	-	-
+bakery_oven	Bakery oven	food_processing	t:fired_brick|t:industrial_food_processing	c:food_processing	c:food_processing	-	-
+dairy_plant	Dairy processing plant	food_processing	t:pasteurisation;p:heat_exchanger	c:food_processing	c:machinist	-	-
+sugar_mill	Sugar mill and refinery	food_processing	t:sugar_refining;e:steam_engine_eq|e:water_wheel_set	c:food_processing	c:millwright	-	-
+cold_store	Refrigerated cold store	food_processing	t:cold_storage_warehouses;p:refrigeration_unit	c:food_processing	c:electrician	-	-
+food_line	Industrial food processing line	food_processing	t:industrial_food_processing;e:cnc_machine|e:metal_lathe	c:food_processing	c:machinist	-	-
+sawmill_eq	Sawmill	forestry	t:sawmill;e:water_wheel_set|e:steam_engine_eq|p:induction_motor	c:joinery	c:millwright	-	-
+paper_machine	Fourdrinier paper machine	forestry	t:wood_pulp_paper;e:metal_lathe;e:rolling_stand	c:process_chemistry	c:machinist	-	-
+panel_press	Engineered wood panel press	forestry	t:hydraulic_press;p:hydraulic_cylinder	c:joinery	c:machinist	-	-
+loom	Hand loom	textiles	t:loom_weaving;e:hand_toolkit	c:weaving	c:joinery|c:weaving	-	-
+spinning_frame	Spinning machine	textiles	t:spinning_machine;e:metal_lathe	c:weaving	c:millwright	-	-
+power_loom_eq	Power loom	textiles	t:power_loom;e:metal_lathe	c:weaving	c:millwright	-	-
+synthetic_fibre_line	Synthetic fibre spinning line	textiles	t:synthetic_fibres;e:chemical_reactor	c:process_chemistry	c:machinist	-	-
+sewing_machine	Sewing machine	textiles	t:interchangeable_parts;e:metal_lathe	c:weaving	c:machinist	-	-
+quarry_eq	Mechanised quarry plant	construction_materials	t:mechanised_quarrying;p:compressor_unit	c:surveying|c:civil_engineering	c:machinist	-	-
+crusher	Rock crusher and screen	construction_materials	t:mechanised_quarrying|t:mechanised_mining;p:gearbox_unit	c:civil_engineering	c:machinist	-	-
+precast_yard	Precast concrete yard	construction_materials	t:prestressed_concrete;p:hydraulic_cylinder	c:civil_engineering	c:machinist	-	-
+mine_hoist	Mine hoist and drainage plant	ferrous_metallurgy	t:mine_drainage;e:steam_engine_eq|p:induction_motor	c:mechanical_engineering	c:machinist	-	-
+sinter_plant	Sinter and pellet plant	ferrous_metallurgy	t:magnetic_separation;e:kiln	c:founding	c:machinist	-	-
+forge_press	Forging press and steam hammer	ferrous_metallurgy	t:steam_hammer;e:steam_engine_eq|p:hydraulic_cylinder	c:smithing	c:machinist	-	-
+drawing_bench	Wire-drawing bench	nonferrous_metallurgy	t:wire_drawing;e:hand_toolkit	c:smithing	c:smithing	-	-
+extrusion_press	Metal extrusion press	nonferrous_metallurgy	t:hydraulic_press;p:hydraulic_cylinder	c:machinist	c:machinist	-	-
+flotation_cell	Froth flotation cell bank	nonferrous_metallurgy	t:froth_flotation;p:centrifugal_pump	c:chemist	c:machinist	-	-
+reverberatory_furnace_eq	Reverberatory furnace	nonferrous_metallurgy	t:reverberatory_furnace;e:kiln	c:founding	c:founding	-	-
+autoclave_vessel	Pressure autoclave and reaction vessel	chemicals	t:pressure_digester;p:boiler_shell	c:process_chemistry	c:machinist	-	-
+distillation_column	Distillation column	chemicals	t:distillation_columns;p:heat_exchanger	c:process_chemistry	c:machinist	-	-
+electrochemical_cell	Electrochemical cell house	chemicals	t:electrochemistry;p:rectifier_unit	c:chemist	c:electrician	-	-
+cracker_unit	Steam cracker and reformer	petrochemicals	t:petrochemistry;e:distillation_column;p:industrial_burner	c:process_chemistry	c:machinist	-	-
+injection_moulder	Injection moulding machine	petrochemicals	t:industrial_polymers;p:hydraulic_cylinder	c:machinist	c:machinist	-	-
+oil_rig	Oil and gas drilling rig	petrochemicals	t:oil_drilling;e:steam_engine_eq|p:diesel_engine_unit	c:mechanical_engineering	c:machinist	-	-
+bioreactor	Industrial bioreactor	biological_manufacturing	t:bioprocess_engineering;e:fermenter;p:valve_set	c:bioprocess	c:bioprocess	-	-
+cleanroom_suite	Cleanroom suite	pharmaceuticals	t:clean_rooms;p:emission_filter	c:pharma_quality|c:semiconductor_process	c:electrician	-	-
+drill_press	Drill press	machine_tools	t:machine_design;e:metal_lathe	c:machinist	c:machinist	T3	-
+shaper_planer	Shaper and planer	machine_tools	t:machine_design;e:metal_lathe	c:machinist	c:machinist	T3	-
+power_press	Power press and stamping line	machine_tools	t:mass_production;p:gearbox_unit	c:machinist	c:machinist	T3	-
+gear_hobber	Gear hobbing machine	machine_tools	t:gearing;e:milling_machine_eq	c:machinist	c:machinist	T4	-
+edm_machine	Electrical discharge machine	machine_tools	t:cnc_machining;p:power_converter	c:machinist	c:electrician	T5	-
+additive_printer	Metal and polymer additive manufacturing system	machine_tools	t:additive_manufacturing;e:cnc_machine	c:machinist	c:electronics_assembly	T5	-
+industrial_robot	Industrial robot cell	machine_tools	t:industrial_robotics;p:motion_controller	c:electronics_assembly	c:electronics_assembly	T5	-
+cmm_machine	Coordinate measuring machine	machine_tools	t:coordinate_measuring;e:precision_grinder	c:instrument_making	c:instrument_making	T6	-
+woodworking_bench	Woodworking bench and carpenter's tools	machine_tools	t:carpentry;e:hand_toolkit	c:joinery	c:joinery	-	-
+pick_and_place	Electronics assembly line	computing	t:mass_production;e:industrial_robot|e:cnc_machine	c:electronics_assembly	c:electronics_assembly	T5	-
+pcb_line	Printed circuit board fabrication line	computing	t:photolithography;e:chemical_reactor	c:electronics_assembly	c:electronics_assembly	T4	-
+etch_deposition_tools	Etch, deposition and implant tool set	semiconductor	t:etching_processes;e:deposition_tool	c:semiconductor_process	s:vendor_field_service|c:semiconductor_process	T6	-
+cable_line	Cable stranding and sheathing line	electrical_equipment	t:insulated_cable;e:drawing_bench	c:electrician	c:machinist	-	-
+assembly_line	Mechanical assembly line	transport	t:mass_production;e:power_press	c:automotive_engineering	c:machinist	T3	-
+shipyard_eq	Shipyard slipway and cranes	transport	t:ocean_going_ships;e:hand_toolkit	c:naval_architecture	c:naval_architecture	-	-
+steel_shipyard	Steel shipyard	transport	t:steamship;e:forge_press;e:rolling_stand	c:naval_architecture	c:machinist	-	-
+aircraft_jig	Aircraft assembly jig and hangar	transport	t:powered_flight;e:metal_lathe	c:aeronautical_engineering	c:aeronautical_engineering	T4	-
+instrument_workshop	Instrument maker's workshop	scientific_instruments	t:lens_grinding|t:mechanical_clock;e:hand_toolkit	c:instrument_making	c:instrument_making	T4	-
+vacuum_system	Vacuum system	scientific_instruments	t:vacuum_pump;p:compressor_unit	c:instrument_making	c:instrument_making	-	-
+composite_autoclave	Composite curing autoclave	aerospace	t:composites;p:boiler_shell	c:aeronautical_engineering	c:machinist	-	-
+integration_hall	Spacecraft integration hall	aerospace	t:orbital_launch;e:cleanroom_suite	c:aeronautical_engineering	c:aeronautical_engineering	T6	-
+sorting_line	Material sorting line	environmental	t:magnetic_separation|t:machine_vision;p:gearbox_unit	c:environmental_engineering|c:machinist	c:machinist	-	-

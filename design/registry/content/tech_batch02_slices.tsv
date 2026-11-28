@@ -1,0 +1,160 @@
+# TIDR technology nodes, batch 02: deepening of the twelve vertical slices (27 Nov 2026). Same columns as batch 01.
+# ---- slice 1: stone tools and the Upper Palaeolithic kit
+bone_antler_tools	Bone, antler and ivory tools	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; o:animal_hides|o:herd_animals	Y	
+eyed_needle_sewing	Eyed needles and tailored clothing	IND.TEX.FIB	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:bone_antler_tools ; t:cordage ; t:leatherworking	Y	
+spear_thrower	Spear thrower	IND.MFG.CRF	DESIGN	EST	H0	CRAFT_EXPOSURE	emp: t:wood_shaping ; t:microliths_hafting|t:bone_antler_tools	Y	
+bow_and_arrow	Bow and arrow	IND.MFG.CRF	DESIGN	EST	H0	CRAFT_EXPOSURE	emp: t:wood_shaping ; t:cordage ; t:microliths_hafting	Y	
+heat_treated_flint	Heat treatment of knapping stone	IND.MFG.CRF	PROCESS	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; t:fire_control	Y	
+ochre_pigments	Ochre and mineral pigments	IND.TEX.DYE	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:fire_control ; t:quern_grinding|t:stone_knapping	Y	
+bead_making	Bead and ornament making	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:bone_antler_tools|t:abrasive_polishing	Y	terminal: prestige goods and exchange (E1, S25)
+bow_drill	Bow drill	IND.MFG.CRF	DESIGN	EST	H0	CRAFT_EXPOSURE	emp: t:bow_and_arrow ; t:abrasive_polishing	R	
+stone_adze_hafting	Hafted ground-stone adzes and axes	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:polished_stone_tools ; t:adhesives_natural|t:cordage	R	
+# ---- slice 2: agriculture and domestication
+sickle_harvest	Composite sickle harvesting	AGR.CRP.DOM	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:microliths_hafting ; t:wild_plant_harvest	R	
+threshing_winnowing	Threshing and winnowing	AGR.CRP.DOM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:basketry	N	
+granary_storage	Granaries and sealed pits	AGR.FOO.PRS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:seed_storage ; t:mudbrick_construction|t:pottery_firing	N	
+rice_paddy	Wet-rice paddy cultivation	AGR.CRP.IRR	INTEG	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:basin_irrigation ; t:earthwork_canals	N	
+terracing	Agricultural terracing	AGR.CRP.IRR	INTEG	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:masonry|t:mudbrick_construction ; t:field_survey_cord|t:practical_geometry	N	
+raised_fields	Raised fields and chinampas	AGR.CRP.IRR	INTEG	EST	H2	CRAFT_EXPOSURE	emp: t:cultivation ; t:earthwork_canals ; t:manuring	N	
+legume_rotation	Legume rotations	AGR.CRP.ROT	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:fallow_rotation ; t:landrace_selection	N	
+orchard_grafting	Grafting and orchard culture	AGR.BRD.SEL	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:cultivation ; t:iron_tools|t:bronze_tools|t:copper_tools	N	
+horse_collar	Horse collar and efficient harness	AGR.LIV.DOM	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:animal_traction ; t:leatherworking ; t:carpentry	N	
+fodder_crops	Fodder crops and convertible husbandry	AGR.CRP.ROT	CRAFT	EST	H3	CRAFT_EXPOSURE	emp: t:legume_rotation ; t:livestock_breeding	N	
+silage	Silage making	AGR.LIV.BRD	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:fodder_crops ; t:fermentation_food ; t:masonry|t:reinforced_concrete	N	
+mechanical_reaper	Mechanical reaper	AGR.CRP.MEC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:gearing ; t:iron_smithing|t:cast_iron_foundry ; t:horse_collar	N	
+combine_harvester	Combine harvester	AGR.CRP.MEC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:mechanical_reaper ; t:tractor_mechanisation|t:steam_engine_rotary ; t:threshing_winnowing	N	
+greenhouse_cultivation	Glasshouse cultivation	AGR.CRP.MEC	INTEG	EST	H4	ENGINEERING_WORK	eng: t:float_glass|t:clear_glass ; t:cultivation ; t:pipe_networks|t:boiler_making	N	
+crop_protection_chemistry	Crop protection chemistry (abstract class)	AGR.CRP.ROT	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:organic_synthesis ; t:soil_chemistry|t:environmental_microbiology	N	
+integrated_pest_management	Integrated pest management	AGR.CRP.ROT	PRACT	EST	H6	SYNTHESIS	syn: t:population_ecology ; t:crop_protection_chemistry ; t:statistical_inference	N	
+high_yield_varieties	High-yield semi-dwarf varieties	AGR.BRD.CUL	PROCESS	EST	H6	BIO_GENERATIONAL	bio: t:scientific_breeding ; t:synthetic_fertiliser ; t:seed_systems	N	
+soil_conservation	Soil conservation practice	EAR.SOI.MON	PRACT	EST	H5	SYNTHESIS	syn: t:soil_chemistry ; t:terracing|t:fallow_rotation ; t:hydrometry	N	
+hydroponics	Hydroponics	AGR.CRP.MEC	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:soil_chemistry ; t:industrial_polymers ; t:electric_pump	N	
+controlled_environment_ag	Controlled-environment and vertical farming	AGR.CRP.MEC	INTEG	EST	H7	ENGINEERING_WORK	eng: t:hydroponics ; t:led_lighting ; t:process_control	N	
+# ---- slice 3: pottery and ceramics
+slip_burnish	Slips, burnishing and painted wares	IND.CER.POT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:pottery_firing ; t:ochre_pigments	N	
+reduction_firing	Controlled reduction firing	IND.CER.POT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:kiln_updraft ; t:glazes|t:slip_burnish	N	
+terracotta_pipes	Terracotta pipes and tiles	IND.CER.POT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:fired_brick ; t:potters_wheel|t:mould_casting	N	
+glazed_tiles	Glazed architectural ceramics	IND.CER.POT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:glazes ; t:fired_brick	N	terminal: building finishes (R32)
+saggar_firing	Saggar firing of fine wares	IND.CER.POT	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:stoneware_porcelain ; t:refractory_crucibles	N	
+sanitary_ware	Vitreous sanitary ware	IND.CER.POT	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:stoneware_porcelain ; t:industrial_kiln ; t:sewer_systems|t:pipe_networks	N	
+tunnel_kiln	Continuous tunnel kiln	IND.CER.REF	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:industrial_kiln ; t:refractory_bricks ; t:process_control|t:industrial_instrumentation	N	
+technical_ceramics	Technical alumina and oxide ceramics	IND.CER.REF	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:alumina_refining ; t:tunnel_kiln|t:industrial_kiln ; t:xray_diffraction|t:quantitative_chemistry	N	
+ceramic_matrix_composites	Ceramic matrix composites	IND.POL.CMP	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:technical_ceramics ; t:composites ; t:chemical_vapour_deposition	N	
+# ---- slice 4: writing, records and administration
+seals_sealings	Seals and sealings	HUM.ADM.REC	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:token_accounting|t:proto_writing ; t:pottery_firing|t:abrasive_polishing	N	
+ink_making	Inks and pens	INF.REC.WRT	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:written_record ; t:ochre_pigments|t:charcoal_making	N	
+alphabetic_script	Alphabetic writing	INF.REC.WRT	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:written_record ; t:grammar_lexicography|t:oral_tradition	N	
+codex_book	Codex book	INF.REC.PAP	DESIGN	EST	H2	CRAFT_EXPOSURE	emp: t:writing_media ; t:leatherworking|t:paper_making ; t:cordage	N	
+libraries_archives	Libraries and archives	HUM.ADM.REC	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:written_record ; t:bureaucratic_administration|t:scholarly_schools	N	
+land_cadastre	Land cadastre and registry	HUM.ADM.REC	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:census_registers ; t:field_survey_cord|t:mapmaking ; t:codified_law	N	terminal: land rights records (I19)
+postal_relay	Courier and postal relay system	INF.COM.OPT	INTEG	EST	H2	ENGINEERING_WORK	eng: t:built_roads|t:navigation_canal ; t:bureaucratic_administration ; t:written_record	N	
+typewriter	Typewriter	INF.REC.PRT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:interchangeable_parts ; t:printing_press ; t:alloy_steel|t:carburising_quench	N	
+mechanical_typesetting	Mechanical typesetting	INF.REC.PRT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:typewriter ; t:mould_casting ; t:rotary_press	N	
+filing_systems	Vertical filing and index systems	HUM.ADM.REC	PRACT	EST	H4	SYNTHESIS	syn: t:paper_making ; t:bureaucratic_administration ; t:industrial_management|t:double_entry	N	
+offset_printing	Offset lithographic printing	INF.REC.PRT	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:rotary_press ; t:photography ; t:natural_rubber_processing|t:industrial_polymers	N	
+photocopying	Xerographic copying	INF.REC.PAP	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:electrostatics ; t:photography ; t:electronic_instrumentation	N	
+# ---- slice 5: iron and steel
+meteoritic_iron	Meteoritic iron working	IND.FER.BLM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:native_metal_working ; o:iron_ores	N	
+pattern_welding	Pattern welding	IND.FER.BLM	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:iron_smithing ; t:carburising_quench	N	terminal: prestige blades (S25)
+finery_forge	Finery forge	IND.FER.BLF	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:blast_furnace ; t:water_wheel|t:bellows ; c:smithing	N	
+cementation_steel	Cementation steel	IND.FER.STL	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:carburising_quench ; t:refractory_bricks ; t:bloomery_iron|t:finery_forge	N	
+hot_blast	Hot-blast smelting	IND.FER.BLF	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:coke_blast_furnace|t:blast_furnace ; t:heat_recovery_regenerator ; t:steam_engine_rotary	N	
+basic_lining	Basic refractory lining and dephosphorisation	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:steelmaking_converter|t:open_hearth_steel ; t:quantitative_chemistry ; t:lime_burning	N	
+tinplate	Tinplate	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:rolling_mill ; t:bronze_casting|o:tin_ores	N	
+stainless_steel	Stainless steel	IND.FER.ALY	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:alloy_steel ; t:electric_arc_furnace ; t:metallography ; w:t:corrosion_science	N	
+metallography	Metallography and physical metallurgy	IND.FER.ALY	THEORY	EST	H5	THEORY_EFFORT	th: t:microscope ; t:alloy_steel|t:crucible_steel ; t:xray_diffraction|t:quantitative_chemistry	N	
+basic_oxygen_steel	Basic oxygen steelmaking	IND.FER.STL	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:steelmaking_converter ; t:cryogenics ; t:basic_lining	N	
+continuous_casting	Continuous casting	IND.FER.STL	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:rolling_mill ; t:process_control ; t:refractory_bricks	N	
+direct_reduced_iron	Gas-based direct reduction	IND.FER.BLF	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:reaction_kinetics ; t:continuous_process ; t:petroleum_refining|t:coal_gas	N	
+hydrogen_dri	Hydrogen direct reduction	IND.FER.BLF	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:direct_reduced_iron ; t:green_hydrogen ; t:electric_arc_furnace	N	
+# ---- slice 6: hydraulic engineering
+dug_wells	Dug wells	ENR.WAT.PMP	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:shelter_building ; o:seasonal_floods|o:local_biota	R	
+cisterns	Cisterns and water tanks	ENR.WAT.AQD	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:mudbrick_construction|t:masonry ; t:lime_mortar|t:pottery_firing	N	
+irrigation_tanks	Irrigation tanks and reservoirs	ENR.WAT.AQD	INTEG	EST	H1	ENGINEERING_WORK	eng: t:earthwork_canals ; t:basin_irrigation ; t:field_survey_cord	N	
+levees_dikes	Levees and dikes	EAR.HYD.FLD	INTEG	EST	H1	CRAFT_EXPOSURE	emp: t:earthwork_canals ; t:flood_observation	N	
+sluice_gates	Sluice gates and weirs	ENR.WAT.AQD	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:canal_irrigation ; t:carpentry ; t:masonry|t:fired_brick	N	
+inverted_siphon	Pressure pipes and inverted siphons	ENR.WAT.AQD	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:aqueduct_conveyance ; t:bronze_casting|t:terracotta_pipes ; t:practical_geometry	N	
+masonry_dams	Masonry gravity dams	ENR.WAT.AQD	INTEG	EST	H2	ENGINEERING_WORK	eng: t:masonry ; t:hydraulic_cement|t:lime_mortar ; t:irrigation_tanks	N	
+tide_mills	Tide mills	ENR.MUS.WTR	INTEG	EST	H2	ENGINEERING_WORK	eng: t:water_wheel ; t:sluice_gates ; t:coastal_survey|t:pilotage	N	
+polder_drainage	Polder drainage by windmill	EAR.HYD.FLD	INTEG	EST	H3	ENGINEERING_WORK	eng: t:levees_dikes ; t:windmill ; t:sluice_gates	N	
+flood_control_works	River training and flood control	EAR.HYD.FLD	INTEG	EST	H3	ENGINEERING_WORK	eng: t:levees_dikes ; t:triangulation_survey|t:mapmaking ; t:masonry	N	
+water_meters	Water meters	ENR.WAT.UTL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:pipe_networks ; t:industrial_instrumentation	N	
+hydraulic_modelling	Hydraulic scale modelling	EAR.HYD.FLD	ENGM	EST	H5	THEORY_EFFORT	th: t:fluid_mechanics ; t:hydrometry ; t:experimental_design|t:scientific_method	N	
+arch_dams	Concrete arch dams	ENR.WAT.AQD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:reinforced_concrete ; t:structural_mechanics ; t:masonry_dams	N	
+# ---- slice 7: steam power
+aeolipile	Aeolipile and steam curiosities	ENR.THM.STM	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:bronze_casting ; t:fire_control ; t:deductive_geometry|t:scholarly_schools	N	terminal: curiosity without industrial use (shows that knowing is not deploying)
+pressure_digester	Pressure vessels and digesters	ENR.THM.STM	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:bronze_casting|t:cast_iron_foundry ; t:vacuum_pump|t:gas_laws	N	
+safety_valve	Safety valve	ENR.THM.STM	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:pressure_digester ; t:lever_use	N	
+compound_engine	Compound expansion steam engine	ENR.THM.STM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:high_pressure_steam ; t:boring_mill ; t:thermodynamics_cycles|t:steam_engine_rotary	N	
+corliss_valve_gear	Precision valve gear	ENR.THM.STM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:steam_engine_rotary ; t:milling_machine ; t:centrifugal_governor	N	
+steam_hammer	Steam hammer	ENR.THM.STM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:high_pressure_steam ; t:cast_iron_foundry ; t:iron_smithing	N	
+surface_condenser	Surface condenser	ENR.THM.REC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:steam_engine_rotary ; t:wire_drawing|t:rolling_mill ; t:heat_transfer|t:thermodynamics_cycles	N	
+traction_engine	Steam traction engine	ENR.TRN.ROD	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:high_pressure_steam ; t:wheeled_vehicles ; t:puddling|t:steelmaking_converter	N	
+water_tube_boiler	Water-tube boiler	ENR.THM.STM	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:boiler_making ; t:steelmaking_converter|t:open_hearth_steel ; t:heat_transfer	N	
+superheating	Superheated steam	ENR.THM.STM	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:water_tube_boiler ; t:alloy_steel ; t:thermodynamics_cycles	N	
+# ---- slice 8: electrification
+lightning_rod	Lightning conductor	ENG.ELE.PRT	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:electrostatics ; t:wire_drawing	N	terminal: fire and lightning damage reduction (W27)
+leyden_jar	Leyden jar	PHY.EMG.STA	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:electrostatics ; t:clear_glass|t:glassblowing	N	
+electroplating	Electroplating	PHY.CHM.ELC	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:electrochemistry ; t:electric_battery|t:dynamo	N	
+insulated_cable	Insulated power and telegraph cable	ENG.ELE.CIR	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:wire_drawing ; t:natural_rubber_processing|t:industrial_polymers ; t:electrical_components|t:electric_telegraph	N	
+arc_lighting	Arc lighting	ENR.ELG.GEN	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:dynamo ; t:coke_making|t:charcoal_making	N	
+incandescent_lamp	Incandescent lamp	ENR.ELG.GEN	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:vacuum_pump ; t:glassblowing ; t:dynamo|t:electric_battery ; t:wire_drawing	N	
+electricity_meter	Electricity meter	ENG.ELE.CIR	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:industrial_instrumentation ; t:dc_local_grid|t:ac_grid	N	
+underground_cable	Underground and submarine cable	ENG.ELE.CIR	INTEG	EST	H5	ENGINEERING_WORK	eng: t:insulated_cable ; t:ac_grid|t:electric_telegraph	N	
+electric_heating	Electric heating and cooking	ENR.ELG.CNV	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:circuit_laws ; t:alloy_steel ; t:dc_local_grid|t:ac_grid	N	terminal: household energy demand (R13)
+household_appliances	Electric household appliances	ENR.ELG.CNV	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electric_motor_induction|t:electric_motor_dc ; t:mass_production ; t:ac_grid|t:dc_local_grid	N	terminal: household labour time and electricity demand (R13, P28)
+rural_electrification	Rural electrification	ENR.ELG.GRD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:ac_grid ; t:transformer ; t:bureaucratic_administration	N	
+variable_speed_drives	Variable-speed motor drives	ENG.ELE.MAC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:power_electronics ; t:electric_motor_induction ; t:control_theory	N	
+smart_meters	Smart metering	ENR.ELG.GRD	INTEG	EST	H7	ENGINEERING_WORK	eng: t:electricity_meter ; t:microprocessor ; t:mobile_networks|t:digital_networks	N	
+superconducting_cable	Superconducting power cable	ENR.ELG.GRD	DESIGN	EXT	H7	ENGINEERING_WORK	eng: t:superconductivity ; t:cryogenics ; t:underground_cable ; w:t:high_temp_superconductors	N	
+# ---- slice 9: pharmaceutical manufacturing (abstract strategic classes only)
+tinctures_extraction	Tinctures and solvent extraction of remedies	MED.PHA.HER	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:materia_medica ; t:distillation|t:fermentation_food	N	
+pharmacy_dispensing	Pharmacy and dispensing practice	MED.PHA.HER	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:materia_medica ; t:balance_scales ; c:apothecary	N	
+active_principle_isolation	Isolation of active principles (abstract class)	MED.PHA.CHE	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:tinctures_extraction ; t:quantitative_chemistry ; t:distillation	N	
+pharmacology	Experimental pharmacology	MED.PHA.CHE	THEORY	EST	H5	THEORY_EFFORT	th: t:active_principle_isolation ; t:cell_physiology ; t:experimental_design|t:scientific_method	N	
+tablet_manufacture	Compressed dose manufacture	MED.PHA.MFG	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:standardised_pharma ; t:interchangeable_parts|t:mass_production	N	
+sterile_injectables	Sterile manufacture (abstract class)	MED.PHA.MFG	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:standardised_pharma ; t:antisepsis ; t:clear_glass	N	
+analytical_chromatography	Chromatographic quality analysis	MED.PHA.CHE	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:quantitative_chemistry ; t:electronic_instrumentation ; t:industrial_polymers|t:glass_fibre ; w:t:analytical_instrumentation	N	
+good_manufacturing_practice	Good manufacturing practice	MED.PHA.MFG	PRACT	EST	H6	SYNTHESIS	syn: t:standardised_pharma ; t:statistical_process_control ; t:drug_regulation ; w:t:batch_scheduling	N	
+pharmacovigilance	Pharmacovigilance	MED.CLN.EBM	PRACT	EST	H6	SYNTHESIS	syn: t:drug_regulation ; t:public_health_records ; t:statistical_inference	N	terminal: adverse-effect detection (P19)
+vaccine_cold_chain	Vaccine cold chain	MED.PUB.VAC	INTEG	EST	H6	ENGINEERING_WORK	eng: t:vaccination_capability ; t:cold_chain ; t:refrigeration	N	
+biologics_manufacture	Biologics manufacture (abstract strategic class)	MED.PHA.MFG	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:bioprocess_engineering ; t:good_manufacturing_practice ; t:molecular_biology	N	
+# ---- slice 10: semiconductors (process classes only)
+zone_refining	Zone refining and crystal growth	INF.CMP.SEM	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:semiconductor_purification ; t:induction_heating|t:electric_arc_furnace	N	
+induction_heating	Induction heating	ENG.ELE.MAC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:alternator ; t:rectification|t:vacuum_tube	N	
+planar_process	Planar process	INF.CMP.SEM	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:transistor ; t:photolithography ; t:chemical_vapour_deposition	N	
+mos_transistor	MOS transistor	INF.CMP.SEM	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:planar_process ; t:solid_state_physics	N	
+power_semiconductors	Power semiconductors	INF.CMP.SEM	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:transistor ; t:zone_refining|t:semiconductor_purification	N	
+chip_packaging	Chip packaging and test	INF.CMP.ADV	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:integrated_circuit ; t:industrial_polymers|t:technical_ceramics ; t:electronic_instrumentation	N	
+cmos_logic	CMOS logic	INF.CMP.ADV	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:mos_transistor ; t:integrated_circuit ; t:boolean_logic	N	
+dram_memory	Dynamic random-access memory	INF.CMP.ADV	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:mos_transistor ; t:integrated_circuit	N	
+flash_memory	Flash memory	INF.REC.DIG	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:mos_transistor ; t:integrated_circuit ; t:quantum_theory	N	
+eda_tools	Electronic design automation	INF.SFT.ALG	COMPM	EST	H7	ENGINEERING_WORK	eng: t:cad ; t:integrated_circuit ; t:algorithms_programming	N	
+foundry_model	Contract foundry model	INF.CMP.ADV	PRACT	EST	H7	SYNTHESIS	syn: t:advanced_node_chips|t:cmos_logic ; t:eda_tools ; t:interoperability_standards|t:industrial_management	N	
+compound_semiconductors	Compound semiconductors	INF.CMP.SEM	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:chemical_vapour_deposition ; t:rare_metal_refining ; t:solid_state_physics	N	
+led_lighting	Solid-state lighting	ENR.ELG.GEN	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:compound_semiconductors ; t:power_electronics	N	terminal: lighting energy demand (R13)
+three_d_integration	Three-dimensional chip integration	INF.CMP.ADV	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:advanced_node_chips ; t:chip_packaging ; t:interferometric_metrology	N	
+# ---- slice 11: renewable energy transition
+windpump	Farm windpump	ENR.MUS.WND	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:windmill ; t:piston_pump ; t:rolling_mill|t:cast_iron_foundry	N	
+small_hydro	Small and micro hydro	ENR.REN.HYD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:water_turbine ; t:alternator|t:dynamo	N	
+biogas_digesters	Biogas digesters	ENR.REN.HYD	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:environmental_microbiology ; t:masonry|t:reinforced_concrete ; t:manuring	N	
+heat_pumps	Heat pumps	ENR.STO.MST	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:refrigeration ; t:electric_motor_induction ; t:thermodynamics_cycles ; w:t:refrigeration_cycles	N	
+liquid_biofuels	Liquid biofuels	ENR.THM.BIO	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:controlled_fermentation ; t:distillation_columns ; t:high_yield_varieties|t:scientific_breeding	N	
+tidal_power	Tidal barrage power	ENR.REN.HYD	INTEG	EST	H6	ENGINEERING_WORK	eng: t:hydroelectric ; t:tide_mills|t:coastal_survey ; t:reinforced_concrete	N	
+thin_film_pv	Thin-film photovoltaics	ENR.REN.SOL	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:photovoltaic_cell ; t:chemical_vapour_deposition ; t:compound_semiconductors|t:float_glass	N	
+perovskite_pv	Perovskite and tandem photovoltaics	ENR.REN.SOL	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:thin_film_pv ; t:pv_manufacturing ; t:solid_state_physics	N	
+offshore_wind	Offshore wind	ENR.REN.WND	INTEG	EST	H7	ENGINEERING_WORK	eng: t:large_wind_turbine ; t:underground_cable ; t:bathymetry|t:coastal_survey ; w:t:deep_sea_engineering	N	
+floating_wind	Floating offshore wind	ENR.REN.WND	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:offshore_wind ; t:extreme_environment_eng|t:composites	N	
+grid_batteries	Grid-scale battery storage	ENR.STO.ECH	INTEG	EST	H7	ENGINEERING_WORK	eng: t:lithium_battery ; t:power_electronics ; t:grid_dispatch	N	
+flow_batteries	Flow batteries	ENR.STO.ECH	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:electrochemistry ; t:membrane_separation ; t:power_electronics	N	
+green_hydrogen	Water electrolysis for hydrogen	ENR.STO.ECH	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:electrochemistry ; t:membrane_separation ; t:power_electronics	N	
+hydrogen_storage	Hydrogen storage and transport	ENR.STO.MST	INTEG	EST	H7	ENGINEERING_WORK	eng: t:green_hydrogen ; t:cryogenics|t:composites ; t:pipe_networks ; w:t:fuel_cells	N	
+carbon_capture	Carbon capture and storage	ENG.ENV.POL	INTEG	EST	H7	ENGINEERING_WORK	eng: t:membrane_separation|t:continuous_process ; t:geological_mapping ; t:oil_drilling	N	
+wave_power	Wave power	ENR.REN.HYD	DESIGN	EXT	H7	ENGINEERING_WORK	eng: t:offshore_wind|t:hydroelectric ; t:power_electronics ; t:composites	N	terminal: coastal generation (R10)
+# ---- slice 12: FTL Grand Project support (fictional stages stay non-technical)
+frontier_cryoplant	Large-scale cryogenic plant	FRO.INS.INT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:cryogenics ; t:process_control ; t:superconducting_magnets	N	
+frontier_data_systems	Frontier experiment data systems	FRO.INS.SCC	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:exascale_simulation|t:supercomputing ; t:distributed_software ; t:information_security	N	
+frontier_collaboration	International frontier collaboration practice	FRO.INS.INT	PRACT	EST	H7	SYNTHESIS	syn: t:systems_engineering ; t:interoperability_standards ; t:professional_accreditation	N	
+ftl_containment_safety	Field containment and safety case (fictional)	FRO.FTL.EXP	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_bench_anomaly ; t:reliability_engineering ; t:reactor_safety|t:extreme_environment_eng	N	
+ftl_power_conditioning	Field power conditioning (fictional)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_scaled_field_test ; t:power_electronics ; t:superconducting_cable|t:superconducting_magnets	N	
+ftl_metric_mapping	Spacetime metric survey for navigation (fictional)	FRO.FTL.THE	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_metric_framework ; t:satellite_navigation ; t:exascale_simulation	N	

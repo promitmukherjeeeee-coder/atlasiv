@@ -1,0 +1,28 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+managed_felling	FORS	harvest	woodland_commons	EXT	L0	-	timber@STRUCTURAL=8,timber@FUEL=6	hand_toolkit	joinery=1	-	120	10	1.0	B	draws on the OS-ECOLOGY woodland stock; rights from OS-LEDGER
+coppice_rotation	FORS	harvest	coppicing	EXT	L0	-	fuelwood@ANY=20,timber@SELECT=1	hand_toolkit	-	-	150	30	1.0	S	sustained-yield fuel and poles
+plantation_harvest	FORS	harvest	tree_plantations	EXT	L0	refined_fuel@MOTOR_FUEL=0.1	timber@STRUCTURAL=60,wood_residue=10	tractor_eq	joinery=1	-	60	15	1.0	B	mechanised felling and skidding
+bamboo_harvest	FORS	harvest	woodland_commons	EXT	L0	-	bamboo=5	hand_toolkit	-	-	60	5	1.0	S	-
+resin_tapping	FORS	harvest	scientific_forestry	EXT	L0	-	wood_chemicals@RESIN=0.3	hand_toolkit	-	-	200	90	1.0	S	-
+cork_stripping	FORS	harvest	tree_plantations	EXT	L0	-	cork=0.5	hand_toolkit	joinery=1	-	80	5	1.0	S	nine-year regrowth is an ecology parameter
+hewing_squaring	FORS	primary	wood_shaping	MFG	L1	timber@STRUCTURAL=1.6	sawn_timber@GREEN=1,wood_residue=0.3	hand_toolkit	joinery=1	-	30	2	1.0	B	adze-hewn beams
+pit_sawing	FORS	primary	carpentry	MFG	L1	timber@STRUCTURAL=1.5	sawn_timber@GREEN=1,wood_residue=0.4	woodworking_bench	joinery=2	-	40	3	1.0	B	manual two-man sawing
+mill_sawing	FORS	primary	sawmill	MFG	L1	timber@STRUCTURAL=1.7	sawn_timber@GREEN=1,wood_residue=0.6	sawmill_eq	joinery=1	svc_mechanical_power|svc_electricity_lv	3	1	1.0	C	water, steam or electric drive
+air_seasoning	FORS	primary	timber_seasoning	FIN	L1	sawn_timber@GREEN=1.05	sawn_timber@SEASONED=1	-	joinery=1	-	3	180	1.0	B	-
+kiln_drying	FORS	primary	timber_seasoning	FIN	L1	sawn_timber@GREEN=1.03,wood_residue=0.2	sawn_timber@SEASONED=1	sawmill_eq	joinery=1	svc_heat_industrial	1	7	1.0	B	residue-fired dryer
+timber_grading	FORS	primary	strength_of_materials	FIN	L1	sawn_timber@SEASONED=1.1	sawn_timber@GRADED=1	-	joinery=2	svc_inspection	1	1	1.0	B	stress-graded; rejects stay SEASONED
+veneer_peeling	FORS	primary	wood_lathe	MFG	L1	timber@SELECT=2.2	wood_panel@VENEER=1,wood_residue=1	wood_lathe_eq	joinery=2	-	10	1	1.0	B	rotary-peeled veneer
+plywood_pressing	FORS	engineered	hydraulic_press	MFG	L1	wood_panel@VENEER=1.1,adhesive@SYNTHETIC|adhesive@NATURAL=0.05	wood_panel@PLYWOOD=1	panel_press	joinery=2	svc_heat_industrial	3	1	0.97	C	-
+glulam_laminating	FORS	engineered	structural_mechanics	MFG	L1	sawn_timber@GRADED=1.15,adhesive@SYNTHETIC=0.02	wood_panel@LAMINATED=1	panel_press	joinery=2,civil_engineering=1	-	6	2	0.98	B	structural laminated beams
+fibreboard_line	FORS	engineered	industrial_polymers	MFG	L1	wood_residue=1.3,adhesive@SYNTHETIC=0.1	wood_panel@FIBREBOARD=1	panel_press	joinery=1	svc_heat_industrial	1	1	0.98	C	residues become panels
+cross_laminated_panel	FORS	engineered	prestressed_concrete	MFG	L1	sawn_timber@GRADED=1.2,adhesive@SYNTHETIC=0.02	wood_panel@LAMINATED=1	panel_press,cnc_machine	joinery=2,civil_engineering=2	-	5	2	0.98	B	CNC-cut mass-timber panels, a distinct structural route
+kraft_pulping	FORS	pulp	pressure_digester	REF	L1	timber@FUEL|wood_residue=4.5,caustic_soda=0.05,sulfur@ANY=0.02	wood_pulp@CHEMICAL=1	autoclave_vessel	process_chemistry=2	svc_steam_power|svc_heat_industrial	3	1	1.0	C	chemical recovery boiler recycles most liquor
+mechanical_pulping	FORS	pulp	wood_pulp_paper	REF	L1	timber@FUEL=2.2	wood_pulp@MECHANICAL=2	sawmill_eq	process_chemistry=1	svc_electricity_lv|svc_mechanical_power	2	1	1.0	C	groundwood pulp
+paper_machine_run	FORS	pulp	wood_pulp_paper	MFG	L1	wood_pulp@CHEMICAL|wood_pulp@MECHANICAL|wood_pulp@RECOVERED=1.05	paper_mat@PRINTING=1	paper_machine	process_chemistry=1	svc_steam_power|svc_heat_industrial,svc_water_industrial	2	1	1.0	C	-
+paperboard_line	FORS	pulp	bottle_machines	MFG	L1	wood_pulp@RECOVERED|wood_pulp@MECHANICAL=1.1,adhesive@NATURAL=0.02	paperboard=1	paper_machine	process_chemistry=1	svc_heat_industrial	2	1	1.0	C	corrugated board and cartons
+paper_recycling	FORS	secondary	metal_recycling	REC	L1	paper_mat@PRINTING|paper_mat@WRITING|paperboard=1.25	wood_pulp@RECOVERED=1	paper_machine	process_chemistry=1	svc_water_industrial	2	1	1.0	C	recovered-fibre pulping; fibre loss accounted
+wood_chipping	FORS	secondary	sawmill	REC	L1	timber@FUEL=1	wood_residue=1	sawmill_eq	-	-	0.5	1	1.0	C	chips for pulp, panels or fuel
+reclaimed_timber	FORS	secondary	remanufacturing	REC	L1	sawn_timber@SEASONED=1.25	timber@RECLAIMED=1	woodworking_bench	joinery=1	-	12	1	0.8	B	input is salvaged timber released to stock by an OS-SETTLE demolition event; denailing and recutting loss
+furniture_making	FORS	secondary	carpentry	MFG	G1	sawn_timber@SEASONED|timber@RECLAIMED=0.1,adhesive@NATURAL=0.002	furniture=1	woodworking_bench	joinery=2	-	20	3	1.0	D	-
+cooperage	FORS	secondary	carpentry	MFG	G1	sawn_timber@SEASONED=0.05,wrought_iron|steel_product@WIRE_ROD=0.005	wooden_container=1	woodworking_bench	joinery=3	-	12	1	1.0	B	barrels for wine, beer, salted goods
+tar_pitch_kiln	FORS	harvest	charcoal_making	REF	L1	timber@FUEL=3	wood_chemicals@TAR=0.2,charcoal=0.6	kiln	-	-	30	3	1.0	B	destructive distillation; tar for ship caulking

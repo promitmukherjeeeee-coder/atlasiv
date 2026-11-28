@@ -1,0 +1,129 @@
+# TIDR technology nodes, batch 04: thin-subtree fill for AGR, MED, ENG, IND (27 Nov 2026). Medical and process entries are abstract strategic classes.
+# ---- AGR
+hybrid_seed	Hybrid seed	AGR.BRD.CUL	PROCESS	EST	H5	BIO_GENERATIONAL	bio: t:scientific_breeding ; t:heredity_laws	N	
+seed_exchange_networks	Seed exchange networks	AGR.BRD.SEL	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:landrace_selection ; t:token_accounting|t:oral_tradition	N	
+cold_storage_warehouses	Cold storage warehouses	AGR.FOO.CLD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:refrigeration ; t:reinforced_concrete|t:masonry	N	
+food_safety_standards	Food safety standards	AGR.FOO.IFP	PRACT	EST	H5	SYNTHESIS	syn: t:germ_theory ; t:industrial_food_processing ; t:codified_law	N	
+frozen_foods	Frozen foods	AGR.FOO.IFP	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:refrigeration ; t:industrial_food_processing	N	
+sugar_refining	Sugar boiling and refining	AGR.FOO.MIL	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:pottery_firing|t:distillation ; t:quern_grinding|t:animal_power_mills	N	
+tree_plantations	Tree plantations	AGR.FOR.SIL	PRACT	EST	H4	SYNTHESIS	syn: t:scientific_forestry ; t:seed_systems|t:orchard_grafting	N	
+forest_inventory	Forest inventory	AGR.FOR.SIL	PRACT	EST	H4	SYNTHESIS	syn: t:scientific_forestry ; t:statistical_inference|t:triangulation_survey	N	
+forest_fire_management	Forest fire management	AGR.FOR.SIL	PRACT	EST	H6	SYNTHESIS	syn: t:scientific_forestry ; t:weather_network	N	
+woodland_commons	Woodland commons rules	AGR.FOR.WDL	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:coppicing|t:wild_plant_harvest ; t:oral_tradition	N	
+timber_seasoning	Timber seasoning	AGR.FOR.WDL	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:carpentry	N	
+sawmill	Powered sawmill	AGR.FOR.WDL	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:water_wheel|t:windmill ; t:crank_connecting_rod ; t:iron_tools	N	
+shellfish_culture	Shellfish culture	AGR.FSH.AQU	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:fishing_tackle ; t:pilotage	N	
+fish_hatcheries	Fish hatcheries	AGR.FSH.AQU	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:fish_ponds ; t:microbiology_culture|t:feed_science	N	
+trawling	Powered trawling	AGR.FSH.CAP	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:fishing_vessels ; t:steamship|t:internal_combustion_engine	N	
+fish_finding_sonar	Fish-finding sonar	AGR.FSH.CAP	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:sonar ; t:fishing_vessels	N	
+fishing_rights_customs	Customary fishing rights	AGR.FSH.MGT	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:fishing_tackle ; t:oral_tradition	N	
+stock_assessment	Fish stock assessment	AGR.FSH.MGT	COMPM	EST	H6	THEORY_EFFORT	th: t:population_ecology ; t:statistical_inference	N	
+catch_quotas	Catch quota systems	AGR.FSH.MGT	PRACT	EST	H6	SYNTHESIS	syn: t:stock_assessment ; t:bureaucratic_administration	N	
+artificial_insemination	Artificial insemination	AGR.LIV.BRD	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:veterinary_medicine ; t:refrigeration ; t:heredity_laws	N	
+animal_healing_lore	Animal healing lore	AGR.LIV.VET	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:animal_herding ; t:herbal_healing	N	
+veterinary_schools	Veterinary schools	AGR.LIV.VET	PRACT	EST	H4	SYNTHESIS	syn: t:veterinary_medicine ; t:scholarly_schools	N	
+animal_vaccination	Animal vaccination (abstract)	AGR.LIV.VET	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:vaccination_capability ; t:veterinary_medicine	N	
+# ---- MED
+pulse_urine_diagnosis	Pulse and urine diagnosis	MED.CLN.DIA	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:clinical_observation	N	
+auscultation	Auscultation	MED.CLN.DIA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:physical_diagnosis ; t:acoustics|t:carpentry	N	
+clinical_thermometry	Clinical thermometry	MED.CLN.DIA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:thermometry ; t:physical_diagnosis	N	
+systematic_reviews	Systematic reviews	MED.CLN.EBM	SYNTH	EST	H7	SYNTHESIS	syn: t:evidence_based_medicine ; t:databases	N	
+case_records	Medical case records	MED.CLN.OBS	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:clinical_observation ; t:writing_media	N	
+hospital_medicine	Hospital medicine	MED.CLN.OBS	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:clinical_observation ; t:scholarly_schools|t:bureaucratic_administration	N	
+pharmacogenomics	Pharmacogenomics (abstract)	MED.FRT.PRC	SYNTH	EXT	H8	SYNTHESIS	syn: t:genomics ; t:pharmacology	N	
+clinical_decision_support	Clinical decision support	MED.FRT.PRC	COMPM	EST	H7	THEORY_EFFORT	th: t:evidence_based_medicine ; t:statistical_learning|t:expert_systems	N	
+digital_health_records	Digital health records	MED.FRT.PRC	INTEG	EST	H7	ENGINEERING_WORK	eng: t:databases ; t:public_health_records	N	
+organ_transplantation	Organ transplantation	MED.FRT.REG	PRACT	EST	H6	SYNTHESIS	syn: t:anaesthesia ; t:antisepsis ; t:immunology	N	
+advanced_prosthetics	Advanced prosthetics	MED.FRT.REG	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:medical_devices ; t:industrial_robotics|t:composites	N	
+regenerative_medicine_trials	Regenerative medicine trials	MED.FRT.REG	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:tissue_engineering ; t:clinical_trials	N	
+neuroscience	Neuroscience	MED.FRT.SPC	THEORY	EST	H6	THEORY_EFFORT	th: t:cell_physiology ; t:electronic_instrumentation	N	
+brain_computer_interfaces	Brain-computer interfaces	MED.FRT.SPC	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:neural_networks ; t:medical_devices ; t:neuroscience	N	
+longevity_research	Ageing and longevity research	MED.FRT.SPC	FRONT	SPEC	H8	FRONTIER_STAGED	fr: t:precision_medicine ; t:molecular_biology	N	
+ultrasound_imaging	Ultrasound imaging	MED.LAB.IMG	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:sonar|t:acoustics ; t:electronic_instrumentation	N	
+nuclear_medicine_imaging	Nuclear medicine imaging (strategic)	MED.LAB.IMG	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:radioactivity ; t:electronic_instrumentation	N	
+immunology	Immunology	MED.LAB.MIC	THEORY	EST	H5	THEORY_EFFORT	th: t:germ_theory ; t:cell_physiology ; t:vaccination_capability|t:inoculation	N	
+blood_typing	Blood typing and transfusion	MED.LAB.MIC	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:immunology ; t:clinical_laboratory	N	
+haematology_analysers	Automated haematology	MED.LAB.MIC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:clinical_laboratory ; t:electronic_instrumentation	N	
+genetic_testing_services	Genetic testing services (abstract)	MED.LAB.MOL	INTEG	EST	H7	ENGINEERING_WORK	eng: t:molecular_diagnostics ; t:databases	N	
+pathogen_sequencing_surveillance	Pathogen genomic surveillance (abstract)	MED.LAB.MOL	INTEG	EST	H7	ENGINEERING_WORK	eng: t:molecular_diagnostics ; t:epidemiological_surveillance	N	
+biobanks	Biobanks	MED.LAB.MOL	PRACT	EST	H7	SYNTHESIS	syn: t:molecular_diagnostics ; t:refrigeration ; t:drug_regulation|t:codified_law	N	
+latrines	Latrines and privies	MED.PUB.SAN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:shelter_building ; t:earthwork_canals|t:dug_wells	N	
+quarantine_practice	Quarantine	MED.PUB.SAN	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:clinical_observation ; t:bureaucratic_administration	N	
+hand_hygiene	Hand hygiene practice	MED.PUB.SAN	PRACT	EST	H4	SYNTHESIS	syn: t:germ_theory|t:antisepsis ; t:public_health_records	N	
+disease_notification	Disease notification law	MED.PUB.SRV	PRACT	EST	H4	SYNTHESIS	syn: t:public_health_records ; t:codified_law	N	
+contact_tracing	Contact tracing	MED.PUB.SRV	PRACT	EST	H5	SYNTHESIS	syn: t:epidemiological_surveillance ; t:census_registers	N	
+mass_immunisation	Mass immunisation programmes	MED.PUB.VAC	INTEG	EST	H6	ENGINEERING_WORK	eng: t:vaccination_capability ; t:vaccine_cold_chain ; t:census_registers	N	
+local_anaesthesia	Local anaesthesia (abstract class)	MED.SUR.ANS	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:anaesthesia ; t:pharmaceutical_chemistry	N	
+operating_theatre	Modern operating theatre	MED.SUR.ANS	INTEG	EST	H5	ENGINEERING_WORK	eng: t:antisepsis ; t:anaesthesia ; t:incandescent_lamp|t:electric_heating	N	
+spectacles	Spectacles	MED.SUR.DEV	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:lens_grinding ; t:bronze_casting|t:leatherworking	N	
+hearing_aids	Electronic hearing aids	MED.SUR.DEV	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:transistor ; t:acoustics	N	
+dialysis	Dialysis machines	MED.SUR.DEV	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:membrane_separation ; t:medical_devices	N	
+bone_setting	Bone setting and splints	MED.SUR.INS	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:herbal_healing ; t:wood_shaping	R	
+sutures_ligatures	Sutures and ligatures	MED.SUR.INS	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:surgical_instruments ; t:spinning	N	
+minimally_invasive_surgery	Minimally invasive surgery	MED.SUR.INS	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:optical_fibre_glass ; t:medical_devices ; t:operating_theatre	N	
+# ---- ENG
+shell_tube_exchangers	Shell-and-tube heat exchangers	ENG.CHE.HEX	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:heat_transfer ; t:boiler_making|t:rolling_mill	N	
+fluidised_bed_reactors	Fluidised-bed reactors	ENG.CHE.HEX	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:continuous_process ; t:fluid_mechanics ; t:reaction_kinetics	N	
+pneumatic_controllers	Pneumatic controllers	ENG.CHE.PCN	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:industrial_instrumentation ; t:centrifugal_governor|t:control_theory ; t:piston_pump	N	
+distributed_control_systems	Distributed control systems	ENG.CHE.PCN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:process_control ; t:electronic_computer|t:programmable_controller	N	
+batch_scheduling	Batch process scheduling	ENG.CHE.PCN	COMPM	EST	H6	THEORY_EFFORT	th: t:process_control ; t:operations_research	N	
+crystallisation_drying	Crystallisation and drying	ENG.CHE.SEP	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:continuous_process ; t:heat_transfer	N	
+solvent_extraction	Industrial solvent extraction	ENG.CHE.SEP	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:continuous_process ; t:organic_synthesis	N	
+suspension_bridge	Suspension bridge	ENG.CIV.BRD	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:structural_mechanics ; t:wire_drawing ; t:iron_bridge	N	
+geotechnical_engineering	Geotechnical engineering	ENG.CIV.SRV	THEORY	EST	H5	THEORY_EFFORT	th: t:pedology|t:soil_chemistry ; t:structural_mechanics	N	
+piling_foundations	Driven piling	ENG.CIV.SRV	ENGM	EST	H4	ENGINEERING_WORK	eng: t:foundations ; t:steam_hammer|t:pulley	N	
+float_regulators	Float valves and regulators	ENG.CTL.FBK	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:piston_pump|t:water_wheel ; t:bronze_casting	N	
+servomechanisms	Servomechanisms	ENG.CTL.FBK	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:feedback_amplifier|t:centrifugal_governor ; t:electric_motor_dc ; w:t:frequency_domain_control	N	
+pressure_gauges	Pressure gauges	ENG.CTL.INS	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:boiler_making ; t:precision_metrology_mech	N	
+thermocouple_sensors	Thermocouples and electrical sensors	ENG.CTL.INS	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:circuit_laws ; t:thermometry	N	
+project_management	Project management methods	ENG.CTL.INT	PRACT	EST	H5	SYNTHESIS	syn: t:industrial_management ; t:double_entry ; t:engineering_drawing	N	terminal: project execution efficiency (R31, N7)
+safety_engineering	Safety engineering	ENG.CTL.INT	PRACT	EST	H6	SYNTHESIS	syn: t:reliability_engineering ; t:codified_law ; t:statistical_inference	N	terminal: accident hazard reduction (K14)
+fuses	Fuses	ENG.ELE.PRT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:electrical_components ; t:dc_local_grid|t:electric_telegraph	N	
+protective_relays	Protective relays	ENG.ELE.PRT	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:circuit_breakers ; t:electromagnetism_discovery|t:electronic_instrumentation	N	
+multistage_flash	Multi-stage flash desalination	ENG.ENV.DES	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:distillation_columns ; t:heat_transfer ; t:water_treatment	N	
+reverse_osmosis	Reverse osmosis	ENG.ENV.DES	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:membrane_separation ; t:electric_pump	N	
+storm_drainage	Urban storm drainage	ENG.ENV.DRN	INTEG	EST	H4	ENGINEERING_WORK	eng: t:sewer_systems ; t:hydrometry|t:fluid_mechanics	N	
+smoke_abatement	Smoke abatement	ENG.ENV.POL	PRACT	EST	H4	SYNTHESIS	syn: t:codified_law ; t:industrial_kiln|t:combustion_science	N	
+catalytic_converters	Catalytic converters	ENG.ENV.POL	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:reaction_kinetics ; t:rare_metal_refining ; t:motor_vehicle	N	
+screw_mechanisms	Screw presses and screw mechanisms	ENG.MCH.MEC	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:lever_use ; t:carpentry ; t:practical_geometry	N	
+hydraulic_press	Hydraulic press	ENG.MCH.REC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:piston_pump ; t:hydrostatics ; t:cast_iron_foundry	N	
+reciprocating_compressor	Reciprocating compressor	ENG.MCH.REC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:piston_pump ; t:steam_engine_rotary|t:electric_motor_dc	N	
+turbochargers	Turbochargers	ENG.MCH.TRB	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:gas_turbine|t:steam_turbine ; t:internal_combustion_engine	N	
+# ---- IND
+achromatic_lenses	Achromatic lenses	IND.CER.OPG	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:optical_glass_making|t:clear_glass ; t:geometrical_optics	N	
+optical_coatings	Optical thin-film coatings	IND.CER.OPG	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:chemical_vapour_deposition|t:vacuum_pump ; t:wave_optics	N	
+gravity_concentration	Gravity concentration of ores	IND.EXT.BEN	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:ore_washing ; t:water_wheel|t:sluice_gates	N	
+magnetic_separation	Magnetic separation	IND.EXT.BEN	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:electromagnetism_discovery ; t:ore_washing ; t:electric_motor_dc|t:dynamo	N	
+block_quarrying	Block quarrying with wedges	IND.EXT.QRY	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:quarrying ; t:copper_tools|t:bronze_tools|t:iron_tools	N	
+quarry_blasting	Quarry blasting (strategic level)	IND.EXT.QRY	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:quarrying ; t:mineral_acids|t:organic_synthesis	N	
+mechanised_quarrying	Mechanised quarrying	IND.EXT.QRY	ENGM	EST	H5	ENGINEERING_WORK	eng: t:quarrying ; t:reciprocating_compressor|t:electric_motor_induction	N	
+rapid_prototyping	Rapid prototyping	IND.MFG.ADD	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:additive_manufacturing ; t:cad	N	
+metal_additive	Metal additive manufacturing	IND.MFG.ADD	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:additive_manufacturing ; t:laser ; t:superalloys|t:alloy_steel	N	
+bioprinting_research	Bioprinting research	IND.MFG.ADD	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:additive_manufacturing ; t:tissue_engineering	N	
+lean_production	Lean production	IND.MFG.MSP	PRACT	EST	H6	SYNTHESIS	syn: t:mass_production ; t:statistical_process_control	N	
+flexible_manufacturing	Flexible manufacturing systems	IND.MFG.MSP	INTEG	EST	H7	ENGINEERING_WORK	eng: t:cnc_machining ; t:industrial_robotics	N	
+standard_fasteners	Standard fasteners	IND.MFG.STC	PRACT	EST	H4	ENGINEERING_WORK	eng: t:screw_cutting_lathe ; t:interchangeable_parts	N	
+national_standards_bodies	National standards bodies	IND.MFG.STC	PRACT	EST	H5	SYNTHESIS	syn: t:interchangeable_parts ; t:professional_accreditation ; t:measure_standards	N	
+magnesium_production	Magnesium production	IND.NFM.LTM	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:electrochemistry ; t:alternator|t:dynamo ; o:salt_deposits	N	
+titanium_production	Titanium production	IND.NFM.LTM	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:rare_metal_refining ; t:electric_arc_furnace ; t:continuous_process	N	
+tin_smelting	Tin smelting	IND.NFM.RAR	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:copper_smelting ; o:tin_ores	N	
+precious_metal_refining	Precious metal refining	IND.NFM.RAR	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:refractory_crucibles|t:pottery_firing	N	
+rare_earth_separation	Rare-earth separation	IND.NFM.RAR	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:solvent_extraction ; t:rare_metal_refining ; o:rare_earth_ores	N	
+carbon_fibre	Carbon fibre	IND.POL.CMP	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:industrial_polymers ; t:industrial_kiln|t:electric_arc_furnace	N	
+aramid_fibres	Aramid fibres	IND.POL.CMP	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:synthetic_fibres ; t:organic_synthesis	N	
+early_plastics	Early synthetic plastics	IND.POL.IPL	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:organic_synthesis ; t:coke_making|t:coal_gas	N	
+synthetic_rubber	Synthetic rubber	IND.POL.IPL	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:petrochemistry|t:organic_synthesis ; t:natural_rubber_processing	N	
+synthetic_fibres	Synthetic fibres	IND.POL.IPL	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:industrial_polymers ; t:spinning_machine	N	
+lacquer_resins	Lacquers and resin finishes	IND.POL.NAT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:adhesives_natural ; t:carpentry|t:pottery_firing	N	terminal: durable finishes (R32)
+hepa_filtration	High-efficiency air filtration	IND.PRC.CLN	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:glass_fibre ; t:electric_motor_induction	N	
+ultrapure_water_systems	Ultrapure water systems	IND.PRC.CLN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:membrane_separation ; t:water_treatment ; t:process_control	N	
+contamination_control	Contamination control practice	IND.PRC.CLN	PRACT	EST	H6	SYNTHESIS	syn: t:clean_rooms|t:antisepsis ; t:statistical_process_control	N	
+etching_processes	Wet and plasma etching (process class)	IND.PRC.MFB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:mineral_acids|t:petrochemistry ; t:clean_rooms ; w:t:plasma_processing	N	
+gauge_blocks	Gauge blocks	IND.QAR.INS	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:precision_grinding ; t:precision_metrology_mech	N	
+coordinate_measuring	Coordinate measuring machines	IND.QAR.INS	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:interferometric_metrology ; t:electronic_computer|t:programmable_controller	N	
+condition_monitoring	Condition monitoring	IND.QAR.MNT	PRACT	EST	H6	SYNTHESIS	syn: t:planned_maintenance ; t:electronic_instrumentation	N	
+remanufacturing	Remanufacturing	IND.QAR.MNT	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:metal_recycling ; t:interchangeable_parts ; t:quality_inspection	N	
+control_charts	Control charts	IND.QAR.SPC	PRACT	EST	H5	SYNTHESIS	syn: t:statistical_inference ; t:quality_inspection	N	
+acceptance_sampling	Acceptance sampling	IND.QAR.SPC	PRACT	EST	H5	SYNTHESIS	syn: t:sampling_surveys|t:statistical_inference ; t:quality_inspection	N	
+six_sigma_quality	Six sigma quality programmes	IND.QAR.SPC	PRACT	EST	H7	SYNTHESIS	syn: t:statistical_process_control ; t:lean_production	N	
+calico_printing	Mordant calico printing	IND.TEX.DYE	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:natural_dyes ; t:woodblock_printing	N	

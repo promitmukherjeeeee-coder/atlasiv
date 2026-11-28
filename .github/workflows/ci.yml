@@ -28,6 +28,9 @@ jobs:
           - name: Linux x64
             os: ubuntu-latest
             arch: X64
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+            arch: ARM64
           - name: macOS x64
             os: macos-15-intel
             arch: X64
@@ -67,6 +70,11 @@ jobs:
       - name: Test
         run: dotnet test --configuration Release --no-build --report-xunit-trx --results-directory TestResults
 
+      # Design-side cross-check of the Phase 0 FX0-ALLOC contract (ENG-015). Runs on every
+      # runner because integer results must match across platforms.
+      - name: Reference allocation program
+        run: dotnet run --configuration Release --project design/registry/verification/AllocationReference
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,8 +83,8 @@ jobs:
           path: TestResults
           if-no-files-found: ignore
 
-  # The verdict for the whole run. A runner passes only if its Test step ran and
-  # succeeded. A runner listed in MAY_BE_MISSING that never got a machine is a
+  # The verdict for the whole run. A runner passes only if its Test step and its
+  # Reference allocation program step ran and succeeded. A runner listed in MAY_BE_MISSING that never got a machine is a
   # warning, not a failure. Anything else (including a missing machine for any
   # other runner, or fewer runners than expected) fails.
   ci-result:
@@ -88,28 +96,30 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      EXPECTED_RUNNERS: 4
+      EXPECTED_RUNNERS: 5
       MAY_BE_MISSING: macOS ARM64
     steps:
       - name: Check every runner
         shell: bash
         run: |
           gh api --paginate             "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs"             --jq '.jobs[] | select(.name != "CI result")
-                  | [.name, (.runner_name // ""), ([.steps[]? | select(.name == "Test") | .conclusion][0] // "none")]
+                  | [.name, (.runner_name // ""),
+                     ([.steps[]? | select(.name == "Test") | .conclusion][0] // "none"),
+                     ([.steps[]? | select(.name == "Reference allocation program") | .conclusion][0] // "none")]
                   | join("|")' > jobs.txt
           failed=0
           count=0
-          while IFS='|' read -r name runner test; do
+          while IFS='|' read -r name runner test ref; do
             count=$((count + 1))
-            if [ "$test" = "success" ]; then
-              echo "$name: tests passed"
+            if [ "$test" = "success" ] && [ "$ref" = "success" ]; then
+              echo "$name: tests and reference program passed"
             elif [ -z "$runner" ] && [ "$name" = "$MAY_BE_MISSING" ]; then
               echo "::warning::$name: GitHub had no machine available, so it did not run. Not counted as a failure."
             elif [ -z "$runner" ]; then
               echo "::error::$name: no machine was available"
               failed=1
             else
-              echo "::error::$name: tests did not pass (Test step: $test)"
+              echo "::error::$name: did not pass (Test step: $test; Reference allocation program step: $ref)"
               failed=1
             fi
           done < jobs.txt

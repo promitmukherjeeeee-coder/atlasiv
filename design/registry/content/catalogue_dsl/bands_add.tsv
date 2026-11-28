@@ -1,0 +1,15 @@
+# material	band	after (- = append)
+steel	HSS	-
+refractory	MAGNESITE	-
+ceramic_ware	TILE	-
+composite	CERAMIC_MATRIX	-
+refined_fuel	KEROSENE	-
+refined_fuel	LPG	-
+refined_fuel	SYNTHETIC	-
+process_chemicals	WATER_TREATMENT	-
+process_chemicals	BATTERY	-
+polymer	BIO	-
+iron_ore	SINTER	-
+iron_ore	PELLET	-
+timber	RECLAIMED	-
+building_stone	CRUSHED_RECLAIMED	-

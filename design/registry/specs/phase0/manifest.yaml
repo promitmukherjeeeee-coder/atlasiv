@@ -1,0 +1,61 @@
+# ATLASIV Phase 0 and engineering specification manifest (WP 0A), 28 Nov 2026.
+schema: atlasiv.phase0/0.1.0
+status: specification_draft_validated_structurally   # not implemented, not calibrated
+artifacts:
+  manifest: specs/phase0/manifest.yaml
+  amcr: specs/phase0/amcr.yaml                          # Phase 0 architecture + Master Content Registry index (0B)
+  world_state: specs/phase0/world_state.yaml            # Engineering document B (1A)
+  interactions: specs/phase0/interactions.yaml          # Interaction Contract Registry + scheduling (1B, document D)
+  commands: specs/phase0/commands.yaml                  # Command Schema Registry (1C)
+  events: specs/phase0/events.yaml                      # Event Schema Registry (1C)
+  invariants: specs/phase0/invariants.yaml              # Invariant and Validation Registry (1D)
+  fixtures: specs/phase0/fixtures.yaml                  # vertical slices A-E and adversarial cases (1D)
+  validator: tools/phase0_validate.py                   # cross-specification validation and generated views
+  generated: [build/phase0_report.json, build/traceability.csv, build/data_dictionary.csv, docs/phase0/data_dictionary.md, docs/phase0/interaction_matrix.md, docs/phase0/traceability_summary.md]
+  specification: docs/Phase0_Engineering_Specification.md
+id_conventions:
+  entity: ENT-<NAME>            # schema identifier, stable
+  field: f.<entity>.<name>      # permanent field identifier; display labels live in the interface registry
+  relationship: REL-<NAME>
+  interaction: IC-<SRC>-<DST>-<NN>   # owner short names without OS-
+  command: CMD-<DOMAIN>-<VERB>
+  event: EV-<DOMAIN>-<NOUN>
+  invariant: INV-<DOMAIN>-<NN>
+  fixture: FX0-<NN>; vertical slices VS-A..VS-E
+  runtime_instance_ids: per Pass 1 provisional ids replaced by Pass 2 permanent identities (OS-IDENT); 64-bit, never reused, branch-qualified
+units:   # canonical unit dictionary; all authoritative quantities integer or per-quantity fixed point (ADR-004)
+  person: {dim: count, store: int64}
+  head: {dim: count, store: int64}
+  unit: {dim: count, store: int64}
+  t: {dim: mass, store: fx64, scale: 1e-6, note: gram resolution}
+  kg: {dim: mass, store: fx64, scale: 1e-3}
+  kL: {dim: volume, store: fx64, scale: 1e-3}
+  ML: {dim: volume, store: fx64, scale: 1e-6}
+  m3: {dim: volume, store: fx64, scale: 1e-3}
+  m2: {dim: area, store: int64}
+  ha: {dim: area, store: fx64, scale: 1e-4}
+  km: {dim: length, store: fx64, scale: 1e-3}
+  MJ: {dim: energy, store: fx64, scale: 1e-3}
+  MWh: {dim: energy, store: fx64, scale: 1e-6}
+  MW: {dim: power, store: fx64, scale: 1e-6}
+  person_hour: {dim: effort, store: fx64, scale: 1e-3}
+  money_minor: {dim: nominal_claim, store: int128, note: per currency; not conserved like matter (claims created and extinguished by authorised rules)}
+  ppm: {dim: ratio, store: int64, scale: 1e-6}
+  day: {dim: time, store: clock, note: Pass 1 canonical clock ticks}
+  timestamp: {dim: time, store: clock}
+decision_classes:   # directive s2
+  - {id: DC1, name: confirmed owner decision, rule: preserve exactly}
+  - {id: DC2, name: existing approved architecture, rule: preserve; amend only by ADR}
+  - {id: DC3, name: delegated design detail, rule: decide here, record rationale}
+  - {id: DC4, name: unresolved owner choice, rule: record as OD with responsible pass; never silently decide}
+sources_read:
+  - {source: Phase 0 and Engineering Specifications Master Claude Prompt, version: as uploaded 28 Nov 2026, lines: 571, read: full}
+  - {source: Master Industrial Recipe Registry Completion Directive, lines: 925, read: full}
+  - {source: master document tabs (Vision, Mechanics, Deep Dives, Doctrine, ADR, Roadmap, Pass 1, Ledger), version: dumped 27 Nov 2026, read: full text dumps}
+  - {source: registries/state_ownership.yaml, version: atlasiv.state_ownership/0.2.0, read: full}
+  - {source: TIDR registry, version: 0.3.0 (this session), read: full}
+sources_unavailable:
+  - {source: owner repository (Pass 1 jobs J1-J6 C# code), consequence: C# type names in this schema are proposals; Pass 2 maps them to the actual Numerics/Time types}
+  - {source: system_dependency_map.yaml (draft 0 registry files cited by the roadmap), consequence: interaction registry rebuilt from the owner register and mechanics; reconcile in Pass 2b}
+  - {source: Interface Architecture Registry file (LV1-LV4, DS ids), consequence: interface coverage recorded at command level only; Pass 10 maps}
+  - {source: Computational Doctrine full revision history, consequence: performance targets taken from the directive text and Doctrine tab dump}

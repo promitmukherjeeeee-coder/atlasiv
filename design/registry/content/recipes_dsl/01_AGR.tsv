@@ -1,0 +1,40 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+seed_selection	AGR	inputs	seed_storage	HAR	L1	grain@MILLING=1.2	seed_stock@LANDRACE=1	-	agronomy=1	-	40	30	0.85	B	farmer selection and storage of next season's seed
+landrace_selection_plot	AGR	inputs	landrace_selection	HAR	L1	seed_stock@LANDRACE=0.2	seed_stock@IMPROVED=0.8	digging_stick_hoe	agronomy=2	-	300	150	1.0	S	multi-season selection plot; parameterises cultivars, not one recipe per variety
+hybrid_seed_production	AGR	inputs	hybrid_seed	HAR	L1	seed_stock@IMPROVED=0.05,fertiliser_n@ANY=0.1	seed_stock@HYBRID=1.2	tractor_eq	plant_breeding=3	svc_lab_testing	120	150	1.0	S	controlled pollination parent lines
+seed_certification_lot	AGR	inputs	seed_certification	FIN	L1	seed_stock@HYBRID|seed_stock@IMPROVED=1	seed_stock@CERTIFIED=0.97	-	plant_breeding=2	svc_lab_testing	6	5	1.0	B	cleaning, grading and germination-qualified lot; rejects downgraded to grain@FEED
+feed_milling	AGR	inputs	feed_science	FOO	L1	grain@FEED=0.7,oilseed_meal=0.25,salt@ANY=0.01	feed_compound=0.95	roller_mill_eq	food_processing=1	svc_electricity_lv	3	1	1.0	C	compound feed
+manure_composting	AGR	inputs	manuring	REC	L1	fodder@HAY=0.5	organic_fertiliser@COMPOST=1.4	-	agronomy=1	-	20	90	1.0	B	crop residues and dung windrow; manure input is implicit in livestock recipes
+pk_fertiliser_blend	AGR	inputs	soil_chemistry	REF	L1	phosphate@ANY=0.6,potash@ANY=0.4,sulfuric_acid=0.3	fertiliser_pk=1	chemical_reactor	process_chemistry=2	-	2	1	0.95	C	superphosphate and potash blend
+pulse_field_season	AGR	field	legume_rotation	HAR	L0	seed_stock@LANDRACE=0.08	pulses=1.2,fodder@HAY=1.5	digging_stick_hoe|plough_set	agronomy=1	-	350	120	1.0	S	nitrogen-fixing rotation crop
+root_crop_season	AGR	field	vegetative_propagation	HAR	L0	root_crops=1.5	root_crops=12	digging_stick_hoe	agronomy=1	-	600	180	1.0	S	tubers replanted from the previous harvest
+oilseed_season	AGR	field	field_layout	HAR	L0	seed_stock@LANDRACE=0.01	oilseed=1.4	plough_set	agronomy=1	-	300	150	1.0	S	-
+flax_hemp_season	AGR	field	cultivation	HAR	L0	seed_stock@LANDRACE=0.1	plant_fibre@COARSE=0.6,plant_fibre@FINE=0.3,oilseed=0.4	plough_set|digging_stick_hoe	agronomy=1	-	500	120	1.0	S	retting included
+cotton_season	AGR	field	canal_irrigation	HAR	L0	seed_stock@LANDRACE=0.03,organic_fertiliser@MANURE|fertiliser_n@ANY=0.5	cotton@SEED=1.8	plough_set	agronomy=2	-	900	180	1.0	S	irrigated or reliable rain
+sugar_crop_season	AGR	field	crop_calendars	HAR	L0	seed_stock@LANDRACE=0.5,organic_fertiliser@MANURE=2	sugar_crop@CANE=60	plough_set	agronomy=2	-	1200	300	1.0	S	tropical cane from setts; ratoon crops follow
+fallow_rotation_season	AGR	field	fallow_rotation	HAR	L0	seed_stock@LANDRACE=0.15,organic_fertiliser@MANURE=2	grain@MILLING=1.3,fodder@HAY=1	plough_set	agronomy=1	-	600	300	1.0	S	three-field rotation with grazed fallow
+household_garden	AGR	horticulture	cultivation	HAR	L0	organic_fertiliser@COMPOST=0.2	produce@FRESH=0.5	digging_stick_hoe	-	-	200	150	1.0	S	household production without market
+orchard_season	AGR	horticulture	orchard_grafting	HAR	L0	organic_fertiliser@MANURE=1	produce@FRESH=8	hand_toolkit	agronomy=2	-	400	365	1.0	S	perennial capital; planting is a project
+tea_coffee_plantation	AGR	horticulture	crop_calendars	HAR	L0	organic_fertiliser@MANURE=0.5	beverage_crop@RAW=1.5	hand_toolkit	agronomy=2	-	1500	365	1.0	S	-
+greenhouse_vegetables	AGR	advanced	greenhouse_cultivation	HAR	L0	fertiliser_n@ANY=0.05,seed_stock@HYBRID=0.002	produce@FRESH=40	greenhouse_eq	agronomy=3	svc_heat_industrial	3000	365	1.0	S	protected cultivation, heated
+drip_irrigated_horticulture	AGR	advanced	drip_irrigation	HAR	L0	fertiliser_n@ANY=0.08,plastic_goods@PIPE=0.02	produce@FRESH=35	tractor_eq	agronomy=3	svc_water_industrial	600	200	1.0	S	-
+combine_harvest_season	AGR	advanced	combine_harvester	HAR	L0	seed_stock@CERTIFIED=0.12,fertiliser_n@ANY=0.12,fertiliser_pk=0.08,refined_fuel@MOTOR_FUEL=0.1	grain@MILLING=6,fodder@HAY=3	tractor_eq,combine_eq	agronomy=3	-	10	160	1.0	S	-
+precision_ag_season	AGR	advanced	precision_agriculture	HAR	L0	seed_stock@CERTIFIED=0.1,fertiliser_n@ANY=0.09,crop_protection_agent=0.002,refined_fuel@MOTOR_FUEL=0.08	grain@MILLING=7.5	tractor_eq,combine_eq	agronomy=4,software_engineering=1	svc_telecom	9	160	1.0	S	satellite-guided variable-rate inputs
+pastoral_herding	AGR	livestock	animal_herding	HAR	L0	livestock@DOMESTIC=50	livestock@DOMESTIC=54,meat@FRESH=0.6,hide@RAW=0.3,milk@RAW=4	-	animal_husbandry=1	-	3000	365	1.0	S	herd in and out; growth net of slaughter
+transhumant_herding	AGR	livestock	transhumance	HAR	L0	livestock@DOMESTIC=100	livestock@DOMESTIC=106,meat@FRESH=1.2,wool@RAW=150,hide@RAW=0.5	-	animal_husbandry=2	-	5000	365	1.0	S	seasonal pasture rights are OS-LEDGER/OS-POLITY facts
+dairy_herd_season	AGR	livestock	dairying	HAR	L0	livestock@DOMESTIC|livestock@IMPROVED=20,fodder@HAY|fodder@SILAGE=60	livestock@DOMESTIC=21,milk@RAW=60,organic_fertiliser@MANURE=200	-	animal_husbandry=2	-	4000	365	1.0	S	-
+poultry_flock	AGR	livestock	poultry_keeping	HAR	L0	grain@FEED=4	eggs=1.2,meat@FRESH=0.4	-	animal_husbandry=1	-	700	365	1.0	S	household flock of about 100 birds
+wool_flock_season	AGR	livestock	fleece_breeds	HAR	L0	livestock@IMPROVED=100,fodder@HAY=40	livestock@IMPROVED=104,wool@RAW=400,meat@FRESH=1	-	animal_husbandry=2	-	2500	365	1.0	S	-
+enclosed_livestock_unit	AGR	livestock	feed_science	HAR	L0	livestock@IMPROVED=200,feed_compound=180	livestock@IMPROVED=200,meat@FRESH=40,organic_fertiliser@MANURE=800	-	animal_husbandry=3,veterinary=1	svc_electricity_lv,svc_water_industrial	6000	365	1.0	S	intensive housing; animal welfare and disease are OS-ECOLOGY/health model links
+livestock_breeding_programme	AGR	livestock	livestock_breeding	HAR	L0	livestock@DOMESTIC=40,fodder@HAY=50	livestock@IMPROVED=36	-	animal_husbandry=3	-	3500	730	1.0	S	selection converts herd class over two years
+artificial_insemination_programme	AGR	livestock	artificial_insemination	HAR	L0	livestock@DOMESTIC=100,process_gases@INDUSTRIAL=0.2	livestock@IMPROVED=100	-	veterinary=3	svc_lab_testing	900	365	1.0	S	nitrogen-stored genetics upgrade a herd in place
+beekeeping_season	AGR	livestock	beekeeping	HAR	L0	timber@SELECT=0.05	honey_wax=60	hand_toolkit	animal_husbandry=1	-	120	180	1.0	S	-
+sericulture_season	AGR	livestock	selective_breeding_practice	HAR	L0	produce@FRESH=2	silk@COCOON=60	-	animal_husbandry=2	-	900	60	1.0	S	mulberry leaf feed modelled as produce
+subsistence_fishing	AGR	fisheries	fishing_tackle	HAR	L0	plant_fibre@COARSE=0.002	fish@FRESH=0.3	hand_toolkit	-	-	200	30	1.0	S	draws on the OS-ECOLOGY fish stock
+coastal_vessel_fishing	AGR	fisheries	fishing_vessels	HAR	L0	rope_coil=1	fish@FRESH=6	fishing_vessel	mariner=1	-	600	60	1.0	S	-
+trawler_fishing	AGR	fisheries	trawling	HAR	L0	refined_fuel@FUEL_OIL=8	fish@CHILLED=60	fishing_vessel	mariner=2	svc_cold_storage	900	20	1.0	S	stock depletion is OS-ECOLOGY state
+fish_pond_season	AGR	fisheries	fish_ponds	HAR	L0	feed_compound|grain@FEED=2	fish@FRESH=1.6	aquaculture_eq	animal_husbandry=1	-	400	240	1.0	S	-
+marine_aquaculture	AGR	fisheries	industrial_aquaculture	HAR	L0	feed_compound=30	fish@FRESH=22	aquaculture_eq,fishing_vessel	animal_husbandry=3,veterinary=1	svc_cold_storage	3000	365	1.0	S	pens and shellfish lines
+sugar_beet_season	AGR	field	fallow_rotation	HAR	L0	seed_stock@IMPROVED=0.005,fertiliser_n@ANY|organic_fertiliser@MANURE=0.6	sugar_crop@BEET=45,fodder@HAY=3	plough_set|tractor_eq	agronomy=2	-	500	180	1.0	S	temperate root crop feeding the diffusion route; tops to fodder
+wild_tuber_gathering	AGR	field	wild_plant_harvest	EXT	L0	-	root_crops=0.4,produce@FRESH=0.1	hand_toolkit	-	-	200	30	1.0	S	gathering from OS-ECOLOGY managed wild stands; supplies first planting stock
+reaper_harvest_season	AGR	advanced	mechanical_reaper	HAR	L0	seed_stock@IMPROVED|seed_stock@LANDRACE=0.13,organic_fertiliser@MANURE=2	grain@MILLING=2.2,fodder@HAY=2	reaper_drill,plough_set	agronomy=2,animal_husbandry=2	-	120	160	1.0	S	horse-drawn drill and reaper, between hand and combine routes

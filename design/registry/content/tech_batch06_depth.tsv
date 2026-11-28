@@ -1,0 +1,94 @@
+# TIDR technology nodes, batch 06: further slice depth to reach the 1,200-node planning floor (27 Nov 2026).
+# ---- agriculture and food
+vegetative_propagation	Vegetative propagation of tubers	AGR.CRP.DOM	CRAFT	EST	H0	BIO_GENERATIONAL	bio: t:wild_plant_harvest ; o:managed_wild_stands	R
+transhumance	Transhumant agro-pastoralism	AGR.LIV.DOM	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:animal_herding ; t:cultivation|t:foot_paths_trails	N
+poultry_keeping	Poultry keeping	AGR.LIV.DOM	CRAFT	EST	H1	BIO_GENERATIONAL	bio: t:animal_herding|t:cultivation ; o:local_biota	N
+beekeeping	Beekeeping	AGR.LIV.DOM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:pottery_firing|t:basketry ; t:natural_history_lore	N
+fleece_breeds	Fleece sheep breeds	AGR.LIV.BRD	PROCESS	EST	H2	BIO_GENERATIONAL	bio: t:livestock_breeding ; t:spinning	N
+irrigation_water_rights	Irrigation water rights	AGR.CRP.IRR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:canal_irrigation ; t:codified_law	N
+crop_calendars	Crop calendars	AGR.CRP.ROT	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:calendar_astronomy ; t:cultivation	N
+agricultural_extension	Agricultural extension services	AGR.BRD.CUL	PRACT	EST	H5	SYNTHESIS	syn: t:scientific_breeding|t:soil_chemistry ; t:mass_schooling|t:printing_press	N
+seed_certification	Seed certification	AGR.BRD.CUL	PRACT	EST	H5	SYNTHESIS	syn: t:seed_systems ; t:codified_law	N
+wine_brewing	Wine making and brewing	AGR.FOO.PRS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:fermentation_food ; t:pottery_firing	N
+cheese_making	Cheese making	AGR.FOO.PRS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:dairying ; t:fermentation_food	N
+refrigerated_shipping	Refrigerated shipping	AGR.FOO.CLD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:refrigeration ; t:steamship	N
+oil_presses	Oil and wine presses	AGR.FOO.MIL	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:screw_mechanisms|t:lever_use ; t:orchard_grafting	N
+# ---- metals, ceramics, glass and semiconductor processes
+lead_smelting	Lead smelting	IND.NFM.RAR	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:copper_smelting|t:native_metal_working ; o:galena_crystals	N
+cupellation	Cupellation of silver	IND.NFM.RAR	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:lead_smelting ; t:precious_metal_refining	N
+brass_making	Brass by cementation	IND.NFM.CUB	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:refractory_crucibles ; o:alloying_ores	N
+zinc_smelting	Zinc distillation	IND.NFM.RAR	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:distillation ; o:alloying_ores	N
+galvanising	Galvanising	IND.NFM.CUB	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:zinc_smelting ; t:rolling_mill|t:electroplating	N
+wire_rope	Wire rope	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:wire_drawing ; t:steelmaking_converter|t:puddling	N
+high_speed_tool_steel	High-speed tool steel	IND.FER.ALY	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:alloy_steel ; t:metallography|t:rare_metal_refining	N
+powder_metallurgy	Powder metallurgy	IND.FER.ALY	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:rare_metal_refining ; t:industrial_kiln	N
+cemented_carbides	Cemented carbide tooling	IND.FER.ALY	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:powder_metallurgy ; t:electric_arc_furnace	N
+magnesite_refractories	Basic magnesite refractories	IND.CER.REF	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:refractory_bricks ; t:quantitative_chemistry	N
+bottle_machines	Automatic bottle machines	IND.CER.GLS	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:glassblowing ; t:mass_production ; t:industrial_kiln	N
+borosilicate_glass	Borosilicate glass	IND.CER.GLS	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:clear_glass ; t:quantitative_chemistry ; t:industrial_kiln	N
+photomask_making	Photomask making	IND.PRC.MFB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:photography ; t:interferometric_metrology|t:precision_metrology_mech ; t:clean_rooms	N
+ion_implantation	Ion implantation (process class)	IND.PRC.MFB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:particle_accelerators|t:vacuum_tube ; t:clean_rooms ; t:solid_state_physics	N
+chemical_mechanical_polishing	Chemical-mechanical planarisation	IND.PRC.MFB	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:abrasive_polishing ; t:clean_rooms ; t:integrated_circuit	N
+longwall_mining	Mechanised longwall mining	IND.EXT.MIN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:mechanised_mining ; t:electric_motor_induction ; t:hydraulic_press	N
+# ---- energy and transport
+gas_lighting	Gas lighting	ENR.THM.BIO	INTEG	EST	H4	ENGINEERING_WORK	eng: t:coal_gas ; t:pipe_networks	N
+natural_gas_pipelines	Natural gas pipelines	ENR.THM.BIO	INTEG	EST	H5	ENGINEERING_WORK	eng: t:pipe_networks ; t:steelmaking_converter|t:alloy_steel ; o:gas_fields	N
+liquefied_natural_gas	Liquefied natural gas	ENR.THM.BIO	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:cryogenics ; t:natural_gas_pipelines ; t:steamship	N
+oil_tankers	Oil tankers	ENR.TRN.SEA	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:steamship ; t:petroleum_refining ; t:steelmaking_converter|t:open_hearth_steel	N
+electric_trams	Electric trams	ENR.TRN.RAI	INTEG	EST	H5	ENGINEERING_WORK	eng: t:electric_traction ; t:built_roads	N
+metro_railways	Underground metro railways	ENR.TRN.RAI	INTEG	EST	H5	ENGINEERING_WORK	eng: t:electric_traction|t:steam_locomotive ; t:true_arch|t:reinforced_concrete ; t:tunnelling_shield	N
+bicycles	Bicycles	ENR.TRN.ROD	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:ball_bearings ; t:wheeled_vehicles ; t:roller_chains	N
+pneumatic_tyres	Pneumatic tyres	ENR.TRN.ROD	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:natural_rubber_processing ; t:wheeled_vehicles	N
+electric_vehicles	Electric vehicles	ENR.TRN.ROD	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:lithium_battery ; t:power_electronics ; t:motor_vehicle	N
+ev_charging	Electric vehicle charging networks	ENR.ELG.GRD	INTEG	EST	H7	ENGINEERING_WORK	eng: t:electric_vehicles ; t:ac_grid ; t:power_electronics	N
+solar_cookers	Solar cookers and dryers	ENR.REN.SOL	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:solar_thermal ; t:clear_glass|t:float_glass	N
+agrivoltaics	Agrivoltaics	ENR.REN.SOL	INTEG	EST	H7	ENGINEERING_WORK	eng: t:pv_manufacturing ; t:cultivation	N
+community_microgrids	Community microgrids	ENR.STO.DSP	INTEG	EST	H7	ENGINEERING_WORK	eng: t:grid_batteries|t:lead_acid_battery ; t:power_electronics ; t:pv_manufacturing|t:wind_turbine	N
+virtual_power_plants	Virtual power plants	ENR.STO.DSP	INTEG	EST	H8	ENGINEERING_WORK	eng: t:demand_response ; t:cloud_computing ; t:grid_batteries	N
+seasonal_thermal_storage	Seasonal thermal storage	ENR.STO.MST	INTEG	EST	H7	ENGINEERING_WORK	eng: t:thermal_storage ; t:heat_pumps ; t:pipe_networks	N
+compressed_air_storage	Compressed-air energy storage	ENR.STO.MST	INTEG	EST	H6	ENGINEERING_WORK	eng: t:reciprocating_compressor ; t:gas_turbine ; t:geological_mapping	N
+# ---- information and records
+teleprinter	Teleprinter and telex	INF.COM.TEL	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electric_telegraph ; t:typewriter	N
+fax_transmission	Facsimile transmission	INF.COM.TEL	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:telephone ; t:photoelectric_sensors	N
+microfilm	Microfilm	INF.REC.PRT	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:photography ; t:lens_grinding|t:achromatic_lenses	N
+personal_computers	Personal computers	INF.CMP.ADV	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:microprocessor ; t:operating_systems	N
+smartphones	Smartphones	INF.CMP.ADV	DESIGN	EST	H8	ENGINEERING_WORK	eng: t:mobile_networks ; t:lithium_battery ; t:advanced_node_chips	N	terminal: information reach and digital economy (P18, E26)
+search_engines	Search engines	INF.SFT.DST	COMPM	EST	H7	ENGINEERING_WORK	eng: t:databases ; t:internetworking ; t:statistical_learning|t:algorithms_programming	N
+electronic_payments	Electronic payments	INF.NET.SEC	INTEG	EST	H7	ENGINEERING_WORK	eng: t:public_key_cryptography ; t:databases ; t:digital_networks	N	terminal: payment systems (E4, E26)
+electronic_messaging	Electronic messaging	INF.NET.PRT	COMPM	EST	H7	ENGINEERING_WORK	eng: t:internetworking ; t:time_sharing|t:client_server_systems	N
+office_software	Office software	INF.SFT.OSD	COMPM	EST	H7	ENGINEERING_WORK	eng: t:personal_computers ; t:graphical_user_interfaces	N
+digital_libraries	Digital libraries	INF.REC.DIG	INTEG	EST	H7	ENGINEERING_WORK	eng: t:databases ; t:internetworking ; t:libraries_archives	N
+digital_preservation	Long-term digital preservation	INF.REC.DIG	PRACT	EST	H8	SYNTHESIS	syn: t:digital_libraries ; t:open_data_formats	N	terminal: record durability (K42, X22)
+satellite_internet	Satellite internet	INF.COM.RAD	INTEG	EST	H8	ENGINEERING_WORK	eng: t:geostationary_relays|t:reusable_launch ; t:internetworking	N
+# ---- health systems (strategic classes)
+diagnostic_test_kits	Diagnostic test kits (abstract)	MED.LAB.MIC	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:immunology ; t:industrial_polymers	N
+essential_medicines_supply	Essential medicines supply	MED.PHA.MFG	PRACT	EST	H6	SYNTHESIS	syn: t:standardised_pharma ; t:cold_chain|t:built_roads ; t:bureaucratic_administration	N
+generic_manufacturing	Generic medicine manufacture	MED.PHA.MFG	PRACT	EST	H6	SYNTHESIS	syn: t:standardised_pharma ; t:drug_regulation ; t:codified_law	N
+oral_rehydration	Oral rehydration therapy	MED.PUB.SAN	PRACT	EST	H6	SYNTHESIS	syn: t:clinical_trials ; t:nutrition_science ; o:salt_deposits	N
+vector_control	Disease vector control programmes	MED.PUB.SAN	PRACT	EST	H5	SYNTHESIS	syn: t:germ_theory ; t:crop_protection_chemistry|t:drainage_channels ; t:public_health_records	N
+midwifery	Midwifery and maternal care	MED.CLN.OBS	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:herbal_healing ; t:clinical_observation	N
+nursing_profession	Professional nursing	MED.CLN.OBS	PRACT	EST	H4	SYNTHESIS	syn: t:hospital_medicine ; t:antisepsis|t:public_health_records	N
+emergency_medical_services	Emergency medical services	MED.SUR.ANS	INTEG	EST	H5	ENGINEERING_WORK	eng: t:motor_vehicle|t:wheeled_vehicles ; t:telephone ; t:antisepsis	N
+telemedicine	Telemedicine	MED.FRT.PRC	INTEG	EST	H7	ENGINEERING_WORK	eng: t:digital_networks ; t:digital_health_records	N
+health_insurance	Health insurance schemes	MED.PUB.SRV	PRACT	EST	H5	SYNTHESIS	syn: t:actuarial_science ; t:bureaucratic_administration	N
+# ---- administration, economy and education
+national_postal_service	National postal service	HUM.ADM.REC	INTEG	EST	H4	ENGINEERING_WORK	eng: t:postal_relay ; t:railway_system|t:steamship ; t:printing_press	N	terminal: information latency (P18, A14)
+identity_documents	Identity documents	HUM.ADM.REC	PRACT	EST	H4	SYNTHESIS	syn: t:census_registers ; t:printing_press ; t:photography	N	terminal: administrative reach and border control (N12, D17)
+civil_registration	Civil registration of births and deaths	HUM.ADM.REC	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:census_registers ; t:codified_law|t:libraries_archives	N	terminal: population knowledge (P37)
+statistical_offices	National statistical offices	HUM.ECO.STA	PRACT	EST	H5	SYNTHESIS	syn: t:national_accounts|t:census_registers ; t:sampling_surveys	N	terminal: statistics provision (P37, E33)
+central_banking	Central banking practice	HUM.ECO.MOD	PRACT	EST	H4	SYNTHESIS	syn: t:double_entry ; t:political_economy ; t:printing_press	N	terminal: monetary policy capacity (E28)
+public_libraries	Public libraries	HUM.EDU.TCH	PRACT	EST	H4	SYNTHESIS	syn: t:libraries_archives ; t:printing_press ; t:mass_schooling	N
+vocational_training	Vocational training	HUM.EDU.TCH	PRACT	EST	H4	SYNTHESIS	syn: t:apprenticeship ; t:mass_schooling|t:industrial_management	N
+scientific_societies	Scientific societies and journals	HUM.EDU.ACR	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:printing_press ; t:universities	N
+# ---- frontier
+ftl_programme_governance	FTL programme governance (fictional context)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:frontier_collaboration ; t:ftl_metric_framework	N
+ftl_test_range_operations	FTL test range operations (fictional)	FRO.FTL.EXP	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_scaled_field_test ; t:ftl_containment_safety	N
+ftl_crew_qualification	FTL demonstration crew qualification (fictional)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:crewed_spaceflight ; t:ftl_drive_integration	N
+precision_timing_networks	Precision timing networks	FRO.INS.PIN	INTEG	EST	H7	ENGINEERING_WORK	eng: t:atomic_clock ; t:optical_fibre_networks|t:satellite_navigation	N
+# ---- engineering structures
+steam_electric_cranes	Powered cranes	ENG.MCH.MEC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:pulley ; t:steam_engine_rotary|t:electric_motor_dc ; t:iron_bridge|t:steelmaking_converter	N	terminal: construction and port capacity (R8, R24)
+elevators	Passenger elevators	ENG.MCH.MEC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electric_motor_dc|t:hydraulic_press ; t:wire_rope ; t:centrifugal_governor	N
+steel_frame_buildings	Steel-frame high-rise buildings	ENG.CIV.MAS	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:steelmaking_converter|t:open_hearth_steel ; t:structural_mechanics ; t:elevators	N
+tunnelling_shield	Tunnelling shield	ENG.CIV.SRV	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:hydraulic_press ; t:cast_iron_foundry ; t:foundations	N
+prestressed_concrete	Prestressed concrete	ENG.CIV.CON	ENGM	EST	H6	ENGINEERING_WORK	eng: t:reinforced_concrete ; t:wire_rope|t:alloy_steel	N
+seismic_engineering	Seismic engineering	ENG.CIV.BRD	THEORY	EST	H6	THEORY_EFFORT	th: t:structural_mechanics ; t:seismology	N

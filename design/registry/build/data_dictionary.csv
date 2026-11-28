@@ -1,0 +1,236 @@
+field,entity,owner,category,type,unit,domain,presence,update,visibility,persistence,writers
+f.account.balance,ENT-ACCOUNT,OS-LEDGER,fact,int128,money_minor,double-entry counterpart for every posting,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FIN-BORROW CMD-FIN-BUDGET CMD-FIN-ISSUE CMD-FIN-REPAY CMD-FIN-TAX IC-LEDGER-MIL-01 IC-LEDGER-PROJ-01 IC-MARKET-LEDGER-01 IC-POLITY-LEDGER-01
+f.account.currency,ENT-ACCOUNT,OS-LEDGER,definition_ref,ref:ENT-CURRENCY,-,existing,required,creation_only,public,replay_critical,
+f.account.holder,ENT-ACCOUNT,OS-LEDGER,fact,ref:ENT-INSTITUTION,-,existing,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.ai.objectives,ENT-AI_PLAN,OS-AI,fact,struct:ObjectiveWeights,-,-,required,transaction_or_event,privileged,replay_critical,PROC-AI-PLANNING
+f.ai.plan,ENT-AI_PLAN,OS-AI,fact,struct:PlanSteps,-,built only from OS-INFO projections,required,transaction_or_event,privileged,replay_critical,IC-INFO-AI-01 PROC-AI-PLANNING
+f.ai.rng_stream,ENT-AI_PLAN,OS-AI,fact,int128,-,ADR-006 stream,required,creation_only,privileged,replay_critical,
+f.asset.class,ENT-ASSET,OS-PROD,definition_ref,ref:part-or-equipment,-,AMCR-IND,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.asset.condition,ENT-ASSET,OS-PROD,fact,ppm,ppm,0..1e6; restored only by repair processes,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-MAINTAIN CMD-ASSET-REPAIR
+f.asset.count,ENT-ASSET,OS-PROD,fact,int64,unit,>= 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-PROD-PROD-01
+f.asset.installed_at,ENT-ASSET,OS-PROD,fact,ref:ENT-FACILITY,-,required when installed,conditional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-INSTALL IC-PROD-TRANSPORT-02
+f.asset.maintenance_backlog,ENT-ASSET,OS-PROD,fact,fx64,person_hour,>= 0,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-MAINTAIN
+f.asset.state,ENT-ASSET,OS-PROD,fact,enum:lifecycle,-,installed asset is never saleable inventory,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-DECOMMISSION CMD-ASSET-INSTALL CMD-ASSET-OPERATE CMD-ASSET-REPAIR IC-PROD-TRANSPORT-02
+f.biota.class,ENT-BIOTIC_STOCK,OS-ECOLOGY,definition_ref,ref:AMCR-ECO class,-,existing,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.biota.condition,ENT-BIOTIC_STOCK,OS-ECOLOGY,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,IC-CLIMATE-ECOLOGY-01 IC-PROD-ECOLOGY-01
+f.biota.harvested,ENT-BIOTIC_STOCK,OS-ECOLOGY,fact,fx64,t,"<= population, by harvest transactions",required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-ECOLOGY-PROD-01
+f.biota.population,ENT-BIOTIC_STOCK,OS-ECOLOGY,fact,fx64,t,>= 0 biomass or head equivalent,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-CLIMATE-ECOLOGY-01 IC-ECOLOGY-PROD-01
+f.branch,COMMON,OS-CAMPAIGN,fact,ref:ENT-BRANCH,-,existing branch,required,creation_only,privileged,replay_critical,
+f.branch.fork_at,ENT-BRANCH,OS-CAMPAIGN,fact,clock,timestamp,<= parent now,conditional,creation_only,privileged,replay_critical,CMD-CAMPAIGN-BRANCH
+f.branch.parent,ENT-BRANCH,OS-CAMPAIGN,fact,ref:ENT-BRANCH,-,acyclic,optional,creation_only,privileged,replay_critical,CMD-CAMPAIGN-BRANCH
+f.campaign.manifest,ENT-CAMPAIGN,OS-CAMPAIGN,fact,struct:ContentManifest,-,hashes of content and ruleset,required,creation_only,privileged,replay_critical,CMD-SCENARIO-IMPORT
+f.campaign.mode,ENT-CAMPAIGN,OS-CAMPAIGN,definition_ref,enum:AMCR campaign_modes,-,existing,required,creation_only,public,replay_critical,CMD-CAMPAIGN-START
+f.campaign.objectives,ENT-CAMPAIGN,OS-CAMPAIGN,fact,struct:ObjectiveSet,-,typed,required,transaction_or_event,public,replay_critical,CMD-CAMPAIGN-END CMD-CAMPAIGN-START IC-KNOW-CAMPAIGN-01 IC-OBS-CAMPAIGN-01
+f.campaign.validation_mode,ENT-CAMPAIGN,OS-CAMPAIGN,fact,enum:normal/authoring/diagnostic_quarantined,-,diagnostic never publishes,required,transaction_or_event,privileged,replay_critical,CMD-DEBUG-EDIT CMD-DEBUG-INVALID_STATE
+f.capability.evidence,ENT-CAPABILITY,OS-PROD,history,set:ENT-EVENT_RECORD,-,existing,optional,transaction_or_event,privileged,significant_history,
+f.capability.state,ENT-CAPABILITY,OS-PROD,fact,enum:import/operate/maintain/repair/refurbish/manufacture/reproduce/design,-,ordered but non-linear acquisition,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-PROD
+f.char.born_at,ENT-CHARACTER,OS-CHAR,fact,clock,timestamp,-,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.char.cohort_origin,ENT-CHARACTER,OS-CHAR,fact,ref:ENT-COHORT,-,"notable extracted from cohort, not added to totals",required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.char.died_at,ENT-CHARACTER,OS-CHAR,fact,clock,timestamp,> born_at,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-CHARACTER
+f.char.kin,ENT-CHARACTER,OS-CHAR,fact,set:ENT-CHARACTER,-,typed kinship relations,optional,transaction_or_event,public,replay_critical,PROC-CHARACTER
+f.char.traits,ENT-CHARACTER,OS-CHAR,fact,struct:TraitSet,-,typed,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-CHARACTER
+f.claim.creditor,ENT-CLAIM,OS-LEDGER,fact,ref:ENT-INSTITUTION,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FIN-BORROW
+f.claim.debtor,ENT-CLAIM,OS-LEDGER,fact,ref:ENT-INSTITUTION,-,existing; survives dissolution via successor,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FIN-BORROW
+f.claim.kind,ENT-CLAIM,OS-LEDGER,definition_ref,enum:loan/bond/equity/insurance/tax_liability/wage_liability,-,enum,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.claim.principal,ENT-CLAIM,OS-LEDGER,fact,int128,money_minor,>= 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FIN-BORROW CMD-FIN-REPAY IC-DIPLO-LEDGER-01 IC-POLITY-LEDGER-01
+f.claim.state,ENT-CLAIM,OS-LEDGER,fact,enum:lifecycle,-,-,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FIN-BORROW CMD-FIN-REPAY PROC-CONTRACT-PERFORMANCE
+f.climate.precipitation_mm,ENT-CLIMATE_CELL,OS-CLIMATE,fact,int64,-,>= 0,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,process:OS-CLIMATE
+f.climate.season_state,ENT-CLIMATE_CELL,OS-CLIMATE,fact,enum:season ids,-,calendar,required,turn_end_stage,public,replay_critical,process:OS-CLIMATE
+f.climate.temperature_c_milli,ENT-CLIMATE_CELL,OS-CLIMATE,fact,int64,-,-90000..60000,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,IC-PROD-CLIMATE-01
+f.clock.now,ENT-CLOCK,OS-TIME,fact,clock,timestamp,monotonic,required,phase_stage,public,replay_critical,CMD-CAMPAIGN-ADVANCE PROC-SCHEDULER
+f.clock.phase,ENT-CLOCK,OS-TIME,fact,enum:snapshot/orders/standing/scheduled/diplomacy/movement/encounters/character/transfers/record/publish,-,11 phases,required,phase_stage,public,replay_critical,PROC-SCHEDULER
+f.clock.turn_index,ENT-CLOCK,OS-TIME,fact,int64,-,>=0,required,turn_end_stage,public,replay_critical,process:OS-TIME
+f.clock.turn_length,ENT-CLOCK,OS-TIME,fact,clock,day,"> 0, adaptive per T1",required,turn_end_stage,public,replay_critical,process:OS-TIME
+f.cohort.age_band,ENT-COHORT,OS-POP,definition_ref,enum:0-4/5-14/15-29/30-49/50-64/65+,-,enum,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.cohort.competence_shares,ENT-COHORT,OS-POP,fact,struct:CompetenceDistribution,ppm,sum per competence <= 1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-POP-TRAIN IC-KNOW-POP-01
+f.cohort.employed_effort,ENT-COHORT,OS-POP,fact,fx64,person_hour,<= available effort,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-POP-ASSIGN_LABOUR IC-POP-PROD-01 IC-POP-PROJ-01
+f.cohort.health_index,ENT-COHORT,OS-POP,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,IC-ECOLOGY-POP-01
+f.cohort.language_shares,ENT-COHORT,OS-CULTURE,fact,struct:LanguageDistribution,ppm,sum<=1e6 per competence level,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-POP-CULTURE-01
+f.cohort.location,ENT-COHORT,OS-POP,fact,ref:ENT-PLACE,-,zone or settlement,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-POP-MIGRATE IC-HAZARD-POP-01 IC-POLITY-POP-01 IC-SETTLE-POP-01
+f.cohort.religion_shares,ENT-COHORT,OS-CULTURE,fact,struct:Distribution,ppm,sum=1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-POP-CULTURE-01
+f.cohort.size,ENT-COHORT,OS-POP,fact,int64,person,">= 0; conserved by births, deaths, migration, mobilisation, notable extraction",required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-POP-MIGRATE IC-HAZARD-POP-01 IC-MIL-POP-01 IC-POP-MIL-01
+f.contract.obligations,ENT-CONTRACT,OS-LEDGER,commitment,struct:ObligationList,-,typed,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-CONTRACT
+f.contract.parties,ENT-CONTRACT,OS-LEDGER,fact,set:ENT-INSTITUTION,-,>= 2,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.contract.performance,ENT-CONTRACT,OS-LEDGER,fact,struct:PerformanceRecord,-,actual deliveries and payments,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-CONTRACT-PERFORMANCE
+f.created_at,COMMON,OS-IDENT,fact,clock,timestamp,>= campaign start,required,creation_only,public,replay_critical,
+f.culture.ancestry,ENT-CULTURE,OS-CULTURE,history,set:ENT-CULTURE,-,acyclic,optional,transaction_or_event,public,replay_critical,
+f.culture.kind,ENT-CULTURE,OS-CULTURE,definition_ref,enum:culture/religion/denomination,-,enum,required,creation_only,public,replay_critical,
+f.currency.issuer,ENT-CURRENCY,OS-LEDGER,fact,ref:ENT-INSTITUTION,-,existing,required,creation_only,public,replay_critical,
+f.currency.outstanding,ENT-CURRENCY,OS-LEDGER,derived,int128,money_minor,sum of balances,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,process:OS-LEDGER
+f.deposit.accessibility,ENT-DEPOSIT,OS-TERRAIN,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,PROC-TERRAIN
+f.deposit.band,ENT-DEPOSIT,OS-TERRAIN,definition_ref,enum:material bands,-,band of material,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.deposit.material,ENT-DEPOSIT,OS-TERRAIN,definition_ref,ref:material,-,AMCR-IND material with natural origin,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.deposit.remaining,ENT-DEPOSIT,OS-TERRAIN,fact,fx64,t,">= 0, decreases only by extraction transactions",required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROD-EXTRACT IC-TERRAIN-PROD-01
+f.district.area,ENT-DISTRICT,OS-SETTLE,fact,fx64,ha,<= parent area; no double counting,required,transaction_or_event,public,replay_critical,CMD-DISTRICT-RESTRUCTURE
+f.district.land_use,ENT-DISTRICT,OS-SETTLE,fact,enum:residential/commercial/industrial/civic/mixed/green/infrastructure,-,enum,required,transaction_or_event,public,replay_critical,CMD-LAND-DESIGNATE
+f.district.settlement,ENT-DISTRICT,OS-SETTLE,fact,ref:ENT-SETTLEMENT,-,existing,required,creation_only,public,replay_critical,
+f.edge.capacity,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,fx64,-,"per network unit, >= 0",required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-HAZARD-TRANSPORT-01 IC-PROD-TRANSPORT-02
+f.edge.condition,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-HAZARD-TRANSPORT-01
+f.edge.from,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,ref:ENT-PLACE,-,existing,required,creation_only,public,replay_critical,
+f.edge.loss_rate,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,ppm,ppm,0..1e6,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-PROD-TRANSPORT-02
+f.edge.network,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,ref:ENT-NETWORK,-,existing,required,creation_only,public,replay_critical,
+f.edge.to,ENT-NETWORK_EDGE,OS-TRANSPORT,fact,ref:ENT-PLACE,-,existing,required,creation_only,public,replay_critical,
+f.ended_at,COMMON,OS-IDENT,fact,clock,timestamp,> created_at,optional,transaction_or_event,public,replay_critical,
+f.entity.controller,ENT-CIV_ENTITY,OS-CAMPAIGN,fact,enum:player/ai/none,-,enum,required,transaction_or_event,privileged,replay_critical,CMD-CAMPAIGN-SET_CONTROL
+f.entity.polities,ENT-CIV_ENTITY,OS-ENTITY,fact,set:ENT-POLITY,-,existing,optional,transaction_or_event,public,replay_critical,PROC-ENTITY
+f.event.at,ENT-EVENT_RECORD,OS-EVENT,fact,clock,timestamp,<= now,required,creation_only,privileged,replay_critical,
+f.event.cause,ENT-EVENT_RECORD,OS-EVENT,history,struct:CauseRef,-,"command, process or prior event",required,creation_only,privileged,replay_critical,IC-TIME-EVENT-01
+f.event.delta_ref,ENT-EVENT_RECORD,OS-EVENT,history,struct:DeltaRef,-,per persistence doctrine,required,creation_only,privileged,replay_critical,IC-TIME-EVENT-01
+f.event.type,ENT-EVENT_RECORD,OS-EVENT,definition_ref,ref:EV,-,registered,required,creation_only,privileged,replay_critical,
+f.event.visibility,ENT-EVENT_RECORD,OS-EVENT,fact,struct:VisibilityScope,-,-,required,creation_only,privileged,replay_critical,
+f.facility.archetype,ENT-FACILITY,OS-SETTLE,definition_ref,ref:AMCR-FAC,-,existing archetype,required,transaction_or_event,public,replay_critical,
+f.facility.condition,ENT-FACILITY,OS-SETTLE,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-HAZARD-SETTLE-01 IC-MIL-SETTLE-01
+f.facility.floor_area,ENT-FACILITY,OS-SETTLE,fact,fx64,m2,<= site area x permitted storeys,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-PROJ-SETTLE-01
+f.facility.module_capacity,ENT-FACILITY,OS-SETTLE,fact,struct:FunctionCapacity,-,"per function, >= 0",required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FACILITY-COMMISSION IC-PROJ-SETTLE-01
+f.facility.operator,ENT-FACILITY,OS-INST,fact,ref:ENT-INSTITUTION,-,existing,optional,transaction_or_event,public,replay_critical,CMD-FACILITY-SET_OPERATOR
+f.facility.site,ENT-FACILITY,OS-SETTLE,fact,ref:ENT-SITE,-,existing,required,creation_only,public,replay_critical,
+f.facility.state,ENT-FACILITY,OS-SETTLE,fact,enum:lifecycle,-,transition table,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-FACILITY-COMMISSION CMD-FACILITY-DEMOLISH IC-HAZARD-SETTLE-01 IC-MIL-SETTLE-01 IC-PROJ-SETTLE-01
+f.formation.command,ENT-FORMATION,OS-MIL,fact,ref:ENT-OFFICE,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-MOBILISE
+f.formation.equipment,ENT-FORMATION,OS-MIL,fact,struct:AssetBundle,unit,held as OS-PROD assets in military custody,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-PROD-MIL-01
+f.formation.location,ENT-FORMATION,OS-MIL,fact,ref:ENT-PLACE,-,existing,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-DEPLOY
+f.formation.personnel,ENT-FORMATION,OS-MIL,fact,int64,person,drawn from cohorts; conserved,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-DEMOBILISE CMD-MIL-MOBILISE IC-MIL-POP-01 IC-POP-MIL-01
+f.formation.supply,ENT-FORMATION,OS-MIL,fact,fx64,t,>= 0,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-RESUPPLY IC-PROD-MIL-01
+f.geom.shape,ENT-GEOMETRY_VERSION,OS-IDENT,fact,struct:Polygon,m2,"valid, non-self-intersecting",required,creation_only,public,replay_critical,
+f.geom.source,ENT-GEOMETRY_VERSION,OS-IDENT,fact,enum:generated/licensed/reconstructed/authored,-,enum,required,creation_only,privileged,significant_history,
+f.geom.valid_from,ENT-GEOMETRY_VERSION,OS-IDENT,fact,clock,timestamp,-,required,creation_only,public,replay_critical,
+f.hazard.episode_key,ENT-HAZARD_EPISODE,OS-HAZARD,fact,int128,-,ADR-006,required,creation_only,privileged,replay_critical,
+f.hazard.footprint,ENT-HAZARD_EPISODE,OS-HAZARD,fact,set:ENT-PLACE,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-HAZARD
+f.hazard.intensity,ENT-HAZARD_EPISODE,OS-HAZARD,fact,ppm,ppm,0..1e6,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-HAZARD
+f.hazard.kind,ENT-HAZARD_EPISODE,OS-HAZARD,definition_ref,enum:hazard classes,-,enum,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.id,COMMON,OS-IDENT,fact,id,-,"unique, never reused",required,creation_only,public,replay_critical,
+f.inst.archetype,ENT-INSTITUTION,OS-INST,definition_ref,ref:AMCR-INST,-,existing,required,transaction_or_event,public,replay_critical,CMD-ORG-FOUND
+f.inst.charter,ENT-INSTITUTION,OS-INST,fact,struct:Charter,-,typed,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ORG-FOUND CMD-ORG-NATIONALISE IC-POLITY-INST-01
+f.inst.parent,ENT-INSTITUTION,OS-INST,fact,ref:ENT-INSTITUTION,-,acyclic,optional,transaction_or_event,public,replay_critical,CMD-ORG-RESTRUCTURE
+f.inst.successors,ENT-INSTITUTION,OS-INST,history,set:ENT-INSTITUTION,-,existing; liabilities pass under rule,optional,transaction_or_event,public,replay_critical,CMD-ORG-DISSOLVE CMD-ORG-RESTRUCTURE IC-LEDGER-INST-01
+f.inst.treasury,ENT-INSTITUTION,OS-LEDGER,fact,ref:ENT-ACCOUNT,-,own account; offices never merge treasuries,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ORG-FOUND
+f.jur.effective_control,ENT-JURISDICTION,OS-POLITY,fact,ppm,ppm,0..1e6,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-CULTURE-POLITY-01 IC-MIL-POLITY-01
+f.jur.places,ENT-JURISDICTION,OS-POLITY,fact,set:ENT-PLACE,-,existing,required,transaction_or_event,public,replay_critical,CMD-LAW-ENACT
+f.jur.polity,ENT-JURISDICTION,OS-POLITY,fact,ref:ENT-POLITY,-,existing,required,transaction_or_event,public,replay_critical,CMD-LAW-ENACT
+f.know.competence_holders,ENT-KNOWLEDGE_STATE,OS-POP,derived,fx64,person,derived from cohort competence shares,required,turn_end_stage,objective (OS-INFO projection for actors),derived_rebuildable,process:OS-POP
+f.know.hazard_accumulated,ENT-KNOWLEDGE_STATE,OS-KNOW,process_variable,fx64,-,"H = integral lambda dt, >= 0",required,turn_end_stage,privileged,replay_critical,IC-CULTURE-KNOW-01 IC-DIPLO-KNOW-01 IC-POP-KNOW-01 IC-PROD-KNOW-01
+f.know.state,ENT-KNOWLEDGE_STATE,OS-KNOW,fact,enum:unknown/discovered/validated/practised/lost,-,-,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-RECORD-KNOW-01
+f.know.tech,ENT-KNOWLEDGE_STATE,OS-KNOW,definition_ref,ref:tech,-,TIDR technology,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.know.threshold,ENT-KNOWLEDGE_STATE,OS-KNOW,process_variable,fx64,-,"T = -ln(1-U), drawn once",required,creation_only,privileged,replay_critical,
+f.lang.ancestry,ENT-LANGUAGE,OS-CULTURE,history,set:ENT-LANGUAGE,-,acyclic,optional,transaction_or_event,public,replay_critical,
+f.lang.family,ENT-LANGUAGE,OS-CULTURE,definition_ref,ref:AMCR-CUL,-,existing,required,creation_only,public,replay_critical,
+f.lang.status,ENT-LANGUAGE,OS-CULTURE,fact,enum:living/endangered/extinct/revived,-,-,required,turn_end_stage,public,replay_critical,process:OS-CULTURE
+f.law.in_force,ENT-LAW,OS-POLITY,fact,bool,-,-,required,transaction_or_event,public,replay_critical,CMD-LAW-ENACT CMD-LAW-REPEAL
+f.law.rule,ENT-LAW,OS-POLITY,definition_ref,struct:RuleParameters,-,typed rule template,required,transaction_or_event,public,replay_critical,CMD-HERITAGE-PROTECT CMD-LANG-POLICY CMD-LAW-ENACT IC-LEDGER-POLITY-01
+f.law.scope,ENT-LAW,OS-POLITY,fact,ref:ENT-JURISDICTION,-,existing,required,creation_only,public,replay_critical,
+f.mandate.expiry,ENT-MANDATE,OS-INST,fact,clock,timestamp,-,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-OFFICE-DELEGATE CMD-OFFICE-REVOKE
+f.mandate.grantor,ENT-MANDATE,OS-INST,fact,ref:ENT-OFFICE,-,existing,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.mandate.scope,ENT-MANDATE,OS-INST,fact,struct:PowerSet,-,subset of grantor powers,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-OFFICE-DELEGATE
+f.market.clearing_price,ENT-MARKET,OS-MARKET,fact,int128,money_minor,>= 0 per unit,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,PROC-MARKET
+f.market.place,ENT-MARKET,OS-MARKET,fact,ref:ENT-PLACE,-,existing,required,creation_only,public,replay_critical,
+f.market.volume,ENT-MARKET,OS-MARKET,fact,fx64,t,>= 0,required,phase_stage,objective (OS-INFO projection for actors),aggregated,PROC-MARKET
+f.network.kind,ENT-NETWORK,OS-TRANSPORT,definition_ref,enum:road/rail/waterway/sea_lane/air/pipeline/power/water/telecom,-,enum,required,creation_only,public,replay_critical,
+f.network.standard,ENT-NETWORK,OS-TRANSPORT,definition_ref,ref:standard,-,AMCR-IND standards,optional,transaction_or_event,public,replay_critical,
+f.network.topology_version,ENT-NETWORK,OS-TRANSPORT,fact,int64,-,monotonic,required,transaction_or_event,public,replay_critical,IC-PROD-TRANSPORT-02
+f.obs.actor,ENT-OBSERVATION,OS-INFO,fact,ref:ENT-CIV_ENTITY,-,existing,required,creation_only,privileged,replay_critical,
+f.obs.confidence,ENT-OBSERVATION,OS-INFO,estimate,ppm,ppm,0..1e6,required,creation_only,privileged,replay_critical,CMD-POP-CENSUS IC-POP-INFO-01
+f.obs.method,ENT-OBSERVATION,OS-INFO,definition_ref,enum:survey/census/report/espionage/inference,-,enum,required,creation_only,privileged,replay_critical,
+f.obs.observed_at,ENT-OBSERVATION,OS-INFO,fact,clock,timestamp,<= now,required,creation_only,privileged,replay_critical,IC-ALL-INFO-01
+f.obs.reported_at,ENT-OBSERVATION,OS-INFO,fact,clock,timestamp,>= observed_at,required,creation_only,privileged,replay_critical,
+f.obs.subject_field,ENT-OBSERVATION,OS-INFO,definition_ref,struct:FieldRef,-,registered field,required,creation_only,privileged,replay_critical,
+f.obs.value,ENT-OBSERVATION,OS-INFO,estimate,struct:Estimate,-,value with interval,required,creation_only,privileged,replay_critical,CMD-LAND-SURVEY CMD-POP-CENSUS IC-ALL-INFO-01 IC-POP-INFO-01
+f.offer.limit_price,ENT-OFFER,OS-MARKET,commitment,int128,money_minor,>= 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-OFFER IC-PROD-MARKET-01
+f.offer.party,ENT-OFFER,OS-MARKET,fact,ref:ENT-INSTITUTION,-,existing,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.offer.quantity,ENT-OFFER,OS-MARKET,commitment,fx64,t,> 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-OFFER IC-POP-MARKET-01 IC-PROD-MARKET-01
+f.offer.side,ENT-OFFER,OS-MARKET,fact,enum:bid/ask,-,enum,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.office.holder,ENT-OFFICE,OS-INST,fact,ref:ENT-CHARACTER,-,eligible; vacancy allowed,optional,transaction_or_event,public,replay_critical,CMD-OFFICE-APPOINT CMD-OFFICE-DISMISS IC-CHAR-INST-01
+f.office.institution,ENT-OFFICE,OS-INST,fact,ref:ENT-INSTITUTION,-,existing,required,creation_only,public,replay_critical,
+f.office.mandates,ENT-OFFICE,OS-INST,fact,set:ENT-MANDATE,-,existing,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-OFFICE-DELEGATE
+f.office.powers,ENT-OFFICE,OS-INST,definition_ref,struct:PowerSet,-,typed powers,required,transaction_or_event,public,replay_critical,
+f.order.command_type,ENT-STANDING_ORDER,OS-TIME,definition_ref,ref:CMD,-,registered command,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.order.expiry,ENT-STANDING_ORDER,OS-TIME,fact,clock,timestamp,> issued; absent means no expiry,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ORDER-ISSUE CMD-ORDER-REVISE
+f.order.expiry_policy,ENT-STANDING_ORDER,OS-TIME,fact,enum:expire/renew_prompt/fallback_order,-,enum,conditional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ORDER-ISSUE
+f.order.issuer,ENT-STANDING_ORDER,OS-TIME,fact,ref:ENT-OFFICE,-,valid acting context,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.order.parameters,ENT-STANDING_ORDER,OS-TIME,fact,struct:CommandPayload,-,schema-valid,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-SET_DOCTRINE CMD-ORDER-ISSUE CMD-ORDER-REVISE
+f.order.state,ENT-STANDING_ORDER,OS-TIME,fact,enum:active/suspended/expired/cancelled/superseded,-,lifecycle,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ORDER-CANCEL CMD-ORDER-ISSUE
+f.pending.due_at,ENT-PENDING_EVENT,OS-TIME,fact,clock,timestamp,>= now,required,transaction_or_event,privileged,replay_critical,PROC-SCHEDULER
+f.pending.event_type,ENT-PENDING_EVENT,OS-TIME,definition_ref,ref:EV,-,registered,required,creation_only,privileged,replay_critical,IC-CAMPAIGN-TIME-01
+f.pending.priority,ENT-PENDING_EVENT,OS-TIME,fact,int64,-,declared per event type,required,creation_only,privileged,replay_critical,
+f.pending.rng_key,ENT-PENDING_EVENT,OS-TIME,fact,int128,-,ADR-006 counter key,conditional,creation_only,privileged,replay_critical,
+f.pending.stage,ENT-PENDING_EVENT,OS-TIME,fact,int64,-,Pass 1 stage index,required,creation_only,privileged,replay_critical,
+f.place.ancestry,ENT-PLACE,OS-IDENT,history,set:ENT-PLACE,-,predecessors on split or merge,optional,transaction_or_event,public,replay_critical,CMD-DISTRICT-RESTRUCTURE IC-IDENT-ALL-01
+f.place.geometry_version,ENT-PLACE,OS-IDENT,fact,ref:ENT-GEOMETRY_VERSION,-,existing,required,transaction_or_event,public,replay_critical,IC-IDENT-ALL-01
+f.place.kind,ENT-PLACE,OS-IDENT,fact,enum:zone/province/admin_region/development_area/district/site/footprint/route,-,enum,required,creation_only,public,replay_critical,
+f.place.parent,ENT-PLACE,OS-IDENT,fact,ref:ENT-PLACE,-,acyclic,optional,transaction_or_event,public,replay_critical,CMD-DISTRICT-RESTRUCTURE
+f.polity.contested,ENT-POLITY,OS-POLITY,fact,set:ENT-PLACE,-,subset,optional,transaction_or_event,public,replay_critical,IC-MIL-POLITY-01
+f.polity.regime,ENT-POLITY,OS-POLITY,definition_ref,enum:band/chiefdom/monarchy/republic/federation/empire/other,-,enum,required,transaction_or_event,public,replay_critical,IC-ENTITY-POLITY-01
+f.polity.territory,ENT-POLITY,OS-POLITY,fact,set:ENT-PLACE,-,no overlap of exclusive sovereignty unless contested flag,required,transaction_or_event,public,replay_critical,IC-DIPLO-POLITY-01
+f.project.parent_package,ENT-PROJECT,OS-PROJ,fact,ref:ENT-PROJECT,-,acyclic; no double reservation,optional,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.project.sponsor,ENT-PROJECT,OS-PROJ,fact,ref:ENT-INSTITUTION,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROJ-PROPOSE
+f.project.state,ENT-PROJECT,OS-PROJ,fact,enum:lifecycle,-,transition table,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-CULTURE-SPONSOR CMD-ENV-CONSERVE CMD-FACILITY-RETROFIT CMD-HEALTH-PROGRAMME CMD-HERITAGE-RESTORE CMD-NET-BUILD CMD-PROJ-CANCEL CMD-PROJ-COMMIT CMD-PROJ-PERMIT CMD-PROJ-PROPOSE CMD-PROJ-RESUME CMD-PROJ-SUSPEND IC-POLITY-PROJ-01
+f.project.type,ENT-PROJECT,OS-PROJ,definition_ref,ref:AMCR-PROJ,-,existing,required,creation_only,public,replay_critical,CMD-PROJ-PROPOSE
+f.project.work_done,ENT-PROJECT,OS-PROJ,fact,fx64,person_hour,monotonic; sunk,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-POP-PROJ-01 IC-PROD-PROJ-01
+f.project.work_required,ENT-PROJECT,OS-PROJ,fact,fx64,person_hour,> 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROJ-PROPOSE
+f.remain.custody,ENT-REMAIN,OS-LEDGER,fact,ref:ENT-RIGHT,-,existing,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-RECORD-LEDGER-01
+f.remain.origin_event,ENT-REMAIN,OS-RECORD,history,ref:ENT-EVENT_RECORD,-,committed past event,required,creation_only,privileged,replay_critical,IC-EVENT-RECORD-01
+f.remain.preservation,ENT-REMAIN,OS-RECORD,fact,ppm,ppm,"decays, never increases without conservation process",required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-ARCH-EXCAVATE IC-EVENT-RECORD-01 IC-SETTLE-RECORD-01
+f.request.command_type,ENT-COMMAND_REQUEST,OS-TIME,definition_ref,ref:CMD,-,registered,required,creation_only,privileged,replay_critical,
+f.request.idempotency_key,ENT-COMMAND_REQUEST,OS-TIME,fact,int128,-,unique per issuer and intent,required,creation_only,privileged,replay_critical,
+f.request.outcome_events,ENT-COMMAND_REQUEST,OS-TIME,history,set:ENT-EVENT_RECORD,-,existing,optional,transaction_or_event,privileged,replay_critical,
+f.request.snapshot_version,ENT-COMMAND_REQUEST,OS-TIME,fact,int64,-,existing snapshot,required,creation_only,privileged,replay_critical,
+f.request.state,ENT-COMMAND_REQUEST,OS-TIME,fact,enum:submitted/validated/accepted/rejected/pending/partial/delayed/blocked/suspended/completed/failed/cancelled/superseded,-,lifecycle,required,transaction_or_event,privileged,replay_critical,IC-AI-TIME-01 IC-INST-TIME-01
+f.res.expiry,ENT-RESERVATION,OS-PROJ,fact,clock,timestamp,-,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROJ-COMMIT
+f.res.quantity,ENT-RESERVATION,OS-PROJ,commitment,fx64,-,<= available at grant,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROJ-CANCEL CMD-PROJ-COMMIT IC-PROJ-PROD-01
+f.res.target,ENT-RESERVATION,OS-PROJ,fact,struct:StockOrCapacityRef,-,existing,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.research.instrument_hours,ENT-RESEARCH_PROGRAMME,OS-KNOW,fact,fx64,-,<= accessible instrument capacity,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-KNOW
+f.research.portfolio,ENT-RESEARCH_PROGRAMME,OS-KNOW,fact,set:tech,-,eligible techs,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-RESEARCH-ESTABLISH CMD-RESEARCH-REVISE
+f.research.staff_effort,ENT-RESEARCH_PROGRAMME,OS-KNOW,fact,fx64,person_hour,allocated by OS-POP,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-RESEARCH-ESTABLISH
+f.right.form,ENT-RIGHT,OS-LEDGER,definition_ref,ref:AMCR-LAW rights_forms,-,existing,required,creation_only,public,replay_critical,
+f.right.holder,ENT-RIGHT,OS-LEDGER,fact,ref:ENT-INSTITUTION,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-LEASE CMD-ASSET-TRANSFER CMD-LAND-ACQUIRE CMD-LAW-GRANT_LICENCE CMD-TECH-LICENSE IC-DIPLO-LEDGER-01 IC-INST-LEDGER-01
+f.right.legal_vs_effective,ENT-RIGHT,OS-LEDGER,fact,enum:legal_and_effective/legal_only/effective_only,-,enum,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-LAW-ATTEMPT_UNLAWFUL
+f.right.object,ENT-RIGHT,OS-LEDGER,fact,struct:AnyRef,-,existing entity,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.right.share_ppm,ENT-RIGHT,OS-LEDGER,fact,ppm,ppm,sum per exclusive object <= 1e6,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-LAND-ACQUIRE
+f.right.valid_until,ENT-RIGHT,OS-LEDGER,fact,clock,timestamp,-,optional,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-ASSET-LEASE CMD-LAW-GRANT_LICENCE
+f.run.batches_done,ENT-PROCESS_RUN,OS-PROD,fact,fx64,unit,<= planned,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-CLIMATE-PROD-01 IC-POP-PROD-01 IC-TRANSPORT-PROD-01
+f.run.batches_planned,ENT-PROCESS_RUN,OS-PROD,commitment,fx64,unit,>= 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROD-SCHEDULE IC-LEDGER-PROD-01
+f.run.facility,ENT-PROCESS_RUN,OS-PROD,fact,ref:ENT-FACILITY,-,compatible archetype,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.run.recipe,ENT-PROCESS_RUN,OS-PROD,definition_ref,ref:recipe,-,AMCR-IND canonical recipe,required,creation_only,objective (OS-INFO projection for actors),replay_critical,CMD-PROD-SELECT_RECIPE
+f.run.state,ENT-PROCESS_RUN,OS-PROD,fact,enum:lifecycle,-,transition table,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROD-SCHEDULE IC-INST-PROD-01 IC-KNOW-PROD-01
+f.run.wip,ENT-PROCESS_RUN,OS-PROD,fact,struct:WorkInProgress,t,">= 0, accounted",required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-PROD-PROD-01
+f.schema_version,COMMON,OS-IDENT,definition_ref,int64,-,>=1,required,transaction_or_event,privileged,replay_critical,
+f.score.designations,ENT-SCORE,OS-OBS,fact,set:ENT-FACILITY,-,great works designated under X29,optional,transaction_or_event,public,significant_history,IC-EVENT-OBS-01
+f.score.value,ENT-SCORE,OS-OBS,derived,int64,-,derived from committed events; no double counting,required,turn_end_stage,public,aggregated,IC-EVENT-OBS-01
+f.settlement.floor_area,ENT-SETTLEMENT,OS-SETTLE,fact,fx64,m2,sum of facility floor areas,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-PROJ-SETTLE-01
+f.settlement.jurisdiction,ENT-SETTLEMENT,OS-POLITY,fact,ref:ENT-JURISDICTION,-,existing,optional,transaction_or_event,public,replay_critical,IC-POLITY-SETTLE-01
+f.settlement.place,ENT-SETTLEMENT,OS-SETTLE,fact,ref:ENT-PLACE,-,existing,required,creation_only,public,replay_critical,CMD-SETTLE-FOUND
+f.settlement.tier,ENT-SETTLEMENT,OS-SETTLE,fact,enum:camp/hamlet/village/town/city,-,promotion rules P32-P33,required,transaction_or_event,public,replay_critical,CMD-SETTLE-FOUND IC-POP-SETTLE-01
+f.ship.eta,ENT-SHIPMENT,OS-TRANSPORT,forecast,clock,timestamp,forecast only,optional,transaction_or_event,objective (OS-INFO projection for actors),derived_rebuildable,
+f.ship.quantity,ENT-SHIPMENT,OS-TRANSPORT,fact,fx64,t,> 0,required,creation_only,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-SHIP IC-PROD-TRANSPORT-03
+f.ship.route,ENT-SHIPMENT,OS-TRANSPORT,fact,set:ENT-NETWORK_EDGE,-,connected path,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-SHIP
+f.ship.state,ENT-SHIPMENT,OS-TRANSPORT,fact,enum:lifecycle,-,-,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-TRADE-SHIP IC-PROD-TRANSPORT-03
+f.ship.stock_ref,ENT-SHIPMENT,OS-TRANSPORT,fact,struct:StockKey,-,existing stock key,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.site.area,ENT-SITE,OS-SETTLE,fact,fx64,ha,> 0,required,transaction_or_event,public,replay_critical,IC-LEDGER-SETTLE-01
+f.site.place,ENT-SITE,OS-SETTLE,fact,ref:ENT-PLACE,-,kind site,required,creation_only,public,replay_critical,
+f.site.placement_class,ENT-SITE,OS-SETTLE,definition_ref,enum:PC-URB/PC-LOC/PC-REG/PC-REM/PC-NET/PC-MOB,-,AMCR,required,creation_only,public,replay_critical,
+f.stock.band,ENT-STOCK,OS-PROD,definition_ref,enum:bands,-,band of item,conditional,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.stock.custodian,ENT-STOCK,OS-PROD,fact,ref:ENT-INSTITUTION,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-STOCK-TRANSFER IC-MARKET-PROD-01 IC-PROD-MIL-01
+f.stock.item,ENT-STOCK,OS-PROD,definition_ref,ref:material-or-part,-,AMCR-IND,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.stock.location,ENT-STOCK,OS-PROD,fact,ref:ENT-PLACE,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,IC-TRANSPORT-PROD-02
+f.stock.quantity,ENT-STOCK,OS-PROD,fact,fx64,t,>= 0; opening+in+produced+recovered-consumed-out-losses=closing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROD-EXTRACT CMD-PROD-RECOVER CMD-STOCK-TRANSFER CMD-TRADE-ACCEPT_DELIVERY IC-ECOLOGY-PROD-01 IC-PROD-MIL-01 IC-PROD-PROD-01 IC-PROD-PROJ-01 IC-PROD-TRANSPORT-03 IC-TERRAIN-PROD-01 IC-TRANSPORT-PROD-02
+f.stock.reserved,ENT-STOCK,OS-PROJ,commitment,fx64,t,<= quantity,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-PROJ-COMMIT IC-PROJ-PROD-01
+f.svc.allocated,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,fact,fx64,-,<= requested; sum <= shared capacity,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,CMD-SVC-RATION PROC-NETWORK-DELIVERY
+f.svc.consumer,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,fact,ref:ENT-FACILITY,-,connected,required,creation_only,objective (OS-INFO projection for actors),replay_critical,CMD-NET-CONNECT
+f.svc.delivered,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,fact,fx64,-,<= allocated,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,PROC-NETWORK-DELIVERY
+f.svc.requested,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,commitment,fx64,-,>= 0,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-SVC-CONTRACT IC-PROD-TRANSPORT-01
+f.svc.service,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,definition_ref,ref:service,-,AMCR-IND,required,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.svc.unmet,ENT-SERVICE_ALLOCATION,OS-TRANSPORT,derived,fx64,-,requested - delivered,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,process:OS-TRANSPORT
+f.treaty.parties,ENT-TREATY,OS-DIPLO,fact,set:ENT-POLITY,-,>= 2,required,creation_only,public,replay_critical,
+f.treaty.state,ENT-TREATY,OS-DIPLO,fact,enum:lifecycle,-,-,required,transaction_or_event,public,replay_critical,CMD-DIPLO-PROPOSE CMD-DIPLO-RATIFY CMD-DIPLO-RECOGNISE CMD-DIPLO-TERMINATE
+f.treaty.terms,ENT-TREATY,OS-DIPLO,commitment,struct:TreatyTerms,-,typed obligations,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-DIPLO-PROPOSE
+f.ui.notifications_seen,ENT-UI_STATE,OS-UI,fact,set:ENT-EVENT_RECORD,-,-,optional,transaction_or_event,privileged,derived_rebuildable,PROC-UI
+f.ui.view_state,ENT-UI_STATE,OS-UI,fact,struct:ViewState,-,never read by simulation,optional,transaction_or_event,privileged,derived_rebuildable,IC-INFO-UI-01 PROC-UI
+f.water.inflow,ENT-WATER_BODY,OS-HYDRO,fact,fx64,ML,>= 0 per turn,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,IC-CLIMATE-HYDRO-01
+f.water.quality_class,ENT-WATER_BODY,OS-HYDRO,definition_ref,enum:raw/potable/ultrapure/waste,-,enum,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-PROD-HYDRO-01
+f.water.storage,ENT-WATER_BODY,OS-HYDRO,fact,fx64,ML,>= 0,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-HYDRO
+f.water.withdrawn,ENT-WATER_BODY,OS-HYDRO,fact,fx64,ML,"<= available, by allocation",required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,CMD-ENV-WITHDRAW_WATER IC-HYDRO-PROD-01
+f.work.content_class,ENT-INTELLECTUAL_WORK,OS-KNOW,definition_ref,enum:technical/literary/legal/religious/scientific,-,enum,required,creation_only,public,replay_critical,
+f.work.language,ENT-INTELLECTUAL_WORK,OS-CULTURE,definition_ref,ref:ENT-LANGUAGE,-,existing,required,creation_only,public,replay_critical,CMD-WORK-TRANSLATE
+f.work.techs,ENT-INTELLECTUAL_WORK,OS-KNOW,fact,set:tech,-,existing,optional,creation_only,objective (OS-INFO projection for actors),replay_critical,
+f.zone.elevation_m,ENT-ZONE_PHYSICAL,OS-TERRAIN,fact,int64,-,-11000..9000,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,PROC-TERRAIN
+f.zone.land_area,ENT-ZONE_PHYSICAL,OS-TERRAIN,fact,fx64,ha,"> 0, sum of children equals parent",required,turn_end_stage,public,replay_critical,PROC-TERRAIN
+f.zone.soil_class,ENT-ZONE_PHYSICAL,OS-TERRAIN,definition_ref,enum:poor/medium/fertile/saline/degraded,-,enum,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-TERRAIN
+f.zone.terrain_class,ENT-ZONE_PHYSICAL,OS-TERRAIN,definition_ref,enum:plain/hill/mountain/wetland/desert/coast/ice,-,enum,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-TERRAIN

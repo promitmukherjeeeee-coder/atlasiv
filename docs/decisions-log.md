@@ -796,3 +796,34 @@ Related: ENG-001, ENG-008, ENG-010, ENG-011, ENG-012.
 - `SolverSettings` placeholders: `PlaceholderIterationCap` = 100 and `PlaceholderTolerance` = 2^-32, both `// CALIBRATE`.
 
 Related: ADR-011, ADR-041, ENG-005, ENG-006, ENG-008, ENG-013.
+
+---
+
+## ENG-015: Setting up the 28 Nov 2026 package: reference program build and CI
+
+- **Status:** Proposed (setup before Pass 1 J7, 29 Nov 2026). The owner asked for the Python fix, the setup pull request and the CI tidy-up described in the Pass 1 amendment of 28 Nov 2026.
+- **Context:** The package added `design/`, `scripts/` and `.github/workflows/atlasiv-verify.yml`. On the owner's machine `scripts/verify_all` failed for two reasons: Python was reachable only through the `py` launcher, so `python` opened the Windows Store placeholder, and the C# reference program `design/registry/verification/AllocationReference` failed to build. The amendment says that if a workflow from J1 to J6 already has a platform matrix, keep it and drop the duplicate `engine` job from `atlasiv-verify.yml`. It also adds the Linux ARM runner.
+
+### Decisions
+
+1. **Python on the owner's machine (not in the repository).** Python 3.14 and its `Scripts` folder go first in the user PATH, the Store placeholders `python.exe` and `python3.exe` are switched off, and `pyyaml` is installed. The scripts keep calling `python` and `python3`, as CI machines do.
+2. **The reference program builds apart from the engine settings.** A `Directory.Build.props` in `design/registry/verification/` stops the root one being inherited. The program is a design-side cross-check, not engine code, and the engine's analyzers failed it (CA1852). On CI it would also have needed the banned-API package, which its sandbox-only `nuget.config` cannot restore. The new file keeps checked overflow and sets `RollForward` to `Major`, so the `net8.0` program runs on the SDK pinned in `global.json`. It also sets `RestoreSources` to nuget.org. The first CI run showed why: the macOS x64 runner has no .NET 8, so it must download the .NET 8 targeting and app-host packs, and the sandbox-only `nuget.config` points only at an empty `.nuget-offline` folder that git does not keep (error NU1301). No package file is changed.
+3. **The `engine` and `compare-hashes` jobs are dropped from `atlasiv-verify.yml`.** `ci.yml` already runs the platform matrix. The package's hash comparison compared a placeholder line ("no replay hash script yet"), so it proved nothing. A real cross-platform hash comparison belongs with the replay hash (J8 serializer and hash).
+4. **`ci.yml` gains the Linux ARM64 runner** (`ubuntu-24.04-arm`, free for public repositories). It is required, not "may be missing". The expected runner count goes from 4 to 5.
+5. **`ci.yml` runs the reference allocation program on every runner**, after the tests. The "CI result" verdict now needs both the Test step and this step to succeed.
+6. **The registry job installs the pinned .NET SDK**, because `handover_gate.py` builds and runs the reference program. It also now runs on pushes to `main` and on pull requests, like `ci.yml`, instead of on every push to every branch.
+
+### Alternatives considered
+
+- **Change the scripts to call `py`.** Rejected. `py` exists only on Windows, and the `.sh` scripts and CI use `python3`.
+- **Seal the `Req` type in `Program.cs`.** Rejected. It edits a package file, and the banned-API package would still fail to restore on CI.
+- **Move the package's hash comparison into `ci.yml`.** Rejected for now, for the reason in decision 3.
+- **Make Linux ARM64 "may be missing", like macOS ARM64.** Rejected. The amendment adds it as a runner, and GitHub provides it for public repositories.
+
+### Consequences
+
+- `scripts/verify_all` passes on the owner's machine: registry checks, the handover gate (automated checks), the engine build, 689 of 689 tests and the reference program.
+- On Windows, the registry tools write generated files with CRLF line endings, and git stores them with LF. If a later check compares generated-file hashes across machines, the tools should write LF.
+- J8 should add the cross-platform replay-hash comparison to `ci.yml`.
+
+Related: ENG-002, ENG-003, ENG-008.

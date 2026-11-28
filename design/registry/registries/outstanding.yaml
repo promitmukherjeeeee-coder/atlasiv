@@ -1,0 +1,25 @@
+# Outstanding decisions, unresolved specifications and calibration requirements, one record each with responsible pass (28 Nov 2026).
+schema: atlasiv.outstanding/0.1.0
+owner_decisions:
+  - {id: OD-15, topic: Player-facing tree visibility, proposed: "Immersive by default; per-campaign Atlas reveal shows static content only", status: proposed default kept, decide_by: Pass 10, blocks_job7: false}
+  - {id: OD-16, topic: Initial knowledge at 10,000 BCE, proposed: "51 nodes (34 universal, 17 regional)", status: proposed default kept, decide_by: Pass 2 scenario initialisation, blocks_job7: false}
+  - {id: OD-17, topic: FTL stages, proposed: "six fictional stages inside X4; Grand Campaign ends at first demonstration", status: proposed default kept, decide_by: Pass 7e, blocks_job7: false}
+  - {id: OD-18, topic: Authoring order to the 1,200-node floor, proposed: "deepen slices first, then thin subtrees", status: done (1,202 nodes), decide_by: closed on confirmation, blocks_job7: false}
+  - {id: OD-19, topic: P8 adjacency interpretation, proposed: "fixed bonus is a local development-suitability statistic; physical deliveries counted separately; never double-counted with R33", status: needs owner confirmation, decide_by: Pass 3, blocks_job7: false}
+  - {id: OD-20, topic: Placement classes PC-URB..PC-MOB, proposed: "six classes; remote development needs rights, access and authority and creates no settlement by itself", status: needs owner confirmation, decide_by: Pass 4, blocks_job7: false}
+  - {id: OD-21, topic: Adopt ADR-085 to ADR-087 (Phase 0 specs as documents B and D; TIDR compact authoring format; toolset), proposed: adopt, status: needs owner approval, decide_by: before Pass 2, blocks_job7: false}
+specification_items:
+  - {id: UNR-D-01, topic: supply-chain cascade solver inside E4, pass: Pass 3, blocks_job7: false}
+  - {id: UNR-D-02, topic: market settlement in phase versus turn-end, pass: Pass 7b, blocks_job7: false}
+  - {id: UNR-D-03, topic: reconcile with system_dependency_map.yaml (not in workspace), pass: Pass 2b, blocks_job7: false}
+  - {id: P2B-419, topic: field-level review of the 419 rule-based owner assignments (284 owner-linked mechanics in build/traceability.csv), pass: Pass 2b, blocks_job7: false}
+  - {id: OPEN-04, topic: facility-recipe compatibility beyond equipment (AMCR facility grammar), pass: Pass 4 then 7d, blocks_job7: false}
+  - {id: OPEN-05, topic: ecology stock writers (livestock, fish, woodland), pass: Pass 2b, blocks_job7: false}
+  - {id: OPEN-06, topic: prices, working capital and insolvency runtime, pass: Pass 7b, blocks_job7: false}
+  - {id: OPEN-07, topic: families below plan (COMP, COMM, ENVI, AERO) - add only where coupling shows gaps, pass: Pass 8, blocks_job7: false}
+  - {id: OPEN-08, topic: EL4CTEO Godot Agent Skills - source not located by web search on 28 Nov 2026; owner to supply repository URL, pass: toolset setup, blocks_job7: false}
+calibration:
+  - {id: CAL-OPEN-01, topic: writing and printing emerge too early in the simplified discovery pre-check, pass: Gate 1 prototype then Pass 7a, blocks_job7: false}
+  - {id: CAL-OPEN-02, topic: all 1,026 recipe quantity sets are provisional abstractions, pass: data and calibration pass after Pass 9, blocks_job7: false}
+  - {id: CAL-OPEN-03, topic: quality, degradation and repair restoration models, pass: Pass 3 and Pass 7d, blocks_job7: false}
+first_milestone_blockers: []   # Job 7 needs only the Orders module and the Phase 0 standing-order fields; none of the items above blocks it

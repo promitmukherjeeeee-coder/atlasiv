@@ -1,0 +1,33 @@
+# ATLASIV registry and specification checks (added 28 Nov 2026, tidied 29 Nov 2026).
+# The engine build, tests and the reference allocation program run on the platform matrix in ci.yml,
+# so the package's duplicate 'engine' job was dropped as the Pass 1 amendment of 28 Nov 2026 directs.
+# See docs/decisions-log.md, ENG-015.
+name: atlasiv-verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: design/registry } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      # handover_gate.py builds and runs the C# reference program, so it needs the pinned SDK.
+      - uses: actions/setup-dotnet@v5
+        with: { global-json-file: global.json }
+      - run: pip install pyyaml
+      - run: python tools/build.py
+      - run: python tools/census.py
+      - run: python tools/industrial_reports.py
+      - run: python tools/negative_tests.py
+      - run: python tools/reference_checks.py
+      - run: python tools/phase0_validate.py
+      - run: python tools/handover_gate.py --ci

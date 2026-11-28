@@ -1,0 +1,112 @@
+# id	name	family	unit	bands	natural	final	props
+livestock	Livestock herd	agriculture	head	DOMESTIC;IMPROVED+	herd_animals	-	-
+seed_stock	Seed and planting stock	agriculture	t	LANDRACE;IMPROVED;HYBRID;CLONAL;CERTIFIED	-	-	-
+organic_fertiliser	Manure and compost	agriculture	t	MANURE;COMPOST	-	-	-
+fertiliser_pk	Phosphate and potash fertiliser	chemicals	t	ANY	-	agriculture	-
+crop_protection_agent	Crop protection agent (abstract regulated class)	chemicals	t	ANY	-	agriculture	-
+feed_compound	Compound animal feed	agriculture	t	ANY	-	-	-
+pulses	Pulses and legumes	agriculture	t	ANY	-	household	-
+root_crops	Root and tuber crops	agriculture	t	ANY	-	household	-
+oilseed	Oilseed	agriculture	t	ANY	-	-	-
+sugar_crop	Sugar crop	agriculture	t	CANE;BEET	-	-	-
+produce	Fruit and vegetables	agriculture	t	FRESH;DRIED+	local_biota	household	-
+beverage_crop	Tea, coffee and cocoa leaf or bean	agriculture	t	RAW;CURED	-	-	-
+milk	Milk	food_processing	kL	RAW;PASTEURISED	-	household	-
+dairy_products	Dairy products	food_processing	t	BUTTER;CHEESE;FERMENTED;POWDER	-	household	-
+meat	Meat	food_processing	t	FRESH;CHILLED;FROZEN	-	household	-
+fish	Fish and shellfish	food_processing	t	FRESH;CHILLED+	fish_waters	household	-
+eggs	Eggs	food_processing	t	ANY	-	household	-
+vegetable_oil	Edible vegetable oil	food_processing	t	CRUDE;REFINED	-	household	-
+oilseed_meal	Oilseed press meal	food_processing	t	ANY	-	-	-
+sugar	Sugar and sweeteners	food_processing	t	RAW;REFINED	-	household	-
+bakery_products	Bread and cereal products	food_processing	t	BREAD;NOODLE;PREPARED	-	household	-
+beverages	Beverages	food_processing	kL	JUICE;TEA_COFFEE;BOTTLED	-	household	-
+honey_wax	Honey and beeswax	agriculture	kg	ANY	-	household	-
+ice	Ice	food_processing	t	NATURAL;MANUFACTURED+	cold_winters	household	-
+wool	Wool	textiles	kg	RAW;SCOURED	-	-	-
+cotton	Cotton	textiles	t	SEED;LINT	-	-	-
+silk	Silk	textiles	kg	COCOON;REELED	-	-	-
+yarn	Yarn	textiles	t	WOOL;COTTON;LINEN;SILK;SYNTHETIC	-	-	-
+cloth	Cloth	textiles	t	COARSE;FINE;KNIT;FELT;INDUSTRIAL;TECHNICAL	-	-	-
+dyestuff	Dyestuff	chemicals	kg	NATURAL;SYNTHETIC	-	-	-
+tannin	Tanning agent	chemicals	kg	VEGETABLE;MINERAL	-	-	-
+textile_waste	Recovered textile fibre	textiles	t	MIXED;SORTED	-	-	-
+sawn_timber	Sawn timber	forestry	m3	GREEN;SEASONED;GRADED	-	construction	-
+bamboo	Bamboo	forestry	t	ANY	woodland	construction	-
+cork	Cork	forestry	t	ANY	-	household	-
+wood_panel	Wood panel	forestry	m3	VENEER;PLYWOOD;LAMINATED;FIBREBOARD	-	construction	-
+wood_chemicals	Resin, tar and pitch	forestry	t	RESIN;TAR	-	-	-
+wood_pulp	Wood pulp	forestry	t	MECHANICAL;CHEMICAL;RECOVERED	-	-	-
+paperboard	Paperboard and cardboard	forestry	t	ANY	-	household	-
+wood_residue	Wood chips and residues	forestry	t	ANY	-	energy	-
+aggregate	Aggregate	construction_materials	t	SAND_GRAVEL;CRUSHED+;RECYCLED+	gravel_deposits	construction	-
+gypsum	Gypsum rock	construction_materials	t	ANY	evaporites	-	-
+plaster	Plaster and gypsum products	construction_materials	t	LIME;GYPSUM;BOARD	-	construction	-
+mortar	Mortar	construction_materials	t	LIME;CEMENT	-	construction	-
+earth_material	Prepared earth	construction_materials	t	ADOBE;RAMMED;COMPRESSED_BLOCK	-	construction	-
+bitumen	Bitumen	petrochemicals	t	NATURAL;REFINED+	bitumen_seeps	-	-
+asphalt	Asphalt concrete	construction_materials	t	ANY	-	construction	-
+roofing	Roofing material	construction_materials	t	THATCH;TILE;SHEET;MEMBRANE	-	construction	-
+building_insulation	Building insulation	construction_materials	m3	MINERAL_WOOL;FOAM;NATURAL	-	construction	-
+coating	Coatings and paints	chemicals	t	PAINT;LACQUER;ENAMEL;ANTICORROSION	-	construction	-
+adhesive	Adhesives and sealants	chemicals	t	NATURAL;SYNTHETIC;SEALANT	-	household	-
+steel_product	Rolled and formed steel	ferrous_metallurgy	t	BILLET;SECTION;PLATE;SHEET;REBAR;RAIL;WIRE_ROD;PIPE;TINPLATE;GALVANISED	-	construction	-
+wrought_iron	Wrought iron	ferrous_metallurgy	t	ANY	-	-	-
+ferroalloy	Ferroalloys	ferrous_metallurgy	t	FERROMANGANESE;FERROSILICON;FERROCHROME	-	-	-
+metal_powder	Metal powder	ferrous_metallurgy	t	IRON;ALLOY;TITANIUM	-	-	-
+slag	Blast-furnace and steel slag	ferrous_metallurgy	t	GRANULATED;AIR_COOLED	-	-	-
+nonferrous_product	Non-ferrous semi-finished product	nonferrous_metallurgy	t	COPPER_SHEET;COPPER_TUBE;BUSBAR;ALU_SHEET;ALU_EXTRUSION;ALU_FOIL;LEAD_SHEET	-	construction	-
+nonferrous_scrap	Non-ferrous scrap	nonferrous_metallurgy	t	COPPER;ALUMINIUM;LEAD;MIXED	-	-	-
+nickel_ore	Nickel ore	nonferrous_metallurgy	t	SULPHIDE;LATERITE	nickel_ores	-	-
+nickel	Nickel	nonferrous_metallurgy	t	ANY	-	-	-
+magnesium	Magnesium	nonferrous_metallurgy	t	ANY	-	-	-
+titanium_ore	Titanium mineral sands	nonferrous_metallurgy	t	ANY	mineral_sands	-	-
+titanium	Titanium	nonferrous_metallurgy	t	SPONGE;ALLOY	-	-	-
+precious_ore	Gold-bearing ore	nonferrous_metallurgy	t	PLACER;LODE	gold_deposits	-	-
+gold	Gold	nonferrous_metallurgy	kg	ANY	-	heritage	-
+solder	Solder and joining alloy	nonferrous_metallurgy	kg	ANY	-	-	-
+rare_earths	Rare-earth materials	nonferrous_metallurgy	t	OXIDE;METAL	-	-	-
+critical_minerals	Critical electronic minerals (gallium, germanium, cobalt class)	nonferrous_metallurgy	kg	CONCENTRATE;REFINED	-	-	-
+graphite	Graphite	specialty_materials	t	NATURAL;SYNTHETIC+;NUCLEAR_ABSTRACT+	graphite_deposits	-	-
+carbon_fibre_mat	Carbon fibre	specialty_materials	t	STANDARD;HIGH_MODULUS	-	-	-
+technical_fibre	Technical fibre	specialty_materials	t	ARAMID;CERAMIC	-	-	-
+abrasive	Abrasive	specialty_materials	t	NATURAL;FUSED+;SUPERHARD+	emery_deposits	-	-
+advanced_alloy	Advanced functional alloy	specialty_materials	t	HIGH_ENTROPY;SHAPE_MEMORY;MAGNETIC_SOFT	-	-	-
+superconductor	Superconductor material	specialty_materials	kg	LTS;HTS	-	-	-
+nanomaterial	Two-dimensional and nanostructured material	specialty_materials	kg	GRAPHENE;NANOTUBE	-	-	-
+thermal_protection	Thermal protection material	specialty_materials	t	ABLATIVE;CERAMIC_TILE	-	-	-
+magnesite	Magnesite	ceramics_glass	t	ANY	magnesite_deposits	-	-
+glaze	Glaze	ceramics_glass	kg	ANY	-	-	-
+special_glass	Special glass	ceramics_glass	t	BOROSILICATE;LEAD_CRYSTAL;GLASS_CERAMIC	-	-	-
+sulfuric_acid	Sulfuric acid	chemicals	t	ANY	-	-	-
+nitric_acid	Nitric acid	chemicals	t	ANY	-	-	-
+hydrochloric_acid	Hydrochloric acid	chemicals	t	ANY	-	-	-
+chlorine	Chlorine	chemicals	t	ANY	-	-	-
+caustic_soda	Caustic soda	chemicals	t	ANY	-	-	-
+ammonia	Ammonia	chemicals	t	ANY	-	-	-
+soap	Soap and detergent	chemicals	t	SOAP;DETERGENT	-	household	-
+pigment	Pigment	chemicals	t	OCHRE;MINERAL;TITANIA+	ochre_earths	-	-
+blasting_agent	Commercial blasting agent (abstract regulated class)	chemicals	t	ANY	-	-	-
+solvent	Industrial solvent	chemicals	t	ANY;RECOVERED	-	-	-
+industrial_alcohol	Ethanol and industrial alcohol	chemicals	kL	ANY	-	-	-
+catalyst	Industrial catalyst	chemicals	kg	ANY;SPENT	-	-	-
+carbon_black	Carbon black	chemicals	t	ANY	-	-	-
+methanol	Methanol	chemicals	t	ANY	-	-	-
+photoresist	Photoresist and lithographic chemicals	chemicals	kg	ANY	-	-	-
+naphtha	Naphtha and light feedstock	petrochemicals	t	ANY	-	-	-
+olefins	Olefins	petrochemicals	t	ETHYLENE;PROPYLENE	-	-	-
+aromatics	Aromatics	petrochemicals	t	ANY	-	-	-
+syngas	Synthesis gas	petrochemicals	t	ANY	-	-	-
+coal_tar	Coal tar	petrochemicals	t	ANY	-	-	-
+lubricant	Lubricants	petrochemicals	t	ANIMAL_VEG;MINERAL;SYNTHETIC;RECOVERED	-	transport	-
+synthetic_rubber_mat	Synthetic rubber	petrochemicals	t	ANY	-	-	-
+synthetic_fibre	Synthetic fibre	petrochemicals	t	NYLON;POLYESTER	-	-	-
+plastic_goods	Plastic products	petrochemicals	t	FILM;MOULDED;PIPE;PACKAGING	-	household	-
+plastic_scrap	Recovered plastic	petrochemicals	t	MIXED;SORTED	-	-	-
+yeast_culture	Microbial starter culture	biological_manufacturing	kg	YEAST;STARTER;PRODUCTION_STRAIN	-	-	-
+enzymes	Industrial enzymes	biological_manufacturing	kg	FOOD;INDUSTRIAL	-	-	-
+culture_media	Culture media and bioreagents	biological_manufacturing	kg	ANY	-	research	-
+biomaterial	Biopolymer and biomaterial	biological_manufacturing	t	BIOPLASTIC;BIOFIBRE	-	household	-
+biofertiliser	Biological fertiliser	biological_manufacturing	t	ANY	-	agriculture	-
+single_cell_protein	Single-cell protein	biological_manufacturing	t	ANY	-	household	-
+herbal_extract	Herbal and botanical preparation	pharmaceuticals	kg	CRUDE;STANDARDISED	-	medical	-

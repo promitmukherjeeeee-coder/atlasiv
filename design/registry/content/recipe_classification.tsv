@@ -1,0 +1,196 @@
+# legacy recipe classification (R0 census, 28 Nov 2026): id family kind grade status note
+advanced_packaging	SEMI	ASM	G2	retained	-
+aerospace_aluminium	NONF	REF	L1	retained	-
+air_separation	CHEM	REF	L1	retained	-
+alloy_bearing_steel	FERR	REF	L1	retained	-
+alloy_steel_crucible	FERR	REF	L1	retained	-
+alloy_steel_heat	FERR	REF	L1	retained	-
+alumina_to_aluminium	NONF	REF	L1	retained	-
+api_batch_chem	PHAR	MFG	L1	retained	-
+api_batch_ferment	PHAR	BIO	L1	retained	-
+aqueduct_km	CONS	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+arc_fixation_fertiliser	CHEM	REF	L1	retained	-
+arch_dam_build	CONS	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+arsenical_bronze	NONF	REF	L1	retained	-
+aviation_fuel	PETR	REF	L1	retained	-
+ball_bearing_line	MECH	MFG	G1	retained	-
+batch_release	PHAR	QA	L1	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+battery_cell_line	ELEC	MFG	G1	retained	-
+battery_pack_assembly	ELEC	ASM	G2	retained	-
+bauxite_to_alumina	NONF	REF	L1	retained	-
+biofuel_distillery	PETR	BIO	L1	retained	-
+biogas_digestion	BIOM	BIO	L1	retained	-
+biologic_batch	PHAR	BIO	L1	retained	-
+bloom_refine	FERR	REF	L1	retained	-
+bloomery_smelt	FERR	REF	L1	retained	-
+bof_heat	FERR	REF	L1	retained	-
+boiler_shell_make	ENER	MFG	G1	retained	-
+bone_tool_working	MECH	MFG	G1	retained	-
+bow_making	FORS	MFG	G1	retained	-
+brass_cementation	NONF	REF	L1	retained	-
+brick_firing	CONS	MFG	L1	retained	-
+bronze_alloy	NONF	REF	L1	retained	-
+bronze_bearing_metal	NONF	REF	L1	retained	-
+canal_km	AGR	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+carbon_fibre_composite	SPEC	MFG	L1	retained	-
+cast_copper_tools	NONF	MFG	G1	retained	-
+cement_rotary	CONS	REF	L1	retained	-
+cementation_furnace	FERR	REF	L1	retained	-
+centrifugal_pump_build	MECH	ASM	G2	retained	-
+cereal_field_season	AGR	HAR	L0	retained	-
+charcoal_blast_furnace_campaign	FERR	REF	L1	retained	-
+charcoal_clamp	FORS	REF	L1	retained	-
+chip_package_test	SEMI	ASM	G2	retained	-
+chromatographic_release	PHAR	QA	L1	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+clay_tablets	CERG	MFG	L1	retained	-
+cmos_wafer_process	SEMI	MFG	G1	retained	-
+codex_binding	FORS	ASM	G1	retained	-
+coke_blast_furnace_day	FERR	REF	L1	retained	-
+coke_ovens	FERR	REF	L1	retained	-
+composite_layup	SPEC	MFG	L1	retained	-
+compound_steam_operate	ENER	SVC	-	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+concrete_batch	CONS	MFG	L1	retained	-
+continuous_cast_run	FERR	FIN	L1	retained	-
+converter_heat	FERR	REF	L1	retained	-
+copper_electrolytic	NONF	REF	L1	retained	-
+copper_fire_refine	NONF	REF	L1	retained	-
+copper_smelt_crude	NONF	REF	L1	retained	-
+copper_wire_draw	NONF	MFG	G1	retained	-
+crucible_tool_steel	FERR	REF	L1	retained	-
+crude_distil	PETR	REF	L1	retained	-
+cullet_collection	CERG	LOG	L1	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+cullet_sorting	CERG	REC	L1	retained	-
+dose_finishing	PHAR	MFG	G1	retained	-
+dram_wafer_process	SEMI	MFG	G1	retained	-
+drying_salting_batch	FOOD	FOO	L1	retained	-
+eaf_dri_heat	FERR	REF	L1	retained	-
+eaf_scrap_heat	FERR	REC	L1	retained	-
+electrolysis_run	CHEM	REF	L1	retained	-
+electronic_reagents	CHEM	REF	L1	retained	-
+engineering_brick	CONS	MFG	L1	retained	-
+exotic_substrate_fictional	AERO	MFG	L1	retained	-
+finery_refining	FERR	REF	L1	retained	-
+first_lathe_bootstrap	MTOOL	ASM	G3	retained	-
+flint_heat_treat	MECH	FIN	L1	retained	-
+float_glass_line	CERG	MFG	L1	retained	-
+fodder_season	AGR	HAR	L0	retained	-
+food_canning_line	FOOD	FOO	G1	retained	-
+forge_tools	MECH	MFG	G1	retained	-
+frontier_cryoplant_run	AERO	REF	L1	retained	-
+frozen_food_line	FOOD	FOO	G1	retained	-
+ftl_coil_fabrication	AERO	MFG	G4	retained	-
+gas_dri_run	FERR	REF	L1	retained	-
+gas_purification	SEMI	REF	L1	retained	-
+gear_cutting	MECH	MFG	G1	retained	-
+glass_fibre_draw	CERG	MFG	L1	retained	-
+glass_melt_clear	CERG	REF	L1	retained	-
+glass_melt_common	CERG	REF	L1	retained	-
+grain_oriented_steel	FERR	FIN	L1	retained	-
+grind_axes	MECH	MFG	G1	retained	-
+haber_fertiliser	CHEM	REF	L1	retained	-
+heat_pump_assembly	ENER	ASM	G2	retained	-
+high_alumina_refractory	CERG	MFG	L1	retained	-
+high_strength_cement	CONS	REF	L1	retained	-
+high_temp_steel	FERR	REF	L1	retained	-
+high_yield_season	AGR	HAR	L0	retained	-
+hot_blast_furnace_day	FERR	REF	L1	retained	-
+housing_casting	MECH	MFG	G1	retained	-
+hydro_station_build	ENER	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+hydrogen_dri_run	FERR	REF	L1	retained	-
+hydroponic_greens	AGR	HAR	L0	retained	-
+ic_wafer_process	SEMI	MFG	G1	retained	-
+incandescent_lamp_line	ELEC	ASM	G1	retained	-
+induction_motor_assembly	ELEC	ASM	G2	retained	-
+induction_motor_recover	ELEC	REC	L1	retained	-
+induction_motor_rewind	ELEC	REM	G2	retained	-
+industrial_reagents	CHEM	REF	L1	retained	-
+ink_making_batch	CHEM	MFG	L1	retained	-
+insulation_class_f	SPEC	MFG	L1	retained	-
+irrigated_field_season	AGR	HAR	L0	retained	-
+irrigation_tank_build	AGR	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+kiln_pottery	CERG	MFG	G1	retained	-
+knap_blades	MECH	MFG	G1	retained	-
+lamination_stack_press	ELEC	MFG	G1	retained	-
+lathe_from_lathe	MTOOL	ASM	G3	retained	-
+lead_smelt	NONF	REF	L1	retained	-
+led_lamp_line	ELEC	ASM	G1	retained	-
+lens_grind	SCIN	MFG	G1	retained	-
+lime_burn	CONS	REF	L1	retained	-
+lithium_brine	NONF	EXT	L1	retained	-
+lithium_compound_refine	NONF	REF	L1	retained	-
+masonry_dam_build	CONS	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+mass_concrete	CONS	MFG	L1	retained	-
+mechanised_field_season	AGR	HAR	L0	retained	-
+medical_polymer	PETR	REF	L1	retained	-
+mg_silicon_smelt	SPEC	REF	L1	retained	-
+offset_print_run	FORS	MFG	G1	retained	-
+offshore_turbine_build	ENER	ASM	G3	retained	-
+open_fire_pottery	CERG	MFG	G1	retained	-
+open_hearth_heat	FERR	REF	L1	retained	-
+optical_fibre_preform	COMM	MFG	L1	retained	-
+optical_glass_melt	CERG	REF	L1	retained	-
+optical_glass_precision	SCIN	FIN	L1	retained	-
+paper_vat	FORS	MFG	L1	retained	-
+pharma_grade_reagents	PHAR	REF	L1	retained	-
+plain_bearing_cast	MECH	MFG	G1	retained	-
+plant_ash_flux	CHEM	REF	L1	retained	-
+polder_reclamation	AGR	CON	G3	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+polymer_plant	PETR	REF	L1	retained	-
+porcelain_firing	CERG	MFG	L1	retained	-
+porcelain_insulators	ELEC	MFG	G1	retained	-
+power_cable_line	ELEC	MFG	G1	retained	-
+press_printing	FORS	MFG	G1	retained	-
+printed_books	FORS	ASM	G1	retained	-
+pv_cell_line	SEMI	MFG	G1	retained	-
+pv_module_assembly	ENER	ASM	G2	retained	-
+quern_flour	FOOD	FOO	L1	retained	-
+raised_field_season	AGR	HAR	L0	retained	-
+rare_metal_concentrate	NONF	BEN	L1	retained	-
+rare_metal_refine	NONF	REF	L1	retained	-
+refractory_firing	CERG	MFG	L1	retained	-
+rice_paddy_season	AGR	HAR	L0	retained	-
+rubber_vulcanise	SPEC	FIN	L1	retained	-
+sanitary_ware_firing	CERG	MFG	G1	retained	-
+scrap_collection	FERR	LOG	L1	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+scrap_sorting	FERR	REC	L1	retained	-
+shaft_turning	MECH	MFG	G1	retained	-
+silage_clamp	AGR	FOO	L1	retained	-
+silicon_purify	SEMI	REF	L1	retained	-
+silicon_steel_crucible	FERR	REF	L1	retained	-
+silicon_steel_rolling	FERR	FIN	L1	retained	-
+silver_cupellation	NONF	REF	L1	retained	-
+slip_ware_firing	CERG	MFG	G1	retained	-
+soda_ash_process	CHEM	REF	L1	retained	-
+soft_iron_laminations_roll	FERR	FIN	L1	retained	-
+solar_farm_operate	ENER	SVC	-	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+stainless_melt	FERR	REF	L1	retained	-
+steam_engine_build	ENER	ASM	G3	retained	-
+steam_power_operate	ENER	SVC	-	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+steam_reforming_hydrogen	CHEM	REF	L1	retained	-
+sterile_fill	PHAR	MFG	G1	retained	-
+stoneware_firing	CERG	MFG	L1	retained	-
+superalloy_cast	SPEC	REF	L1	retained	-
+superheated_generation_day	ENER	SVC	-	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+tablet_compression	PHAR	MFG	G1	retained	-
+technical_ceramic_firing	CERG	MFG	L1	retained	-
+technical_precursors	CHEM	REF	L1	retained	-
+terraced_field_season	AGR	HAR	L0	retained	-
+terracotta_pipe_firing	CERG	MFG	G1	retained	-
+thermal_generation_day	ENER	SVC	-	retained_nonqualifying	reported separately: not a substantive transformation under directive s7
+thin_film_module_line	ENER	MFG	G2	retained	-
+tin_smelt	NONF	REF	L1	retained	-
+tinplate_line	FERR	FIN	L1	amended	output band corrected to steel@TINPLATE (new band)
+transformer_build	ELEC	ASM	G2	retained	-
+tube_assembly	COMM	ASM	G1	retained	-
+tunnel_kiln_bricks	CONS	MFG	L1	retained	-
+vsd_assembly	ELEC	ASM	G2	retained	-
+wafer_grow	SEMI	MFG	L1	retained	-
+water_tube_boiler_make	ENER	MFG	G2	retained	-
+watermill_flour	FOOD	FOO	L1	retained	-
+wind_turbine_build	ENER	ASM	G3	retained	-
+winding_insulation	SPEC	MFG	L1	retained	-
+wine_brewing_batch	FOOD	BIO	L1	retained	-
+wire_rope_laying	MECH	MFG	G1	retained	-
+wood_pulp_mill	FORS	REF	L1	retained	-
+zinc_distil	NONF	REF	L1	retained	-
+zone_refine_silicon	SEMI	REF	L1	retained	-
