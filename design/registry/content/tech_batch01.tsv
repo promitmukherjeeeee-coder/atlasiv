@@ -1,0 +1,539 @@
+# TIDR technology nodes, batch 01. Columns: slug, name, subtree, type, sci_status, ref_horizon, discovery_model, routes, initial, terminal
+# routes: label: group ; group || label: ...   group = tokens joined by | (OR); groups joined by ; (AND)
+# tokens: t:tech c:competence e:equipment m:material@QUALITY s:service o:observation ; a group 'w:<token>' is a weighted enabler, never a gate
+# initial: Y present in every 10,000 BCE reference start; R regional (only where starting evidence supports it); N never initial
+# ---- FOR formal sciences
+tally_counting	Tallying and counting	FOR.ARI.CNT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:speech_communities ; w:t:number_words_bases	Y	
+numeral_notation	Written numeral notation	FOR.ARI.NOT	MATH	EST	H1	THEORY_EFFORT	emp: t:tally_counting ; t:proto_writing|t:token_accounting ; w:t:body_counting	N	
+place_value	Place-value notation with zero	FOR.ARI.NOT	MATH	EST	H2	THEORY_EFFORT	th: t:numeral_notation ; w:t:abacus	N	
+fractions_ratio	Fractions and ratio reckoning	FOR.ARI.FRA	MATH	EST	H1	THEORY_EFFORT	emp: t:numeral_notation|t:tally_counting ; t:measure_standards	N	
+practical_geometry	Practical geometry	FOR.GEO.PRA	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:measure_standards ; t:field_layout|t:mudbrick_construction	N	
+deductive_geometry	Deductive geometry	FOR.GEO.PRA	THEORY	EST	H2	THEORY_EFFORT	th: t:practical_geometry ; t:deductive_proof ; w:t:area_volume_rules	N	
+trigonometry	Trigonometry and chord tables	FOR.GEO.TRI	MATH	EST	H2	THEORY_EFFORT	th: t:deductive_geometry ; t:place_value|t:fractions_ratio ; w:t:astronomical_records	N	
+analytic_geometry	Analytic geometry	FOR.GEO.ANA	MATH	EST	H3	THEORY_EFFORT	th: t:algebraic_methods ; t:deductive_geometry ; w:t:symbolic_algebra_notation	N	
+algebraic_methods	Algebraic methods	FOR.ALG.EQN	MATH	EST	H2	THEORY_EFFORT	th: t:place_value|t:fractions_ratio ; t:written_record ; w:t:rhetorical_algebra	N	
+calculus	Calculus	FOR.ALG.CAL	MATH	EST	H3	THEORY_EFFORT	th: t:analytic_geometry ; t:algebraic_methods ; w:t:classical_dynamics	N	
+differential_equations	Differential equations	FOR.ALG.CAL	MATH	EST	H3	THEORY_EFFORT	th: t:calculus	N	
+linear_algebra	Linear algebra	FOR.ALG.LIN	MATH	EST	H4	THEORY_EFFORT	th: t:algebraic_methods ; t:analytic_geometry	N	
+numerical_methods	Numerical methods	FOR.ALG.LIN	COMPM	EST	H4	THEORY_EFFORT	th: t:calculus ; t:linear_algebra	N	
+tensor_analysis	Tensor analysis	FOR.ALG.ADV	MATH	EST	H5	THEORY_EFFORT	th: t:differential_equations ; t:linear_algebra ; w:t:differential_geometry	N	
+deductive_proof	Deductive proof	FOR.LOG.DED	MATH	EST	H2	THEORY_EFFORT	th: t:numeral_notation ; t:written_record	N	
+boolean_logic	Symbolic and Boolean logic	FOR.LOG.SYM	MATH	EST	H4	THEORY_EFFORT	th: t:deductive_proof ; t:algebraic_methods	N	
+computability_theory	Theory of computation	FOR.LOG.COM	THEORY	EST	H5	THEORY_EFFORT	th: t:boolean_logic ; w:t:programmable_loom ; w:t:proof_theory	N	
+probability_theory	Probability theory	FOR.STA.PRB	MATH	EST	H3	THEORY_EFFORT	th: t:algebraic_methods ; w:t:double_entry ; w:t:combinatorics	N	
+statistical_inference	Statistical inference and regression	FOR.STA.INF	MATH	EST	H4	THEORY_EFFORT	th: t:probability_theory ; t:calculus	N	
+scientific_method	Experimental scientific method	FOR.STA.INF	PRACT	EST	H3	SYNTHESIS	syn: t:deductive_proof ; t:balance_scales|t:lens_grinding ; t:printing_press|t:scholarly_schools	N	
+experimental_design	Experimental design	FOR.STA.INF	MATH	EST	H5	THEORY_EFFORT	th: t:statistical_inference ; t:scientific_method	N	
+bayesian_uq	Bayesian inference and uncertainty quantification	FOR.STA.UNC	MATH	EST	H6	THEORY_EFFORT	th: t:statistical_inference ; w:t:electronic_computer	N	
+linear_programming	Linear and network optimisation	FOR.OPT.LPN	MATH	EST	H6	THEORY_EFFORT	th: t:linear_algebra ; w:t:electronic_computer	N	
+control_theory	Control theory	FOR.OPT.CTL	MATH	EST	H5	THEORY_EFFORT	th: t:differential_equations ; t:centrifugal_governor|t:feedback_amplifier	N	
+complex_systems	Complex systems science	FOR.OPT.CPX	THEORY	EST	H7	THEORY_EFFORT	th: t:differential_equations ; t:electronic_computer ; t:statistical_inference	N	fundamental
+# ---- PHY physical sciences
+statics_theory	Statics and hydrostatic principles	PHY.MEC.STA	THEORY	EST	H2	THEORY_EFFORT	th: t:deductive_geometry ; t:lever_use ; w:t:balance_scales	N	
+classical_dynamics	Classical dynamics	PHY.MEC.DYN	THEORY	EST	H3	THEORY_EFFORT	th: t:calculus|t:analytic_geometry ; t:statics_theory ; t:telescopic_astronomy|t:astronomical_records ; t:scientific_method ; w:t:impetus_kinematics	N	
+fluid_mechanics	Fluid mechanics	PHY.MEC.FLU	THEORY	EST	H3	THEORY_EFFORT	th: t:classical_dynamics ; t:differential_equations	N	
+continuum_mechanics	Continuum mechanics and elasticity	PHY.MEC.FLU	THEORY	EST	H4	THEORY_EFFORT	th: t:fluid_mechanics ; t:linear_algebra	N	
+thermometry	Thermometry and calorimetry	PHY.THE.HEA	OBS	EST	H3	OBSERVATION	obs: t:glassblowing ; t:scientific_method	N	
+vacuum_pump	Vacuum pump	PHY.THE.HEA	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:piston_pump ; t:clear_glass|t:bronze_casting	N	
+gas_laws	Gas laws	PHY.THE.HEA	THEORY	EST	H3	THEORY_EFFORT	th: t:thermometry ; t:vacuum_pump	N	
+thermodynamics_cycles	Thermodynamics of heat engines	PHY.THE.CYC	THEORY	EST	H4	THEORY_EFFORT	th: t:gas_laws ; t:calculus ; w:t:atmospheric_steam_engine	N	
+statistical_thermo	Statistical thermodynamics	PHY.THE.STM	THEORY	EST	H5	THEORY_EFFORT	th: t:thermodynamics_cycles ; t:probability_theory ; t:atomic_theory ; w:t:kinetic_theory_gases	N	
+heat_transfer	Heat transfer theory	PHY.THE.STM	THEORY	EST	H4	THEORY_EFFORT	th: t:thermodynamics_cycles ; t:differential_equations	N	
+electrostatics	Electrostatics	PHY.EMG.STA	OBS	EST	H3	OBSERVATION	obs: t:scientific_method ; o:amber_static	N	
+electric_battery	Voltaic pile and electric current	PHY.EMG.STA	OBS	EST	H3	OBSERVATION	obs: t:electrostatics ; t:copper_smelting ; t:empirical_chemistry ; w:t:leyden_jar	N	
+circuit_laws	Circuit laws	PHY.EMG.STA	THEORY	EST	H4	THEORY_EFFORT	th: t:electric_battery ; t:wire_drawing ; t:algebraic_methods	N	
+magnetic_compass	Magnetic compass	PHY.EMG.IND	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: o:lodestone ; t:iron_smithing|t:bloomery_iron	N	
+electromagnetism_discovery	Magnetic effect of electric currents	PHY.EMG.IND	OBS	EST	H4	OBSERVATION	obs: t:electric_battery ; t:magnetic_compass	N	
+electromagnetic_induction	Electromagnetic induction	PHY.EMG.IND	OBS	EST	H4	OBSERVATION	obs: t:electromagnetism_discovery ; t:wire_drawing	N	
+field_theory	Electromagnetic field theory	PHY.EMG.FLD	THEORY	EST	H4	THEORY_EFFORT	th: t:electromagnetic_induction ; t:differential_equations	N	
+em_waves	Electromagnetic waves	PHY.EMG.FLD	OBS	EST	H5	OBSERVATION	obs: t:field_theory ; t:induction_coil	N	
+lens_grinding	Lens grinding	PHY.OPX.GEO	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:clear_glass ; t:abrasive_polishing	N	
+geometrical_optics	Geometrical optics	PHY.OPX.GEO	THEORY	EST	H2	THEORY_EFFORT	th: t:deductive_geometry ; t:lens_grinding|t:clear_glass	N	
+telescope	Refracting telescope	PHY.OPX.GEO	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:lens_grinding ; m:soda_lime_glass@CLEAR ; w:t:geometrical_optics || empirical: t:lens_grinding ; t:glassblowing ; c:glassworking	N	
+microscope	Compound microscope	PHY.OPX.GEO	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:lens_grinding ; t:geometrical_optics|t:telescope || empirical: t:lens_grinding ; t:clear_glass ; c:glassworking	N	
+wave_optics	Wave optics	PHY.OPX.WAV	THEORY	EST	H4	THEORY_EFFORT	th: t:geometrical_optics ; t:calculus	N	
+spectroscopy	Spectroscopy	PHY.OPX.WAV	OBS	EST	H4	OBSERVATION	obs: t:wave_optics ; t:optical_glass_making	N	
+laser	Laser	PHY.OPX.LAS	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:quantum_theory ; t:spectroscopy ; t:vacuum_tube|t:semiconductor_diode ; t:optical_glass_making	N	
+photonics	Integrated photonics	PHY.OPX.LAS	ENGM	EST	H7	ENGINEERING_WORK	eng: t:laser ; t:photolithography	N	
+empirical_chemistry	Empirical chemical practice	PHY.CHM.EMP	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:fire_control ; t:pottery_firing ; w:t:fermentation_food	N	
+distillation	Distillation	PHY.CHM.EMP	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:empirical_chemistry ; t:glassblowing|t:pottery_firing	N	
+quantitative_chemistry	Quantitative chemical analysis	PHY.CHM.QNT	OBS	EST	H3	OBSERVATION	obs: t:balance_scales ; t:scientific_method ; t:empirical_chemistry ; w:t:alchemical_practice	N	
+atomic_theory	Chemical atomic theory	PHY.CHM.QNT	THEORY	EST	H4	THEORY_EFFORT	th: t:quantitative_chemistry ; t:gas_laws	N	
+reaction_kinetics	Reaction kinetics and catalysis	PHY.CHM.RXN	THEORY	EST	H4	THEORY_EFFORT	th: t:atomic_theory ; t:thermodynamics_cycles	N	
+organic_synthesis	Organic synthesis	PHY.CHM.RXN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:atomic_theory ; t:distillation	N	
+electrochemistry	Electrochemistry and electrolysis	PHY.CHM.ELC	OBS	EST	H4	OBSERVATION	obs: t:electric_battery ; t:quantitative_chemistry	N	
+cathode_rays	Cathode rays and the electron	PHY.QSS.ATM	OBS	EST	H5	OBSERVATION	obs: t:vacuum_pump ; t:induction_coil	N	
+radioactivity	Radioactivity	PHY.QSS.ATM	OBS	EST	H5	OBSERVATION	obs: t:photography ; t:electrostatics ; o:uranium_minerals	N	
+atomic_structure	Atomic and nuclear structure	PHY.QSS.ATM	THEORY	EST	H5	THEORY_EFFORT	th: t:spectroscopy ; t:cathode_rays ; t:atomic_theory	N	
+nuclear_fission_physics	Nuclear fission physics	PHY.QSS.ATM	THEORY	EST	H6	THEORY_EFFORT	th: t:radioactivity ; t:atomic_structure ; t:quantum_theory	N	
+quantum_theory	Quantum theory	PHY.QSS.QNT	THEORY	EST	H5	THEORY_EFFORT	th: t:atomic_structure ; t:statistical_thermo ; t:differential_equations ; t:spectroscopy ; w:t:analytical_mechanics	N	
+xray_diffraction	X-ray diffraction	PHY.QSS.SOL	OBS	EST	H5	OBSERVATION	obs: t:cathode_rays ; t:wave_optics	N	
+solid_state_physics	Solid-state physics	PHY.QSS.SOL	THEORY	EST	H6	THEORY_EFFORT	th: t:quantum_theory ; t:xray_diffraction	N	
+calendar_astronomy	Calendrical sky observation	PHY.AST.OBS	OBS	EST	H0	OBSERVATION	obs: o:night_sky	Y	
+astronomical_records	Systematic astronomical records	PHY.AST.OBS	OBS	EST	H1	OBSERVATION	obs: t:calendar_astronomy ; t:written_record|t:numeral_notation ; w:t:calendrical_counting	N	
+telescopic_astronomy	Telescopic astronomy	PHY.AST.OBS	OBS	EST	H3	OBSERVATION	obs: t:telescope ; t:astronomical_records ; w:t:heliocentric_model	N	
+radio_astronomy	Radio astronomy	PHY.AST.OBS	OBS	EST	H6	OBSERVATION	obs: t:radio_communication ; t:vacuum_tube|t:transistor ; t:telescopic_astronomy	N	
+celestial_mechanics	Celestial and orbital mechanics	PHY.AST.ORB	THEORY	EST	H3	THEORY_EFFORT	th: t:classical_dynamics ; t:telescopic_astronomy ; w:t:conic_sections	N	
+relativity	Relativity	PHY.AST.REL	THEORY	EST	H5	THEORY_EFFORT	th: t:field_theory ; t:tensor_analysis ; t:classical_dynamics	N	
+cosmology	Physical cosmology	PHY.AST.REL	THEORY	EST	H6	THEORY_EFFORT	th: t:relativity ; t:spectroscopy ; t:radio_astronomy ; w:t:gravitational_wave_astronomy	N	
+# ---- EAR earth sciences
+stone_sourcing	Stone source recognition	EAR.GEO.MIN	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:lithic_outcrops	Y	
+ore_prospecting	Ore recognition and prospecting	EAR.GEO.MIN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:stone_sourcing ; t:copper_smelting|t:native_metal_working	N	
+mineralogy	Systematic mineralogy	EAR.GEO.MIN	SYNTH	EST	H3	SYNTHESIS	syn: t:ore_prospecting ; t:quantitative_chemistry	N	
+stratigraphy	Stratigraphy	EAR.GEO.STR	THEORY	EST	H3	THEORY_EFFORT	th: t:mineralogy|t:quarrying ; t:scientific_method	N	
+geological_mapping	Geological mapping	EAR.GEO.STR	PRACT	EST	H4	ENGINEERING_WORK	eng: t:stratigraphy ; t:triangulation_survey	N	
+geochemistry	Geochemistry	EAR.GEO.GPH	THEORY	EST	H5	THEORY_EFFORT	th: t:mineralogy ; t:spectroscopy	N	
+geophysical_survey	Geophysical survey	EAR.GEO.GPH	ENGM	EST	H6	ENGINEERING_WORK	eng: t:geological_mapping ; t:electronic_instrumentation	N	
+flood_observation	Flood and river-level observation	EAR.HYD.OBS	OBS	EST	H1	OBSERVATION	obs: t:calendar_astronomy ; o:seasonal_floods	N	
+hydrometry	Hydrometry and flow gauging	EAR.HYD.OBS	OBS	EST	H4	OBSERVATION	obs: t:fluid_mechanics ; t:flood_observation	N	
+groundwater_science	Groundwater science	EAR.HYD.GWT	THEORY	EST	H4	THEORY_EFFORT	th: t:hydrometry ; t:stratigraphy	N	
+watershed_modelling	Watershed modelling and flood forecasting	EAR.HYD.FLD	COMPM	EST	H6	THEORY_EFFORT	th: t:hydrometry ; t:numerical_methods ; t:weather_network	N	
+weather_lore	Weather lore and seasonal signs	EAR.ATM.OBS	OBS	EST	H0	OBSERVATION	obs: o:seasonal_weather	Y	
+weather_instruments	Barometer, thermometer and weather records	EAR.ATM.OBS	OBS	EST	H3	OBSERVATION	obs: t:thermometry ; t:vacuum_pump|t:glassblowing ; w:t:weather_lore	N	
+weather_network	Telegraphic synoptic weather network	EAR.ATM.OBS	INTEG	EST	H4	ENGINEERING_WORK	eng: t:weather_instruments ; t:electric_telegraph	N	
+numerical_weather	Numerical weather prediction	EAR.ATM.DYN	COMPM	EST	H6	THEORY_EFFORT	th: t:fluid_mechanics ; t:numerical_methods ; t:electronic_computer ; t:weather_network ; w:t:dynamical_systems	N	
+climate_modelling	Climate modelling	EAR.ATM.CLM	COMPM	EST	H7	THEORY_EFFORT	th: t:numerical_weather ; t:heat_transfer ; t:supercomputing	N	
+coastal_survey	Coastal survey and sounding	EAR.OCN.SUR	PRACT	EST	H2	ENGINEERING_WORK	eng: t:pilotage ; t:practical_geometry	N	
+bathymetry	Echo-sounding bathymetry	EAR.OCN.SUR	ENGM	EST	H6	ENGINEERING_WORK	eng: t:coastal_survey ; t:electronic_instrumentation	N	
+ocean_currents	Ocean current science	EAR.OCN.CUR	SYNTH	EST	H4	SYNTHESIS	syn: t:ocean_navigation ; t:fluid_mechanics	N	
+soil_lore	Soil judgement and land selection	EAR.SOI.CLS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation	N	
+soil_chemistry	Soil chemistry and fertility science	EAR.SOI.CLS	THEORY	EST	H4	THEORY_EFFORT	th: t:quantitative_chemistry ; t:soil_lore	N	
+soil_monitoring	Precision soil monitoring	EAR.SOI.MON	ENGM	EST	H7	ENGINEERING_WORK	eng: t:soil_chemistry ; t:electronic_instrumentation ; t:satellite_remote_sensing|t:digital_networks	N	
+geodesy	Geodesy	EAR.GDS.GDS	THEORY	EST	H3	THEORY_EFFORT	th: t:triangulation_survey ; t:celestial_mechanics ; w:t:map_projections	N	
+remote_sensing	Aerial remote sensing	EAR.GDS.RSN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:photography ; t:powered_flight|t:lighter_than_air	N	
+satellite_remote_sensing	Satellite Earth observation	EAR.GDS.RSN	INTEG	EST	H7	ENGINEERING_WORK	eng: t:orbital_launch ; t:remote_sensing ; t:digital_networks|t:radio_communication	N	
+# ---- BIO biological sciences
+natural_history_lore	Practical knowledge of plants and animals	BIO.NAT.OBS	OBS	EST	H0	OBSERVATION	obs: o:local_biota	Y	
+natural_history	Systematic natural history	BIO.NAT.OBS	SYNTH	EST	H2	SYNTHESIS	syn: t:natural_history_lore ; t:written_record	N	
+taxonomy_system	Biological classification	BIO.NAT.TAX	SYNTH	EST	H3	SYNTHESIS	syn: t:natural_history ; t:printing_press|t:written_record	N	
+comparative_anatomy	Comparative anatomy	BIO.NAT.TAX	THEORY	EST	H3	THEORY_EFFORT	th: t:anatomical_dissection ; t:taxonomy_system	N	
+heredity_laws	Laws of inheritance	BIO.EVO.INH	THEORY	EST	H4	THEORY_EFFORT	th: t:selective_breeding_practice ; t:statistical_inference|t:probability_theory || obs: t:selective_breeding_practice ; t:microscope ; t:cell_theory	N	
+evolution_theory	Evolution by natural selection	BIO.EVO.INH	SYNTH	EST	H4	SYNTHESIS	syn: t:comparative_anatomy ; t:stratigraphy ; t:selective_breeding_practice	N	
+population_genetics	Population genetics	BIO.EVO.POP	THEORY	EST	H5	THEORY_EFFORT	th: t:heredity_laws ; t:evolution_theory ; t:statistical_inference	N	
+cell_theory	Cell theory	BIO.CEL.MIC	OBS	EST	H4	OBSERVATION	obs: t:microscope ; t:comparative_anatomy|t:natural_history	N	
+cell_physiology	Cell physiology and metabolism	BIO.CEL.MIC	THEORY	EST	H5	THEORY_EFFORT	th: t:cell_theory ; t:organic_synthesis|t:reaction_kinetics	N	
+molecular_biology	Molecular biology (abstract)	BIO.CEL.MOL	THEORY	EST	H6	THEORY_EFFORT	th: t:cell_physiology ; t:xray_diffraction ; t:heredity_laws	N	
+genomics	Genomics (abstract, strategic)	BIO.CEL.MOL	SYNTH	EST	H7	SYNTHESIS	syn: t:molecular_biology ; t:electronic_computer|t:supercomputing	N	
+germ_theory	Germ theory of disease	BIO.MCB.GEN	OBS	EST	H4	OBSERVATION	obs: t:microscope ; t:clinical_observation ; t:scientific_method	N	
+microbiology_culture	Microbial culture methods	BIO.MCB.GEN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:germ_theory ; t:clear_glass	N	
+environmental_microbiology	Environmental microbiology	BIO.MCB.ENV	THEORY	EST	H5	THEORY_EFFORT	th: t:microbiology_culture ; t:soil_chemistry	N	
+population_ecology	Population ecology	BIO.ECO.POP	THEORY	EST	H5	THEORY_EFFORT	th: t:evolution_theory ; t:differential_equations	N	
+ecosystem_science	Ecosystem science	BIO.ECO.SYS	SYNTH	EST	H6	SYNTHESIS	syn: t:population_ecology ; t:environmental_microbiology ; t:soil_chemistry	N	
+conservation_science	Conservation and restoration science	BIO.ECO.CON	SYNTH	EST	H6	SYNTHESIS	syn: t:ecosystem_science ; t:population_genetics	N	
+controlled_fermentation	Controlled industrial fermentation	BIO.BPE.FER	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:microbiology_culture ; t:continuous_process	N	
+bioprocess_engineering	Bioprocess engineering	BIO.BPE.FER	ENGM	EST	H6	ENGINEERING_WORK	eng: t:controlled_fermentation ; t:process_control	N	
+agricultural_biotech	Agricultural biotechnology (abstract)	BIO.BPE.AGB	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:molecular_biology ; t:scientific_breeding	N	
+controlled_ecology	Controlled ecological life systems	BIO.BPE.CES	INTEG	EXT	H7	ENGINEERING_WORK	eng: t:ecosystem_science ; t:bioprocess_engineering ; t:refrigeration	N	
+# ---- AGR agricultural sciences (slice: agriculture and domestication)
+wild_plant_harvest	Wild plant gathering and processing	AGR.CRP.DOM	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:natural_history_lore	Y	
+seed_storage	Seed and grain storage	AGR.CRP.DOM	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:wild_plant_harvest ; t:basketry|t:pottery_firing	R	
+cultivation	Deliberate sowing and tending	AGR.CRP.DOM	CRAFT	EST	H0	BIO_GENERATIONAL	bio: t:wild_plant_harvest ; t:seed_storage ; o:managed_wild_stands	R	
+field_layout	Field clearance and layout	AGR.CRP.DOM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:polished_stone_tools|t:copper_tools|t:iron_tools	N	
+fallow_rotation	Fallow and crop rotation	AGR.CRP.ROT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:soil_lore	N	
+manuring	Manuring	AGR.CRP.ROT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:animal_herding	N	
+synthetic_fertiliser	Synthetic nitrogen fertiliser	AGR.CRP.ROT	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:high_pressure_synthesis ; t:reaction_kinetics || ind: t:electrochemistry ; t:hydroelectric|t:dynamo_power_station ; t:continuous_process	N	
+basin_irrigation	Basin and flood irrigation	AGR.CRP.IRR	INTEG	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation ; t:flood_observation ; t:earthwork_canals	N	
+canal_irrigation	Canal irrigation systems	AGR.CRP.IRR	INTEG	EST	H1	ENGINEERING_WORK	eng: t:basin_irrigation ; t:practical_geometry ; t:earthwork_canals	N	
+lift_irrigation	Lift irrigation	AGR.CRP.IRR	INTEG	EST	H2	ENGINEERING_WORK	eng: t:canal_irrigation|t:basin_irrigation ; t:shaduf|t:noria|t:steam_pump|t:electric_pump	N	
+drip_irrigation	Drip and precision irrigation	AGR.CRP.IRR	INTEG	EST	H6	ENGINEERING_WORK	eng: t:industrial_polymers ; t:lift_irrigation	N	
+ard_plough	Ard plough	AGR.CRP.MEC	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:animal_traction ; t:carpentry	N	
+heavy_plough	Heavy mouldboard plough	AGR.CRP.MEC	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:ard_plough ; t:iron_smithing	N	
+seed_drill	Seed drill	AGR.CRP.MEC	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:heavy_plough ; t:carpentry ; t:iron_smithing	N	
+tractor_mechanisation	Tractor mechanisation	AGR.CRP.MEC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:internal_combustion_engine ; t:mass_production	N	
+precision_agriculture	Precision agriculture	AGR.CRP.MEC	INTEG	EST	H7	ENGINEERING_WORK	eng: t:tractor_mechanisation ; t:satellite_navigation ; t:soil_monitoring	N	
+landrace_selection	Landrace selection by farmers	AGR.BRD.SEL	CRAFT	EST	H1	BIO_GENERATIONAL	bio: t:cultivation ; t:seed_storage	N	
+selective_breeding_practice	Deliberate selective breeding	AGR.BRD.SEL	PRACT	EST	H3	BIO_GENERATIONAL	bio: t:landrace_selection|t:livestock_breeding ; t:written_record	N	
+scientific_breeding	Scientific plant breeding	AGR.BRD.CUL	ENGM	EST	H5	ENGINEERING_WORK	eng: t:heredity_laws ; t:selective_breeding_practice ; t:statistical_inference	N	
+seed_systems	Cultivar trials and commercial seed systems	AGR.BRD.CUL	PRACT	EST	H5	ENGINEERING_WORK	eng: t:scientific_breeding ; t:experimental_design	N	
+animal_herding	Herd following and animal management	AGR.LIV.DOM	CRAFT	EST	H0	BIO_GENERATIONAL	bio: t:natural_history_lore ; o:herd_animals	R	
+animal_traction	Animal traction and harnessing	AGR.LIV.DOM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:animal_herding ; t:cordage	N	
+dairying	Dairying	AGR.LIV.DOM	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:animal_herding ; t:pottery_firing|t:leatherworking	N	
+livestock_breeding	Livestock breeding practice	AGR.LIV.BRD	PRACT	EST	H2	BIO_GENERATIONAL	bio: t:animal_herding	N	
+feed_science	Animal nutrition and feed management	AGR.LIV.BRD	THEORY	EST	H5	THEORY_EFFORT	th: t:soil_chemistry ; t:cell_physiology|t:quantitative_chemistry	N	
+veterinary_medicine	Veterinary medicine	AGR.LIV.VET	PRACT	EST	H3	SYNTHESIS	syn: t:livestock_breeding ; t:clinical_observation	N	
+coppicing	Coppicing and woodland management	AGR.FOR.WDL	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:polished_stone_tools|t:bronze_tools|t:iron_tools ; t:carpentry	N	
+scientific_forestry	Scientific forestry and sustained yield	AGR.FOR.SIL	PRACT	EST	H4	SYNTHESIS	syn: t:coppicing ; t:triangulation_survey|t:mapmaking ; t:double_entry|t:statistical_inference	N	
+fishing_tackle	Hooks, nets and weirs	AGR.FSH.CAP	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:cordage ; o:fish_waters	Y	
+fishing_vessels	Offshore fishing vessels	AGR.FSH.CAP	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:fishing_tackle ; t:plank_boats	N	
+fisheries_management	Fisheries science and management	AGR.FSH.MGT	PRACT	EST	H6	SYNTHESIS	syn: t:population_ecology ; t:fishing_vessels	N	
+fish_ponds	Fish ponds	AGR.FSH.AQU	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:fishing_tackle ; t:basin_irrigation|t:earthwork_canals	N	
+industrial_aquaculture	Industrial aquaculture	AGR.FSH.AQU	INTEG	EST	H6	ENGINEERING_WORK	eng: t:fish_ponds ; t:feed_science ; t:water_treatment	N	
+drying_smoking	Drying, smoking and salting	AGR.FOO.PRS	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:fire_control	Y	
+fermentation_food	Food fermentation	AGR.FOO.PRS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation|t:dairying ; t:pottery_firing|t:leatherworking	N	
+canning	Canning and sealed preservation	AGR.FOO.PRS	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:rolling_mill ; w:t:germ_theory	N	
+quern_grinding	Quern grinding	AGR.FOO.MIL	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; t:wild_plant_harvest	Y	
+watermill_grain	Water-powered grain mill	AGR.FOO.MIL	INTEG	EST	H2	ENGINEERING_WORK	eng: t:water_wheel ; t:gearing ; t:quern_grinding	N	
+roller_mill	Roller milling	AGR.FOO.MIL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:watermill_grain|t:steam_engine_rotary ; t:cast_iron_foundry ; t:machine_tools_lathe	N	
+ice_harvest	Natural ice storage	AGR.FOO.CLD	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:masonry ; o:cold_winters	N	
+refrigeration	Mechanical refrigeration	AGR.FOO.CLD	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:thermodynamics_cycles ; t:steam_engine_rotary|t:electric_motor_dc ; t:piston_pump	N	
+cold_chain	Integrated cold chain	AGR.FOO.CLD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:refrigeration ; t:railway_system|t:motor_vehicle	N	
+nutrition_science	Nutrition science	AGR.FOO.IFP	THEORY	EST	H5	THEORY_EFFORT	th: t:cell_physiology ; t:clinical_trials|t:statistical_inference	N	
+industrial_food_processing	Industrial food processing	AGR.FOO.IFP	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:canning ; t:roller_mill ; t:electric_motor_induction|t:steam_engine_rotary	N	
+# ---- MED medical sciences (slice: pharmaceutical manufacturing)
+herbal_healing	Folk healing and herbal remedies	MED.PHA.HER	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:natural_history_lore	Y	
+materia_medica	Codified materia medica	MED.PHA.HER	SYNTH	EST	H2	SYNTHESIS	syn: t:herbal_healing ; t:written_record	N	
+clinical_observation	Systematic clinical observation	MED.CLN.OBS	OBS	EST	H2	OBSERVATION	obs: t:herbal_healing ; t:written_record	N	
+anatomical_dissection	Anatomical dissection	MED.CLN.OBS	OBS	EST	H2	OBSERVATION	obs: t:clinical_observation ; t:iron_tools|t:bronze_tools|t:copper_tools	N	
+physical_diagnosis	Physical diagnosis	MED.CLN.DIA	PRACT	EST	H3	SYNTHESIS	syn: t:clinical_observation ; t:anatomical_dissection	N	
+clinical_trials	Controlled clinical trials	MED.CLN.EBM	PRACT	EST	H5	THEORY_EFFORT	th: t:experimental_design ; t:physical_diagnosis	N	
+evidence_based_medicine	Evidence-based medicine	MED.CLN.EBM	SYNTH	EST	H6	SYNTHESIS	syn: t:clinical_trials ; t:bayesian_uq|t:statistical_inference	N	
+surgical_instruments	Surgical instruments	MED.SUR.INS	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:anatomical_dissection ; t:iron_smithing|t:bronze_casting	N	
+anaesthesia	Anaesthesia	MED.SUR.ANS	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:organic_synthesis|t:distillation ; t:clinical_observation	N	
+antisepsis	Antisepsis and sterile care	MED.SUR.ANS	PRACT	EST	H4	SYNTHESIS	syn: t:germ_theory ; t:surgical_instruments	N	
+medical_devices	Medical devices and rehabilitation	MED.SUR.DEV	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:electronic_instrumentation ; t:industrial_polymers ; t:antisepsis	N	
+pharmaceutical_chemistry	Pharmaceutical chemistry	MED.PHA.CHE	THEORY	EST	H5	THEORY_EFFORT	th: t:organic_synthesis ; t:materia_medica|t:cell_physiology	N	
+standardised_pharma	Standardised pharmaceutical manufacture	MED.PHA.MFG	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:pharmaceutical_chemistry ; t:quality_inspection ; t:continuous_process|t:controlled_fermentation ; c:pharma_quality ; e:pharma_qa_lab ; w:t:crystallisation_drying	N	
+antibiotics_production	Antibiotic production (strategic class)	MED.PHA.MFG	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:controlled_fermentation ; t:standardised_pharma ; t:germ_theory || ind: t:organic_synthesis ; t:standardised_pharma ; t:germ_theory ; t:pharmaceutical_chemistry	N	
+drug_regulation	Therapeutic evaluation and drug regulation	MED.PHA.MFG	PRACT	EST	H6	SYNTHESIS	syn: t:clinical_trials ; t:standardised_pharma	N	
+sewerage_sanitation	Sanitation practice	MED.PUB.SAN	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:drainage_channels ; t:mudbrick_construction	N	
+public_health_records	Vital statistics and disease mapping	MED.PUB.SRV	PRACT	EST	H4	SYNTHESIS	syn: t:census_registers ; t:statistical_inference|t:clinical_observation ; w:t:thematic_mapping	N	
+epidemiological_surveillance	Epidemiological surveillance	MED.PUB.SRV	INTEG	EST	H5	ENGINEERING_WORK	eng: t:public_health_records ; t:germ_theory ; t:electric_telegraph|t:telephone	N	
+inoculation	Inoculation practice	MED.PUB.VAC	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:clinical_observation	N	
+vaccination_capability	Vaccine production capability (abstract)	MED.PUB.VAC	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:inoculation ; t:microbiology_culture ; t:standardised_pharma	N	
+clinical_laboratory	Clinical laboratory diagnostics	MED.LAB.MIC	INTEG	EST	H5	ENGINEERING_WORK	eng: t:microscope ; t:germ_theory ; t:quantitative_chemistry	N	
+medical_xray	Diagnostic radiography	MED.LAB.IMG	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:cathode_rays ; t:photography ; t:transformer|t:induction_coil	N	
+medical_imaging_digital	Tomographic and digital imaging	MED.LAB.IMG	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:medical_xray ; t:electronic_computer	N	
+molecular_diagnostics	Molecular diagnostics (abstract)	MED.LAB.MOL	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:molecular_biology ; t:clinical_laboratory	N	
+tissue_engineering	Tissue engineering research	MED.FRT.REG	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:cell_physiology ; t:bioprocess_engineering ; t:medical_devices	N	
+precision_medicine	Precision medicine	MED.FRT.PRC	SYNTH	EXT	H8	SYNTHESIS	syn: t:genomics ; t:evidence_based_medicine ; t:statistical_learning	N	
+speculative_rejuvenation	Speculative rejuvenation therapies	MED.FRT.SPC	FRONT	SPEC	H8	FRONTIER_STAGED	fr: t:precision_medicine ; t:tissue_engineering	N	speculative frontier
+# ---- ENG engineering sciences
+lever_use	Levers, rollers and wedges	ENG.MCH.MEC	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:wood_shaping	Y	
+wheel_axle	Wheel and axle	ENG.MCH.MEC	DESIGN	EST	H1	ENGINEERING_WORK	eng: t:lever_use ; t:carpentry	N	
+pulley	Pulley and windlass	ENG.MCH.MEC	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:cordage	N	
+gearing	Toothed gearing	ENG.MCH.BRG	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:carpentry|t:bronze_casting	N	
+plain_bearings	Plain bearings and lubrication	ENG.MCH.BRG	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:bronze_casting|t:iron_smithing	N	
+ball_bearings	Precision ball and roller bearings	ENG.MCH.BRG	DESIGN	EST	H4	INDUSTRIAL_TRIAL	ind: t:plain_bearings ; t:alloy_steel ; t:precision_grinding	N	
+machine_design	Machine design theory	ENG.MCH.BRG	THEORY	EST	H4	THEORY_EFFORT	th: t:continuum_mechanics|t:statics_theory ; t:gearing ; t:engineering_drawing ; w:t:descriptive_geometry ; w:t:rigid_body_dynamics	N	
+crank_connecting_rod	Crank and connecting rod	ENG.MCH.REC	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:iron_smithing	N	
+piston_pump	Piston pump	ENG.MCH.REC	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:crank_connecting_rod|t:lever_use ; t:bronze_casting|t:cast_iron_foundry	N	
+water_turbine	Water turbine	ENG.MCH.TRB	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:fluid_mechanics ; t:cast_iron_foundry ; t:water_wheel	N	
+steam_turbine	Steam turbine	ENG.MCH.TRB	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:thermodynamics_cycles ; t:alloy_steel ; t:milling_machine ; t:steam_engine_rotary ; w:t:steam_hammer ; w:t:superheating ; w:t:surface_condenser	N	
+gas_turbine	Gas turbine	ENG.MCH.TRB	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:steam_turbine ; t:superalloys ; t:fluid_mechanics	N	
+field_survey_cord	Cord and plumb surveying	ENG.CIV.SRV	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cordage ; t:practical_geometry|t:mudbrick_construction	N	
+foundations	Engineered foundations	ENG.CIV.SRV	ENGM	EST	H2	ENGINEERING_WORK	eng: t:masonry ; t:field_survey_cord	N	
+shelter_building	Shelter building	ENG.CIV.MAS	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:wood_shaping|t:cordage	Y	
+mudbrick_construction	Mudbrick and rammed earth	ENG.CIV.MAS	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:shelter_building ; o:clay_soils	R	
+masonry	Dressed stone masonry	ENG.CIV.MAS	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:quarrying ; t:polished_stone_tools|t:copper_tools|t:bronze_tools|t:iron_tools	N	
+true_arch	True arch and vault	ENG.CIV.MAS	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:masonry|t:fired_brick ; t:practical_geometry	N	
+timber_bridge	Timber beam and truss bridges	ENG.CIV.BRD	DESIGN	EST	H1	ENGINEERING_WORK	eng: t:carpentry ; t:foundations|t:mudbrick_construction	N	
+structural_mechanics	Structural mechanics	ENG.CIV.BRD	THEORY	EST	H4	THEORY_EFFORT	th: t:continuum_mechanics ; t:statics_theory ; w:t:strength_of_materials	N	
+iron_bridge	Iron and steel bridges	ENG.CIV.BRD	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:cast_iron_foundry|t:steelmaking_converter ; t:structural_mechanics	N	
+lime_burning	Lime burning	ENG.CIV.CON	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:kiln_updraft|t:fire_control ; o:limestone	N	
+lime_mortar	Lime mortar	ENG.CIV.CON	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:lime_burning ; t:masonry|t:mudbrick_construction	N	
+hydraulic_cement	Hydraulic pozzolanic cement	ENG.CIV.CON	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:lime_mortar ; o:volcanic_ash	N	
+portland_cement	Portland cement	ENG.CIV.CON	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:lime_burning ; t:rotary_kiln|t:industrial_kiln ; t:quantitative_chemistry || empirical: t:hydraulic_cement ; t:industrial_kiln ; o:limestone	N	
+reinforced_concrete	Reinforced concrete	ENG.CIV.CON	ENGM	EST	H4	ENGINEERING_WORK	eng: t:portland_cement ; t:steelmaking_converter|t:open_hearth_steel|t:electric_arc_furnace ; t:structural_mechanics	N	
+electrical_components	Conductors, insulators and switches	ENG.ELE.CIR	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:circuit_laws ; t:wire_drawing ; t:natural_rubber_processing|t:ceramic_insulators	N	
+dynamo	Dynamo (DC generator)	ENG.ELE.MAC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:electrical_components ; t:machine_tools_lathe || empirical: t:electromagnetic_induction ; t:electric_motor_dc ; t:machine_tools_lathe	N	
+electric_motor_dc	Direct-current motor	ENG.ELE.MAC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:dynamo|t:electromagnetic_induction ; t:electrical_components	N	
+alternator	Alternating-current generator	ENG.ELE.MAC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:dynamo ; t:field_theory|t:electromagnetic_induction	N	
+electric_motor_induction	Polyphase induction motor	ENG.ELE.MAC	DESIGN	EST	H5	ENGINEERING_WORK	theory: t:polyphase_systems ; t:electromagnetic_induction ; t:silicon_steel|t:soft_iron_laminations ; t:machine_design ; c:electrical_engineering ; e:electrical_test_bench || empirical: t:alternator ; t:electric_motor_dc ; t:electrical_components ; t:silicon_steel|t:soft_iron_laminations ; c:electrical_engineering ; e:electrical_test_bench	N	
+induction_coil	Induction coil	ENG.ELE.TRN	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:electric_battery	N	
+polyphase_systems	Polyphase alternating-current theory	ENG.ELE.TRN	THEORY	EST	H5	THEORY_EFFORT	th: t:alternator ; t:trigonometry ; t:electromagnetic_induction	N	
+transformer	Transformer	ENG.ELE.TRN	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:alternator ; t:soft_iron_laminations|t:silicon_steel ; w:t:eddy_current_theory	N	
+power_electronics	Power electronics	ENG.ELE.TRN	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:transistor ; t:transformer	N	
+hvdc	High-voltage DC transmission	ENG.ELE.TRN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:power_electronics ; t:ac_grid	N	
+circuit_breakers	Switchgear and protection	ENG.ELE.PRT	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electrical_components ; t:transformer	N	
+distillation_columns	Continuous distillation columns	ENG.CHE.SEP	ENGM	EST	H4	ENGINEERING_WORK	eng: t:distillation ; t:boiler_making ; t:thermodynamics_cycles ; w:t:shell_tube_exchangers	N	
+membrane_separation	Membrane separation	ENG.CHE.SEP	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:industrial_polymers ; t:continuous_process	N	
+continuous_process	Continuous-flow chemical processing	ENG.CHE.HEX	ENGM	EST	H4	ENGINEERING_WORK	eng: t:distillation_columns ; t:piston_pump ; t:heat_transfer	N	
+high_pressure_synthesis	High-pressure catalytic synthesis	ENG.CHE.HEX	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:reaction_kinetics ; t:alloy_steel ; t:continuous_process ; t:piston_pump	N	
+process_control	Industrial process control	ENG.CHE.PCN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:continuous_process ; t:control_theory|t:centrifugal_governor ; t:industrial_instrumentation ; w:t:pneumatic_controllers	N	
+drainage_channels	Drainage channels	ENG.ENV.DRN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:earthwork_canals|t:mudbrick_construction	N	
+water_treatment	Water filtration and disinfection	ENG.ENV.DRN	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:germ_theory ; t:quantitative_chemistry ; t:pipe_networks|t:aqueduct_conveyance	N	
+wastewater_treatment	Biological wastewater treatment	ENG.ENV.DRN	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:water_treatment ; t:environmental_microbiology ; t:electric_pump|t:steam_pump	N	
+pollution_control	Emission control systems	ENG.ENV.POL	ENGM	EST	H6	ENGINEERING_WORK	eng: t:reaction_kinetics ; t:continuous_process ; t:industrial_instrumentation	N	
+desalination	Desalination	ENG.ENV.DES	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:distillation_columns|t:membrane_separation ; t:electric_pump	N	
+environmental_remediation	Environmental remediation	ENG.ENV.DES	PRACT	EST	H7	SYNTHESIS	syn: t:ecosystem_science ; t:pollution_control ; t:environmental_microbiology	N	
+centrifugal_governor	Centrifugal governor	ENG.CTL.FBK	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:steam_engine_rotary|t:watermill_grain ; t:gearing	N	
+feedback_amplifier	Electronic feedback amplifier	ENG.CTL.FBK	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:vacuum_tube ; t:circuit_laws	N	
+industrial_instrumentation	Industrial gauges and instrumentation	ENG.CTL.INS	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:thermometry ; t:precision_metrology_mech ; t:bronze_casting|t:cast_iron_foundry	N	
+electronic_instrumentation	Electronic instrumentation	ENG.CTL.INS	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:vacuum_tube|t:transistor ; t:industrial_instrumentation	N	
+reliability_engineering	Reliability engineering	ENG.CTL.INT	PRACT	EST	H6	SYNTHESIS	syn: t:statistical_inference ; t:machine_design ; t:quality_inspection	N	
+systems_engineering	Systems integration	ENG.CTL.INT	PRACT	EST	H6	SYNTHESIS	syn: t:reliability_engineering ; t:control_theory ; t:bureaucratic_administration	N	
+# ---- IND industrial and materials sciences (slices: stone tools, pottery, iron and steel, semiconductor)
+stone_knapping	Stone knapping	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_sourcing ; c:knapping	Y	
+blade_technology	Prepared-core blade technology	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; c:knapping	Y	
+microliths_hafting	Microliths and hafted composite tools	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:blade_technology ; t:adhesives_natural|t:cordage	Y	
+abrasive_polishing	Abrasive grinding and polishing	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping|t:wood_shaping ; o:sand_abrasives	R	
+polished_stone_tools	Ground and polished stone tools	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; t:abrasive_polishing	R	
+wood_shaping	Wood shaping with stone tools	IND.MFG.CRF	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping	Y	
+carpentry	Joinery and carpentry	IND.MFG.CRF	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:wood_shaping ; t:polished_stone_tools|t:copper_tools|t:bronze_tools|t:iron_tools	N	
+engineering_drawing	Engineering drawing conventions	IND.MFG.STC	PRACT	EST	H3	SYNTHESIS	syn: t:practical_geometry ; t:paper_making ; t:carpentry|t:masonry	N	
+interchangeable_parts	Interchangeable parts	IND.MFG.STC	PRACT	EST	H4	ENGINEERING_WORK	eng: t:milling_machine ; t:precision_metrology_mech ; t:engineering_drawing	N	
+wood_lathe	Bow and pole lathe	IND.MFG.MTL	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:carpentry ; t:cordage	N	
+machine_tools_lathe	Metal-turning lathe	IND.MFG.MTL	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:wood_lathe ; t:iron_smithing|t:cast_iron_foundry ; t:gearing ; c:machinist	N	
+screw_cutting_lathe	Screw-cutting lathe	IND.MFG.MTL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:machine_tools_lathe ; t:gearing ; t:measure_standards ; c:machinist	N	
+boring_mill	Cylinder boring mill	IND.MFG.MTL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:machine_tools_lathe ; t:cast_iron_foundry ; t:water_wheel|t:steam_engine_rotary	N	
+milling_machine	Milling machine	IND.MFG.MTL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:screw_cutting_lathe ; t:gearing ; t:alloy_steel|t:carburising_quench	N	
+precision_grinding	Precision grinding machines	IND.MFG.MTL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:milling_machine ; t:abrasive_polishing ; t:precision_metrology_mech	N	
+mass_production	Assembly-line mass production	IND.MFG.MSP	PRACT	EST	H5	ENGINEERING_WORK	eng: t:interchangeable_parts ; t:electric_motor_induction|t:steam_engine_rotary ; t:industrial_management	N	
+cnc_machining	Numerically controlled machining	IND.MFG.MSP	INTEG	EST	H6	ENGINEERING_WORK	eng: t:milling_machine ; t:electronic_computer|t:programmable_controller ; t:control_theory	N	
+additive_manufacturing	Additive manufacturing	IND.MFG.ADD	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:cnc_machining ; t:laser|t:industrial_polymers ; t:cad	N	
+measure_standards	Standard weights and measures	IND.PRC.MET	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:tally_counting ; t:balance_scales|t:cordage	N	
+balance_scales	Balance scales	IND.PRC.MET	DESIGN	EST	H1	ENGINEERING_WORK	eng: t:lever_use ; t:carpentry|t:copper_tools	N	
+precision_metrology_mech	Mechanical precision metrology	IND.PRC.MET	ENGM	EST	H4	ENGINEERING_WORK	eng: t:screw_cutting_lathe ; t:measure_standards ; t:clear_glass|t:lens_grinding	N	
+interferometric_metrology	Interferometric and electronic metrology	IND.PRC.MET	ENGM	EST	H6	ENGINEERING_WORK	eng: t:precision_metrology_mech ; t:laser|t:wave_optics ; t:electronic_instrumentation	N	
+clean_rooms	Clean-room production	IND.PRC.CLN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:refrigeration ; t:membrane_separation|t:industrial_polymers ; t:process_control ; w:t:distributed_control_systems	N	
+photolithography	Photolithography	IND.PRC.MFB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:photography ; t:optical_glass_making ; t:clean_rooms ; t:interferometric_metrology ; c:semiconductor_process	N	
+chemical_vapour_deposition	Thin-film and vapour deposition	IND.PRC.MFB	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:vacuum_pump ; t:reaction_kinetics ; t:clean_rooms	N	
+advanced_lithography	Advanced short-wavelength lithography	IND.PRC.MFB	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:photolithography ; t:laser ; t:interferometric_metrology ; c:semiconductor_process ; e:lithography_stepper	N	
+quality_inspection	Gauging and inspection	IND.QAR.INS	PRACT	EST	H4	ENGINEERING_WORK	eng: t:interchangeable_parts|t:precision_metrology_mech	N	
+nondestructive_testing	Nondestructive testing	IND.QAR.INS	ENGM	EST	H5	ENGINEERING_WORK	eng: t:quality_inspection ; t:medical_xray|t:electronic_instrumentation	N	
+statistical_process_control	Statistical process control	IND.QAR.SPC	PRACT	EST	H5	SYNTHESIS	syn: t:statistical_inference ; t:quality_inspection ; t:mass_production	N	
+planned_maintenance	Planned maintenance practice	IND.QAR.MNT	PRACT	EST	H4	SYNTHESIS	syn: t:machine_tools_lathe ; t:double_entry ; t:quality_inspection|t:engineering_drawing	N	
+metal_recycling	Scrap metal recovery	IND.QAR.MNT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:iron_smithing|t:bronze_casting	N	
+quarrying	Quarrying	IND.EXT.QRY	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:stone_sourcing ; t:polished_stone_tools|t:copper_tools|t:bronze_tools|t:iron_tools	N	
+fire_setting_mining	Fire-setting and shaft mining	IND.EXT.MIN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:ore_prospecting|t:stone_sourcing ; t:fire_control	N	
+mine_drainage	Mine drainage and ventilation	IND.EXT.MIN	ENGM	EST	H3	ENGINEERING_WORK	eng: t:fire_setting_mining ; t:piston_pump|t:water_wheel|t:atmospheric_steam_engine	N	
+mechanised_mining	Mechanised mining	IND.EXT.MIN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:mine_drainage ; t:electric_motor_induction|t:steam_engine_rotary ; t:alloy_steel	N	
+oil_drilling	Cable-tool and rotary drilling	IND.EXT.MIN	ENGM	EST	H4	ENGINEERING_WORK	eng: t:steam_engine_rotary|t:internal_combustion_engine ; t:alloy_steel|t:iron_tools ; w:t:geological_mapping	N	
+ore_washing	Ore washing and hand sorting	IND.EXT.BEN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:ore_prospecting	N	
+froth_flotation	Froth flotation	IND.EXT.BEN	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:ore_washing ; t:reaction_kinetics|t:quantitative_chemistry ; t:electric_motor_induction|t:steam_engine_rotary	N	
+native_metal_working	Cold-working native metals	IND.NFM.CUB	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:native_copper ; t:stone_knapping	R	
+copper_smelting	Copper smelting	IND.NFM.CUB	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:pottery_firing|t:kiln_updraft ; t:charcoal_making ; o:copper_ores	N	
+mould_casting	Mould casting	IND.NFM.CUB	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:copper_smelting|t:native_metal_working ; t:pottery_firing|t:stone_knapping	N	
+copper_tools	Cast copper tools	IND.NFM.CUB	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:mould_casting	N	
+bronze_casting	Bronze alloying and casting	IND.NFM.CUB	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:mould_casting ; o:tin_ores|o:arsenical_ores	N	
+bronze_tools	Bronze tools	IND.NFM.CUB	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:bronze_casting	N	
+wire_drawing	Wire drawing	IND.NFM.CUB	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:copper_smelting|t:bloomery_iron ; t:iron_smithing|t:bronze_tools	N	
+electrolytic_refining	Electrolytic copper refining	IND.NFM.CUB	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:electrochemistry ; t:dynamo ; t:copper_smelting ; w:t:electroplating	N	
+alumina_refining	Alumina refining from bauxite	IND.NFM.LTM	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:quantitative_chemistry ; t:continuous_process ; o:bauxite	N	
+aluminium_electrolysis	Aluminium electrolytic smelting	IND.NFM.LTM	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:electrochemistry ; t:alternator|t:dynamo ; t:alumina_refining ; o:bauxite	N	
+rare_metal_refining	Rare and specialty metal refining	IND.NFM.RAR	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:froth_flotation ; t:electrochemistry ; t:continuous_process ; t:spectroscopy ; w:t:periodic_system	N	
+bloomery_iron	Bloomery iron smelting	IND.FER.BLM	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:copper_smelting ; t:charcoal_making ; t:bellows ; o:iron_ores	N	
+iron_smithing	Iron forging and smithing	IND.FER.BLM	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:bloomery_iron ; c:smithing	N	
+iron_tools	Iron tools	IND.FER.BLM	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:iron_smithing	N	
+carburising_quench	Carburising, quenching and tempering	IND.FER.BLM	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:iron_smithing	N	
+crucible_steel	Crucible steel	IND.FER.STL	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:carburising_quench ; t:refractory_crucibles	N	
+blast_furnace	Charcoal blast furnace and cast iron	IND.FER.BLF	PROCESS	EST	H2	ENGINEERING_WORK	eng: t:bloomery_iron ; t:water_wheel|t:bellows ; t:refractory_bricks	N	
+cast_iron_foundry	Cast-iron foundry	IND.FER.BLF	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:blast_furnace ; t:mould_casting ; c:founding	N	
+coke_making	Coke making	IND.FER.BLF	PROCESS	EST	H3	CRAFT_EXPOSURE	emp: t:charcoal_making ; o:coal_seams	N	
+coke_blast_furnace	Coke-fired blast furnace	IND.FER.BLF	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:blast_furnace ; t:coke_making ; t:atmospheric_steam_engine|t:water_wheel	N	
+rolling_mill	Rolling mill	IND.FER.STL	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:water_wheel|t:steam_engine_rotary ; t:cast_iron_foundry ; t:gearing	N	
+puddling	Puddling and rolling	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:coke_blast_furnace|t:blast_furnace ; t:reverberatory_furnace ; t:rolling_mill	N	
+steelmaking_converter	Pneumatic converter steelmaking	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:coke_blast_furnace|t:blast_furnace ; t:refractory_bricks ; t:steam_engine_rotary ; w:t:quantitative_chemistry	N	
+open_hearth_steel	Regenerative open-hearth steelmaking	IND.FER.STL	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:coke_blast_furnace|t:blast_furnace ; t:heat_recovery_regenerator ; t:refractory_bricks	N	
+electric_arc_furnace	Electric arc furnace	IND.FER.STL	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:ac_grid|t:dynamo_power_station ; t:refractory_bricks	N	
+alloy_steel	Alloy and tool steels	IND.FER.ALY	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:crucible_steel|t:open_hearth_steel|t:electric_arc_furnace ; t:quantitative_chemistry	N	
+soft_iron_laminations	Soft-iron laminations	IND.FER.ALY	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:puddling|t:open_hearth_steel ; t:rolling_mill	N	
+silicon_steel	Electrical silicon steel	IND.FER.ALY	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:alloy_steel ; t:rolling_mill ; t:electromagnetic_induction ; w:t:magnetic_materials	N	
+superalloys	Superalloys	IND.FER.ALY	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:alloy_steel ; t:rare_metal_refining ; t:electric_arc_furnace	N	
+pottery_firing	Fired pottery	IND.CER.POT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:fire_control ; o:clay_soils ; c:potting	R	
+kiln_updraft	Updraft kiln	IND.CER.POT	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:pottery_firing ; t:mudbrick_construction	N	
+potters_wheel	Potter's wheel	IND.CER.POT	DESIGN	EST	H1	ENGINEERING_WORK	eng: t:pottery_firing ; t:wheel_axle|t:carpentry	N	
+glazes	Glazes and high-fired wares	IND.CER.POT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:kiln_updraft ; t:empirical_chemistry	N	
+climbing_kiln	High-temperature chambered kiln	IND.CER.POT	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:kiln_updraft ; t:fired_brick	N	
+stoneware_porcelain	Stoneware and porcelain	IND.CER.POT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:glazes ; t:climbing_kiln ; o:kaolin_clay	N	
+fired_brick	Fired brick	IND.CER.REF	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:kiln_updraft ; t:mudbrick_construction	N	
+refractory_bricks	Refractory bricks	IND.CER.REF	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:fired_brick ; o:fireclay	N	
+refractory_crucibles	Refractory crucibles	IND.CER.REF	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:stoneware_porcelain|t:glazes ; o:fireclay	N	
+ceramic_insulators	Electrical porcelain insulators	IND.CER.REF	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:stoneware_porcelain ; t:circuit_laws	N	
+industrial_kiln	Continuous industrial kiln	IND.CER.REF	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:climbing_kiln ; t:refractory_bricks ; t:heat_transfer|t:coke_making	N	
+rotary_kiln	Rotary kiln	IND.CER.REF	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:industrial_kiln ; t:steam_engine_rotary|t:electric_motor_induction ; t:rolling_mill	N	
+glassmaking_core	Core-formed and cast glass	IND.CER.GLS	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:glazes ; t:kiln_updraft	N	
+glassblowing	Glassblowing	IND.CER.GLS	CRAFT	EST	H2	CRAFT_EXPOSURE	emp: t:glassmaking_core ; t:copper_tools|t:iron_tools ; c:glassworking	N	
+clear_glass	Clear colourless glass	IND.CER.GLS	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:glassblowing ; t:empirical_chemistry ; o:pure_silica_sand	N	
+float_glass	Plate and float glass	IND.CER.GLS	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:clear_glass ; t:industrial_kiln ; t:continuous_process	N	
+glass_fibre	Glass fibre	IND.CER.GLS	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:float_glass|t:clear_glass ; t:continuous_process	N	
+optical_glass_making	Optical glass melting	IND.CER.OPG	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:clear_glass ; t:refractory_crucibles ; t:geometrical_optics ; t:quantitative_chemistry ; e:optical_melt_furnace || empirical: t:clear_glass ; t:refractory_crucibles ; t:quantitative_chemistry ; c:glassworking	N	
+optical_fibre_glass	Ultra-pure optical-fibre glass	IND.CER.OPG	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:optical_glass_making ; t:chemical_vapour_deposition ; t:laser	N	
+leatherworking	Hide preparation and leatherworking	IND.POL.NAT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:stone_knapping ; o:animal_hides	Y	
+adhesives_natural	Natural adhesives (birch tar, resin)	IND.POL.NAT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:fire_control	Y	
+natural_rubber_processing	Natural rubber processing and vulcanisation	IND.POL.NAT	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:empirical_chemistry ; o:latex_plants	N	
+industrial_polymers	Industrial synthetic polymers	IND.POL.IPL	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:organic_synthesis ; t:continuous_process ; t:petroleum_refining|t:coke_making	N	
+composites	Fibre-reinforced composites	IND.POL.CMP	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:industrial_polymers ; t:glass_fibre ; t:continuous_process	N	
+cordage	Cordage and binding	IND.TEX.FIB	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: o:plant_fibres|o:animal_sinew	Y	
+spinning	Spinning with spindle	IND.TEX.FIB	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cordage ; t:animal_herding|t:cultivation	N	
+spinning_machine	Powered spinning machines	IND.TEX.FIB	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:spinning ; t:gearing ; t:water_wheel|t:steam_engine_rotary	N	
+basketry	Basketry	IND.TEX.WEA	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:cordage	Y	
+loom_weaving	Loom weaving	IND.TEX.WEA	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:spinning ; t:basketry ; t:carpentry	N	
+power_loom	Power loom	IND.TEX.WEA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:loom_weaving ; t:spinning_machine ; t:cast_iron_foundry	N	
+programmable_loom	Punched-card programmable loom	IND.TEX.WEA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:power_loom|t:loom_weaving ; t:precision_metrology_mech	N	
+natural_dyes	Natural dyeing and mordants	IND.TEX.DYE	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:loom_weaving|t:spinning ; t:empirical_chemistry	N	
+synthetic_dyes	Synthetic dyes	IND.TEX.DYE	PROCESS	EST	H5	INDUSTRIAL_TRIAL	ind: t:organic_synthesis ; t:coke_making ; t:continuous_process	N	
+# ---- ENR energy and infrastructure (slices: hydraulic engineering, steam, electrification, renewable transition)
+fire_control	Fire use and control	ENR.THM.BIO	CRAFT	EST	H0	INITIAL_ONLY	emp: o:natural_fire	Y	
+charcoal_making	Charcoal making	ENR.THM.BIO	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:fire_control ; o:woodland	N	
+petroleum_refining	Petroleum refining	ENR.THM.BIO	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:distillation_columns ; t:oil_drilling|o:oil_seeps	N	
+coal_gas	Coal gas production	ENR.THM.BIO	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:coke_making ; t:distillation	N	
+bellows	Bellows and forced draught	ENR.THM.FUR	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:leatherworking ; t:copper_smelting|t:pottery_firing	N	
+reverberatory_furnace	Reverberatory furnace	ENR.THM.FUR	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:refractory_bricks ; t:coke_making|t:charcoal_making	N	
+heat_recovery_regenerator	Regenerative heat recovery	ENR.THM.REC	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:reverberatory_furnace ; t:heat_transfer|t:thermodynamics_cycles	N	
+boiler_making	Riveted boiler making	ENR.THM.STM	ENGM	EST	H3	ENGINEERING_WORK	eng: t:iron_smithing ; t:rolling_mill	N	
+atmospheric_steam_engine	Atmospheric steam engine	ENR.THM.STM	DESIGN	EST	H3	ENGINEERING_WORK	empirical: t:piston_pump ; t:cast_iron_foundry|t:bronze_casting ; t:boiler_making ; w:t:gas_laws	N	
+steam_engine_rotary	Separate-condenser rotary steam engine	ENR.THM.STM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:atmospheric_steam_engine ; t:boring_mill ; t:crank_connecting_rod ; c:steam_engineering ; w:t:thermodynamics_cycles ; w:t:latent_heat || theory: t:thermodynamics_cycles ; t:boring_mill ; t:crank_connecting_rod ; c:steam_engineering	N	
+high_pressure_steam	High-pressure steam engines	ENR.THM.STM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:steam_engine_rotary ; t:puddling|t:steelmaking_converter ; t:precision_metrology_mech ; t:safety_valve	N	
+internal_combustion_engine	Internal combustion engine	ENR.THM.ICE	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:thermodynamics_cycles ; t:petroleum_refining|t:coal_gas ; t:milling_machine ; t:alloy_steel || empirical: t:coal_gas ; t:boring_mill ; t:gas_laws	N	
+human_porterage	Human porterage and carrying frames	ENR.MUS.ANM	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:cordage	Y	
+shaduf	Shaduf (counterpoise lift)	ENR.MUS.ANM	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:lever_use ; t:basin_irrigation|t:canal_irrigation	N	
+animal_power_mills	Animal-powered mills and pumps	ENR.MUS.ANM	INTEG	EST	H2	ENGINEERING_WORK	eng: t:animal_traction ; t:gearing	N	
+water_wheel	Waterwheel	ENR.MUS.WTR	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:carpentry ; t:gearing|t:noria ; c:millwright	N	
+noria	Noria (current-driven lifting wheel)	ENR.MUS.WTR	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:wheel_axle ; t:carpentry ; t:canal_irrigation|t:basin_irrigation	N	
+windmill	Windmill	ENR.MUS.WND	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:gearing ; t:carpentry ; t:sail_rig|t:water_wheel	N	
+line_shafting	Line shafting and belt transmission	ENR.MUS.TRM	INTEG	EST	H3	ENGINEERING_WORK	eng: t:gearing ; t:plain_bearings ; t:leatherworking|t:cast_iron_foundry	N	
+dynamo_power_station	Central power station	ENR.ELG.GEN	INTEG	EST	H5	ENGINEERING_WORK	eng: t:dynamo|t:alternator ; t:steam_engine_rotary|t:water_turbine|t:steam_turbine ; w:t:corliss_valve_gear ; w:t:superheating	N	
+dc_local_grid	Local DC distribution	ENR.ELG.GRD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:dynamo_power_station ; t:electrical_components	N	
+ac_grid	Alternating-current transmission grid	ENR.ELG.GRD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:alternator ; t:transformer ; t:circuit_breakers ; t:polyphase_systems	N	
+grid_interconnection	Synchronised interconnected grids	ENR.ELG.GRD	INTEG	EST	H6	ENGINEERING_WORK	eng: t:ac_grid ; t:control_theory ; t:radio_communication|t:telephone	N	
+rectification	AC and DC conversion	ENR.ELG.CNV	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:ac_grid ; t:vacuum_tube|t:electric_motor_induction	N	
+hydroelectric	Hydroelectric generation	ENR.REN.HYD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:water_turbine ; t:alternator ; t:reinforced_concrete|t:masonry	N	
+passive_solar	Passive solar architecture	ENR.REN.SOL	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:mudbrick_construction|t:masonry ; t:calendar_astronomy	N	
+solar_thermal	Solar thermal collectors	ENR.REN.SOL	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:clear_glass ; t:heat_transfer|t:thermodynamics_cycles ; t:rolling_mill	N	
+concentrated_solar	Concentrated solar thermal power	ENR.REN.SOL	INTEG	EST	H6	ENGINEERING_WORK	eng: t:solar_thermal ; t:steam_turbine ; t:thermal_storage	N	
+photovoltaic_cell	Photovoltaic cell	ENR.REN.SOL	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:solid_state_physics ; t:semiconductor_purification ; t:transistor|t:semiconductor_diode	N	
+pv_manufacturing	Photovoltaic module manufacturing	ENR.REN.SOL	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:photovoltaic_cell ; t:float_glass ; t:chemical_vapour_deposition|t:semiconductor_purification ; t:statistical_process_control	N	
+wind_turbine	Electrical wind turbine	ENR.REN.WND	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:windmill ; t:alternator ; t:aerodynamics	N	
+large_wind_turbine	Utility-scale wind turbine	ENR.REN.WND	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:wind_turbine ; t:composites ; t:power_electronics ; w:t:computational_fluid_dynamics	N	
+geothermal_heat	Geothermal direct heat	ENR.REN.GTH	INTEG	EST	H1	CRAFT_EXPOSURE	emp: o:hot_springs ; t:masonry|t:drainage_channels	N	
+geothermal_power	Geothermal power	ENR.REN.GTH	INTEG	EST	H5	ENGINEERING_WORK	eng: t:steam_turbine ; t:oil_drilling ; t:geological_mapping	N	
+thermal_storage	Thermal storage	ENR.STO.MST	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:heat_transfer ; t:industrial_kiln|t:refractory_bricks	N	
+pumped_storage	Pumped-storage hydro	ENR.STO.MST	INTEG	EST	H5	ENGINEERING_WORK	eng: t:hydroelectric ; t:electric_pump ; t:grid_interconnection|t:ac_grid	N	
+lead_acid_battery	Rechargeable lead-acid battery	ENR.STO.ECH	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:electrochemistry ; t:dynamo	N	
+lithium_battery	Lithium-ion battery	ENR.STO.ECH	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:electrochemistry ; t:solid_state_physics ; t:rare_metal_refining ; t:clean_rooms	N	
+grid_dispatch	Economic dispatch and load control	ENR.STO.DSP	COMPM	EST	H6	ENGINEERING_WORK	eng: t:grid_interconnection ; t:linear_programming|t:control_theory	N	
+demand_response	Demand response and smart grids	ENR.STO.DSP	INTEG	EST	H7	ENGINEERING_WORK	eng: t:grid_dispatch ; t:digital_networks ; t:power_electronics	N	
+fission_reactor_power	Fission power station (strategic level)	ENR.NUC.FIS	INTEG	EST	H6	ENGINEERING_WORK	eng: t:nuclear_fission_physics ; t:alloy_steel ; t:process_control ; t:steam_turbine	N	
+reactor_safety	Reactor safety and radiation protection	ENR.NUC.SAF	PRACT	EST	H6	SYNTHESIS	syn: t:fission_reactor_power ; t:reliability_engineering	N	
+nuclear_waste_management	Spent fuel and waste management (strategic level)	ENR.NUC.SAF	PRACT	EST	H6	SYNTHESIS	syn: t:reactor_safety ; t:geological_mapping	N	terminal service practice
+fusion_plasma_research	Magnetic-confinement fusion research	ENR.NUC.FUS	FRONT	EXT	H7	FRONTIER_STAGED	fr: t:plasma_physics ; t:superconducting_magnets ; t:supercomputing ; w:t:tokamak_experiments ; w:t:magnetohydrodynamics ; w:t:plasma_diagnostics	N	
+fusion_power_demonstrator	Fusion power demonstrator	ENR.NUC.FUS	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:fusion_plasma_research ; t:superalloys|t:high_performance_materials ; t:systems_engineering ; w:t:inertial_confinement ; w:t:hpc_uncertainty_quantification	N	
+foot_paths_trails	Trails and portage routes	ENR.TRN.ROD	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:human_porterage	Y	
+wheeled_vehicles	Wheeled carts and wagons	ENR.TRN.ROD	DESIGN	EST	H1	ENGINEERING_WORK	eng: t:wheel_axle ; t:animal_traction	N	
+built_roads	Engineered roads	ENR.TRN.ROD	INTEG	EST	H2	ENGINEERING_WORK	eng: t:foundations|t:masonry ; t:bureaucratic_administration	N	
+motor_vehicle	Motor vehicle	ENR.TRN.ROD	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:internal_combustion_engine ; t:natural_rubber_processing|t:industrial_polymers ; t:ball_bearings	N	
+paved_highways	Paved highway networks	ENR.TRN.ROD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:built_roads ; t:petroleum_refining|t:portland_cement ; t:motor_vehicle	N	
+earthwork_canals	Earthwork channels and ditches	ENR.TRN.CAN	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:cultivation|t:mudbrick_construction ; t:polished_stone_tools|t:copper_tools	N	
+navigation_canal	Navigation canals	ENR.TRN.CAN	INTEG	EST	H2	ENGINEERING_WORK	eng: t:earthwork_canals ; t:practical_geometry ; t:plank_boats	N	
+pound_lock	Pound lock	ENR.TRN.CAN	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:navigation_canal ; t:masonry ; t:carpentry	N	
+wagonway	Wooden and iron wagonways	ENR.TRN.RAI	INTEG	EST	H3	ENGINEERING_WORK	eng: t:wheeled_vehicles ; t:carpentry|t:cast_iron_foundry ; t:fire_setting_mining|t:quarrying	N	
+steam_locomotive	Steam locomotive	ENR.TRN.RAI	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:high_pressure_steam ; t:wagonway ; t:puddling|t:steelmaking_converter	N	
+railway_system	Railway network operation	ENR.TRN.RAI	INTEG	EST	H4	ENGINEERING_WORK	eng: t:steam_locomotive|t:electric_traction ; t:electric_telegraph ; t:bureaucratic_administration	N	
+electric_traction	Electric railway traction	ENR.TRN.RAI	INTEG	EST	H5	ENGINEERING_WORK	eng: t:electric_motor_dc|t:electric_motor_induction ; t:ac_grid|t:dc_local_grid ; t:wagonway	N	
+high_speed_rail	High-speed rail	ENR.TRN.RAI	INTEG	EST	H6	ENGINEERING_WORK	eng: t:electric_traction ; t:power_electronics ; t:aerodynamics ; t:reinforced_concrete	N	
+dugout_rafts	Rafts and dugout boats	ENR.TRN.SEA	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:wood_shaping ; t:cordage	Y	
+pilotage	Coastal pilotage and wayfinding	ENR.TRN.SEA	PRACT	EST	H0	CRAFT_EXPOSURE	emp: t:dugout_rafts ; t:calendar_astronomy	R	
+plank_boats	Plank-built boats	ENR.TRN.SEA	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:dugout_rafts ; t:carpentry	N	
+sail_rig	Sail	ENR.TRN.SEA	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:plank_boats|t:dugout_rafts ; t:loom_weaving|t:basketry	N	
+ocean_navigation	Celestial ocean navigation	ENR.TRN.SEA	PRACT	EST	H2	SYNTHESIS	syn: t:pilotage ; t:astronomical_records ; t:magnetic_compass|t:trigonometry ; w:t:portolan_charts	N	
+ocean_going_ships	Ocean-going sailing ships	ENR.TRN.SEA	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:plank_boats ; t:sail_rig ; t:pulley ; t:iron_tools ; t:ocean_navigation	N	
+marine_chronometer	Marine chronometer	ENR.TRN.SEA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:mechanical_clock ; t:alloy_steel|t:precision_metrology_mech ; t:celestial_mechanics ; w:t:printed_math_tables	N	
+steamship	Steamship	ENR.TRN.SEA	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:high_pressure_steam|t:steam_engine_rotary ; t:ocean_going_ships ; t:puddling|t:steelmaking_converter ; w:t:compound_engine ; w:t:surface_condenser	N	
+container_shipping	Containerised shipping	ENR.TRN.SEA	INTEG	EST	H6	ENGINEERING_WORK	eng: t:steamship ; t:internal_combustion_engine ; t:interchangeable_parts	N	
+lighter_than_air	Balloons and airships	ENR.TRN.AIR	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:gas_laws ; t:loom_weaving|t:natural_rubber_processing	N	
+powered_flight	Powered heavier-than-air flight	ENR.TRN.AIR	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:aerodynamics ; t:internal_combustion_engine ; t:aluminium_electrolysis|t:carpentry ; w:t:gliders ; w:t:wind_tunnel_method || empirical: t:lighter_than_air ; t:internal_combustion_engine ; t:carpentry ; e:wind_tunnel|t:fluid_mechanics	N	
+jet_aviation	Jet aviation	ENR.TRN.AIR	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:gas_turbine ; t:powered_flight ; t:aluminium_electrolysis ; w:t:aircraft_instruments ; w:t:supersonic_aerodynamics	N	
+aqueduct_conveyance	Gravity aqueducts	ENR.WAT.AQD	INTEG	EST	H2	ENGINEERING_WORK	eng: t:canal_irrigation|t:earthwork_canals ; t:true_arch|t:masonry ; t:practical_geometry ; c:hydraulic_engineering	N	
+qanat	Qanat tunnel conveyance	ENR.WAT.AQD	INTEG	EST	H2	ENGINEERING_WORK	eng: t:fire_setting_mining|t:quarrying ; t:practical_geometry ; t:flood_observation	N	
+pipe_networks	Pressurised pipe networks	ENR.WAT.AQD	INTEG	EST	H4	ENGINEERING_WORK	eng: t:cast_iron_foundry ; t:fluid_mechanics|t:aqueduct_conveyance ; t:steam_pump|t:electric_pump	N	
+steam_pump	Steam pumping engine	ENR.WAT.PMP	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:atmospheric_steam_engine ; t:piston_pump	N	
+electric_pump	Electric centrifugal pump	ENR.WAT.PMP	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electric_motor_induction|t:electric_motor_dc ; t:fluid_mechanics ; t:cast_iron_foundry	N	
+sewer_systems	Underground sewer systems	ENR.WAT.SAN	INTEG	EST	H2	ENGINEERING_WORK	eng: t:sewerage_sanitation ; t:fired_brick|t:masonry ; t:true_arch|t:pipe_networks	N	
+integrated_utilities	Integrated urban water utilities	ENR.WAT.UTL	INTEG	EST	H5	ENGINEERING_WORK	eng: t:pipe_networks ; t:water_treatment ; t:sewer_systems ; t:electric_pump|t:steam_pump	N	
+# ---- INF information and computational sciences (slices: writing and administration, semiconductor)
+proto_writing	Marks, symbols and proto-writing	INF.REC.WRT	CRAFT	EST	H0	CRAFT_EXPOSURE	emp: t:tally_counting	R	
+written_record	General writing for records	INF.REC.WRT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:proto_writing ; t:token_accounting|t:numeral_notation ; c:scribal ; w:t:bureaucratic_administration ; w:t:seals_sealings	N	
+writing_media	Prepared writing media	INF.REC.WRT	PROCESS	EST	H1	CRAFT_EXPOSURE	emp: t:written_record ; t:pottery_firing|t:leatherworking|t:wild_plant_harvest	N	
+paper_making	Paper making	INF.REC.PAP	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:writing_media ; t:basketry|t:spinning ; t:water_wheel|t:quern_grinding	N	
+woodblock_printing	Woodblock printing	INF.REC.PRT	PROCESS	EST	H2	CRAFT_EXPOSURE	emp: t:paper_making ; t:carpentry ; t:natural_dyes|t:empirical_chemistry	N	
+printing_press	Movable-type printing press	INF.REC.PRT	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:woodblock_printing|t:paper_making ; t:mould_casting ; t:lever_use	N	
+photography	Photography	INF.REC.PRT	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:clear_glass|t:lens_grinding ; t:empirical_chemistry ; t:geometrical_optics	N	
+rotary_press	Steam rotary press	INF.REC.PRT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:printing_press ; t:steam_engine_rotary ; t:cast_iron_foundry	N	
+digital_storage	Digital storage media	INF.REC.DIG	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:electronic_computer ; t:industrial_polymers ; t:electromagnetic_induction	N	
+fire_beacons	Beacons and smoke signals	INF.COM.OPT	CRAFT	EST	H1	CRAFT_EXPOSURE	emp: t:fire_control ; t:bureaucratic_administration|t:tally_counting	N	
+semaphore_telegraph	Optical semaphore telegraph	INF.COM.OPT	INTEG	EST	H3	ENGINEERING_WORK	eng: t:telescope ; t:bureaucratic_administration ; t:written_record	N	
+electric_telegraph	Electric telegraph	INF.COM.TEL	INTEG	EST	H4	ENGINEERING_WORK	eng: t:electromagnetism_discovery ; t:electric_battery ; t:wire_drawing ; t:ceramic_insulators|t:natural_rubber_processing	N	
+telephone	Telephone	INF.COM.TEL	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electric_telegraph ; t:electromagnetic_induction	N	
+radio_communication	Radio communication	INF.COM.RAD	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:em_waves ; t:induction_coil|t:vacuum_tube || empirical: t:electric_telegraph ; t:induction_coil ; t:electromagnetic_induction	N	
+television	Television broadcasting	INF.COM.RAD	INTEG	EST	H6	ENGINEERING_WORK	eng: t:radio_communication ; t:cathode_rays ; t:photography	N	
+optical_fibre_networks	Optical fibre networks	INF.COM.FIB	INTEG	EST	H7	ENGINEERING_WORK	eng: t:optical_fibre_glass ; t:laser ; t:digital_networks	N	
+mobile_networks	Cellular wireless networks	INF.COM.FIB	INTEG	EST	H7	ENGINEERING_WORK	eng: t:radio_communication ; t:integrated_circuit ; t:digital_networks	N	
+abacus	Abacus and counting boards	INF.CMP.MCH	DESIGN	EST	H1	CRAFT_EXPOSURE	emp: t:numeral_notation ; t:carpentry|t:tally_counting	N	
+mechanical_clock	Mechanical clock	INF.CMP.MCH	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:gearing ; t:iron_smithing|t:bronze_casting ; t:astronomical_records	N	
+mechanical_calculator	Mechanical calculator	INF.CMP.MCH	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:gearing ; t:place_value ; t:mechanical_clock ; w:t:arithmetic_algorithms	N	
+difference_engine	Precision difference engine	INF.CMP.PRG	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:mechanical_calculator ; t:precision_metrology_mech ; t:numerical_methods	N	
+programmable_mechanical	Programmable mechanical computer	INF.CMP.PRG	DESIGN	EXT	H4	ENGINEERING_WORK	eng: t:difference_engine ; t:programmable_loom ; t:boolean_logic|t:algebraic_methods	N	
+tabulating_machine	Punched-card tabulating machine	INF.CMP.PRG	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:programmable_loom ; t:electric_motor_dc|t:electromagnetism_discovery ; t:census_registers ; w:t:filing_systems	N	
+vacuum_tube	Thermionic vacuum tube	INF.CMP.ELC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:cathode_rays ; t:vacuum_pump ; t:glassblowing ; t:wire_drawing	N	
+electronic_computer	Electronic stored-program computer	INF.CMP.ELC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:vacuum_tube|t:transistor ; t:computability_theory ; t:boolean_logic	N	
+semiconductor_diode	Semiconductor diode	INF.CMP.SEM	DESIGN	EST	H5	ENGINEERING_WORK	empirical: t:radio_communication ; o:galena_crystals || theory: t:solid_state_physics ; t:semiconductor_purification	N	
+semiconductor_purification	Semiconductor-grade purification	INF.CMP.SEM	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:solid_state_physics ; t:electric_arc_furnace ; t:distillation_columns|t:chemical_vapour_deposition ; c:semiconductor_process	N	
+transistor	Transistor	INF.CMP.SEM	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:solid_state_physics ; t:semiconductor_purification ; t:semiconductor_diode	N	
+integrated_circuit	Integrated circuit	INF.CMP.SEM	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:transistor ; t:photolithography ; t:chemical_vapour_deposition	N	
+microprocessor	Microprocessor	INF.CMP.ADV	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:integrated_circuit ; t:electronic_computer ; t:statistical_process_control	N	
+advanced_node_chips	Advanced-node logic chips	INF.CMP.ADV	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:microprocessor ; t:advanced_lithography ; t:clean_rooms ; t:interferometric_metrology	N	
+algorithms_programming	Algorithms and programming languages	INF.SFT.ALG	COMPM	EST	H6	THEORY_EFFORT	th: t:electronic_computer ; t:computability_theory	N	
+cad	Computer-aided design	INF.SFT.ALG	COMPM	EST	H6	ENGINEERING_WORK	eng: t:algorithms_programming ; t:engineering_drawing ; t:numerical_methods	N	
+operating_systems	Operating systems	INF.SFT.OSD	COMPM	EST	H6	ENGINEERING_WORK	eng: t:algorithms_programming	N	
+databases	Database systems	INF.SFT.OSD	COMPM	EST	H6	ENGINEERING_WORK	eng: t:operating_systems ; t:boolean_logic	N	
+distributed_software	Distributed software systems	INF.SFT.DST	COMPM	EST	H7	ENGINEERING_WORK	eng: t:digital_networks ; t:databases	N	
+digital_networks	Packet-switched digital networks	INF.NET.PRT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:electronic_computer ; t:telephone|t:radio_communication ; t:operating_systems	N	
+cryptography	Cryptography	INF.NET.SEC	MATH	EST	H2	THEORY_EFFORT	th: t:written_record ; t:numeral_notation	N	
+information_security	Information security (strategic)	INF.NET.SEC	PRACT	EST	H7	SYNTHESIS	syn: t:digital_networks ; t:cryptography ; w:t:quantum_communication	N	
+interoperability_standards	Interoperability and resilient service design	INF.NET.INT	PRACT	EST	H7	SYNTHESIS	syn: t:digital_networks ; t:reliability_engineering	N	
+programmable_controller	Programmable logic controller	INF.AUT.SEN	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:transistor ; t:process_control	N	
+industrial_robotics	Industrial robotics	INF.AUT.ROB	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:programmable_controller ; t:electric_motor_induction ; t:cnc_machining	N	
+autonomous_systems	Autonomous vehicles and systems	INF.AUT.AUT	INTEG	EST	H8	ENGINEERING_WORK	eng: t:industrial_robotics ; t:neural_networks ; t:satellite_navigation ; w:t:planning_algorithms	N	
+expert_systems	Symbolic AI and expert systems	INF.AIX.SYM	COMPM	EST	H7	THEORY_EFFORT	th: t:algorithms_programming ; t:boolean_logic ; w:t:knowledge_representation	N	fundamental
+statistical_learning	Statistical machine learning	INF.AIX.STA	COMPM	EST	H7	THEORY_EFFORT	th: t:statistical_inference ; t:algorithms_programming ; t:databases	N	
+neural_networks	Neural network methods	INF.AIX.NEU	COMPM	EST	H7	THEORY_EFFORT	th: t:statistical_learning ; t:linear_algebra ; t:supercomputing|t:microprocessor ; w:t:backpropagation ; w:t:gpu_computing	N	
+advanced_machine_intelligence	Advanced machine intelligence	INF.AIX.ADV	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:neural_networks ; t:supercomputing ; t:advanced_node_chips	N	
+parallel_algorithms	Parallel algorithms	INF.HPC.PAR	COMPM	EST	H7	THEORY_EFFORT	th: t:algorithms_programming ; t:electronic_computer	N	
+supercomputing	Supercomputing	INF.HPC.PAR	INTEG	EST	H7	ENGINEERING_WORK	eng: t:microprocessor ; t:parallel_algorithms ; t:refrigeration ; w:t:vector_processors	N	
+quantum_computing	Quantum computing	INF.HPC.QNT	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:quantum_theory ; t:superconducting_magnets|t:laser ; t:cryogenics ; t:integrated_circuit ; w:t:quantum_error_correction	N	frontier
+neuromorphic_computing	Neuromorphic computing	INF.HPC.NMR	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:neural_networks ; t:advanced_node_chips ; w:t:analog_ai_accelerators ; w:t:spiking_neural_models	N	frontier
+# ---- HUM human and social sciences
+oral_tradition	Oral tradition and genealogy	HUM.HIS.DOC	PRACT	EST	H0	CRAFT_EXPOSURE	emp: o:speech_communities	Y	
+chronicles	Chronicles and annals	HUM.HIS.DOC	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:written_record ; t:oral_tradition	N	
+source_criticism	Source criticism	HUM.HIS.DOC	THEORY	EST	H3	THEORY_EFFORT	th: t:chronicles ; t:printing_press|t:philology ; w:t:libraries_archives	N	
+scientific_archaeology	Stratigraphic excavation method	HUM.HIS.ARC	ENGM	EST	H4	ENGINEERING_WORK	eng: t:stratigraphy ; t:source_criticism ; t:triangulation_survey	N	
+conservation_science_heritage	Artifact conservation science	HUM.HIS.DAT	PRACT	EST	H5	SYNTHESIS	syn: t:scientific_archaeology ; t:quantitative_chemistry	N	terminal heritage service (I21)
+radiometric_dating	Radiometric dating	HUM.HIS.DAT	OBS	EST	H6	OBSERVATION	obs: t:radioactivity ; t:electronic_instrumentation ; t:scientific_archaeology|t:geochemistry	N	terminal dating service (K68)
+grammar_lexicography	Grammars and dictionaries	HUM.LNG.GRM	SYNTH	EST	H2	SYNTHESIS	syn: t:written_record ; t:oral_tradition ; w:t:bilingual_glossaries	N	
+philology	Comparative philology	HUM.LNG.CMP	THEORY	EST	H3	THEORY_EFFORT	th: t:grammar_lexicography ; t:chronicles	N	
+decipherment_method	Systematic decipherment method	HUM.LNG.CMP	ENGM	EST	H4	ENGINEERING_WORK	eng: t:philology ; t:statistical_inference|t:cryptography	N	terminal decipherment capability (K72)
+computational_linguistics	Computational linguistics	HUM.LNG.CPL	COMPM	EST	H7	THEORY_EFFORT	th: t:philology ; t:statistical_learning|t:algorithms_programming ; w:t:corpus_linguistics	N	terminal translation capacity (K71)
+token_accounting	Clay token accounting	HUM.ECO.ACC	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:tally_counting ; t:pottery_firing|t:mudbrick_construction ; t:seed_storage	N	
+double_entry	Double-entry bookkeeping	HUM.ECO.ACC	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:place_value ; t:written_record ; t:paper_making|t:writing_media ; w:t:proportion_rule || empirical: t:token_accounting ; t:written_record ; t:abacus	N	
+national_accounts	National income accounting	HUM.ECO.STA	SYNTH	EST	H5	SYNTHESIS	syn: t:double_entry ; t:census_registers ; t:statistical_inference ; w:t:trade_statistics	N	
+econometrics	Econometrics	HUM.ECO.MOD	COMPM	EST	H6	THEORY_EFFORT	th: t:national_accounts ; t:statistical_inference ; t:electronic_computer ; w:t:input_output_analysis ; w:t:labour_force_surveys ; w:t:marginalist_economics	N	terminal analytic service
+bureaucratic_administration	Bureaucratic administration	HUM.ADM.REC	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:token_accounting|t:written_record ; t:cultivation	N	
+census_registers	Census and registers	HUM.ADM.REC	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:written_record|t:token_accounting ; t:bureaucratic_administration	N	
+codified_law	Codified law	HUM.ADM.JUR	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:written_record ; t:bureaucratic_administration	N	
+jurisprudence	Jurisprudence	HUM.ADM.JUR	THEORY	EST	H2	THEORY_EFFORT	th: t:codified_law ; t:deductive_proof|t:chronicles	N	
+comparative_politics	Comparative politics	HUM.ADM.PAD	THEORY	EST	H4	THEORY_EFFORT	th: t:jurisprudence ; t:source_criticism	N	fundamental
+industrial_management	Industrial management methods	HUM.ADM.PAD	PRACT	EST	H5	SYNTHESIS	syn: t:interchangeable_parts ; t:double_entry ; t:statistical_inference	N	
+apprenticeship	Formal apprenticeship	HUM.EDU.TCH	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:carpentry|t:pottery_firing|t:copper_smelting ; t:oral_tradition	N	
+scholarly_schools	Scholarly schools and curricula	HUM.EDU.ACR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:written_record ; t:apprenticeship	N	
+professional_accreditation	Professional accreditation	HUM.EDU.ACR	PRACT	EST	H4	SYNTHESIS	syn: t:scholarly_schools ; t:codified_law ; t:printing_press ; w:t:legal_education	N	
+demography_science	Demographic analysis	HUM.SOC.DEM	THEORY	EST	H4	THEORY_EFFORT	th: t:census_registers ; t:probability_theory	N	terminal statistical service (P37)
+sociology	Sociology and anthropology	HUM.SOC.SOC	THEORY	EST	H5	THEORY_EFFORT	th: t:statistical_inference ; t:source_criticism ; w:t:ethnography	N	
+network_analysis	Social network analysis	HUM.SOC.NET	COMPM	EST	H6	THEORY_EFFORT	th: t:sociology ; t:linear_algebra ; w:t:kinship_studies	N	fundamental
+mapmaking	Scaled mapmaking	HUM.CAR.SUR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:practical_geometry ; t:writing_media	N	
+triangulation_survey	Triangulation survey	HUM.CAR.SUR	ENGM	EST	H3	ENGINEERING_WORK	eng: t:trigonometry ; t:telescope ; c:surveying || eng: t:trigonometry ; t:practical_geometry ; t:astronomical_records ; c:surveying	N	
+gis	Geographic information systems	HUM.CAR.GIS	COMPM	EST	H7	ENGINEERING_WORK	eng: t:databases ; t:geodesy ; t:satellite_remote_sensing|t:remote_sensing ; w:t:digital_cartography ; w:t:spatial_statistics	N	terminal planning service
+# ---- FRO frontier and Earth-facing space (slice: FTL Grand Project)
+aerodynamics	Aerodynamics	FRO.AER.AER	THEORY	EST	H5	THEORY_EFFORT	th: t:fluid_mechanics ; t:lighter_than_air|e:wind_tunnel	N	
+flight_control_systems	Flight control and avionics	FRO.AER.FLT	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:powered_flight ; t:control_theory ; t:electronic_instrumentation	N	
+rocketry	Liquid-fuel rocketry (civil, strategic level)	FRO.SPC.LCH	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:celestial_mechanics ; t:thermodynamics_cycles ; t:alloy_steel ; t:cryogenics|t:organic_synthesis	N	
+orbital_launch	Orbital launch capability	FRO.SPC.LCH	INTEG	EST	H6	ENGINEERING_WORK	eng: t:rocketry ; t:flight_control_systems ; t:electronic_computer ; w:t:sounding_rockets	N	
+satellite_communications	Satellite communications	FRO.SPC.OBS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:orbital_launch ; t:radio_communication ; t:transistor ; w:t:radiation_hardening	N	
+satellite_navigation	Satellite navigation	FRO.SPC.OBS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:satellite_communications ; t:atomic_clock ; t:relativity	N	
+orbital_research_platform	Orbital research platforms	FRO.SPC.PLT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:orbital_launch ; t:controlled_ecology|t:systems_engineering ; t:systems_engineering	N	terminal research facility
+plasma_physics	Plasma physics	FRO.ADV.PLS	THEORY	EST	H6	THEORY_EFFORT	th: t:field_theory ; t:statistical_thermo ; t:atomic_structure	N	
+cryogenics	Cryogenics	FRO.ADV.SCN	ENGM	EST	H5	ENGINEERING_WORK	eng: t:refrigeration ; t:gas_laws ; t:vacuum_pump	N	
+superconductivity	Superconductivity	FRO.ADV.SCN	OBS	EST	H5	OBSERVATION	obs: t:cryogenics ; t:circuit_laws ; w:t:low_temperature_physics	N	
+superconducting_magnets	Superconducting magnets	FRO.ADV.SCN	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:superconductivity ; t:rare_metal_refining ; t:quantum_theory	N	
+high_performance_materials	High-performance engineered materials	FRO.ADV.HPM	PROCESS	EXT	H7	INDUSTRIAL_TRIAL	ind: t:composites ; t:superalloys ; t:chemical_vapour_deposition ; w:t:high_entropy_alloys ; w:t:two_d_materials	N	
+extreme_environment_eng	Extreme-environment engineering	FRO.ADV.EXT	ENGM	EST	H7	ENGINEERING_WORK	eng: t:high_performance_materials|t:superalloys ; t:systems_engineering ; t:cryogenics	N	
+atomic_clock	Atomic clock	FRO.INS.PIN	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:quantum_theory ; t:electronic_instrumentation ; t:spectroscopy	N	
+precision_frontier_instruments	Frontier precision instruments	FRO.INS.PIN	DESIGN	EXT	H8	ENGINEERING_WORK	eng: t:interferometric_metrology ; t:atomic_clock ; t:cryogenics ; t:laser ; w:t:particle_accelerators	N	
+exascale_simulation	Exascale scientific simulation	FRO.INS.SCC	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:supercomputing ; t:advanced_node_chips ; t:parallel_algorithms ; w:t:scientific_visualisation	N	
+integrated_frontier_facility	Integrated frontier research facility	FRO.INS.INT	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:systems_engineering ; t:superconducting_magnets ; t:exascale_simulation ; t:precision_frontier_instruments ; t:frontier_cryoplant ; w:t:frontier_collaboration ; w:t:national_laboratories	N	
+ftl_metric_framework	FTL spacetime metric framework (fictional)	FRO.FTL.THE	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:relativity ; t:quantum_theory ; t:tensor_analysis ; t:cosmology ; c:frontier_physics	N	
+ftl_exotic_field_hypothesis	Exotic-field generation hypothesis (fictional)	FRO.FTL.THE	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_metric_framework ; t:plasma_physics ; t:exascale_simulation ; w:t:metamaterials ; w:t:ftl_causality_consistency	N	
+ftl_bench_anomaly	Laboratory field-anomaly validation (fictional)	FRO.FTL.EXP	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_exotic_field_hypothesis ; t:precision_frontier_instruments ; t:superconducting_magnets ; t:integrated_frontier_facility ; w:t:frontier_data_systems ; w:t:ftl_programme_governance	N	
+ftl_scaled_field_test	Scaled field-generator test (fictional)	FRO.FTL.EXP	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_bench_anomaly ; t:fusion_power_demonstrator|t:fission_reactor_power ; t:extreme_environment_eng ; e:ftl_field_rig ; w:t:ftl_replication_network	N	
+ftl_drive_integration	FTL drive integration (fictional)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_scaled_field_test ; t:ftl_containment_safety ; t:ftl_power_conditioning ; t:systems_engineering ; t:advanced_machine_intelligence|t:exascale_simulation ; t:high_performance_materials ; w:t:ftl_field_geometry_control ; w:t:ftl_test_range_operations	N	
+ftl_first_demonstration	First successful FTL demonstration (fictional; Grand Campaign end)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_drive_integration ; t:ftl_metric_mapping ; t:orbital_launch ; t:satellite_communications ; w:t:ftl_crew_qualification	N	terminal: Grand Campaign end event (X4)

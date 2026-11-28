@@ -1,0 +1,38 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+bog_ore_gathering	FERR	ore	bloomery_iron	EXT	L0	-	iron_ore@LOW_GRADE=2	hand_toolkit	-	-	60	5	1.0	B	surface bog and laterite ores
+open_pit_iron_mining	FERR	ore	mechanised_mining	EXT	L0	blasting_agent=0.5,refined_fuel@MOTOR_FUEL=0.6	iron_ore@HIGH_GRADE=300,iron_ore@LOW_GRADE=400	quarry_eq,crusher	surveying=2,mechanical_engineering=1	-	80	1	1.0	C	-
+underground_iron_mining	FERR	ore	mine_drainage	EXT	L0	timber@STRUCTURAL=1,blasting_agent|iron_tool=0.2	iron_ore@HIGH_GRADE=60	mine_hoist	surveying=1	svc_steam_power|svc_electricity_lv	600	1	1.0	C	drainage and hoisting are binding
+ore_hand_sorting	FERR	ore	ore_washing	BEN	L1	iron_ore@LOW_GRADE=3	iron_ore@HIGH_GRADE=1	-	-	svc_water_industrial	30	1	1.0	B	-
+magnetic_concentration	FERR	ore	magnetic_separation	BEN	L1	iron_ore@LOW_GRADE=2.6	iron_ore@HIGH_GRADE=1	crusher	founding=1	svc_electricity_lv	0.4	1	1.0	C	taconite-class beneficiation
+ore_sintering	FERR	ore	coke_blast_furnace	BEN	L1	iron_ore@LOW_GRADE|iron_ore@HIGH_GRADE=1,coke=0.05,limestone_mat@ANY=0.1	iron_ore@SINTER=1	sinter_plant	founding=2	-	0.3	1	1.0	C	fines agglomerated for furnace burden
+ore_pelletising	FERR	ore	direct_reduced_iron	BEN	L1	iron_ore@HIGH_GRADE=1.02,clay@EARTHENWARE=0.01	iron_ore@PELLET=1	sinter_plant	founding=2	svc_electricity_lv,svc_heat_industrial	0.3	1	1.0	C	DR-grade pellets
+puddling_furnace	FERR	primary	puddling	REF	L1	pig_iron@FOUNDRY|pig_iron@BASIC=1.15,coal@STEAM=1.1	wrought_iron=1	reverberatory_furnace_eq,forge_press	smithing=3,founding=2	-	80	1	1.0	B	coal-fired decarburisation route to wrought iron
+cupola_remelting	FERR	primary	cupola_furnace	FIN	L1	pig_iron@FOUNDRY=0.8,scrap_steel@MIXED=0.3,coke=0.12,limestone_mat@ANY=0.03	pig_iron@FOUNDRY=1	kiln	founding=2	-	6	0.2	1.0	B	foundry iron from pig and scrap
+sintered_burden_blast	FERR	primary	coke_blast_furnace	REF	L1	iron_ore@SINTER|iron_ore@PELLET=1.55,coke=0.38	pig_iron@BASIC=1,slag@AIR_COOLED=0.3	blast_furnace_eq	founding=3	svc_electricity_hv	0.2	0.04	1.0	C	modern prepared-burden blast furnace distinct from lump ore
+pellet_dri_shaft	FERR	primary	direct_reduced_iron	REF	L1	iron_ore@PELLET=1.45,natural_gas@ANY=0.3	sponge_iron@ANY=1	dri_furnace	founding=2,chemist=1	svc_electricity_lv	0.2	0.05	1.0	C	-
+ladle_refining	FERR	steel	steelmaking_converter	FIN	L1	steel@STRUCTURAL=1,ferroalloy@FERROMANGANESE|ferroalloy@FERROSILICON=0.01,quicklime=0.01	steel@STRUCTURAL=0.99	arc_furnace	founding=3	svc_electricity_hv	0.2	0.02	1.0	B	secondary metallurgy and alloy trimming
+induction_melting	FERR	steel	induction_heating	REF	L1	scrap_steel@SORTED=1.05	steel@TOOL|steel@STRUCTURAL=1	arc_furnace	founding=2,electrician=2	svc_electricity_hv	1	0.05	1.0	B	foundry and specialty melt, distinct from arc route
+crucible_hss	FERR	alloy	high_speed_tool_steel	REF	L1	steel@TOOL=0.85,alloying_ore@ANY=0.25,ferroalloy@FERROCHROME=0.05	steel@HSS=1	arc_furnace	founding=3,chemist=2	svc_electricity_hv	3	0.1	0.97	B	tungsten-class high-speed steel (abstract alloy class)
+ferromanganese_smelt	FERR	alloy	electric_arc_furnace	REF	L1	alloying_ore@ANY=2.2,coke=0.5	ferroalloy@FERROMANGANESE=1	arc_furnace	founding=2	svc_electricity_hv	2	0.2	1.0	C	-
+ferrosilicon_smelt	FERR	alloy	electric_arc_furnace	REF	L1	silica_sand@COMMON=1.8,scrap_steel@MIXED|iron_ore@HIGH_GRADE=0.4,coke=0.9	ferroalloy@FERROSILICON=1	arc_furnace	founding=2	svc_electricity_hv	2	0.2	1.0	C	-
+ferrochrome_smelt	FERR	alloy	stainless_steel	REF	L1	alloying_ore@ANY=2.4,coke=0.55	ferroalloy@FERROCHROME=1	arc_furnace	founding=2	svc_electricity_hv	2	0.2	1.0	C	-
+ingot_casting	FERR	forming	steelmaking_converter	FIN	L1	steel@STRUCTURAL=1.12	steel_product@BILLET=1	-	founding=1	-	1	0.5	1.0	B	ingot route with cropping loss to scrap
+billet_rolling_sections	FERR	forming	rolling_mill	FIN	L1	steel_product@BILLET=1.06	steel_product@SECTION=1	rolling_stand	founding=1,machinist=1	svc_steam_power|svc_electricity_hv	1	1	1.0	C	beams, angles, channels
+plate_rolling	FERR	forming	rolling_mill	FIN	L1	steel_product@BILLET=1.07	steel_product@PLATE=1	rolling_stand	founding=1	svc_steam_power|svc_electricity_hv	1	1	1.0	C	ship and boiler plate
+cold_rolled_sheet	FERR	forming	rolling_mill	FIN	L1	steel_product@PLATE=1.05,sulfuric_acid|hydrochloric_acid=0.01	steel_product@SHEET=1	rolling_stand	founding=2	svc_electricity_hv	0.5	1	1.0	C	pickled and cold-reduced sheet
+wire_rod_rolling	FERR	forming	wire_drawing	FIN	L1	steel_product@BILLET=1.05	steel_product@WIRE_ROD=1	rolling_stand,drawing_bench	founding=1	svc_electricity_hv	0.5	1	1.0	C	-
+rebar_rolling	FERR	forming	reinforced_concrete	FIN	L1	steel_product@BILLET=1.04	steel_product@REBAR=1	rolling_stand	founding=1	svc_electricity_hv	0.5	1	1.0	C	ribbed reinforcing bar
+rail_rolling	FERR	forming	railway_system	FIN	L1	steel_product@BILLET=1.1	steel_product@RAIL=1	rolling_stand	founding=2	svc_steam_power|svc_electricity_hv,svc_inspection	1	1	1.0	C	rail steel qualified by inspection
+welded_pipe_making	FERR	forming	natural_gas_pipelines	FIN	L1	steel_product@PLATE|steel_product@SHEET=1.03	steel_product@PIPE=1	rolling_stand,forge_press	founding=1,machinist=1	svc_electricity_hv,svc_inspection	2	1	1.0	C	-
+hot_dip_galvanising	FERR	forming	galvanising	FIN	L1	steel_product@SHEET|steel_product@SECTION=1,zinc@ANY=0.06,hydrochloric_acid=0.01	steel_product@GALVANISED=1.04	-	chemist=1	svc_heat_industrial	2	1	1.0	B	zinc gained mass accounted
+open_die_forging	FERR	forming	steam_hammer	MFG	G1	steel_product@BILLET|steel@STRUCTURAL=0.06	steel_forging=1	forge_press	smithing=3	svc_steam_power|svc_electricity_hv	3	1	0.95	B	-
+sand_casting_iron	FERR	forming	cast_iron_foundry	MFG	G1	pig_iron@FOUNDRY=0.115,silica_sand@COMMON=0.3,coal@STEAM=0.02	iron_casting=1	kiln	founding=2	-	6	1	0.92	B	mould sand mostly returned to system
+powder_atomisation	FERR	forming	powder_metallurgy	REF	L1	steel@STRUCTURAL|scrap_steel@SORTED=1.05	metal_powder@IRON=1	arc_furnace	founding=2	svc_electricity_hv,svc_process_gases	1	0.1	1.0	B	-
+sintered_parts	FERR	forming	powder_metallurgy	MFG	G1	metal_powder@IRON=0.02	plain_bearing=10	power_press,kiln	machinist=2	svc_electricity_lv	2	1	0.97	B	pressed-and-sintered bushes, a distinct route to plain bearings
+cemented_carbide_pressing	FERR	alloy	cemented_carbides	MFG	G1	metal_powder@ALLOY=0.01,rare_metals@REFINED=0.002	carbide_insert=1	power_press,kiln	founding=2,machinist=2	svc_process_gases	4	2	0.95	B	-
+alloy_powder_making	FERR	alloy	powder_metallurgy	REF	L1	alloying_ore@ANY=0.6,rare_metals@REFINED=0.3,process_gases@INDUSTRIAL=0.1	metal_powder@ALLOY=0.5	chemical_reactor,arc_furnace	chemist=2,founding=2	svc_electricity_hv	3	1	1.0	B	carbide and alloy powders
+slag_granulation	FERR	recovery	coke_blast_furnace	REC	L1	slag@AIR_COOLED=1	slag@GRANULATED=0.98	crusher	founding=1	svc_water_industrial	0.1	1	1.0	C	cement-grade slag for blended cements
+vehicle_shredding	FERR	recovery	metal_recycling	REC	L1	~motor_car:end_of_life=1	scrap_steel@MIXED=0.8,nonferrous_scrap@MIXED=0.08,plastic_scrap@MIXED=0.12	sorting_line	-	svc_electricity_lv	3	1	1.0	B	end-of-life vehicles shredded; fluids drained first
+rail_reclamation	FERR	recovery	remanufacturing	REC	L1	~rail_track:life_expired=1	steel_product@RAIL=60,scrap_steel@SORTED=45,timber@RECLAIMED=60	hand_toolkit	civil_engineering=1	-	60	2	1.0	B	cascaded rail to sidings; rest to scrap
+forging_reclamation	FERR	recovery	remanufacturing	REM	G1	~steel_forging:worn=1	steel_forging=1	metal_lathe,forge_press	machinist=2	svc_inspection	3	1	0.9	D	re-forged and remachined part
+converter_relining	FERR	steel	basic_lining	REM	G3	~converter:lining_worn=1,refractory@MAGNESITE=40	converter=1	-	founding=2	svc_maintenance	400	5	1.0	D	basic refractory relining campaign

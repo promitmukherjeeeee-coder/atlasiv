@@ -1,0 +1,11 @@
+# id	name	owner	deposit
+gravel_deposits	Sand and gravel deposits	OS-TERRAIN	W11
+evaporites	Gypsum and evaporite beds	OS-TERRAIN	W11
+bitumen_seeps	Natural bitumen seeps	OS-TERRAIN	W11
+nickel_ores	Nickel ores	OS-TERRAIN	W11
+mineral_sands	Heavy mineral sands	OS-TERRAIN	W11
+gold_deposits	Gold placers and lodes	OS-TERRAIN	W11
+graphite_deposits	Graphite deposits	OS-TERRAIN	W11
+emery_deposits	Emery and corundum	OS-TERRAIN	W11
+magnesite_deposits	Magnesite deposits	OS-TERRAIN	W11
+ochre_earths	Ochre and mineral pigment earths	OS-TERRAIN	W11

@@ -1,0 +1,133 @@
+# Command Schema Registry and lifecycle (WP 1C), 28 Nov 2026.
+# Commands are meaningful requests evaluated under simulation rules, never field setters. Player and AI use the same definitions.
+# Compact record: [family, actors, authority_class, power_required, targets, params, executing_owner, stage, execution, writes, conflict_rule, events, pass]
+#  actors: P player, A AI, S system/autonomous, C creator; authority: N normal gameplay, U modelled unlawful attempt, R reconciled privileged edit, D diagnostic (quarantined)
+#  execution: I immediate transaction, P creates or advances a process/project, O creates a standing order
+schema: atlasiv.commands/0.1.0
+lifecycle: [submitted, validated, accepted, rejected, pending, scheduled, executing, partial, delayed, blocked, suspended, completed, failed, cancelled, superseded]
+outcome_classes:
+  invalid_input: schema or reference failure; no mutation
+  unauthorised: authority check failed; no mutation
+  rule_rejection: lawful rule forbids; no mutation
+  gameplay_failure: attempted and failed with consequences and events
+  partial: legitimate partial fulfilment under declared terms
+  model_nonconvergence: engineering defect; raises diagnostic
+  invariant_violation: engineering defect; transaction rejected
+validation_split:
+  submission: structural schema, reference existence and actor-visible feasibility
+  commit: authoritative permission, resources and invariants against the commit snapshot
+idempotency: request identity (f.request.idempotency_key) distinct from command type; replay, retry and queue rebuild never re-execute a committed request
+transaction_protocol: [read snapshot and versions, validate all owner updates and invariants, determine commit boundary (phase stage), commit coordinated writes or reject with no partial corruption, record events and provenance, publish read models at P11]
+commands:
+  CMD-CAMPAIGN-START: [campaign, "P C", N, none, ENT-CAMPAIGN, "mode, manifest, start trigger", OS-CAMPAIGN, P1, I, [f.campaign.mode, f.campaign.objectives], single, [EV-CAMPAIGN-STARTED], Pass 2]
+  CMD-CAMPAIGN-BRANCH: [campaign, "P C", N, none, ENT-BRANCH, "fork time", OS-CAMPAIGN, P1, I, [f.branch.parent, f.branch.fork_at], single, [EV-CAMPAIGN-BRANCHED], Pass 2]
+  CMD-CAMPAIGN-ADVANCE: [campaign, "P", N, none, ENT-CLOCK, "advance until condition", OS-TIME, P11, I, [f.clock.now], single, [EV-TIME-ADVANCED], Pass 1]
+  CMD-CAMPAIGN-SET_CONTROL: [campaign, "P C", N, none, ENT-CIV_ENTITY, "controller, office context", OS-CAMPAIGN, P1, I, [f.entity.controller], single, [EV-CONTROL-CHANGED], Pass 2]
+  CMD-CAMPAIGN-END: [campaign, "S", N, none, ENT-CAMPAIGN, "end condition id", OS-CAMPAIGN, E10, I, [f.campaign.objectives], single, [EV-CAMPAIGN-ENDED], Pass 7e]
+  CMD-ORDER-ISSUE: [orders, "P A", N, issuing power of the wrapped command, ENT-STANDING_ORDER, "command type, parameters, expiry, expiry policy", OS-TIME, P3, O, [f.order.parameters, f.order.state, f.order.expiry, f.order.expiry_policy], idempotent per key, [EV-ORDER-ISSUED], Pass 1 J7]
+  CMD-ORDER-REVISE: [orders, "P A", N, issuer or successor office, ENT-STANDING_ORDER, "new parameters or expiry", OS-TIME, P3, I, [f.order.parameters, f.order.expiry], references current pending state, [EV-ORDER-REVISED], Pass 1 J7]
+  CMD-ORDER-CANCEL: [orders, "P A", N, issuer or successor office, ENT-STANDING_ORDER, "-", OS-TIME, P3, I, [f.order.state], committed events preserved, [EV-ORDER-ENDED], Pass 1]
+  CMD-LAND-SURVEY: [settlement, "P A", N, access right or jurisdiction, ENT-PLACE, "survey method", OS-INFO, P9, P, [f.obs.value], none, [EV-SURVEY-REPORTED], Pass 4]
+  CMD-SETTLE-FOUND: [settlement, "P A S", N, group leadership or office, ENT-SETTLEMENT, "site, founding group", OS-SETTLE, E3, P, [f.settlement.place, f.settlement.tier], competing claims contest site, [EV-SETTLEMENT-FOUNDED], Pass 4]
+  CMD-LAND-DESIGNATE: [settlement, "P A", N, zoning power, ENT-DISTRICT, "land use class", OS-SETTLE, E8, I, [f.district.land_use], same-target updates resolved by legal procedure, [EV-LAND-USE-CHANGED], Pass 4]
+  CMD-LAND-ACQUIRE: [settlement, "P A", N, purchase or grant authority, ENT-RIGHT, "site, form, share", OS-LEDGER, P9, I, [f.right.holder, f.right.share_ppm], exclusive grants contest; never double award, [EV-RIGHT-TRANSFERRED], Pass 3]
+  CMD-DISTRICT-RESTRUCTURE: [settlement, "P A", N, administrative reform power, ENT-DISTRICT, "split or merge", OS-SETTLE, E8, I, [f.district.area, f.place.ancestry, f.place.parent], area conserved, [EV-PLACE-RESTRUCTURED], Pass 4]
+  CMD-PROJ-PROPOSE: [design_construction, "P A", N, sponsor institution power, ENT-PROJECT, "type, site, blueprint, sponsor", OS-PROJ, P2, I, [f.project.type, f.project.sponsor, f.project.state, f.project.work_required], proposals compete under ADR-048, [EV-PROJECT-PROPOSED], Pass 5]
+  CMD-PROJ-PERMIT: [design_construction, "P A", N, permit power in jurisdiction, ENT-PROJECT, "decision", OS-POLITY, P8, I, [f.project.state], one decision per proposal, [EV-PROJECT-PERMITTED], Pass 5]
+  CMD-PROJ-COMMIT: [design_construction, "P A", N, sponsor budget authority, ENT-RESERVATION, "stock and capacity reservations, funding", OS-PROJ, P9, I, [f.res.quantity, f.stock.reserved, f.project.state, f.res.expiry], domain allocation of scarce inputs; package and component never both reserve, [EV-RESERVATION-GRANTED, EV-RESERVATION-REJECTED], Pass 3]
+  CMD-PROJ-SUSPEND: [design_construction, "P A", N, sponsor, ENT-PROJECT, "reason", OS-PROJ, P9, I, [f.project.state], sunk work preserved, [EV-PROJECT-SUSPENDED], Pass 5]
+  CMD-PROJ-RESUME: [design_construction, "P A", N, sponsor, ENT-PROJECT, "-", OS-PROJ, P9, I, [f.project.state], revalidate reservations, [EV-PROJECT-RESUMED], Pass 5]
+  CMD-PROJ-CANCEL: [design_construction, "P A", N, sponsor, ENT-PROJECT, "salvage policy", OS-PROJ, P9, I, [f.project.state, f.res.quantity], consumed inputs are not recovered in full, [EV-PROJECT-CANCELLED], Pass 5]
+  CMD-FACILITY-COMMISSION: [design_construction, "P A", N, operator and inspector, ENT-FACILITY, "modules", OS-SETTLE, E4, I, [f.facility.state, f.facility.module_capacity], requires utility connection for service-dependent modules, [EV-FACILITY-COMMISSIONED], Pass 5]
+  CMD-FACILITY-RETROFIT: [design_construction, "P A", N, owner, ENT-FACILITY, "new archetype or modules", OS-PROJ, P2, P, [f.project.state], identity preserved, [EV-PROJECT-PROPOSED], Pass 5]
+  CMD-FACILITY-DEMOLISH: [design_construction, "P A", N, owner and permit, ENT-FACILITY, "salvage policy", OS-SETTLE, E4, P, [f.facility.state], releases salvage stock once, [EV-FACILITY-RETIRED], Pass 5]
+  CMD-FACILITY-SET_OPERATOR: [design_construction, "P A", N, owner of facility, ENT-FACILITY, "operator institution", OS-INST, P9, I, [f.facility.operator], owner consent; lease terms apply, [EV-OPERATOR-CHANGED], Pass 5]
+  CMD-ASSET-INSTALL: [asset, "P A", N, owner or operator, ENT-ASSET, "facility", OS-PROD, P9, I, [f.asset.state, f.asset.installed_at], installed asset leaves saleable inventory, [EV-ASSET-INSTALLED], Pass 3]
+  CMD-ASSET-OPERATE: [asset, "P A", N, operator, ENT-ASSET, "operate, idle or mothball", OS-PROD, P9, I, [f.asset.state], none, [EV-ASSET-STATE-CHANGED], Pass 3]
+  CMD-ASSET-MAINTAIN: [asset, "P A S", N, operator, ENT-ASSET, "maintenance level", OS-PROD, E4, P, [f.asset.maintenance_backlog, f.asset.condition], competes with expansion for labour and spares, [EV-ASSET-MAINTAINED], Pass 3]
+  CMD-ASSET-REPAIR: [asset, "P A", N, operator, ENT-ASSET, "repair recipe", OS-PROD, E4, P, [f.asset.condition, f.asset.state], budget approval is not repair, [EV-ASSET-RESTORED], Pass 3]
+  CMD-ASSET-TRANSFER: [asset, "P A", N, owner, ENT-RIGHT, "recipient, share", OS-LEDGER, P9, I, [f.right.holder], atomic with settlement when sold, [EV-RIGHT-TRANSFERRED], Pass 3]
+  CMD-ASSET-LEASE: [asset, "P A", N, owner, ENT-RIGHT, "lessee, term, use hours", OS-LEDGER, P9, I, [f.right.holder, f.right.valid_until], finite use hours allocated once, [EV-RIGHT-GRANTED], Pass 3]
+  CMD-ASSET-DECOMMISSION: [asset, "P A", N, owner, ENT-ASSET, "salvage or preserve", OS-PROD, E4, P, [f.asset.state], scrap released once, [EV-ASSET-RETIRED], Pass 3]
+  CMD-NET-BUILD: [networks, "P A", N, network authority and rights, ENT-NETWORK_EDGE, "route, standard, capacity", OS-PROJ, P2, P, [f.project.state], route rights contested, [EV-PROJECT-PROPOSED], Pass 5]
+  CMD-NET-CONNECT: [networks, "P A", N, network operator consent, ENT-FACILITY, "network, interface capacity", OS-TRANSPORT, P6, I, [f.svc.consumer], compatible standard required, [EV-CONNECTION-CHANGED], Pass 3]
+  CMD-SVC-CONTRACT: [networks, "P A", N, consumer and operator, ENT-SERVICE_ALLOCATION, "service, interval, quantity, priority", OS-TRANSPORT, P6, I, [f.svc.requested], shared capacity allocated by declared priority then proportional, [EV-SERVICE-CONTRACTED], Pass 3]
+  CMD-SVC-RATION: [networks, "P A", N, regulator power, ENT-NETWORK, "rationing rule", OS-TRANSPORT, P6, I, [f.svc.allocated], operator applies rule, [EV-SERVICE-RATIONED], Pass 3]
+  CMD-PROD-SCHEDULE: [industry, "P A S", N, operator, ENT-PROCESS_RUN, "recipe, batches, priority", OS-PROD, E4, P, [f.run.batches_planned, f.run.state], shared inputs contest across runs, [EV-RUN-SCHEDULED], Pass 3]
+  CMD-PROD-SELECT_RECIPE: [industry, "P A", N, operator, ENT-PROCESS_RUN, "alternative recipe", OS-PROD, E4, I, [f.run.recipe], changeover time applies, [EV-RUN-RECONFIGURED], Pass 3]
+  CMD-PROD-EXTRACT: [industry, "P A S", N, mineral or harvest right, ENT-DEPOSIT, "quantity", OS-PROD, E4, P, [f.deposit.remaining, f.stock.quantity], extraction <= remaining, [EV-STOCK-EXTRACTED], Pass 3]
+  CMD-PROD-RECOVER: [industry, "P A", N, custodian of residue, ENT-PROCESS_RUN, "recovery recipe", OS-PROD, E4, P, [f.stock.quantity], scrap consumed once, [EV-STOCK-RECOVERED], Pass 3]
+  CMD-STOCK-TRANSFER: [industry, "P A", N, custodian and owner, ENT-STOCK, "recipient, quantity", OS-PROD, P9, I, [f.stock.custodian, f.stock.quantity], atomic, [EV-STOCK-TRANSFERRED], Pass 3]
+  CMD-TRADE-OFFER: [trade, "P A S", N, owner of goods or funds, ENT-OFFER, "side, quantity, limit", OS-MARKET, E5, I, [f.offer.quantity, f.offer.limit_price], offer <= unreserved stock or funds, [EV-OFFER-POSTED], Pass 7b]
+  CMD-TRADE-CONTRACT: [trade, "P A", N, both parties, ENT-CONTRACT, "terms, deliveries, payments", OS-LEDGER, P9, I, [f.contract.obligations], consent of all parties, [EV-CONTRACT-SIGNED], Pass 7b]
+  CMD-TRADE-SHIP: [trade, "P A", N, custodian, ENT-SHIPMENT, "stock key, quantity, route", OS-TRANSPORT, P6, P, [f.ship.state, f.ship.quantity, f.ship.route], fleet and route capacity allocation, [EV-SHIPMENT-DISPATCHED], Pass 3]
+  CMD-TRADE-ACCEPT_DELIVERY: [trade, "P A", N, recipient, ENT-SHIPMENT, "accept or reject quality", OS-PROD, P9, I, [f.stock.quantity], rejected lot keeps identity and custody rules, [EV-SHIPMENT-DELIVERED, EV-LOT-DISPOSITION], Pass 3]
+  CMD-POP-MIGRATE: [population, "P A S", N, polity policy or group decision, ENT-COHORT, "destination, size", OS-POP, E3, P, [f.cohort.location, f.cohort.size], people conserved, [EV-MIGRATION], Pass 4]
+  CMD-POP-ASSIGN_LABOUR: [population, "P A S", N, employer or office, REL-EMPLOYMENT, "effort by competence", OS-POP, E4, I, [f.cohort.employed_effort], sum <= available effort, [EV-LABOUR-ASSIGNED], Pass 3]
+  CMD-POP-TRAIN: [population, "P A", N, education institution, ENT-COHORT, "competence, places", OS-POP, E8, P, [f.cohort.competence_shares], qualified staff and places allocated once, [EV-TRAINING-COMPLETED], Pass 7a]
+  CMD-POP-CENSUS: [population, "P A", N, statistical office, ENT-OBSERVATION, "scope, method", OS-INFO, E9, P, [f.obs.value, f.obs.confidence], none, [EV-CENSUS-REPORTED], Pass 2]
+  CMD-HEALTH-PROGRAMME: [education_health, "P A", N, health authority, ENT-PROJECT, "programme type, staff, supplies", OS-PROJ, P2, P, [f.project.state], staff and supply allocation, [EV-PROJECT-PROPOSED], Pass 7d]
+  CMD-RESEARCH-ESTABLISH: [research, "P A", N, institution power, ENT-RESEARCH_PROGRAMME, "portfolio, staff, instrument access", OS-KNOW, E7, P, [f.research.portfolio, f.research.staff_effort], instrument hours allocated once, [EV-PROGRAMME-ESTABLISHED], Pass 7a]
+  CMD-RESEARCH-REVISE: [research, "P A", N, programme head, ENT-RESEARCH_PROGRAMME, "portfolio", OS-KNOW, E7, I, [f.research.portfolio], eligible techs only, [EV-PROGRAMME-REVISED], Pass 7a]
+  CMD-TECH-LICENSE: [research, "P A", N, rights holder, ENT-RIGHT, "work, licensee, terms", OS-LEDGER, P9, I, [f.right.holder], copies non-rival; physical copies rival, [EV-RIGHT-GRANTED], Pass 7a]
+  CMD-WORK-TRANSLATE: [knowledge, "P A", N, institution, ENT-INTELLECTUAL_WORK, "target language", OS-KNOW, E7, P, [f.work.language], translator competence required, [EV-WORK-CREATED], Pass 7a]
+  CMD-ARCH-EXCAVATE: [knowledge, "P A", N, excavation permit, ENT-REMAIN, "method", OS-RECORD, E10, P, [f.remain.preservation], evidence is found once; interpretation separate, [EV-EVIDENCE-RECOVERED], Pass 7a]
+  CMD-ENV-CONSERVE: [biology_environment, "P A", N, land authority, ENT-BIOTIC_STOCK, "protection or restoration programme", OS-PROJ, P2, P, [f.project.state], none, [EV-PROJECT-PROPOSED], Pass 7d]
+  CMD-ENV-WITHDRAW_WATER: [biology_environment, "P A S", N, water right, ENT-WATER_BODY, "quantity", OS-HYDRO, E4, I, [f.water.withdrawn], sum <= available; rights priority, [EV-WATER-ALLOCATED], Pass 4]
+  CMD-CULTURE-SPONSOR: [culture, "P A", N, institution, ENT-PROJECT, "cultural programme", OS-PROJ, P2, P, [f.project.state], no direct rewrite of culture, [EV-PROJECT-PROPOSED], Pass 7a]
+  CMD-LANG-POLICY: [culture, "P A", N, polity law power, ENT-LAW, "language policy", OS-POLITY, E8, I, [f.law.rule], none, [EV-LAW-ENACTED], Pass 7a]
+  CMD-ORG-FOUND: [organisations, "P A S", N, founders, ENT-INSTITUTION, "archetype, charter, capital", OS-INST, E8, I, [f.inst.archetype, f.inst.charter, f.inst.treasury], none, [EV-INSTITUTION-FOUNDED], Pass 5]
+  CMD-ORG-RESTRUCTURE: [organisations, "P A", N, governing body, ENT-INSTITUTION, "merge, split, subsidiary", OS-INST, E8, I, [f.inst.parent, f.inst.successors], assets and liabilities follow succession rule, [EV-INSTITUTION-RESTRUCTURED], Pass 5]
+  CMD-ORG-DISSOLVE: [organisations, "P A", N, governing body or court, ENT-INSTITUTION, "-", OS-INST, E8, I, [f.inst.successors], liabilities never erased, [EV-INSTITUTION-DISSOLVED], Pass 5]
+  CMD-ORG-NATIONALISE: [organisations, "P A", N, polity law power, ENT-INSTITUTION, "compensation terms", OS-POLITY, E8, I, [f.inst.charter], operative rule decides compensation, [EV-INSTITUTION-RESTRUCTURED], Pass 5]
+  CMD-OFFICE-APPOINT: [offices, "P A S", N, appointing power or electorate, ENT-OFFICE, "candidate", OS-INST, P8, I, [f.office.holder], competing appointments resolved by procedure, [EV-OFFICE-FILLED], Pass 5]
+  CMD-OFFICE-DISMISS: [offices, "P A", N, dismissing power, ENT-OFFICE, "-", OS-INST, P8, I, [f.office.holder], none, [EV-OFFICE-VACATED], Pass 5]
+  CMD-OFFICE-DELEGATE: [offices, "P A", N, office power, ENT-MANDATE, "scope, expiry", OS-INST, P8, I, [f.mandate.scope, f.mandate.expiry, f.office.mandates], scope subset of grantor powers, [EV-MANDATE-GRANTED], Pass 5]
+  CMD-OFFICE-REVOKE: [offices, "P A", N, grantor, ENT-MANDATE, "-", OS-INST, P8, I, [f.mandate.expiry], none, [EV-MANDATE-ENDED], Pass 5]
+  CMD-LAW-ENACT: [government_law, "P A", N, legislative procedure, ENT-LAW, "rule template, scope", OS-POLITY, E8, P, [f.law.rule, f.law.in_force, f.jur.places, f.jur.polity], collective approval, [EV-LAW-ENACTED], Pass 5]
+  CMD-LAW-REPEAL: [government_law, "P A", N, legislative procedure, ENT-LAW, "-", OS-POLITY, E8, I, [f.law.in_force], none, [EV-LAW-REPEALED], Pass 5]
+  CMD-LAW-GRANT_LICENCE: [government_law, "P A", N, licensing authority, ENT-RIGHT, "form, holder, term", OS-LEDGER, P9, I, [f.right.holder, f.right.valid_until], exclusive grants never double awarded, [EV-RIGHT-GRANTED], Pass 5]
+  CMD-LAW-ATTEMPT_UNLAWFUL: [government_law, "P A", U, physical capability only, ENT-RIGHT, "unlawful action type (seizure, evasion)", OS-POLITY, P8, I, [f.right.legal_vs_effective], physical constraints still apply; consequences emitted, [EV-UNLAWFUL-ATTEMPT], Pass 5]
+  CMD-FIN-BUDGET: [financial, "P A", N, budget authority, ENT-ACCOUNT, "allocations", OS-LEDGER, E6, I, [f.account.balance], allocations <= balance + authorised credit, [EV-BUDGET-SET], Pass 7b]
+  CMD-FIN-BORROW: [financial, "P A", N, borrowing power, ENT-CLAIM, "lender, principal, terms", OS-LEDGER, E6, I, [f.claim.principal, f.account.balance, f.claim.creditor, f.claim.debtor, f.claim.state], both parties consent, [EV-CLAIM-CREATED], Pass 7b]
+  CMD-FIN-REPAY: [financial, "P A S", N, debtor, ENT-CLAIM, "amount", OS-LEDGER, E6, I, [f.claim.principal, f.account.balance, f.claim.state], none, [EV-CLAIM-SETTLED], Pass 7b]
+  CMD-FIN-ISSUE: [financial, "P A", N, monetary or issuing authority, ENT-CURRENCY, "instrument, amount", OS-LEDGER, E6, I, [f.account.balance], authorised creation only, [EV-ISSUANCE], Pass 7b]
+  CMD-FIN-TAX: [financial, "S", N, operative tax law, ENT-ACCOUNT, "-", OS-LEDGER, E6, I, [f.account.balance], none, [EV-TAX-COLLECTED], Pass 7b]
+  CMD-DIPLO-PROPOSE: [diplomacy, "P A", N, foreign affairs power, ENT-TREATY, "terms", OS-DIPLO, P5, I, [f.treaty.terms, f.treaty.state], none, [EV-TREATY-PROPOSED], Pass 5]
+  CMD-DIPLO-RATIFY: [diplomacy, "P A", N, ratifying body, ENT-TREATY, "-", OS-DIPLO, P5, I, [f.treaty.state], all parties, [EV-TREATY-IN-FORCE], Pass 5]
+  CMD-DIPLO-TERMINATE: [diplomacy, "P A", N, foreign affairs power, ENT-TREATY, "-", OS-DIPLO, P5, I, [f.treaty.state], per treaty terms, [EV-TREATY-ENDED], Pass 5]
+  CMD-DIPLO-RECOGNISE: [diplomacy, "P A", N, head of state power, ENT-POLITY, "target polity", OS-DIPLO, P5, I, [f.treaty.state], none, [EV-RECOGNITION], Pass 5]
+  CMD-MIL-MOBILISE: [military, "P A", N, military command power, ENT-FORMATION, "cohorts, size", OS-MIL, P8, P, [f.formation.personnel, f.formation.command], people conserved, [EV-FORMATION-MOBILISED], Pass 7c]
+  CMD-MIL-DEMOBILISE: [military, "P A", N, military command power, ENT-FORMATION, "size", OS-MIL, P8, I, [f.formation.personnel], people conserved, [EV-FORMATION-DEMOBILISED], Pass 7c]
+  CMD-MIL-DEPLOY: [military, "P A", N, command, ENT-FORMATION, "destination, mission", OS-MIL, P6, P, [f.formation.location], movement capacity, [EV-FORMATION-MOVED], Pass 7c]
+  CMD-MIL-RESUPPLY: [military, "P A", N, command and custodian, ENT-FORMATION, "supply bundle", OS-MIL, P6, I, [f.formation.supply], material conserved, [EV-STOCK-TRANSFERRED], Pass 7c]
+  CMD-MIL-SET_DOCTRINE: [military, "P A", N, command, ENT-STANDING_ORDER, "doctrine or standing mission", OS-TIME, P3, O, [f.order.parameters], none, [EV-ORDER-ISSUED], Pass 7c]
+  CMD-HERITAGE-PROTECT: [heritage, "P A", N, heritage authority, ENT-REMAIN, "protection status", OS-POLITY, E8, I, [f.law.rule], none, [EV-LAW-ENACTED], Pass 7a]
+  CMD-HERITAGE-RESTORE: [heritage, "P A", N, owner and authority, ENT-FACILITY, "restoration project", OS-PROJ, P2, P, [f.project.state], physical and heritage history kept distinct, [EV-PROJECT-PROPOSED], Pass 6]
+  CMD-DEBUG-INSPECT: [scenario_debug, "C", R, creator privilege, any, "query", OS-CAMPAIGN, P1, I, [], read only, [], Pass 2]
+  CMD-DEBUG-EDIT: [scenario_debug, "C", R, creator privilege, any, "typed reconciled edit with provenance", OS-CAMPAIGN, P1, I, [f.campaign.validation_mode], revalidate before normal play, [EV-PRIVILEGED-EDIT], Pass 2]
+  CMD-DEBUG-INVALID_STATE: [scenario_debug, "C", D, diagnostic privilege, any, "deliberately invalid state for tests", OS-CAMPAIGN, P1, I, [f.campaign.validation_mode], quarantined; never publishes or saves as campaign, [EV-PRIVILEGED-EDIT], Pass 2]
+  CMD-SCENARIO-IMPORT: [scenario_debug, "C", R, creator privilege, ENT-CAMPAIGN, "snapshot or authored scenario with provenance", OS-CAMPAIGN, P1, I, [f.campaign.manifest], staged initialisation order and validation, [EV-CAMPAIGN-STARTED], Pass 2]
+autonomous_processes:   # state changes without commands (coverage of initiation paths); writes declare the fields each process updates
+  - {id: PROC-SCHEDULER, owner: OS-TIME, stage: P1, events: [EV-TIME-ADVANCED], writes: [f.clock.phase, f.clock.now, f.pending.due_at]}
+  - {id: PROC-TERRAIN, owner: OS-TERRAIN, stage: E1, events: [EV-TERRAIN-CHANGED], writes: [f.zone.elevation_m, f.zone.land_area, f.deposit.accessibility]}
+  - {id: PROC-AI-PLANNING, owner: OS-AI, stage: P2, events: [EV-AI-PLAN-UPDATED], writes: [f.ai.objectives, f.ai.plan]}
+  - {id: PROC-NETWORK-DELIVERY, owner: OS-TRANSPORT, stage: E5, events: [EV-SERVICE-DELIVERED], writes: [f.svc.delivered, f.svc.allocated]}
+  - {id: PROC-CONTRACT-PERFORMANCE, owner: OS-LEDGER, stage: E6, events: [EV-CONTRACT-PERFORMED], writes: [f.contract.performance, f.claim.state]}
+  - {id: PROC-ENTITY, owner: OS-ENTITY, stage: E8, events: [EV-ENTITY-CHANGED], writes: [f.entity.polities]}
+  - {id: PROC-UI, owner: OS-UI, stage: P11, events: [EV-UI-ACKNOWLEDGED], writes: [f.ui.notifications_seen, f.ui.view_state]}
+  - {id: PROC-DEMOGRAPHY, owner: OS-POP, stage: E3, events: [EV-POP-RECONCILED]}
+  - {id: PROC-ECOLOGY, owner: OS-ECOLOGY, stage: E2, events: [EV-ECOLOGY-CHANGED]}
+  - {id: PROC-CLIMATE, owner: OS-CLIMATE, stage: E1, events: [EV-CLIMATE-UPDATED]}
+  - {id: PROC-HYDROLOGY, owner: OS-HYDRO, stage: E1, events: [EV-WATER-ALLOCATED]}
+  - {id: PROC-HAZARD, owner: OS-HAZARD, stage: P4, events: [EV-HAZARD-REALISED], writes: [f.hazard.intensity, f.hazard.footprint]}
+  - {id: PROC-DISCOVERY, owner: OS-KNOW, stage: E7, events: [EV-TECH-DISCOVERED]}
+  - {id: PROC-DIFFUSION, owner: OS-KNOW, stage: E7, events: [EV-TECH-ADOPTED]}
+  - {id: PROC-CULTURE, owner: OS-CULTURE, stage: E8, events: [EV-CULTURE-SHIFT]}
+  - {id: PROC-MARKET, owner: OS-MARKET, stage: E5, events: [EV-MARKET-CLEARED], writes: [f.market.clearing_price, f.market.volume]}
+  - {id: PROC-DECAY, owner: OS-RECORD, stage: E10, events: [EV-REMAIN-DETERIORATED]}
+  - {id: PROC-CHARACTER, owner: OS-CHAR, stage: P8, events: [EV-CHARACTER-BORN, EV-CHARACTER-DIED], writes: [f.char.died_at, f.char.traits, f.char.kin]}
+  - {id: PROC-ASSET-WEAR, owner: OS-PROD, stage: E4, events: [EV-ASSET-FAILED]}
+  - {id: PROC-ORDER-EXPIRY, owner: OS-TIME, stage: P3, events: [EV-ORDER-ENDED]}
+  - {id: PROC-SCORING, owner: OS-OBS, stage: E9, events: [EV-ACHIEVEMENT]}
+worked_examples: specs/phase0/fixtures.yaml#FX0-ALLOC, FX0-APPROVAL, FX0-UNLAWFUL, FX0-SALE, FX0-INTERRUPT

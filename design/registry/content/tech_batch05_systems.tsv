@@ -1,0 +1,172 @@
+# TIDR technology nodes, batch 05: thin-subtree fill for ENR, INF, HUM, FRO (27 Nov 2026). Nuclear and security entries stay at strategic level; FTL entries are fictional.
+# ---- ENR
+rotary_converters	Rotary converters	ENR.ELG.CNV	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:alternator ; t:dynamo ; t:ac_grid|t:dc_local_grid	N	
+treadwheel_cranes	Treadwheel cranes	ENR.MUS.ANM	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:pulley ; t:wheel_axle ; t:carpentry	N	terminal: construction lifting capacity (R8)
+belt_drives	Belt drives	ENR.MUS.TRM	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:leatherworking ; t:wheel_axle ; t:plain_bearings	N	
+roller_chains	Roller chains	ENR.MUS.TRM	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:milling_machine|t:screw_cutting_lathe ; t:alloy_steel|t:carburising_quench	N	
+industrial_gearboxes	Industrial gearboxes	ENR.MUS.TRM	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:milling_machine ; t:ball_bearings ; t:alloy_steel	N	
+horizontal_windmill	Vertical-axis windmill	ENR.MUS.WND	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:sail_rig|t:basketry ; t:wheel_axle ; t:carpentry	N	
+tower_mill	Tower mill with fantail	ENR.MUS.WND	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:windmill ; t:gearing ; t:masonry	N	
+overshot_wheel	Engineered overshot wheel	ENR.MUS.WTR	ENGM	EST	H3	ENGINEERING_WORK	eng: t:water_wheel ; t:practical_geometry ; t:cast_iron_foundry|t:carpentry	N	
+research_reactors	Research reactors (strategic level)	ENR.NUC.FIS	INTEG	EST	H6	ENGINEERING_WORK	eng: t:nuclear_fission_physics ; t:process_control ; t:alloy_steel	N	
+nuclear_fuel_cycle_strategic	Nuclear fuel supply (strategic accounting only)	ENR.NUC.FIS	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:nuclear_fission_physics ; t:rare_metal_refining ; t:process_control	N	terminal: fuel supply accounting (R6, R15)
+advanced_reactor_designs	Advanced reactor designs (strategic level)	ENR.NUC.FIS	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:fission_reactor_power ; t:reactor_safety ; t:superalloys|t:high_performance_materials	N	terminal: generation options (R10, R15)
+tokamak_experiments	Magnetic confinement experiments	ENR.NUC.FUS	INTEG	EST	H6	ENGINEERING_WORK	eng: t:plasma_physics ; t:transformer ; t:vacuum_pump	N	
+inertial_confinement	Inertial confinement research	ENR.NUC.FUS	FRONT	EXT	H7	FRONTIER_STAGED	fr: t:laser ; t:plasma_physics ; t:supercomputing	N	
+radiation_protection	Radiation protection	ENR.NUC.SAF	PRACT	EST	H5	SYNTHESIS	syn: t:radioactivity ; t:medical_xray|t:nuclear_fission_physics	N	
+nuclear_safeguards	Nuclear material accountancy and safeguards	ENR.NUC.SAF	PRACT	EST	H6	SYNTHESIS	syn: t:fission_reactor_power|t:research_reactors ; t:double_entry ; t:bureaucratic_administration	N	terminal: verification and treaty compliance (M15, D3)
+ground_source_heat	Ground-source heat	ENR.REN.GTH	INTEG	EST	H6	ENGINEERING_WORK	eng: t:heat_pumps ; t:deep_well_drilling	N	
+enhanced_geothermal	Enhanced geothermal systems	ENR.REN.GTH	INTEG	EXT	H7	ENGINEERING_WORK	eng: t:geothermal_power ; t:oil_drilling ; t:geophysical_survey	N	
+load_forecasting	Load forecasting	ENR.STO.DSP	COMPM	EST	H6	THEORY_EFFORT	th: t:statistical_inference ; t:ac_grid	N	
+unit_commitment	Unit commitment optimisation	ENR.STO.DSP	COMPM	EST	H6	THEORY_EFFORT	th: t:integer_programming ; t:grid_interconnection ; w:t:load_forecasting	N	
+crucible_furnaces	Crucible furnaces	ENR.THM.FUR	DESIGN	EST	H2	CRAFT_EXPOSURE	emp: t:refractory_crucibles ; t:bellows	N	
+cupola_furnace	Cupola furnace	ENR.THM.FUR	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:coke_making ; t:refractory_bricks ; t:cast_iron_foundry	N	
+diesel_engine	Diesel engine	ENR.THM.ICE	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:internal_combustion_engine ; t:alloy_steel ; t:petroleum_refining ; w:t:turbochargers	N	
+stationary_gas_engines	Stationary gas engines	ENR.THM.ICE	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:internal_combustion_engine ; t:coal_gas|o:gas_fields	N	
+electronic_fuel_injection	Electronic engine management	ENR.THM.ICE	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:internal_combustion_engine ; t:microprocessor	N	
+waste_heat_boilers	Waste-heat boilers	ENR.THM.REC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:heat_recovery_regenerator ; t:water_tube_boiler	N	
+combined_heat_power	Combined heat and power	ENR.THM.REC	INTEG	EST	H6	ENGINEERING_WORK	eng: t:steam_turbine|t:gas_turbine ; t:pipe_networks ; t:heat_transfer ; w:t:exergy_analysis	N	
+air_traffic_control	Air traffic control	ENR.TRN.AIR	INTEG	EST	H6	ENGINEERING_WORK	eng: t:radar ; t:radio_communication ; t:jet_aviation|t:powered_flight	N	
+canal_inclines	Canal inclines and boat lifts	ENR.TRN.CAN	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:pound_lock ; t:steam_engine_rotary|t:hydraulic_press	N	
+archimedes_screw	Screw pump	ENR.WAT.PMP	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:screw_mechanisms ; t:carpentry	N	
+nightsoil_collection	Nightsoil collection	ENR.WAT.SAN	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:latrines ; t:manuring	N	
+water_closet	Flush water closet	ENR.WAT.SAN	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:pipe_networks|t:aqueduct_conveyance ; t:float_regulators ; t:sanitary_ware	N	
+sewage_farms	Sewage farms	ENR.WAT.SAN	INTEG	EST	H4	ENGINEERING_WORK	eng: t:sewer_systems ; t:manuring ; t:soil_chemistry	N	
+public_fountains	Public fountains and standpipes	ENR.WAT.UTL	INTEG	EST	H2	ENGINEERING_WORK	eng: t:aqueduct_conveyance ; t:masonry	N	
+water_utility_management	Water utility management	ENR.WAT.UTL	PRACT	EST	H5	SYNTHESIS	syn: t:integrated_utilities ; t:double_entry ; t:water_meters	N	
+# ---- INF
+large_language_models	Large language models (strategic)	INF.AIX.ADV	COMPM	EST	H8	THEORY_EFFORT	th: t:neural_networks ; t:supercomputing ; t:computational_linguistics ; w:t:ai_accelerators	N	
+ai_evaluation_assurance	AI evaluation and assurance	INF.AIX.ADV	PRACT	EST	H8	SYNTHESIS	syn: t:advanced_machine_intelligence|t:large_language_models ; t:formal_verification|t:statistical_inference	N	terminal: AI capability governance (K13)
+autonomous_research_agents	Autonomous research agents	INF.AIX.ADV	FRONT	EXT	H8	FRONTIER_STAGED	fr: t:large_language_models ; t:exascale_simulation|t:supercomputing	N	terminal: research effort multiplier for institutions (K22, K27)
+perceptrons	Perceptrons	INF.AIX.NEU	COMPM	EST	H6	THEORY_EFFORT	th: t:statistical_inference ; t:electronic_computer	N	
+backpropagation	Backpropagation training	INF.AIX.NEU	COMPM	EST	H7	THEORY_EFFORT	th: t:perceptrons ; t:calculus	N	
+ai_accelerators	Neural network accelerators	INF.AIX.NEU	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:neural_networks ; t:advanced_node_chips|t:microprocessor	N	
+pattern_recognition	Pattern recognition	INF.AIX.STA	COMPM	EST	H6	THEORY_EFFORT	th: t:statistical_inference ; t:electronic_computer	N	
+recommender_systems	Recommender systems	INF.AIX.STA	COMPM	EST	H7	THEORY_EFFORT	th: t:statistical_learning ; t:databases	N	terminal: digital economy demand matching (E26)
+anomaly_detection	Anomaly detection	INF.AIX.STA	COMPM	EST	H7	THEORY_EFFORT	th: t:statistical_learning ; t:databases	N	
+automated_theorem_proving	Automated theorem proving	INF.AIX.SYM	COMPM	EST	H6	THEORY_EFFORT	th: t:predicate_logic ; t:algorithms_programming	N	
+knowledge_representation	Knowledge representation	INF.AIX.SYM	COMPM	EST	H7	THEORY_EFFORT	th: t:predicate_logic ; t:databases	N	
+planning_algorithms	Automated planning	INF.AIX.SYM	COMPM	EST	H7	THEORY_EFFORT	th: t:algorithms_programming ; t:operations_research|t:predicate_logic	N	
+autopilots	Autopilots	INF.AUT.AUT	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:servomechanisms ; t:flight_control_systems	N	
+driver_assistance	Driver assistance systems	INF.AUT.AUT	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:pattern_recognition ; t:motor_vehicle ; t:microprocessor	N	
+autonomous_drones	Autonomous drones (civil)	INF.AUT.AUT	DESIGN	EST	H8	ENGINEERING_WORK	eng: t:autopilots ; t:satellite_navigation ; t:lithium_battery	N	
+mechanical_automata	Mechanical automata	INF.AUT.ROB	DESIGN	EST	H3	ENGINEERING_WORK	eng: t:gearing ; t:mechanical_clock	N	
+teleoperators	Teleoperators	INF.AUT.ROB	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:servomechanisms ; t:radio_communication|t:electrical_components	N	
+collaborative_robots	Collaborative robots	INF.AUT.ROB	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:industrial_robotics ; t:pattern_recognition	N	
+photoelectric_sensors	Photoelectric sensors	INF.AUT.SEN	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:vacuum_tube|t:semiconductor_diode ; t:cathode_rays	N	
+machine_vision	Machine vision	INF.AUT.SEN	COMPM	EST	H7	THEORY_EFFORT	th: t:pattern_recognition ; t:integrated_circuit	N	
+mems_sensors	Micro-electromechanical sensors	INF.AUT.SEN	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:photolithography ; t:etching_processes	N	
+relay_computers	Relay computers	INF.CMP.ELC	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:switching_algebra ; t:telephone ; t:tabulating_machine	N	
+transistor_computers	Transistorised computers	INF.CMP.ELC	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:electronic_computer ; t:transistor	N	
+astrolabe	Astrolabe	INF.CMP.MCH	DESIGN	EST	H2	ENGINEERING_WORK	eng: t:spherical_trigonometry ; t:bronze_casting ; t:astronomical_records	N	
+punched_card_processing	Punched-card data processing	INF.CMP.PRG	INTEG	EST	H5	ENGINEERING_WORK	eng: t:tabulating_machine ; t:filing_systems	N	
+coaxial_cable	Coaxial cable	INF.COM.FIB	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:insulated_cable ; t:telephone	N	
+submarine_telegraph	Submarine telegraph cable	INF.COM.FIB	INTEG	EST	H4	ENGINEERING_WORK	eng: t:electric_telegraph ; t:insulated_cable ; t:steamship	N	
+signal_lamps	Heliographs and signal lamps	INF.COM.OPT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:semaphore_telegraph ; t:lens_grinding|t:incandescent_lamp	N	
+radar	Radar	INF.COM.RAD	INTEG	EST	H6	ENGINEERING_WORK	eng: t:microwave_engineering ; t:radio_communication ; t:electronic_instrumentation	N	
+broadcast_radio	Broadcast radio	INF.COM.RAD	INTEG	EST	H5	ENGINEERING_WORK	eng: t:radio_communication ; t:vacuum_tube	N	
+telephone_exchanges	Telephone exchanges	INF.COM.TEL	INTEG	EST	H5	ENGINEERING_WORK	eng: t:telephone ; t:switching_algebra|t:electromagnetism_discovery	N	
+long_distance_telephony	Long-distance telephony	INF.COM.TEL	INTEG	EST	H5	ENGINEERING_WORK	eng: t:telephone ; t:vacuum_tube ; t:coaxial_cable|t:underground_cable	N	
+spiking_neural_models	Spiking neural models	INF.HPC.NMR	COMPM	EST	H7	THEORY_EFFORT	th: t:neuroscience ; t:numerical_methods	N	
+memristive_devices	Memristive devices	INF.HPC.NMR	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:nanoscience ; t:chemical_vapour_deposition	N	
+analog_ai_accelerators	Analog in-memory accelerators	INF.HPC.NMR	DESIGN	EXT	H8	ENGINEERING_WORK	eng: t:memristive_devices ; t:neural_networks	N	
+vector_processors	Vector processors	INF.HPC.PAR	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:integrated_circuit ; t:numerical_methods	N	
+gpu_computing	General-purpose GPU computing	INF.HPC.PAR	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:advanced_node_chips|t:microprocessor ; t:parallel_algorithms	N	
+quantum_algorithms	Quantum algorithms	INF.HPC.QNT	MATH	EST	H7	THEORY_EFFORT	th: t:quantum_mechanics_formal ; t:complexity_theory	N	
+quantum_error_correction	Quantum error correction	INF.HPC.QNT	MATH	EST	H8	THEORY_EFFORT	th: t:quantum_algorithms ; t:information_theory	N	
+quantum_communication	Quantum communication links	INF.HPC.QNT	INTEG	EXT	H8	ENGINEERING_WORK	eng: t:laser ; t:optical_fibre_networks ; t:quantum_mechanics_formal	N	
+protocol_standardisation	Telecommunication protocol standardisation	INF.NET.INT	PRACT	EST	H6	SYNTHESIS	syn: t:national_standards_bodies ; t:telephone_exchanges	N	
+open_data_formats	Open data formats	INF.NET.INT	PRACT	EST	H7	SYNTHESIS	syn: t:interoperability_standards ; t:databases	N	
+resilient_network_design	Resilient network design	INF.NET.INT	ENGM	EST	H7	ENGINEERING_WORK	eng: t:digital_networks ; t:reliability_engineering ; t:network_science	N	
+packet_switching	Packet switching	INF.NET.PRT	MATH	EST	H6	THEORY_EFFORT	th: t:queueing_theory ; t:electronic_computer	N	
+internetworking	Internetworking protocols	INF.NET.PRT	COMPM	EST	H7	ENGINEERING_WORK	eng: t:packet_switching ; t:digital_networks	N	
+content_distribution	Content distribution networks	INF.NET.PRT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:internetworking ; t:databases ; t:optical_fibre_networks	N	
+public_key_cryptography	Public-key cryptography	INF.NET.SEC	MATH	EST	H7	THEORY_EFFORT	th: t:cryptography ; t:number_theory ; t:electronic_computer	N	
+security_operations	Defensive security operations (strategic)	INF.NET.SEC	PRACT	EST	H7	SYNTHESIS	syn: t:information_security ; t:distributed_software ; w:t:anomaly_detection	N	
+magnetic_recording	Magnetic recording	INF.REC.DIG	DESIGN	EST	H5	ENGINEERING_WORK	eng: t:electromagnetic_induction ; t:wire_drawing|t:industrial_polymers	N	
+optical_discs	Optical discs	INF.REC.DIG	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:laser ; t:industrial_polymers ; t:integrated_circuit	N	
+wood_pulp_paper	Wood-pulp paper	INF.REC.PAP	PROCESS	EST	H4	INDUSTRIAL_TRIAL	ind: t:paper_making ; t:sawmill|t:steam_engine_rotary ; t:alkali_industry	N	
+compilers	Compilers	INF.SFT.ALG	COMPM	EST	H6	THEORY_EFFORT	th: t:algorithms_programming ; t:predicate_logic|t:boolean_logic	N	
+client_server_systems	Client-server systems	INF.SFT.DST	COMPM	EST	H7	ENGINEERING_WORK	eng: t:operating_systems ; t:digital_networks ; t:databases	N	
+cloud_computing	Cloud computing	INF.SFT.DST	INTEG	EST	H7	ENGINEERING_WORK	eng: t:distributed_software ; t:optical_fibre_networks	N	
+open_source_development	Open-source development practice	INF.SFT.DST	PRACT	EST	H7	SYNTHESIS	syn: t:algorithms_programming ; t:digital_networks	N	
+time_sharing	Time-sharing systems	INF.SFT.OSD	COMPM	EST	H6	ENGINEERING_WORK	eng: t:operating_systems	N	
+graphical_user_interfaces	Graphical user interfaces	INF.SFT.OSD	COMPM	EST	H7	ENGINEERING_WORK	eng: t:operating_systems ; t:microprocessor	N	
+# ---- HUM
+legal_education	Legal education	HUM.ADM.JUR	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:jurisprudence ; t:scholarly_schools	N	
+international_law	International law	HUM.ADM.JUR	THEORY	EST	H4	THEORY_EFFORT	th: t:jurisprudence ; t:printing_press	N	terminal: treaty drafting and dispute settlement (D3, D19)
+merit_civil_service	Merit-based civil service	HUM.ADM.PAD	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:bureaucratic_administration ; t:scholarly_schools|t:written_record	N	terminal: administrative capacity (S28)
+fiscal_administration	Fiscal administration and cameralism	HUM.ADM.PAD	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:double_entry ; t:bureaucratic_administration	N	terminal: state fiscal capacity (E30)
+thematic_mapping	Thematic mapping	HUM.CAR.GIS	PRACT	EST	H4	SYNTHESIS	syn: t:mapmaking ; t:statistical_inference|t:census_registers	N	
+spatial_statistics	Spatial statistics	HUM.CAR.GIS	MATH	EST	H6	THEORY_EFFORT	th: t:statistical_inference ; t:geodesy|t:mapmaking	N	
+digital_cartography	Digital cartography	HUM.CAR.GIS	COMPM	EST	H7	ENGINEERING_WORK	eng: t:gis ; t:satellite_navigation|t:satellite_remote_sensing	N	
+portolan_charts	Portolan sea charts	HUM.CAR.SUR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:mapmaking ; t:magnetic_compass ; t:pilotage	N	
+map_projections	Map projections	HUM.CAR.SUR	MATH	EST	H3	THEORY_EFFORT	th: t:spherical_trigonometry ; t:mapmaking	N	
+cost_accounting	Cost accounting	HUM.ECO.ACC	PRACT	EST	H4	SYNTHESIS	syn: t:double_entry ; t:industrial_management|t:interchangeable_parts	N	terminal: firm cost control (E8)
+auditing	Auditing	HUM.ECO.ACC	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:double_entry ; t:codified_law	N	terminal: corruption detection (S8)
+political_economy	Political economy	HUM.ECO.MOD	THEORY	EST	H4	THEORY_EFFORT	th: t:double_entry ; t:written_record ; t:printing_press	N	
+marginalist_economics	Marginalist economics	HUM.ECO.MOD	THEORY	EST	H5	THEORY_EFFORT	th: t:political_economy ; t:calculus	N	
+input_output_analysis	Input-output analysis	HUM.ECO.MOD	COMPM	EST	H6	THEORY_EFFORT	th: t:national_accounts ; t:linear_algebra	N	
+price_indices	Price indices	HUM.ECO.STA	MATH	EST	H5	THEORY_EFFORT	th: t:statistical_inference ; t:double_entry	N	terminal: inflation measurement (E31)
+trade_statistics	Trade statistics	HUM.ECO.STA	PRACT	EST	H4	SYNTHESIS	syn: t:bureaucratic_administration ; t:double_entry ; t:census_registers	N	
+labour_force_surveys	Labour force surveys	HUM.ECO.STA	PRACT	EST	H6	SYNTHESIS	syn: t:sampling_surveys ; t:census_registers	N	
+universities	Universities	HUM.EDU.ACR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:scholarly_schools ; t:codified_law	N	
+standardised_examinations	Standardised examinations	HUM.EDU.ACR	PRACT	EST	H2	CRAFT_EXPOSURE	emp: t:scholarly_schools ; t:bureaucratic_administration	N	
+pedagogy_theory	Pedagogical theory	HUM.EDU.TCH	THEORY	EST	H4	THEORY_EFFORT	th: t:scholarly_schools ; t:printing_press	N	
+mass_schooling	Mass schooling	HUM.EDU.TCH	PRACT	EST	H4	SYNTHESIS	syn: t:printing_press ; t:bureaucratic_administration ; t:pedagogy_theory	N	
+distance_learning	Distance learning	HUM.EDU.TCH	INTEG	EST	H7	ENGINEERING_WORK	eng: t:digital_networks ; t:mass_schooling	N	
+antiquarianism	Antiquarianism	HUM.HIS.ARC	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:chronicles ; t:printing_press|t:libraries_archives	N	
+archaeological_field_survey	Archaeological field survey	HUM.HIS.ARC	ENGM	EST	H5	ENGINEERING_WORK	eng: t:scientific_archaeology ; t:photogrammetry|t:mapmaking	N	terminal: site detection (K66)
+archaeological_remote_sensing	Archaeological remote sensing	HUM.HIS.ARC	ENGM	EST	H7	ENGINEERING_WORK	eng: t:scientific_archaeology ; t:satellite_remote_sensing|t:remote_sensing	N	terminal: site detection (K66)
+typological_seriation	Typological seriation	HUM.HIS.DAT	THEORY	EST	H4	THEORY_EFFORT	th: t:antiquarianism ; t:stratigraphy	N	terminal: relative dating (K68)
+dendrochronology	Dendrochronology	HUM.HIS.DAT	OBS	EST	H5	OBSERVATION	obs: t:scientific_archaeology|t:scientific_forestry ; t:statistical_inference	N	terminal: absolute dating (K68)
+palaeography	Palaeography and diplomatics	HUM.HIS.DOC	THEORY	EST	H3	THEORY_EFFORT	th: t:chronicles ; t:libraries_archives	N	terminal: document authentication (X22)
+language_family_reconstruction	Language family reconstruction	HUM.LNG.CMP	THEORY	EST	H4	THEORY_EFFORT	th: t:philology ; t:printing_press	N	terminal: linguistic lineage knowledge (P41)
+dialectology	Dialectology	HUM.LNG.CMP	PRACT	EST	H5	SYNTHESIS	syn: t:philology ; t:mapmaking|t:sampling_surveys	N	terminal: variety identification (P40)
+speech_recognition	Speech recognition	HUM.LNG.CPL	COMPM	EST	H7	THEORY_EFFORT	th: t:computational_linguistics ; t:pattern_recognition	N	terminal: translation and transcription capacity (K71)
+corpus_linguistics	Corpus linguistics	HUM.LNG.CPL	COMPM	EST	H6	THEORY_EFFORT	th: t:philology ; t:electronic_computer	N	
+machine_translation	Machine translation	HUM.LNG.CPL	COMPM	EST	H7	THEORY_EFFORT	th: t:computational_linguistics ; t:statistical_learning	N	terminal: translation capacity (K71)
+bilingual_glossaries	Bilingual glossaries	HUM.LNG.GRM	PRACT	EST	H1	CRAFT_EXPOSURE	emp: t:written_record ; t:oral_tradition	N	
+phonetic_notation	Phonetic notation	HUM.LNG.GRM	THEORY	EST	H4	THEORY_EFFORT	th: t:grammar_lexicography ; t:acoustics|t:printing_press	N	terminal: language documentation (P41)
+standard_dictionaries	Standard dictionaries	HUM.LNG.GRM	PRACT	EST	H3	CRAFT_EXPOSURE	emp: t:grammar_lexicography ; t:printing_press	N	terminal: language standardisation (S41)
+life_tables	Life tables	HUM.SOC.DEM	MATH	EST	H3	THEORY_EFFORT	th: t:census_registers ; t:probability_theory	N	
+demographic_transition_theory	Demographic transition theory	HUM.SOC.DEM	THEORY	EST	H5	THEORY_EFFORT	th: t:demography_science ; t:national_accounts|t:statistical_inference	N	
+population_projection	Population projection	HUM.SOC.DEM	COMPM	EST	H5	THEORY_EFFORT	th: t:life_tables ; t:demography_science ; w:t:demographic_transition_theory	N	terminal: demographic forecasts (X14, P2)
+kinship_studies	Kinship studies	HUM.SOC.NET	THEORY	EST	H5	THEORY_EFFORT	th: t:sociology ; t:oral_tradition	N	
+diffusion_of_innovations	Diffusion of innovations research	HUM.SOC.NET	THEORY	EST	H6	THEORY_EFFORT	th: t:sociology ; t:statistical_inference	N	terminal: diffusion policy evidence (K3)
+social_media_analytics	Social media analytics	HUM.SOC.NET	COMPM	EST	H7	THEORY_EFFORT	th: t:network_analysis ; t:statistical_learning ; t:digital_networks ; w:t:agent_based_modelling	N	terminal: information ecosystem analysis (S20)
+ethnography	Ethnography	HUM.SOC.SOC	PRACT	EST	H4	SYNTHESIS	syn: t:chronicles ; t:naturalist_expeditions|t:ocean_navigation	N	
+opinion_polling	Public opinion polling	HUM.SOC.SOC	PRACT	EST	H5	SYNTHESIS	syn: t:sampling_surveys ; t:telephone|t:postal_relay	N	terminal: approval measurement (S1, P37)
+urban_sociology	Urban sociology	HUM.SOC.SOC	THEORY	EST	H5	THEORY_EFFORT	th: t:sociology ; t:census_registers	N	terminal: urban quality-of-life evidence (P22)
+# ---- FRO
+radiation_hardening	Radiation-hardened electronics	FRO.ADV.EXT	PROCESS	EST	H7	INDUSTRIAL_TRIAL	ind: t:integrated_circuit ; t:radiation_protection	N	
+thermal_protection_systems	Thermal protection systems	FRO.ADV.EXT	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:technical_ceramics ; t:composites|t:carbon_fibre	N	
+deep_sea_engineering	Deep-sea engineering	FRO.ADV.EXT	ENGM	EST	H6	ENGINEERING_WORK	eng: t:bathymetry ; t:alloy_steel ; t:pressure_gauges	N	
+metamaterials	Metamaterials	FRO.ADV.HPM	THEORY	EXT	H8	THEORY_EFFORT	th: t:wave_optics ; t:nanoscience	N	
+two_d_materials	Two-dimensional materials	FRO.ADV.HPM	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:nanoscience ; t:chemical_vapour_deposition	N	
+high_entropy_alloys	High-entropy alloys	FRO.ADV.HPM	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:metallography ; t:metal_additive|t:electric_arc_furnace	N	
+plasma_processing	Plasma processing	FRO.ADV.PLS	PROCESS	EST	H6	INDUSTRIAL_TRIAL	ind: t:plasma_physics ; t:vacuum_pump	N	
+plasma_diagnostics	Plasma diagnostics	FRO.ADV.PLS	OBS	EST	H7	OBSERVATION	obs: t:plasma_physics ; t:spectroscopy ; t:laser	N	
+magnetohydrodynamics	Magnetohydrodynamics	FRO.ADV.PLS	THEORY	EST	H6	THEORY_EFFORT	th: t:plasma_physics ; t:fluid_mechanics	N	
+high_temp_superconductors	High-temperature superconductors	FRO.ADV.SCN	OBS	EST	H7	OBSERVATION	obs: t:superconductivity ; t:technical_ceramics	N	
+wind_tunnel_method	Wind-tunnel test method	FRO.AER.AER	ENGM	EST	H5	ENGINEERING_WORK	eng: t:aerodynamics ; e:wind_tunnel	N	
+supersonic_aerodynamics	Supersonic aerodynamics	FRO.AER.AER	THEORY	EST	H6	THEORY_EFFORT	th: t:aerodynamics ; t:gas_turbine|t:rocketry	N	
+computational_fluid_dynamics	Computational fluid dynamics	FRO.AER.AER	COMPM	EST	H7	THEORY_EFFORT	th: t:fluid_mechanics ; t:numerical_methods ; t:supercomputing ; w:t:turbulence_theory	N	
+gliders	Gliders	FRO.AER.FLT	DESIGN	EST	H4	ENGINEERING_WORK	eng: t:lighter_than_air|t:carpentry ; t:fluid_mechanics	N	
+aircraft_instruments	Aircraft instruments	FRO.AER.FLT	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:powered_flight ; t:pressure_gauges ; t:radio_communication	N	
+fly_by_wire	Fly-by-wire	FRO.AER.FLT	DESIGN	EST	H7	ENGINEERING_WORK	eng: t:flight_control_systems ; t:microprocessor ; t:robust_control	N	
+ftl_field_geometry_control	Field geometry control (fictional)	FRO.FTL.ENG	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_scaled_field_test ; t:optimal_control	N	
+ftl_replication_network	Anomaly replication network (fictional)	FRO.FTL.EXP	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_bench_anomaly ; t:frontier_collaboration	N	
+ftl_causality_consistency	Causality-consistency framework (fictional)	FRO.FTL.THE	FRONT	FIC	H8	FRONTIER_STAGED	fr: t:ftl_metric_framework ; t:quantum_electrodynamics|t:quantum_mechanics_formal	N	
+national_laboratories	National laboratories	FRO.INS.INT	PRACT	EST	H6	SYNTHESIS	syn: t:scholarly_schools ; t:systems_engineering ; t:nuclear_fission_physics|t:particle_physics	N	
+particle_accelerators	Particle accelerators	FRO.INS.PIN	INTEG	EST	H6	ENGINEERING_WORK	eng: t:particle_physics ; t:vacuum_pump ; t:microwave_engineering	N	
+space_telescopes	Space telescopes	FRO.INS.PIN	INTEG	EST	H7	ENGINEERING_WORK	eng: t:orbital_launch ; t:telescopic_astronomy ; t:optical_coatings	N	terminal: astronomical knowledge (K-series, X6)
+scientific_visualisation	Scientific visualisation	FRO.INS.SCC	COMPM	EST	H7	ENGINEERING_WORK	eng: t:supercomputing ; t:graphical_user_interfaces	N	
+hpc_uncertainty_quantification	Uncertainty quantification at scale	FRO.INS.SCC	COMPM	EST	H8	THEORY_EFFORT	th: t:bayesian_uq ; t:exascale_simulation|t:supercomputing ; w:t:monte_carlo_methods	N	
+sounding_rockets	Sounding rockets	FRO.SPC.LCH	DESIGN	EST	H6	ENGINEERING_WORK	eng: t:rocketry ; t:electronic_instrumentation	N	
+reusable_launch	Reusable launch vehicles	FRO.SPC.LCH	DESIGN	EST	H8	ENGINEERING_WORK	eng: t:orbital_launch ; t:flight_control_systems ; t:metal_additive|t:composites ; w:t:fly_by_wire	N	terminal: launch cost (SP1)
+geostationary_relays	Geostationary relay satellites	FRO.SPC.OBS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:satellite_communications ; t:astrodynamics	N	terminal: satellite services (SP2)
+space_situational_awareness	Space situational awareness	FRO.SPC.OBS	INTEG	EST	H7	ENGINEERING_WORK	eng: t:radar ; t:astrodynamics ; t:orbital_launch	N	terminal: debris and orbit management (SP3)
+crewed_spaceflight	Crewed orbital spaceflight	FRO.SPC.PLT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:orbital_launch ; t:controlled_ecology|t:closed_habitat_experiments ; t:systems_engineering ; w:t:thermal_protection_systems	N	
+space_stations	Earth-orbit space stations	FRO.SPC.PLT	INTEG	EST	H7	ENGINEERING_WORK	eng: t:crewed_spaceflight ; t:orbital_launch	N	
+microgravity_manufacturing	Microgravity manufacturing research	FRO.SPC.PLT	PROCESS	EXT	H8	INDUSTRIAL_TRIAL	ind: t:space_stations ; t:compound_semiconductors|t:pharmaceutical_chemistry	N	terminal: space-derived Earth economy (SP5)

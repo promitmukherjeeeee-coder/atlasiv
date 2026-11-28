@@ -1,0 +1,183 @@
+# Authoritative World State and Data Schema, engineering document B (WP 1A), 28 Nov 2026.
+# Field code: "owner|category|type|unit|domain|presence|update|visibility|persistence"; owner "-" = entity owner.
+#  category F fact, E estimate, D definition ref, V derived, P process variable, C cache, X forecast, K commitment, H history
+#  presence R required, C conditional, O optional (absence is 'unknown', never zero)
+#  update E transaction or event, T turn-end stage, P phase stage, N set at creation only
+#  visibility O objective truth (actors see it only through OS-INFO observations), A public to all actors, P privileged/diagnostic
+#  persistence R replay-critical, S significant history, A aggregated history, D derived and rebuildable
+# Types: id (64-bit permanent identity, OS-IDENT), ref:ENT-X, set:ENT-X, enum:a/b, fx64 (fixed point per unit dictionary), int64, int128, bool, clock, struct:Name.
+# Every entity carries the common header fields (id, created_at, ended_at, branch, schema_version) owned by OS-IDENT.
+schema: atlasiv.world_state/0.1.0
+common_header:
+  f.id: "OS-IDENT|F|id|-|unique, never reused|R|N|A|R"
+  f.created_at: "OS-IDENT|F|clock|timestamp|>= campaign start|R|N|A|R"
+  f.ended_at: "OS-IDENT|F|clock|timestamp|> created_at|O|E|A|R"
+  f.branch: "OS-CAMPAIGN|F|ref:ENT-BRANCH|-|existing branch|R|N|P|R"
+  f.schema_version: "OS-IDENT|D|int64|-|>=1|R|E|P|R"
+entities:
+  ENT-CLOCK: {owner: OS-TIME, rep: RC-IND, key: singleton per branch, keywords: [turn, calendar, clock, season, time], fields: {
+    f.clock.now: "-|F|clock|timestamp|monotonic|R|P|A|R", f.clock.phase: "-|F|enum:snapshot/orders/standing/scheduled/diplomacy/movement/encounters/character/transfers/record/publish|-|11 phases|R|P|A|R",
+    f.clock.turn_index: "-|F|int64|-|>=0|R|T|A|R", f.clock.turn_length: "-|F|clock|day|> 0, adaptive per T1|R|T|A|R"}}
+  ENT-STANDING_ORDER: {owner: OS-TIME, rep: RC-IND, key: id, lifecycle: [issued, active, suspended, expired, cancelled, superseded], keywords: [standing order, order, advance], fields: {
+    f.order.issuer: "-|F|ref:ENT-OFFICE|-|valid acting context|R|N|O|R", f.order.command_type: "-|D|ref:CMD|-|registered command|R|N|O|R",
+    f.order.parameters: "-|F|struct:CommandPayload|-|schema-valid|R|E|O|R", f.order.state: "-|F|enum:active/suspended/expired/cancelled/superseded|-|lifecycle|R|E|O|R",
+    f.order.expiry: "-|F|clock|timestamp|> issued; absent means no expiry|O|E|O|R", f.order.expiry_policy: "-|F|enum:expire/renew_prompt/fallback_order|-|enum|C|E|O|R"}}
+  ENT-COMMAND_REQUEST: {owner: OS-TIME, rep: RC-IND, key: request id, lifecycle: [submitted, validated, accepted, rejected, scheduled, executing, resolved], keywords: [command, request, validation], fields: {
+    f.request.command_type: "-|D|ref:CMD|-|registered|R|N|P|R", f.request.snapshot_version: "-|F|int64|-|existing snapshot|R|N|P|R",
+    f.request.state: "-|F|enum:submitted/validated/accepted/rejected/pending/partial/delayed/blocked/suspended/completed/failed/cancelled/superseded|-|lifecycle|R|E|P|R",
+    f.request.idempotency_key: "-|F|int128|-|unique per issuer and intent|R|N|P|R", f.request.outcome_events: "-|H|set:ENT-EVENT_RECORD|-|existing|O|E|P|R"}}
+  ENT-PENDING_EVENT: {owner: OS-TIME, rep: RC-IND, key: (timestamp, stage, priority, stable id), keywords: [event queue, scheduled], fields: {
+    f.pending.due_at: "-|F|clock|timestamp|>= now|R|E|P|R", f.pending.stage: "-|F|int64|-|Pass 1 stage index|R|N|P|R",
+    f.pending.priority: "-|F|int64|-|declared per event type|R|N|P|R", f.pending.event_type: "-|D|ref:EV|-|registered|R|N|P|R", f.pending.rng_key: "-|F|int128|-|ADR-006 counter key|C|N|P|R"}}
+  ENT-PLACE: {owner: OS-IDENT, rep: RC-IND, key: id, lifecycle: [created, active, merged, split, retired], keywords: [identity, geometry, place, ancestry], fields: {
+    f.place.kind: "-|F|enum:zone/province/admin_region/development_area/district/site/footprint/route|-|enum|R|N|A|R", f.place.geometry_version: "-|F|ref:ENT-GEOMETRY_VERSION|-|existing|R|E|A|R",
+    f.place.parent: "-|F|ref:ENT-PLACE|-|acyclic|O|E|A|R", f.place.ancestry: "-|H|set:ENT-PLACE|-|predecessors on split or merge|O|E|A|R"}}
+  ENT-GEOMETRY_VERSION: {owner: OS-IDENT, rep: RC-REC, key: id, keywords: [geometry, cartography, map], fields: {
+    f.geom.shape: "-|F|struct:Polygon|m2|valid, non-self-intersecting|R|N|A|R", f.geom.valid_from: "-|F|clock|timestamp|-|R|N|A|R", f.geom.source: "-|F|enum:generated/licensed/reconstructed/authored|-|enum|R|N|P|S"}}
+  ENT-ZONE_PHYSICAL: {owner: OS-TERRAIN, rep: RC-IND, key: zone place id (750 zones), keywords: [terrain, soil, tectonic, sea level, elevation, deposit], fields: {
+    f.zone.elevation_m: "-|F|int64|-|-11000..9000|R|T|O|R", f.zone.terrain_class: "-|D|enum:plain/hill/mountain/wetland/desert/coast/ice|-|enum|R|T|O|R",
+    f.zone.soil_class: "-|D|enum:poor/medium/fertile/saline/degraded|-|enum|R|T|O|R", f.zone.land_area: "-|F|fx64|ha|> 0, sum of children equals parent|R|T|A|R"}}
+  ENT-DEPOSIT: {owner: OS-TERRAIN, rep: RC-AGG, key: (zone, material, band), keywords: [deposit, mineral, ore, resource], fields: {
+    f.deposit.material: "-|D|ref:material|-|AMCR-IND material with natural origin|R|N|O|R", f.deposit.band: "-|D|enum:material bands|-|band of material|R|N|O|R",
+    f.deposit.remaining: "-|F|fx64|t|>= 0, decreases only by extraction transactions|R|E|O|R", f.deposit.accessibility: "-|F|ppm|ppm|0..1e6|R|T|O|R"}}
+  ENT-CLIMATE_CELL: {owner: OS-CLIMATE, rep: RC-AGG, key: zone, keywords: [climate, weather, season, atmosphere], fields: {
+    f.climate.temperature_c_milli: "-|F|int64|-|-90000..60000|R|T|O|A", f.climate.precipitation_mm: "-|F|int64|-|>= 0|R|T|O|A", f.climate.season_state: "-|F|enum:season ids|-|calendar|R|T|A|R"}}
+  ENT-WATER_BODY: {owner: OS-HYDRO, rep: RC-AGG, key: (zone, basin), keywords: [water, river, aquifer, flood, hydrology], fields: {
+    f.water.storage: "-|F|fx64|ML|>= 0|R|T|O|R", f.water.inflow: "-|F|fx64|ML|>= 0 per turn|R|T|O|A", f.water.withdrawn: "-|F|fx64|ML|<= available, by allocation|R|T|O|R",
+    f.water.quality_class: "-|D|enum:raw/potable/ultrapure/waste|-|enum|R|T|O|R"}}
+  ENT-HAZARD_EPISODE: {owner: OS-HAZARD, rep: RC-IND, key: id, keywords: [hazard, disaster, earthquake, epidemic, fire], fields: {
+    f.hazard.kind: "-|D|enum:hazard classes|-|enum|R|N|O|R", f.hazard.intensity: "-|F|ppm|ppm|0..1e6|R|E|O|R", f.hazard.footprint: "-|F|set:ENT-PLACE|-|existing|R|E|O|R", f.hazard.episode_key: "-|F|int128|-|ADR-006|R|N|P|R"}}
+  ENT-BIOTIC_STOCK: {owner: OS-ECOLOGY, rep: RC-AGG, key: (zone, species class), keywords: [ecology, biome, species, herd, fish, woodland, wild], fields: {
+    f.biota.class: "-|D|ref:AMCR-ECO class|-|existing|R|N|O|R", f.biota.population: "-|F|fx64|t|>= 0 biomass or head equivalent|R|T|O|R", f.biota.condition: "-|F|ppm|ppm|0..1e6|R|T|O|A",
+    f.biota.harvested: "-|F|fx64|t|<= population, by harvest transactions|R|E|O|R"}}
+  ENT-COHORT: {owner: OS-POP, rep: RC-AGG, key: (zone or settlement, age band, sex, culture cell), keywords: [population, cohort, migration, birth, death, demographic, labour, household], fields: {
+    f.cohort.size: "-|F|int64|person|>= 0; conserved by births, deaths, migration, mobilisation, notable extraction|R|E|O|R", f.cohort.location: "-|F|ref:ENT-PLACE|-|zone or settlement|R|E|O|R",
+    f.cohort.age_band: "-|D|enum:0-4/5-14/15-29/30-49/50-64/65+|-|enum|R|N|O|R", f.cohort.competence_shares: "-|F|struct:CompetenceDistribution|ppm|sum per competence <= 1e6|R|T|O|R",
+    f.cohort.health_index: "-|F|ppm|ppm|0..1e6|R|T|O|A", f.cohort.employed_effort: "-|F|fx64|person_hour|<= available effort|R|E|O|R",
+    f.cohort.language_shares: "OS-CULTURE|F|struct:LanguageDistribution|ppm|sum<=1e6 per competence level|R|T|O|R", f.cohort.religion_shares: "OS-CULTURE|F|struct:Distribution|ppm|sum=1e6|R|T|O|R"}}
+  ENT-SETTLEMENT: {owner: OS-SETTLE, rep: RC-IND, key: id, lifecycle: [camp, hamlet, village, town, city, abandoned, ruin], keywords: [settlement, city, town, village, urban], fields: {
+    f.settlement.place: "-|F|ref:ENT-PLACE|-|existing|R|N|A|R", f.settlement.tier: "-|F|enum:camp/hamlet/village/town/city|-|promotion rules P32-P33|R|E|A|R",
+    f.settlement.floor_area: "-|F|fx64|m2|sum of facility floor areas|R|E|O|R", f.settlement.jurisdiction: "OS-POLITY|F|ref:ENT-JURISDICTION|-|existing|O|E|A|R"}}
+  ENT-DISTRICT: {owner: OS-SETTLE, rep: RC-IND, key: id, keywords: [district, sector, zoning, land use], fields: {
+    f.district.settlement: "-|F|ref:ENT-SETTLEMENT|-|existing|R|N|A|R", f.district.land_use: "-|F|enum:residential/commercial/industrial/civic/mixed/green/infrastructure|-|enum|R|E|A|R", f.district.area: "-|F|fx64|ha|<= parent area; no double counting|R|E|A|R"}}
+  ENT-SITE: {owner: OS-SETTLE, rep: RC-IND, key: id, keywords: [site, parcel, plot, footprint], fields: {
+    f.site.place: "-|F|ref:ENT-PLACE|-|kind site|R|N|A|R", f.site.area: "-|F|fx64|ha|> 0|R|E|A|R", f.site.placement_class: "-|D|enum:PC-URB/PC-LOC/PC-REG/PC-REM/PC-NET/PC-MOB|-|AMCR|R|N|A|R"}}
+  ENT-FACILITY: {owner: OS-SETTLE, rep: RC-IND, key: id, lifecycle: [proposed, authorised, under_construction, partially_commissioned, commissioned, operating, idle, mothballed, damaged, under_repair, converting, decommissioning, ruin, removed], keywords: [facility, building, construction, improvement, adjacency, wonder], fields: {
+    f.facility.archetype: "-|D|ref:AMCR-FAC|-|existing archetype|R|E|A|R", f.facility.site: "-|F|ref:ENT-SITE|-|existing|R|N|A|R", f.facility.state: "-|F|enum:lifecycle|-|transition table|R|E|O|R",
+    f.facility.floor_area: "-|F|fx64|m2|<= site area x permitted storeys|R|E|O|R", f.facility.condition: "-|F|ppm|ppm|0..1e6|R|T|O|R",
+    f.facility.module_capacity: "-|F|struct:FunctionCapacity|-|per function, >= 0|R|E|O|R", f.facility.operator: "OS-INST|F|ref:ENT-INSTITUTION|-|existing|O|E|A|R"}}
+  ENT-ASSET: {owner: OS-PROD, rep: RC-IND, key: id (significant) or (class, location, owner) aggregate, lifecycle: [inventory, in_transit, installed, commissioned, operating, idle, under_repair, retired, salvaged], keywords: [asset, equipment, capital, machinery, installed], fields: {
+    f.asset.class: "-|D|ref:part-or-equipment|-|AMCR-IND|R|N|O|R", f.asset.count: "-|F|int64|unit|>= 0|R|E|O|R", f.asset.state: "-|F|enum:lifecycle|-|installed asset is never saleable inventory|R|E|O|R",
+    f.asset.condition: "-|F|ppm|ppm|0..1e6; restored only by repair processes|R|T|O|R", f.asset.installed_at: "-|F|ref:ENT-FACILITY|-|required when installed|C|E|O|R", f.asset.maintenance_backlog: "-|F|fx64|person_hour|>= 0|R|T|O|R"}}
+  ENT-STOCK: {owner: OS-PROD, rep: RC-AGG, key: (material or part, band, location, custodian, owner claim), keywords: [stock, inventory, material, storage, custody], fields: {
+    f.stock.item: "-|D|ref:material-or-part|-|AMCR-IND|R|N|O|R", f.stock.band: "-|D|enum:bands|-|band of item|C|N|O|R", f.stock.quantity: "-|F|fx64|t|>= 0; opening+in+produced+recovered-consumed-out-losses=closing|R|E|O|R",
+    f.stock.location: "-|F|ref:ENT-PLACE|-|existing|R|E|O|R", f.stock.custodian: "-|F|ref:ENT-INSTITUTION|-|existing|R|E|O|R", f.stock.reserved: "OS-PROJ|K|fx64|t|<= quantity|R|E|O|R"}}
+  ENT-PROCESS_RUN: {owner: OS-PROD, rep: RC-AGG, key: (recipe, facility, operator), lifecycle: [scheduled, starting, running, interrupted, completed, cancelled], keywords: [production, recipe, process, industry, factory, workshop, extraction], fields: {
+    f.run.recipe: "-|D|ref:recipe|-|AMCR-IND canonical recipe|R|N|O|R", f.run.facility: "-|F|ref:ENT-FACILITY|-|compatible archetype|R|N|O|R", f.run.batches_planned: "-|K|fx64|unit|>= 0|R|E|O|R",
+    f.run.batches_done: "-|F|fx64|unit|<= planned|R|T|O|R", f.run.wip: "-|F|struct:WorkInProgress|t|>= 0, accounted|R|T|O|R", f.run.state: "-|F|enum:lifecycle|-|transition table|R|E|O|R"}}
+  ENT-CAPABILITY: {owner: OS-PROD, rep: RC-AGG, key: (actor, equipment class, state), keywords: [capability, sovereignty, reproduce, repair, import], fields: {
+    f.capability.state: "-|F|enum:import/operate/maintain/repair/refurbish/manufacture/reproduce/design|-|ordered but non-linear acquisition|R|T|O|R", f.capability.evidence: "-|H|set:ENT-EVENT_RECORD|-|existing|O|E|P|S"}}
+  ENT-NETWORK: {owner: OS-TRANSPORT, rep: RC-IND, key: id, keywords: [network, grid, road, rail, canal, pipeline, telecom, route, logistics], fields: {
+    f.network.kind: "-|D|enum:road/rail/waterway/sea_lane/air/pipeline/power/water/telecom|-|enum|R|N|A|R", f.network.topology_version: "-|F|int64|-|monotonic|R|E|A|R", f.network.standard: "-|D|ref:standard|-|AMCR-IND standards|O|E|A|R"}}
+  ENT-NETWORK_EDGE: {owner: OS-TRANSPORT, rep: RC-IND, key: id, keywords: [edge, link, capacity, route], fields: {
+    f.edge.network: "-|F|ref:ENT-NETWORK|-|existing|R|N|A|R", f.edge.from: "-|F|ref:ENT-PLACE|-|existing|R|N|A|R", f.edge.to: "-|F|ref:ENT-PLACE|-|existing|R|N|A|R",
+    f.edge.capacity: "-|F|fx64|-|per network unit, >= 0|R|E|O|R", f.edge.condition: "-|F|ppm|ppm|0..1e6|R|T|O|R", f.edge.loss_rate: "-|F|ppm|ppm|0..1e6|R|E|O|R"}}
+  ENT-SERVICE_ALLOCATION: {owner: OS-TRANSPORT, rep: RC-AGG, key: (service, consumer, interval), keywords: [service, allocation, delivery, electricity, water supply], fields: {
+    f.svc.service: "-|D|ref:service|-|AMCR-IND|R|N|O|R", f.svc.consumer: "-|F|ref:ENT-FACILITY|-|connected|R|N|O|R", f.svc.requested: "-|K|fx64|-|>= 0|R|E|O|R",
+    f.svc.allocated: "-|F|fx64|-|<= requested; sum <= shared capacity|R|P|O|R", f.svc.delivered: "-|F|fx64|-|<= allocated|R|T|O|R", f.svc.unmet: "-|V|fx64|-|requested - delivered|R|T|O|A"}}
+  ENT-SHIPMENT: {owner: OS-TRANSPORT, rep: RC-AGG, key: id, lifecycle: [booked, loading, in_transit, delayed, delivered, lost, cancelled], keywords: [shipment, freight, transport, delivery, cargo], fields: {
+    f.ship.stock_ref: "-|F|struct:StockKey|-|existing stock key|R|N|O|R", f.ship.quantity: "-|F|fx64|t|> 0|R|N|O|R", f.ship.route: "-|F|set:ENT-NETWORK_EDGE|-|connected path|R|E|O|R", f.ship.eta: "-|X|clock|timestamp|forecast only|O|E|O|D", f.ship.state: "-|F|enum:lifecycle|-|-|R|E|O|R"}}
+  ENT-MARKET: {owner: OS-MARKET, rep: RC-IND, key: (place, good class), keywords: [market, price, trade, demand, supply], fields: {
+    f.market.place: "-|F|ref:ENT-PLACE|-|existing|R|N|A|R", f.market.clearing_price: "-|F|int128|money_minor|>= 0 per unit|R|P|O|R", f.market.volume: "-|F|fx64|t|>= 0|R|P|O|A"}}
+  ENT-OFFER: {owner: OS-MARKET, rep: RC-AGG, key: id, keywords: [offer, bid, order book], fields: {
+    f.offer.side: "-|F|enum:bid/ask|-|enum|R|N|O|R", f.offer.quantity: "-|K|fx64|t|> 0|R|E|O|R", f.offer.limit_price: "-|K|int128|money_minor|>= 0|R|E|O|R", f.offer.party: "-|F|ref:ENT-INSTITUTION|-|existing|R|N|O|R"}}
+  ENT-ACCOUNT: {owner: OS-LEDGER, rep: RC-IND, key: (holder, currency), keywords: [account, money, budget, treasury, balance, tax, finance], fields: {
+    f.account.holder: "-|F|ref:ENT-INSTITUTION|-|existing|R|N|O|R", f.account.currency: "-|D|ref:ENT-CURRENCY|-|existing|R|N|A|R", f.account.balance: "-|F|int128|money_minor|double-entry counterpart for every posting|R|E|O|R"}}
+  ENT-CURRENCY: {owner: OS-LEDGER, rep: RC-IND, key: id, keywords: [currency, monetary, coinage], fields: {
+    f.currency.issuer: "-|F|ref:ENT-INSTITUTION|-|existing|R|N|A|R", f.currency.outstanding: "-|V|int128|money_minor|sum of balances|R|T|O|A"}}
+  ENT-CLAIM: {owner: OS-LEDGER, rep: RC-IND, key: id, lifecycle: [created, active, defaulted, restructured, settled, extinguished], keywords: [debt, loan, bond, equity, claim, insolvency, credit], fields: {
+    f.claim.kind: "-|D|enum:loan/bond/equity/insurance/tax_liability/wage_liability|-|enum|R|N|O|R", f.claim.creditor: "-|F|ref:ENT-INSTITUTION|-|existing|R|E|O|R", f.claim.debtor: "-|F|ref:ENT-INSTITUTION|-|existing; survives dissolution via successor|R|E|O|R",
+    f.claim.principal: "-|F|int128|money_minor|>= 0|R|E|O|R", f.claim.state: "-|F|enum:lifecycle|-|-|R|E|O|R"}}
+  ENT-RIGHT: {owner: OS-LEDGER, rep: RC-REL, key: id, lifecycle: [granted, active, suspended, expired, revoked, transferred], keywords: [right, ownership, lease, permit, concession, licence, land, title, water right], fields: {
+    f.right.form: "-|D|ref:AMCR-LAW rights_forms|-|existing|R|N|A|R", f.right.holder: "-|F|ref:ENT-INSTITUTION|-|existing|R|E|O|R", f.right.object: "-|F|struct:AnyRef|-|existing entity|R|N|O|R",
+    f.right.share_ppm: "-|F|ppm|ppm|sum per exclusive object <= 1e6|R|E|O|R", f.right.valid_until: "-|F|clock|timestamp|-|O|E|O|R", f.right.legal_vs_effective: "-|F|enum:legal_and_effective/legal_only/effective_only|-|enum|R|E|O|R"}}
+  ENT-CONTRACT: {owner: OS-LEDGER, rep: RC-IND, key: id, keywords: [contract, agreement, obligation, delivery terms], fields: {
+    f.contract.parties: "-|F|set:ENT-INSTITUTION|-|>= 2|R|N|O|R", f.contract.obligations: "-|K|struct:ObligationList|-|typed|R|E|O|R", f.contract.performance: "-|F|struct:PerformanceRecord|-|actual deliveries and payments|R|E|O|R"}}
+  ENT-KNOWLEDGE_STATE: {owner: OS-KNOW, rep: RC-AGG, key: (holder community, tech), keywords: [knowledge, discovery, research, technology, diffusion, absorption, invention], fields: {
+    f.know.tech: "-|D|ref:tech|-|TIDR technology|R|N|O|R", f.know.hazard_accumulated: "-|P|fx64|-|H = integral lambda dt, >= 0|R|T|P|R", f.know.threshold: "-|P|fx64|-|T = -ln(1-U), drawn once|R|N|P|R",
+    f.know.state: "-|F|enum:unknown/discovered/validated/practised/lost|-|-|R|E|O|R", f.know.competence_holders: "OS-POP|V|fx64|person|derived from cohort competence shares|R|T|O|D"}}
+  ENT-INTELLECTUAL_WORK: {owner: OS-KNOW, rep: RC-IND, key: id, keywords: [work, publication, book, patent, artifact, edition, translation], fields: {
+    f.work.content_class: "-|D|enum:technical/literary/legal/religious/scientific|-|enum|R|N|A|R", f.work.techs: "-|F|set:tech|-|existing|O|N|O|R", f.work.language: "OS-CULTURE|D|ref:ENT-LANGUAGE|-|existing|R|N|A|R"}}
+  ENT-RESEARCH_PROGRAMME: {owner: OS-KNOW, rep: RC-IND, key: id, keywords: [research programme, laboratory, experiment, instrument time], fields: {
+    f.research.portfolio: "-|F|set:tech|-|eligible techs|R|E|O|R", f.research.staff_effort: "-|F|fx64|person_hour|allocated by OS-POP|R|T|O|R", f.research.instrument_hours: "-|F|fx64|-|<= accessible instrument capacity|R|T|O|R"}}
+  ENT-REMAIN: {owner: OS-RECORD, rep: RC-IND, key: id, keywords: [archaeology, ruin, evidence, artifact, heritage, excavation], fields: {
+    f.remain.origin_event: "-|H|ref:ENT-EVENT_RECORD|-|committed past event|R|N|P|R", f.remain.preservation: "-|F|ppm|ppm|decays, never increases without conservation process|R|T|O|R", f.remain.custody: "OS-LEDGER|F|ref:ENT-RIGHT|-|existing|O|E|O|R"}}
+  ENT-OBSERVATION: {owner: OS-INFO, rep: RC-OBS, key: (actor, subject, field, time), keywords: [observation, census, report, intelligence, information, belief, map knowledge], fields: {
+    f.obs.actor: "-|F|ref:ENT-CIV_ENTITY|-|existing|R|N|P|R", f.obs.subject_field: "-|D|struct:FieldRef|-|registered field|R|N|P|R", f.obs.value: "-|E|struct:Estimate|-|value with interval|R|N|P|R",
+    f.obs.observed_at: "-|F|clock|timestamp|<= now|R|N|P|R", f.obs.reported_at: "-|F|clock|timestamp|>= observed_at|R|N|P|R", f.obs.method: "-|D|enum:survey/census/report/espionage/inference|-|enum|R|N|P|R", f.obs.confidence: "-|E|ppm|ppm|0..1e6|R|N|P|R"}}
+  ENT-LANGUAGE: {owner: OS-CULTURE, rep: RC-IND, key: id, keywords: [language, dialect, script, linguistic], fields: {
+    f.lang.family: "-|D|ref:AMCR-CUL|-|existing|R|N|A|R", f.lang.ancestry: "-|H|set:ENT-LANGUAGE|-|acyclic|O|E|A|R", f.lang.status: "-|F|enum:living/endangered/extinct/revived|-|-|R|T|A|R"}}
+  ENT-CULTURE: {owner: OS-CULTURE, rep: RC-IND, key: id, keywords: [culture, religion, identity, tradition, assimilation], fields: {
+    f.culture.kind: "-|D|enum:culture/religion/denomination|-|enum|R|N|A|R", f.culture.ancestry: "-|H|set:ENT-CULTURE|-|acyclic|O|E|A|R"}}
+  ENT-POLITY: {owner: OS-POLITY, rep: RC-IND, key: id, keywords: [polity, state, government, law, regime, sovereign, province, annexation], fields: {
+    f.polity.regime: "-|D|enum:band/chiefdom/monarchy/republic/federation/empire/other|-|enum|R|E|A|R", f.polity.territory: "-|F|set:ENT-PLACE|-|no overlap of exclusive sovereignty unless contested flag|R|E|A|R", f.polity.contested: "-|F|set:ENT-PLACE|-|subset|O|E|A|R"}}
+  ENT-JURISDICTION: {owner: OS-POLITY, rep: RC-IND, key: id, keywords: [jurisdiction, administrative region, municipality, enforcement], fields: {
+    f.jur.polity: "-|F|ref:ENT-POLITY|-|existing|R|E|A|R", f.jur.places: "-|F|set:ENT-PLACE|-|existing|R|E|A|R", f.jur.effective_control: "-|F|ppm|ppm|0..1e6|R|T|O|R"}}
+  ENT-LAW: {owner: OS-POLITY, rep: RC-IND, key: id, keywords: [law, regulation, policy, tax rate, charter], fields: {
+    f.law.scope: "-|F|ref:ENT-JURISDICTION|-|existing|R|N|A|R", f.law.rule: "-|D|struct:RuleParameters|-|typed rule template|R|E|A|R", f.law.in_force: "-|F|bool|-|-|R|E|A|R"}}
+  ENT-INSTITUTION: {owner: OS-INST, rep: RC-IND, key: id, lifecycle: [founded, active, merged, split, dissolved], keywords: [institution, firm, corporation, university, guild, organisation, household, consortium], fields: {
+    f.inst.archetype: "-|D|ref:AMCR-INST|-|existing|R|E|A|R", f.inst.charter: "-|F|struct:Charter|-|typed|R|E|O|R", f.inst.parent: "-|F|ref:ENT-INSTITUTION|-|acyclic|O|E|A|R",
+    f.inst.successors: "-|H|set:ENT-INSTITUTION|-|existing; liabilities pass under rule|O|E|A|R", f.inst.treasury: "OS-LEDGER|F|ref:ENT-ACCOUNT|-|own account; offices never merge treasuries|O|E|O|R"}}
+  ENT-OFFICE: {owner: OS-INST, rep: RC-IND, key: id, keywords: [office, appointment, mandate, delegation, authority, succession], fields: {
+    f.office.institution: "-|F|ref:ENT-INSTITUTION|-|existing|R|N|A|R", f.office.powers: "-|D|struct:PowerSet|-|typed powers|R|E|A|R", f.office.holder: "-|F|ref:ENT-CHARACTER|-|eligible; vacancy allowed|O|E|A|R", f.office.mandates: "-|F|set:ENT-MANDATE|-|existing|O|E|O|R"}}
+  ENT-MANDATE: {owner: OS-INST, rep: RC-REL, key: id, keywords: [mandate, delegation, standing instruction], fields: {
+    f.mandate.grantor: "-|F|ref:ENT-OFFICE|-|existing|R|N|O|R", f.mandate.scope: "-|F|struct:PowerSet|-|subset of grantor powers|R|E|O|R", f.mandate.expiry: "-|F|clock|timestamp|-|O|E|O|R"}}
+  ENT-TREATY: {owner: OS-DIPLO, rep: RC-IND, key: id, lifecycle: [negotiating, signed, ratified, in_force, suspended, terminated], keywords: [treaty, diplomacy, alliance, recognition, peace, coalition], fields: {
+    f.treaty.parties: "-|F|set:ENT-POLITY|-|>= 2|R|N|A|R", f.treaty.terms: "-|K|struct:TreatyTerms|-|typed obligations|R|E|O|R", f.treaty.state: "-|F|enum:lifecycle|-|-|R|E|A|R"}}
+  ENT-FORMATION: {owner: OS-MIL, rep: RC-IND, key: id, keywords: [army, formation, military, mobilisation, battle, siege, supply, navy], fields: {
+    f.formation.personnel: "-|F|int64|person|drawn from cohorts; conserved|R|E|O|R", f.formation.equipment: "-|F|struct:AssetBundle|unit|held as OS-PROD assets in military custody|R|E|O|R",
+    f.formation.location: "-|F|ref:ENT-PLACE|-|existing|R|P|O|R", f.formation.supply: "-|F|fx64|t|>= 0|R|P|O|R", f.formation.command: "-|F|ref:ENT-OFFICE|-|existing|R|E|O|R"}}
+  ENT-CIV_ENTITY: {owner: OS-ENTITY, rep: RC-IND, key: id, keywords: [civilisation, entity, player, faction, playable], fields: {
+    f.entity.controller: "OS-CAMPAIGN|F|enum:player/ai/none|-|enum|R|E|P|R", f.entity.polities: "-|F|set:ENT-POLITY|-|existing|O|E|A|R"}}
+  ENT-CHARACTER: {owner: OS-CHAR, rep: RC-IND, key: id, keywords: [character, family, dynasty, lineage, ruler, notable], fields: {
+    f.char.born_at: "-|F|clock|timestamp|-|R|N|O|R", f.char.died_at: "-|F|clock|timestamp|> born_at|O|E|O|R", f.char.cohort_origin: "-|F|ref:ENT-COHORT|-|notable extracted from cohort, not added to totals|R|N|O|R",
+    f.char.traits: "-|F|struct:TraitSet|-|typed|R|E|O|R", f.char.kin: "-|F|set:ENT-CHARACTER|-|typed kinship relations|O|E|A|R"}}
+  ENT-PROJECT: {owner: OS-PROJ, rep: RC-IND, key: id, lifecycle: [proposed, authorised, funded, scheduled, executing, suspended, partially_commissioned, completed, cancelled, failed], keywords: [project, construction, programme, package, grand project, development], fields: {
+    f.project.type: "-|D|ref:AMCR-PROJ|-|existing|R|N|A|R", f.project.sponsor: "-|F|ref:ENT-INSTITUTION|-|existing|R|E|O|R", f.project.work_done: "-|F|fx64|person_hour|monotonic; sunk|R|T|O|R",
+    f.project.work_required: "-|F|fx64|person_hour|> 0|R|E|O|R", f.project.state: "-|F|enum:lifecycle|-|transition table|R|E|O|R", f.project.parent_package: "-|F|ref:ENT-PROJECT|-|acyclic; no double reservation|O|N|O|R"}}
+  ENT-RESERVATION: {owner: OS-PROJ, rep: RC-REL, key: id, keywords: [reservation, commitment, allocation], fields: {
+    f.res.target: "-|F|struct:StockOrCapacityRef|-|existing|R|N|O|R", f.res.quantity: "-|K|fx64|-|<= available at grant|R|E|O|R", f.res.expiry: "-|F|clock|timestamp|-|O|E|O|R"}}
+  ENT-EVENT_RECORD: {owner: OS-EVENT, rep: RC-REC, key: id, keywords: [event, history, provenance, causal, chronicle], fields: {
+    f.event.type: "-|D|ref:EV|-|registered|R|N|P|R", f.event.at: "-|F|clock|timestamp|<= now|R|N|P|R", f.event.cause: "-|H|struct:CauseRef|-|command, process or prior event|R|N|P|R",
+    f.event.delta_ref: "-|H|struct:DeltaRef|-|per persistence doctrine|R|N|P|R", f.event.visibility: "-|F|struct:VisibilityScope|-|-|R|N|P|R"}}
+  ENT-SCORE: {owner: OS-OBS, rep: RC-AGG, key: (entity, category), keywords: [score, scoring, achievement, wonder, great work, analysis], fields: {
+    f.score.value: "-|V|int64|-|derived from committed events; no double counting|R|T|A|A", f.score.designations: "-|F|set:ENT-FACILITY|-|great works designated under X29|O|E|A|S"}}
+  ENT-CAMPAIGN: {owner: OS-CAMPAIGN, rep: RC-IND, key: singleton per save, keywords: [campaign, scenario, bookmark, objective, victory, start, end], fields: {
+    f.campaign.mode: "-|D|enum:AMCR campaign_modes|-|existing|R|N|A|R", f.campaign.manifest: "-|F|struct:ContentManifest|-|hashes of content and ruleset|R|N|P|R", f.campaign.objectives: "-|F|struct:ObjectiveSet|-|typed|R|E|A|R",
+    f.campaign.validation_mode: "-|F|enum:normal/authoring/diagnostic_quarantined|-|diagnostic never publishes|R|E|P|R"}}
+  ENT-BRANCH: {owner: OS-CAMPAIGN, rep: RC-IND, key: id, keywords: [branch, timeline, snapshot, replay], fields: {
+    f.branch.parent: "-|F|ref:ENT-BRANCH|-|acyclic|O|N|P|R", f.branch.fork_at: "-|F|clock|timestamp|<= parent now|C|N|P|R"}}
+  ENT-AI_PLAN: {owner: OS-AI, rep: RC-IND, key: (actor, horizon), keywords: [ai, plan, strategy, decision, mandate], fields: {
+    f.ai.objectives: "-|F|struct:ObjectiveWeights|-|-|R|E|P|R", f.ai.plan: "-|F|struct:PlanSteps|-|built only from OS-INFO projections|R|E|P|R", f.ai.rng_stream: "-|F|int128|-|ADR-006 stream|R|N|P|R"}}
+  ENT-UI_STATE: {owner: OS-UI, rep: RC-IND, key: (profile, session), keywords: [interface, view, map layer, dossier, workspace, notification], fields: {
+    f.ui.view_state: "-|F|struct:ViewState|-|never read by simulation|O|E|P|D", f.ui.notifications_seen: "-|F|set:ENT-EVENT_RECORD|-|-|O|E|P|D"}}
+relationships:
+  - {id: REL-OWNS, from: ENT-INSTITUTION, to: [ENT-ASSET, ENT-STOCK, ENT-SITE, ENT-FACILITY], owner: OS-LEDGER, via: ENT-RIGHT, cardinality: "n:m fractional (share_ppm)", note: legal ownership distinct from custody and effective control}
+  - {id: REL-CUSTODY, from: ENT-INSTITUTION, to: [ENT-STOCK, ENT-ASSET, ENT-REMAIN], owner: OS-PROD, cardinality: "1:n exclusive", note: physical holder; OS-RECORD for remains}
+  - {id: REL-INSTALLED_IN, from: ENT-ASSET, to: ENT-FACILITY, owner: OS-PROD, cardinality: "n:1"}
+  - {id: REL-EMPLOYMENT, from: ENT-COHORT, to: [ENT-PROCESS_RUN, ENT-PROJECT, ENT-FORMATION, ENT-RESEARCH_PROGRAMME], owner: OS-POP, cardinality: "n:m effort shares; sum <= available effort"}
+  - {id: REL-OFFICE_TENURE, from: ENT-CHARACTER, to: ENT-OFFICE, owner: OS-INST, cardinality: "n:m; concurrent offices keep separate powers and treasuries"}
+  - {id: REL-CONNECTION, from: ENT-FACILITY, to: ENT-NETWORK, owner: OS-TRANSPORT, cardinality: "n:m with interface capacity"}
+  - {id: REL-MEMBERSHIP, from: ENT-POLITY, to: ENT-TREATY, owner: OS-DIPLO, cardinality: "n:m"}
+  - {id: REL-KINSHIP, from: ENT-CHARACTER, to: ENT-CHARACTER, owner: OS-CHAR, cardinality: "typed directed; inverse is read index"}
+  - {id: REL-ADJACENCY, from: ENT-PLACE, to: ENT-PLACE, owner: OS-IDENT, cardinality: "symmetric typed (P8)"}
+  - {id: REL-ANCESTRY, from: [ENT-PLACE, ENT-INSTITUTION, ENT-LANGUAGE, ENT-CULTURE], to: same, owner: OS-IDENT, cardinality: "acyclic DAG"}
+aggregation_rules:
+  promotion_triggers: [controlled by player or AI focus under declared policy, involved in active crisis or theatre, notable individual, significant asset or great work]
+  invariant: promotion and demotion conserve totals, obligations, identities, competence and quality distributions; hazards keep their accumulated H; hysteresis of two turns minimum
+  never_triggers: [viewport, zoom, dossier opening]
+persistence:
+  save_envelope: [manifest (schema, content, ruleset, build), clock and phase, branch identity, authoritative entities, relationships, identity allocator, pending events, command requests, standing orders, reservations, RNG keys and episode exposure, campaign state, actor information, event history, required snapshots, input log]
+  serialization: canonical per ADR-004/006 and Pass 1 (sorted keys, fixed-point integers, stable references); content hash over canonical bytes
+  retention_classes: {R: replay-critical, S: significant persistent history, A: aggregated routine statistics, D: disposable derived}
+  migration: version-pinned replay; deterministic transforms with provenance; refuse incompatible saves rather than guess

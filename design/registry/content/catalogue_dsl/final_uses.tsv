@@ -1,0 +1,32 @@
+# target	final_use	note (declared legitimate final or operational use; reviewed 28 Nov 2026)
+cloth@FELT	household	felt dwellings, clothing and saddle pads
+advanced_alloy@SHAPE_MEMORY	medical	stents, orthodontic wire and actuators
+nanomaterial@GRAPHENE	research	research-grade material class
+nanomaterial@NANOTUBE	research	research-grade material class
+waterwheel_unit	agriculture	noria and water-lift wheels installed at irrigation sites
+hydro_turbine_unit	energy	installed in hydro stations (OS-SETTLE asset, OS-TRANSPORT generation service)
+fuel_cell_stack	energy	stationary and vehicle power units
+building_stone@CRUSHED_RECLAIMED	construction	-
+ceramic_ware@TILE	construction	-
+refined_fuel@AVIATION	transport	consumed by aircraft operation (transport service)
+refined_fuel@KEROSENE	household	lamp and cooking fuel
+refined_fuel@SYNTHETIC	transport	-
+bronze@ARSENICAL	household	ornaments and early tools
+paper_mat@CRUDE	institutional	clay tablets and crude writing media consumed by record keeping
+food_products@PRESERVED	household	-
+food_products@CANNED	household	-
+food_products@FROZEN	household	-
+process_chemicals@WATER_TREATMENT	utility_operation	consumed by water-utility service operation (OS-TRANSPORT)
+copper_tool	household	-
+printed_sheets	institutional	-
+bone_tool	household	-
+arrow_set	household	hunting
+clay_pipe	construction	drains and water mains
+book	institutional	knowledge carrier; read access is non-rival
+wire_rope_coil	construction	cranes, mines and suspension structures
+lamp_incandescent	household	-
+led_lamp	household	-
+vsd_unit	energy	installed with motor systems
+heat_pump_unit	household	space and water heating
+equipment:wind_turbine_set	energy	operated as generation capacity
+equipment:grid_transformer	energy	installed network capacity

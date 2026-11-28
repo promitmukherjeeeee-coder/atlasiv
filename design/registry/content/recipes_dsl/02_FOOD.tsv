@@ -1,0 +1,43 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+threshing_winnowing_batch	FOOD	grain	threshing_winnowing	FOO	L1	grain@FEED=1.1	grain@MILLING=1	hand_toolkit	-	-	30	2	0.95	B	cleans field grain to milling quality; chaff to fodder
+granary_drying	FOOD	grain	granary_storage	FOO	L1	grain@FEED=1.02	grain@MILLING=1	-	-	svc_storage_bulk	2	20	1.0	B	drying and sealed storage to milling grade
+roller_milling	FOOD	grain	roller_mill	FOO	L1	grain@MILLING=1.3	flour@REFINED=1,fodder@HAY=0.25	roller_mill_eq	millwright=2	svc_electricity_lv|svc_steam_power	1	1	1.0	C	bran co-product to feed
+hearth_baking	FOOD	grain	fire_control	FOO	L1	flour@WHOLEMEAL=1,fuelwood@ANY=0.6	bakery_products@BREAD=1.3	-	food_processing=1	-	30	1	1.0	B	household and village bread
+bakery_oven_batch	FOOD	grain	fired_brick	FOO	L1	flour@REFINED|flour@WHOLEMEAL=1,salt@FOOD_GRADE=0.01,yeast_culture@YEAST=0.5,fuelwood@ANY|coal@STEAM|natural_gas@ANY=0.3	bakery_products@BREAD=1.4	bakery_oven	food_processing=2	-	12	1	0.97	B	commercial bakery
+noodle_making	FOOD	grain	quern_grinding	FOO	L1	flour@REFINED|flour@WHOLEMEAL=1,salt@FOOD_GRADE=0.01	bakery_products@NOODLE=0.98	hand_toolkit	food_processing=1	-	25	1	1.0	B	fresh or dried noodles and pasta
+rice_milling	FOOD	grain	roller_mill	FOO	L1	grain@FEED=1.4	grain@MILLING=1	roller_mill_eq	millwright=1	svc_electricity_lv	1	1	1.0	C	husking and polishing; husk to fuel
+prepared_cereals_line	FOOD	grain	industrial_food_processing	FOO	G1	grain@MILLING=1,sugar@REFINED=0.08,paperboard=0.05	bakery_products@PREPARED=1	food_line	food_processing=2	svc_electricity_lv	2	1	0.96	C	packaged breakfast cereals
+produce_drying	FOOD	produce	drying_smoking	FOO	L1	produce@FRESH=5	produce@DRIED=1	-	food_processing=1	-	20	10	1.0	B	sun drying
+fruit_pressing	FOOD	produce	oil_presses	FOO	L1	produce@FRESH=1.5	beverages@JUICE=1	mill_press	food_processing=1	-	8	1	1.0	B	pomace to compost
+juice_concentrate	FOOD	produce	industrial_food_processing	FOO	L1	beverages@JUICE=6	beverages@BOTTLED=1	food_line	food_processing=2	svc_heat_industrial	1	1	0.98	C	evaporated concentrate
+pickling_preserves	FOOD	produce	fermentation_food	FOO	L1	produce@FRESH=1,salt@FOOD_GRADE=0.05,pottery_vessel=2	food_products@PRESERVED=0.9	-	food_processing=1	-	10	20	1.0	B	lactic fermentation in vessels
+produce_sorting_packing	FOOD	produce	cold_chain	FOO	G1	produce@FRESH=1.05,paperboard=0.03	produce@FRESH=1	food_line	food_processing=1	svc_cold_storage	3	1	1.0	C	graded and packed for chilled distribution
+cold_chain_produce	FOOD	produce	refrigerated_shipping	FOO	L1	produce@FRESH=1	food_products@FROZEN=0.95	cold_store	food_processing=1	svc_cooling	1	2	1.0	C	blast-frozen vegetables
+milk_pasteurisation	FOOD	dairy	pasteurisation	FOO	L1	milk@RAW=1	milk@PASTEURISED=0.98	dairy_plant	food_processing=2	svc_heat_industrial	0.5	1	1.0	C	-
+butter_churning	FOOD	dairy	dairying	FOO	L1	milk@RAW=22	dairy_products@BUTTER=1	hand_toolkit	food_processing=1	-	30	1	1.0	B	buttermilk to feed
+cheese_making_batch	FOOD	dairy	cheese_making	FOO	L1	milk@RAW|milk@PASTEURISED=10,salt@FOOD_GRADE=0.02,yeast_culture@STARTER=0.1	dairy_products@CHEESE=1	-	food_processing=2	-	40	60	0.97	B	whey co-product to feed
+fermented_dairy	FOOD	dairy	fermentation_food	FOO	L1	milk@RAW|milk@PASTEURISED=1.05,yeast_culture@STARTER=0.02	dairy_products@FERMENTED=1	-	food_processing=1	-	5	2	1.0	B	yoghurt, kefir class
+milk_powder_drying	FOOD	dairy	industrial_food_processing	FOO	L1	milk@PASTEURISED=8	dairy_products@POWDER=1	dairy_plant	food_processing=2	svc_heat_industrial	1	1	1.0	C	spray drying
+industrial_cheese_plant	FOOD	dairy	industrial_food_processing	FOO	L1	milk@PASTEURISED=10,enzymes@FOOD=0.01,yeast_culture@STARTER=0.05	dairy_products@CHEESE=1.02	dairy_plant	food_processing=3	svc_cooling	3	30	0.99	C	enzyme coagulation route
+dairy_cold_chain	FOOD	dairy	cold_chain	FOO	L1	milk@PASTEURISED=1,plastic_goods@PACKAGING=0.01	milk@PASTEURISED=0.99	cold_store	food_processing=1	svc_cold_storage	0.2	3	1.0	C	packaged chilled distribution
+butchery_dressing	FOOD	meat	food_safety_standards	FOO	L1	livestock@DOMESTIC|livestock@IMPROVED=4	meat@FRESH=0.8,hide@RAW=0.15	hand_toolkit	food_processing=2	svc_inspection	40	1	1.0	B	carcass inspection where regulated; offal to feed
+meat_salting_smoking	FOOD	meat	drying_smoking	FOO	L1	meat@FRESH|fish@FRESH=1,salt@FOOD_GRADE=0.12,fuelwood@ANY=0.2	food_products@PRESERVED=0.55	-	food_processing=1	-	20	14	1.0	B	-
+meat_chilling	FOOD	meat	refrigeration	FOO	L1	meat@FRESH=1	meat@CHILLED=0.98	cold_store	food_processing=1	svc_cooling	0.5	2	1.0	C	-
+meat_freezing	FOOD	meat	frozen_foods	FOO	L1	meat@FRESH|meat@CHILLED=1,plastic_goods@PACKAGING=0.01	meat@FROZEN=0.99	cold_store	food_processing=1	svc_cooling	0.5	2	1.0	C	-
+ice_packed_fish	FOOD	meat	ice_harvest	FOO	L1	fish@FRESH=1,ice@NATURAL|ice@MANUFACTURED=0.5	fish@CHILLED=1	-	-	-	2	1	1.0	B	ice consumed as melt loss
+fish_processing_line	FOOD	meat	industrial_food_processing	FOO	G1	fish@CHILLED=1.6,steel_product@TINPLATE=0.06	food_products@CANNED=1	food_line	food_processing=2	svc_heat_industrial	3	1	0.97	C	offal to fishmeal feed
+fishmeal_rendering	FOOD	meat	industrial_food_processing	REC	L1	fish@FRESH=4	feed_compound=1,vegetable_oil@CRUDE=0.1	food_line	food_processing=1	svc_heat_industrial	2	1	1.0	C	by-catch and offal recovered into feed
+oil_pressing	FOOD	oils	oil_presses	FOO	L1	oilseed=3	vegetable_oil@CRUDE=1,oilseed_meal=1.9	mill_press	food_processing=1	-	30	1	1.0	B	press cake co-product to feed
+solvent_oil_extraction	FOOD	oils	solvent_extraction	FOO	L1	oilseed=2.3,solvent@ANY=0.005	vegetable_oil@CRUDE=1,oilseed_meal=1.25	distillation_column	process_chemistry=2	svc_heat_industrial	0.5	1	1.0	C	solvent loss accounted; most solvent recirculates in the plant
+oil_refining	FOOD	oils	industrial_food_processing	FOO	L1	vegetable_oil@CRUDE=1.05,caustic_soda=0.01	vegetable_oil@REFINED=1	distillation_column	process_chemistry=1	svc_heat_industrial	0.5	1	1.0	C	soapstock to soap
+cane_sugar_milling	FOOD	oils	sugar_refining	FOO	L1	sugar_crop@CANE=9,fuelwood@ANY|wood_residue=0.2	sugar@RAW=1	sugar_mill	food_processing=2	-	20	1	1.0	C	bagasse burned for process heat
+sugar_refining_batch	FOOD	oils	sugar_refining	FOO	L1	sugar@RAW=1.05,quicklime=0.01	sugar@REFINED=1	sugar_mill	food_processing=2	svc_heat_industrial	2	1	1.0	C	molasses to fermentation
+beet_sugar_factory	FOOD	oils	sugar_refining	FOO	L1	sugar_crop@BEET=7,quicklime=0.15,coal@STEAM=0.2	sugar@REFINED=1	sugar_mill	food_processing=2,chemist=1	-	3	1	1.0	C	diffusion route distinct from cane milling
+tea_coffee_curing	FOOD	oils	drying_smoking	FOO	L1	beverage_crop@RAW=4,fuelwood@ANY=0.5	beverage_crop@CURED=1	-	food_processing=2	-	60	5	1.0	B	withering, roasting or fermentation of leaf and bean
+beverage_preparation	FOOD	oils	industrial_food_processing	FOO	G1	beverage_crop@CURED=0.02,sugar@REFINED=0.05,soda_lime_glass@COLOURED=0.4	beverages@TEA_COFFEE=1	food_line	food_processing=1	svc_water_potable	1	1	1.0	C	bottled and packaged beverage
+honey_processing	FOOD	oils	beekeeping	FOO	L1	honey_wax=1.1,pottery_vessel=2	honey_wax=1	-	food_processing=1	-	2	1	1.0	B	extraction and potting; wax separated for candles and casting
+salt_evaporation	FOOD	industrial	drying_smoking	EXT	L1	salt@ANY=1.1	salt@FOOD_GRADE=1	-	-	-	30	30	1.0	S	solar pans refine to food grade
+controlled_dehydration	FOOD	industrial	industrial_food_processing	FOO	L1	produce@FRESH|meat@FRESH=5	food_products@PRESERVED=1	food_line	food_processing=2	svc_heat_industrial	1	1	1.0	C	tunnel or spray drier
+ready_meal_line	FOOD	industrial	industrial_food_processing	FOO	G1	meat@CHILLED=0.3,produce@FRESH=0.4,grain@MILLING=0.3,plastic_goods@PACKAGING=0.03	food_products@FROZEN=1	food_line	food_processing=2	svc_cooling,svc_electricity_lv	3	1	0.97	C	prepared and packaged food
+glass_jar_preserving	FOOD	industrial	canning	FOO	G1	produce@FRESH=1,sugar@REFINED=0.1,soda_lime_glass@CLEAR=0.3	food_products@CANNED=1	-	food_processing=1	svc_heat_industrial	6	1	0.98	B	glass-container route distinct from tinplate cans
+ice_manufacture	FOOD	industrial	refrigeration	FOO	L1	-	ice@MANUFACTURED=10	cold_store	food_processing=1	svc_electricity_lv,svc_water_potable	1	1	1.0	C	water from service; electricity drives refrigeration

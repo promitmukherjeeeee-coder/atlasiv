@@ -1,0 +1,212 @@
+# TIDR static content: evidence opportunities, competences, materials, components.
+# Static definitions only. Live stocks, holdings and competence levels belong to world-state owners.
+version: 0.1.0
+
+observations:   # OBS-: world facts that make an empirical route possible when accessible to the actor (never created by discovery)
+  - {id: speech_communities, name: Speech communities, owner: OS-POP}
+  - {id: natural_fire, name: Natural fire (lightning, volcanic), owner: OS-HAZARD}
+  - {id: night_sky, name: Visible night sky, owner: OS-CLIMATE}
+  - {id: seasonal_floods, name: Seasonal river floods, owner: OS-HYDRO}
+  - {id: seasonal_weather, name: Seasonal weather cycle, owner: OS-CLIMATE}
+  - {id: local_biota, name: Local plants and animals, owner: OS-ECOLOGY}
+  - {id: managed_wild_stands, name: Managed wild cereal or tuber stands (W35 populations), owner: OS-ECOLOGY}
+  - {id: herd_animals, name: Herd-forming animal populations, owner: OS-ECOLOGY}
+  - {id: fish_waters, name: Productive fishing waters, owner: OS-ECOLOGY}
+  - {id: plant_fibres, name: Fibrous plants, owner: OS-ECOLOGY}
+  - {id: animal_sinew, name: Animal sinew, owner: OS-ECOLOGY}
+  - {id: animal_hides, name: Animal hides, owner: OS-ECOLOGY}
+  - {id: lithic_outcrops, name: Knappable stone outcrops, owner: OS-TERRAIN, deposit: W11}
+  - {id: sand_abrasives, name: Sand and abrasive stone, owner: OS-TERRAIN, deposit: W11}
+  - {id: clay_soils, name: Workable clay soils, owner: OS-TERRAIN, deposit: W11}
+  - {id: native_copper, name: Native copper, owner: OS-TERRAIN, deposit: W11}
+  - {id: copper_ores, name: Smeltable copper ores, owner: OS-TERRAIN, deposit: W11}
+  - {id: tin_ores, name: Tin ores, owner: OS-TERRAIN, deposit: W11}
+  - {id: arsenical_ores, name: Arsenical copper ores, owner: OS-TERRAIN, deposit: W11}
+  - {id: iron_ores, name: Iron ores, owner: OS-TERRAIN, deposit: W11}
+  - {id: coal_seams, name: Coal seams, owner: OS-TERRAIN, deposit: W11}
+  - {id: fireclay, name: Fireclay, owner: OS-TERRAIN, deposit: W11}
+  - {id: kaolin_clay, name: Kaolin clay, owner: OS-TERRAIN, deposit: W11}
+  - {id: pure_silica_sand, name: Low-iron silica sand, owner: OS-TERRAIN, deposit: W11}
+  - {id: limestone, name: Limestone, owner: OS-TERRAIN, deposit: W11}
+  - {id: volcanic_ash, name: Pozzolanic volcanic ash, owner: OS-TERRAIN, deposit: W11}
+  - {id: lodestone, name: Lodestone, owner: OS-TERRAIN, deposit: W11}
+  - {id: amber_static, name: Amber and static-charging materials, owner: OS-PROD}
+  - {id: uranium_minerals, name: Uranium-bearing minerals, owner: OS-TERRAIN, deposit: W11}
+  - {id: latex_plants, name: Latex-producing plants, owner: OS-ECOLOGY}
+  - {id: bauxite, name: Bauxite, owner: OS-TERRAIN, deposit: W11}
+  - {id: oil_seeps, name: Surface oil seeps, owner: OS-TERRAIN, deposit: W11}
+  - {id: hot_springs, name: Hot springs and geothermal fields, owner: OS-HYDRO}
+  - {id: woodland, name: Accessible woodland, owner: OS-ECOLOGY}
+  - {id: cold_winters, name: Freezing winters, owner: OS-CLIMATE}
+  - {id: galena_crystals, name: Natural semiconducting crystals (galena), owner: OS-TERRAIN, deposit: W11}
+  - {id: phosphate_rock, name: Phosphate rock, owner: OS-TERRAIN, deposit: W11}
+  - {id: potash_beds, name: Potash beds, owner: OS-TERRAIN, deposit: W11}
+  - {id: sulfur_deposits, name: Sulfur and pyrite, owner: OS-TERRAIN, deposit: W11}
+  - {id: salt_deposits, name: Rock salt and brines, owner: OS-TERRAIN, deposit: W11}
+  - {id: gas_fields, name: Natural gas fields, owner: OS-TERRAIN, deposit: W11}
+  - {id: alloying_ores, name: Alloying metal ores (nickel, chromium, manganese, tungsten), owner: OS-TERRAIN, deposit: W11}
+  - {id: rare_earth_ores, name: Rare-earth ores, owner: OS-TERRAIN, deposit: W11}
+  - {id: lithium_deposits, name: Lithium brines and pegmatites, owner: OS-TERRAIN, deposit: W11}
+  - {id: helium_gas, name: Helium-bearing gas, owner: OS-TERRAIN, deposit: W11}
+
+competences:    # COMP-: functional competence classes (K26, K49); levels and holders are dynamic state in OS-POP and OS-INST
+  # acquire: techs whose practice lets the competence form; initial: present in reference starts; tacit: share of transfer needing people
+  - {id: knapping, name: Stone knapping, occupation: P12.craft, acquire: [], initial: true, tacit: high, training_years: [2, 6]}
+  - {id: potting, name: Pottery, occupation: P12.craft, acquire: [fire_control], tacit: high, training_years: [2, 5]}
+  - {id: smithing, name: Smithing, occupation: P12.craft, acquire: [copper_smelting], tacit: high, training_years: [4, 8]}
+  - {id: founding, name: Founding and casting, occupation: P12.craft, acquire: [mould_casting], tacit: high, training_years: [3, 7]}
+  - {id: glassworking, name: Glassworking, occupation: P12.craft, acquire: [glassmaking_core], tacit: high, training_years: [4, 8]}
+  - {id: millwright, name: Millwrighting, occupation: P12.craft, acquire: [wheel_axle, carpentry], tacit: high, training_years: [4, 7]}
+  - {id: scribal, name: Scribal literacy, occupation: P12.clerical, acquire: [proto_writing], tacit: medium, training_years: [3, 10]}
+  - {id: surveying, name: Surveying, occupation: P12.technical, acquire: [practical_geometry], tacit: medium, training_years: [2, 5]}
+  - {id: hydraulic_engineering, name: Hydraulic engineering, occupation: P12.engineer, acquire: [canal_irrigation], tacit: medium, training_years: [4, 8]}
+  - {id: machinist, name: Machining, occupation: P12.skilled_industrial, acquire: [wood_lathe, iron_smithing], tacit: high, training_years: [3, 6]}
+  - {id: steam_engineering, name: Steam engineering, occupation: P12.engineer, acquire: [atmospheric_steam_engine], tacit: medium, training_years: [3, 6]}
+  - {id: electrical_engineering, name: Electrical engineering, occupation: P12.engineer, acquire: [dynamo, circuit_laws], tacit: medium, training_years: [4, 6]}
+  - {id: electrician, name: Electrical installation and maintenance, occupation: P12.skilled_industrial, acquire: [electrical_components], tacit: medium, training_years: [2, 4]}
+  - {id: power_systems, name: Power system operation, occupation: P12.engineer, acquire: [ac_grid], tacit: medium, training_years: [3, 6]}
+  - {id: process_chemistry, name: Process chemistry, occupation: P12.engineer, acquire: [continuous_process], tacit: medium, training_years: [4, 6]}
+  - {id: pharma_quality, name: Pharmaceutical quality assurance, occupation: P12.technical, acquire: [pharmaceutical_chemistry, quality_inspection], tacit: medium, training_years: [3, 6]}
+  - {id: semiconductor_process, name: Semiconductor process engineering, occupation: P12.engineer, acquire: [solid_state_physics, quantitative_chemistry, vacuum_pump], tacit: high, training_years: [5, 10]}
+  - {id: software_engineering, name: Software engineering, occupation: P12.engineer, acquire: [algorithms_programming], tacit: medium, training_years: [3, 6]}
+  - {id: physician, name: Medicine, occupation: P12.professional, acquire: [clinical_observation], tacit: medium, training_years: [5, 12]}
+  - {id: apothecary, name: Pharmacy practice, occupation: P12.professional, acquire: [materia_medica], tacit: medium, training_years: [3, 6]}
+  - {id: chemist, name: Analytical chemistry, occupation: P12.professional, acquire: [quantitative_chemistry], tacit: medium, training_years: [4, 7]}
+  - {id: mechanical_engineering, name: Mechanical engineering, occupation: P12.engineer, acquire: [machine_design], tacit: medium, training_years: [4, 6]}
+  - {id: agronomy, name: Agronomy, occupation: P12.professional, acquire: [soil_chemistry], tacit: medium, training_years: [3, 6]}
+  - {id: plant_breeding, name: Plant breeding, occupation: P12.professional, acquire: [scientific_breeding], tacit: high, training_years: [4, 8]}
+  - {id: veterinary, name: Veterinary practice, occupation: P12.professional, acquire: [veterinary_medicine], tacit: medium, training_years: [4, 7]}
+  - {id: mariner, name: Seamanship and navigation, occupation: P12.transport, acquire: [pilotage], tacit: high, training_years: [3, 8]}
+  - {id: epidemiologist, name: Epidemiology, occupation: P12.professional, acquire: [public_health_records], tacit: low, training_years: [4, 8]}
+  - {id: archaeologist, name: Archaeology, occupation: P12.professional, acquire: [scientific_archaeology], tacit: high, training_years: [4, 8]}
+  - {id: conservator, name: Conservation, occupation: P12.professional, acquire: [conservation_science_heritage], tacit: high, training_years: [4, 8]}
+  - {id: translator, name: Translation and interpreting, occupation: P12.professional, acquire: [grammar_lexicography], tacit: medium, training_years: [3, 8]}
+  - {id: linguist, name: Linguistics, occupation: P12.professional, acquire: [philology], tacit: medium, training_years: [4, 8]}
+  - {id: nuclear_operations, name: Nuclear plant operation (strategic), occupation: P12.engineer, acquire: [fission_reactor_power], tacit: medium, training_years: [5, 10]}
+  - {id: frontier_physics, name: Frontier theoretical physics, occupation: P12.scientist, acquire: [relativity, quantum_theory], tacit: medium, training_years: [8, 15]}
+
+materials:      # MAT-: commodity classes with ordered quality bands and sparse ordinal properties (0 to 5)
+  # props: str strength, hrd hardness, heat heat tolerance, cond electrical conductivity, corr corrosion resistance, opt optical, pur purity
+  - {id: flint_chert, name: Flint and chert, family: construction_materials, unit: kg, natural: lithic_outcrops, bands: [POOR, KNAPPABLE, FINE], props: {hrd: 4}}
+  - {id: obsidian, name: Obsidian, family: construction_materials, unit: kg, natural: lithic_outcrops, bands: [KNAPPABLE, FINE], props: {hrd: 3}}
+  - {id: groundstone, name: Ground-stone rock, family: construction_materials, unit: kg, natural: lithic_outcrops, bands: [ANY], props: {str: 3, hrd: 3}}
+  - {id: building_stone, name: Building stone, family: construction_materials, unit: t, natural: lithic_outcrops, bands: [RUBBLE, DRESSED], props: {str: 3}}
+  - {id: timber, name: Timber, family: forestry_timber, unit: t, natural: woodland, bands: [FUEL, STRUCTURAL, SELECT], props: {str: 2}}
+  - {id: fuelwood, name: Fuelwood, family: forestry_timber, unit: t, natural: woodland, bands: [ANY]}
+  - {id: plant_fibre, name: Plant fibre, family: textiles_clothing, unit: kg, natural: plant_fibres, bands: [COARSE, FINE]}
+  - {id: hide, name: Animal hide, family: textiles_clothing, unit: kg, natural: animal_hides, bands: [RAW, TANNED]}
+  - {id: clay, name: Clay, family: ceramics_glass, unit: t, natural: clay_soils, bands: [EARTHENWARE, FIRECLAY, KAOLIN]}
+  - {id: limestone_mat, name: Limestone, family: construction_materials, unit: t, natural: limestone, bands: [ANY, HIGH_CALCIUM]}
+  - {id: quicklime, name: Quicklime, family: construction_materials, unit: t, bands: [ANY]}
+  - {id: pozzolana, name: Pozzolanic ash, family: construction_materials, unit: t, natural: volcanic_ash, bands: [ANY]}
+  - {id: cement_clinker, name: Portland cement, family: construction_materials, unit: t, bands: [ORDINARY, HIGH_STRENGTH], props: {str: 3}}
+  - {id: concrete, name: Concrete, family: construction_materials, unit: m3, bands: [MASS, REINFORCED_GRADE], props: {str: 3}}
+  - {id: brick, name: Fired brick, family: ceramics_glass, unit: t, bands: [COMMON, ENGINEERING], props: {str: 2}}
+  - {id: refractory, name: Refractory brick, family: ceramics_glass, unit: t, bands: [FIRECLAY, HIGH_ALUMINA], props: {heat: 5}}
+  - {id: ceramic_ware, name: Ceramic ware, family: ceramics_glass, unit: kg, bands: [EARTHENWARE, STONEWARE, PORCELAIN, ELECTRICAL_PORCELAIN, TECHNICAL], props: {heat: 3}}
+  - {id: charcoal, name: Charcoal, family: chemicals, unit: t, bands: [ANY], props: {pur: 3}}
+  - {id: coal, name: Coal, family: chemicals, unit: t, natural: coal_seams, bands: [STEAM, COKING]}
+  - {id: coke, name: Coke, family: chemicals, unit: t, bands: [METALLURGICAL]}
+  - {id: crude_oil, name: Crude oil, family: petrochemicals, unit: t, natural: oil_seeps, bands: [ANY]}
+  - {id: refined_fuel, name: Refined liquid fuels, family: petrochemicals, unit: t, bands: [FUEL_OIL, MOTOR_FUEL, AVIATION]}
+  - {id: copper_ore, name: Copper ore, family: non_ferrous_metallurgy, unit: t, natural: copper_ores, bands: [LOW_GRADE, HIGH_GRADE]}
+  - {id: tin_ore, name: Tin ore, family: non_ferrous_metallurgy, unit: t, natural: tin_ores, bands: [ANY]}
+  - {id: copper, name: Copper, family: non_ferrous_metallurgy, unit: t, bands: [BLISTER, COMMERCIAL, ELECTROLYTIC], props: {cond: 5, corr: 3}}
+  - {id: bronze, name: Bronze, family: non_ferrous_metallurgy, unit: t, bands: [ARSENICAL, TIN, BEARING], props: {str: 3, corr: 3}}
+  - {id: iron_ore, name: Iron ore, family: ferrous_metallurgy, unit: t, natural: iron_ores, bands: [LOW_GRADE, HIGH_GRADE]}
+  - {id: bloom_iron, name: Bloom and wrought iron, family: ferrous_metallurgy, unit: t, bands: [SLAGGY, REFINED], props: {str: 3}}
+  - {id: pig_iron, name: Pig and cast iron, family: ferrous_metallurgy, unit: t, bands: [FOUNDRY, BASIC], props: {str: 2, hrd: 3}}
+  - {id: steel, name: Carbon steel, family: ferrous_metallurgy, unit: t, bands: [CRUCIBLE, STRUCTURAL, TOOL], props: {str: 4, hrd: 4}}
+  - {id: alloy_steel_mat, name: Alloy steel, family: ferrous_metallurgy, unit: t, bands: [ENGINEERING, BEARING, HIGH_TEMPERATURE, STAINLESS], props: {str: 5, hrd: 5, heat: 3, corr: 5}}
+  - {id: electrical_steel, name: Electrical steel and soft iron, family: ferrous_metallurgy, unit: t, bands: [SOFT_IRON, SILICON_STEEL, GRAIN_ORIENTED], props: {cond: 1}}
+  - {id: scrap_steel, name: Ferrous scrap, family: ferrous_metallurgy, unit: t, bands: [MIXED, SORTED]}
+  - {id: superalloy, name: Superalloy, family: specialty_materials, unit: t, bands: [CAST, SINGLE_CRYSTAL], props: {heat: 5, str: 5}}
+  - {id: bauxite_ore, name: Bauxite, family: non_ferrous_metallurgy, unit: t, natural: bauxite, bands: [ANY]}
+  - {id: alumina, name: Alumina, family: non_ferrous_metallurgy, unit: t, bands: [METALLURGICAL]}
+  - {id: aluminium, name: Aluminium, family: non_ferrous_metallurgy, unit: t, bands: [COMMERCIAL, AEROSPACE_ALLOY], props: {str: 3, corr: 4, cond: 4}}
+  - {id: rare_metals, name: Rare and specialty metals, family: specialty_materials, unit: kg, bands: [CONCENTRATE, REFINED]}
+  - {id: silica_sand, name: Silica sand, family: ceramics_glass, unit: t, natural: pure_silica_sand, bands: [COMMON, LOW_IRON, HIGH_PURITY]}
+  - {id: soda_ash, name: Soda ash and fluxes, family: chemicals, unit: t, bands: [ANY]}
+  - {id: soda_lime_glass, name: Soda-lime glass, family: ceramics_glass, unit: t, bands: [COLOURED, CLEAR, OPTICAL_LOW], props: {opt: 2}}
+  - {id: optical_glass, name: Optical glass, family: ceramics_glass, unit: kg, bands: [OPTICAL_STD, OPTICAL_PRECISION], props: {opt: 5}}
+  - {id: glass_cullet, name: Glass cullet, family: ceramics_glass, unit: t, bands: [MIXED, SORTED]}
+  - {id: fibre_glass_ultrapure, name: Optical-fibre preform glass, family: ceramics_glass, unit: kg, bands: [TELECOM], props: {opt: 5, pur: 5}}
+  - {id: glass_fibre_mat, name: Glass fibre, family: ceramics_glass, unit: t, bands: [E_GLASS]}
+  - {id: natural_rubber, name: Natural rubber, family: chemicals, unit: t, natural: latex_plants, bands: [RAW, VULCANISED]}
+  - {id: polymer, name: Industrial polymer, family: chemicals, unit: t, bands: [COMMODITY, ENGINEERING, MEDICAL]}
+  - {id: composite, name: Fibre composite, family: specialty_materials, unit: t, bands: [GLASS_FIBRE, CARBON_FIBRE], props: {str: 5}}
+  - {id: insulation, name: Electrical insulation materials, family: chemicals, unit: kg, bands: [ORGANIC, CLASS_B, CLASS_F]}
+  - {id: metallurgical_silicon, name: Metallurgical silicon, family: specialty_materials, unit: t, bands: [MG], props: {pur: 2}}
+  - {id: electronic_silicon, name: Purified silicon, family: semiconductor_manufacturing, unit: kg, bands: [SOLAR_GRADE, ELECTRONIC_GRADE], props: {pur: 5}}
+  - {id: process_gases, name: High-purity process gases (abstract class), family: chemicals, unit: kg, bands: [INDUSTRIAL, ELECTRONIC]}
+  - {id: process_chemicals, name: Process reagents and solvents (abstract class), family: chemicals, unit: kg, bands: [INDUSTRIAL, PHARMA, ELECTRONIC]}
+  - {id: pharma_precursors, name: Pharmaceutical precursors (abstract class), family: pharmaceuticals, unit: kg, bands: [TECHNICAL, PHARMA]}
+  - {id: pharma_api, name: Active pharmaceutical ingredient (abstract class), family: pharmaceuticals, unit: kg, bands: [UNRELEASED, RELEASED]}
+  - {id: lithium_compounds, name: Lithium compounds, family: chemicals, unit: t, bands: [TECHNICAL, BATTERY]}
+  - {id: grain, name: Grain, family: agriculture, unit: t, bands: [FEED, MILLING], note: harvested output; viable seed stays an OS-ECOLOGY population (ADR-069)}
+  - {id: flour, name: Flour, family: food_processing, unit: t, bands: [WHOLEMEAL, REFINED]}
+  - {id: paper_mat, name: Paper and writing media, family: forestry_timber, unit: t, bands: [CRUDE, WRITING, PRINTING]}
+  - {id: exotic_field_substrate, name: Exotic-field substrate (fictional), family: aerospace_frontier, unit: kg, bands: [EXPERIMENTAL], status: FIC}
+
+  - {id: phosphate, name: Phosphate rock, family: chemicals, unit: t, natural: phosphate_rock, bands: [ANY]}
+  - {id: potash, name: Potash, family: chemicals, unit: t, natural: potash_beds, bands: [ANY]}
+  - {id: sulfur, name: Sulfur, family: chemicals, unit: t, natural: sulfur_deposits, bands: [ANY]}
+  - {id: salt, name: Salt, family: chemicals, unit: t, natural: salt_deposits, bands: [ANY, FOOD_GRADE]}
+  - {id: natural_gas, name: Natural gas, family: petrochemicals, unit: t, natural: gas_fields, bands: [ANY, BIOGAS]}
+  - {id: alloying_ore, name: Alloying metal ores, family: non_ferrous_metallurgy, unit: t, natural: alloying_ores, bands: [ANY]}
+  - {id: rare_earth_ore, name: Rare-earth ore, family: specialty_materials, unit: t, natural: rare_earth_ores, bands: [ANY]}
+  - {id: lithium_raw, name: Lithium brine or ore, family: chemicals, unit: t, natural: lithium_deposits, bands: [ANY]}
+  - {id: helium, name: Helium, family: chemicals, unit: kg, natural: helium_gas, bands: [ANY]}
+  - {id: lead, name: Lead, family: non_ferrous_metallurgy, unit: t, bands: [ANY]}
+  - {id: silver, name: Silver, family: non_ferrous_metallurgy, unit: kg, bands: [ANY]}
+  - {id: zinc, name: Zinc, family: non_ferrous_metallurgy, unit: t, bands: [ANY]}
+  - {id: tin_metal, name: Tin, family: non_ferrous_metallurgy, unit: t, bands: [ANY]}
+  - {id: brass, name: Brass, family: non_ferrous_metallurgy, unit: t, bands: [ANY], props: {corr: 3}}
+  - {id: hydrogen, name: Hydrogen, family: chemicals, unit: t, bands: [GREY, GREEN]}
+  - {id: sponge_iron, name: Direct-reduced iron, family: ferrous_metallurgy, unit: t, bands: [ANY]}
+  - {id: fertiliser_n, name: Nitrogen fertiliser, family: chemicals, unit: t, bands: [ANY]}
+  - {id: fodder, name: Fodder and silage, family: agriculture, unit: t, bands: [HAY, SILAGE]}
+  - {id: food_products, name: Processed food (aggregate class), family: food_processing, unit: t, bands: [PRESERVED, FERMENTED, CANNED, FROZEN]}
+  - {id: ink, name: Ink, family: chemicals, unit: kg, bands: [ANY]}
+
+parts:          # PART-: manufactured products and components (G1 to G4 per chain)
+  - {id: stone_blade, name: Stone blade, family: mechanical_components, grade: G1, unit: unit, rating: {value: 1, unit: cutting_edge}}
+  - {id: pottery_vessel, name: Pottery vessel, family: ceramics_glass, grade: G1, unit: unit, rating: {value: 20, unit: L}}
+  - {id: copper_tool, name: Copper or bronze tool, family: mechanical_components, grade: G1, unit: unit, rating: {value: 1, unit: tool}}
+  - {id: iron_tool, name: Iron or steel hand tool, family: mechanical_components, grade: G1, unit: unit, rating: {value: 1, unit: tool}}
+  - {id: gear_set, name: Gear set, family: mechanical_components, grade: G1, unit: unit, rating: {value: 5, unit: kW_transmitted}}
+  - {id: plain_bearing, name: Plain bearing, family: mechanical_components, grade: G1, unit: unit, rating: {value: 5, unit: kN_load}}
+  - {id: ball_bearing, name: Ball bearing, family: mechanical_components, grade: G1, unit: unit, rating: {value: 10, unit: kN_load}}
+  - {id: steel_shaft, name: Machined steel shaft, family: mechanical_components, grade: G1, unit: unit, rating: {value: 10, unit: kW_transmitted}}
+  - {id: cast_housing, name: Cast-iron motor housing, family: mechanical_components, grade: G1, unit: unit, rating: {value: 7.5, unit: kW_frame}}
+  - {id: boiler_shell, name: Boiler shell, family: energy_equipment, grade: G1, unit: unit, rating: {value: 2, unit: t_steam_per_h}}
+  - {id: lens, name: Lens or optical element, family: scientific_instruments, grade: G1, unit: unit, rating: {value: 1, unit: element}}
+  - {id: magnet_wire, name: Insulated magnet wire, family: electrical_equipment, grade: G1, unit: kg, rating: {value: 1, unit: kg}}
+  - {id: lamination_stack, name: Electrical-steel lamination stack, family: electrical_equipment, grade: G1, unit: kg, rating: {value: 1, unit: kg}}
+  - {id: insulator, name: Porcelain insulator, family: electrical_equipment, grade: G1, unit: unit, rating: {value: 11, unit: kV}}
+  - {id: induction_motor, name: Induction motor, family: electrical_equipment, grade: G2, unit: unit, rating: {value: 7.5, unit: kW}}
+  - {id: centrifugal_pump, name: Centrifugal pump set, family: energy_equipment, grade: G2, unit: unit, rating: {value: 50, unit: m3_per_h}}
+  - {id: transformer_unit, name: Distribution transformer, family: electrical_equipment, grade: G2, unit: unit, rating: {value: 0.5, unit: MVA}}
+  - {id: steam_engine_unit, name: Steam engine, family: energy_equipment, grade: G2, unit: unit, rating: {value: 75, unit: kW}}
+  - {id: vacuum_tube_part, name: Vacuum tube, family: computing_systems, grade: G1, unit: unit, rating: {value: 1, unit: device}}
+  - {id: silicon_wafer, name: Silicon wafer, family: semiconductor_manufacturing, grade: G1, unit: unit, rating: {value: 200, unit: mm_diameter}}
+  - {id: integrated_circuit_die, name: Integrated circuit die (abstract node class), family: semiconductor_manufacturing, grade: G2, unit: unit, rating: {value: 1, unit: die}}
+  - {id: packaged_chip, name: Packaged and tested chip, family: semiconductor_manufacturing, grade: G2, unit: unit, rating: {value: 1, unit: device}}
+  - {id: pv_cell, name: Photovoltaic cell, family: energy_equipment, grade: G1, unit: unit, rating: {value: 0.008, unit: kW}}
+  - {id: pv_module, name: Photovoltaic module, family: energy_equipment, grade: G2, unit: unit, rating: {value: 0.4, unit: kW}}
+  - {id: battery_cell, name: Battery cell, family: energy_equipment, grade: G1, unit: unit, rating: {value: 0.018, unit: kWh}}
+  - {id: medicine_batch, name: Released medicine batch (abstract dose class), family: pharmaceuticals, grade: G1, unit: kg, rating: {value: 1, unit: kg_dose_class}}
+  - {id: printed_sheets, name: Printed sheets, family: forestry_timber, grade: G1, unit: t, rating: {value: 1, unit: t}}
+  - {id: field_coil_fictional, name: Exotic-field coil (fictional), family: aerospace_frontier, grade: G4, unit: unit, status: FIC, rating: {value: 1, unit: coil}}
+  - {id: bone_tool, name: Bone or antler tool, family: mechanical_components, grade: G1, unit: unit, rating: {value: 1, unit: tool}}
+  - {id: arrow_set, name: Bow and arrows, family: mechanical_components, grade: G1, unit: unit, rating: {value: 1, unit: kit}}
+  - {id: clay_pipe, name: Terracotta pipe section, family: ceramics_glass, grade: G1, unit: unit, rating: {value: 1, unit: m}}
+  - {id: book, name: Bound book, family: forestry_timber, grade: G1, unit: unit, rating: {value: 1, unit: volume}}
+  - {id: wire_rope_coil, name: Wire rope, family: mechanical_components, grade: G1, unit: unit, rating: {value: 100, unit: m}}
+  - {id: lamp_incandescent, name: Incandescent lamp, family: electrical_equipment, grade: G1, unit: unit, rating: {value: 0.06, unit: kW}}
+  - {id: led_lamp, name: LED lamp, family: electrical_equipment, grade: G2, unit: unit, rating: {value: 0.009, unit: kW}}
+  - {id: power_cable, name: Insulated power cable, family: electrical_equipment, grade: G1, unit: unit, rating: {value: 1, unit: km_at_11kV}}
+  - {id: vsd_unit, name: Variable-speed drive, family: electrical_equipment, grade: G2, unit: unit, rating: {value: 7.5, unit: kW}}
+  - {id: heat_pump_unit, name: Heat pump, family: energy_equipment, grade: G2, unit: unit, rating: {value: 8, unit: kW_thermal}}
+  - {id: battery_pack, name: Battery storage pack, family: energy_equipment, grade: G2, unit: unit, rating: {value: 1, unit: MWh}}
+  - {id: sterile_dose_batch, name: Released sterile dose batch (abstract class), family: pharmaceuticals, grade: G1, unit: kg, rating: {value: 1, unit: kg_dose_class}}

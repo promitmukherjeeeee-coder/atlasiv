@@ -1,0 +1,84 @@
+{
+ "runs": 60,
+ "targets": {
+  "cultivation": {
+   "label": "CAL-002 cultivation (regional start present)",
+   "p10": -10000,
+   "median": -10000,
+   "p90": -10000,
+   "reached": 60
+  },
+  "written_record": {
+   "label": "writing",
+   "p10": -9190,
+   "median": -6940,
+   "p90": -4400,
+   "reached": 60
+  },
+  "bronze_casting": {
+   "label": "bronze",
+   "p10": -5720,
+   "median": -3330,
+   "p90": -230,
+   "reached": 60
+  },
+  "bloomery_iron": {
+   "label": "iron",
+   "p10": -5620,
+   "median": -2910,
+   "p90": -200,
+   "reached": 60
+  },
+  "printing_press": {
+   "label": "printing press",
+   "p10": -5360,
+   "median": -2600,
+   "p90": -490,
+   "reached": 60
+  },
+  "steam_engine_rotary": {
+   "label": "CAL-009 rotary steam engine",
+   "p10": -700,
+   "median": 550,
+   "p90": 1502,
+   "reached": 60
+  },
+  "ac_grid": {
+   "label": "AC grid",
+   "p10": 1120,
+   "median": 1866,
+   "p90": 2235,
+   "reached": 59
+  },
+  "transistor": {
+   "label": "transistor",
+   "p10": 1905,
+   "median": 2159,
+   "p90": 2470,
+   "reached": 58
+  },
+  "microprocessor": {
+   "label": "microprocessor",
+   "p10": 1950,
+   "median": 2166,
+   "p90": 2475,
+   "reached": 58
+  },
+  "ftl_metric_framework": {
+   "label": "FTL first stage",
+   "p10": 1808,
+   "median": 2096,
+   "p90": 2405,
+   "reached": 58
+  },
+  "ftl_first_demonstration": {
+   "label": "FTL first demonstration",
+   "p10": 1997,
+   "median": 2229,
+   "p90": 2513,
+   "reached": 57
+  }
+ },
+ "ftl_duration_median": 106.0,
+ "steam_years_median": 10550.0
+}

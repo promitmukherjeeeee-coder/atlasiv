@@ -1,0 +1,236 @@
+# TIDR discovery models (DMOD-), calibration records (CAL-), development styles and pathways (PATH-), fixtures (FX-).
+version: 0.1.0
+
+# Discovery hazard (Doctrine 24.4): lambda = G * lambda0 * fC * fR * fE * fK * fN, per actor per stage route.
+# H accumulates in fixed point over exact event intervals (ADR-011/012). P(t) = 1 - exp(-H). The episode fires when H
+# crosses the threshold T = -ln(1 - U), U drawn once per (actor, node, route, attempt) from the counter RNG (ADR-006).
+# Gate G is 0 or 1: all hard groups of the route satisfied. Factors are bounded multipliers; ranges are CAL targets.
+discovery_models:
+  - id: INITIAL_ONLY
+    desc: Present in every reference start; never discovered in play
+    lambda0_per_year: [0, 0]
+  - id: CRAFT_EXPOSURE
+    desc: Practice-driven discovery among practitioners of prerequisite crafts
+    lambda0_per_year: [0.002, 0.02]
+    factors: {fC: practitioner_mass, fR: none, fE: material_exposure, fK: competence_level, fN: network_contact}
+    cal: [CAL-001, CAL-002]
+  - id: OBSERVATION
+    desc: Requires an accessible phenomenon and observing instruments
+    lambda0_per_year: [0.005, 0.05]
+    factors: {fC: observers, fR: research_effort, fE: phenomenon_access, fK: instrument_quality, fN: scholarly_network}
+    cal: [CAL-003]
+  - id: THEORY_EFFORT
+    desc: Funded scholarly effort over a stocked prerequisite base
+    lambda0_per_year: [0.01, 0.08]
+    factors: {fC: researcher_mass, fR: funding_effort, fE: none, fK: prerequisite_depth, fN: scholarly_network}
+    cal: [CAL-004]
+  - id: SYNTHESIS
+    desc: Joining several established bodies of knowledge
+    lambda0_per_year: [0.005, 0.04]
+    factors: {fC: researcher_mass, fR: funding_effort, fE: none, fK: breadth, fN: scholarly_network}
+    cal: [CAL-004]
+  - id: ENGINEERING_WORK
+    desc: Directed design and prototyping with workshops
+    lambda0_per_year: [0.02, 0.15]
+    factors: {fC: engineer_mass, fR: development_budget, fE: workshop_access, fK: competence_level, fN: industrial_network}
+    cal: [CAL-005]
+  - id: INDUSTRIAL_TRIAL
+    desc: Pilot-scale process trials with input materials of the right band
+    lambda0_per_year: [0.01, 0.1]
+    factors: {fC: engineer_mass, fR: development_budget, fE: material_band_access, fK: competence_level, fN: industrial_network}
+    cal: [CAL-005, CAL-006]
+  - id: BIO_GENERATIONAL
+    desc: Selection across generations of a managed population; rate bounded by generation time (OS-ECOLOGY)
+    lambda0_per_year: [0.0005, 0.005]
+    factors: {fC: managing_households, fR: none, fE: population_access, fK: practice_continuity, fN: exchange_contact}
+    cal: [CAL-002, CAL-007]
+  - id: FRONTIER_STAGED
+    desc: Grand Project stages (X4); hazard only while the stage project is funded and staffed
+    lambda0_per_year: [0.02, 0.2]
+    factors: {fC: frontier_staff, fR: project_budget, fE: facility_readiness, fK: prerequisite_depth, fN: international_collaboration}
+    cal: [CAL-008]
+
+route_templates:   # transfer routes that exist for every node besides the node's own discovery routes
+  - {id: licensed, desc: Knowledge licence from a holder; gate adds treaty or contract (D-series), hazard replaced by a learning duration, lambda0: [0.3, 1.5]}
+  - {id: imported, desc: Operation through imported equipment or experts; grants operate and maintain states only, never design or reproduce}
+  - {id: reverse_engineering, desc: Study of held artefacts; needs the node's competences and equipment one grade below, lambda0: [0.05, 0.3]}
+  - {id: documentary, desc: Recovery from records or archives (OS-RECORD, I21); grants knowledge but not tacit competence}
+
+calibration:
+  - id: CAL-001
+    target: Stone-tool and craft diffusion across connected bands
+    metric: median years from first holder to 50 percent of connected communities
+    range: [300, 3000]
+    sources_needed: archaeological diffusion syntheses
+    status: planned
+  - id: CAL-002
+    target: Onset of cultivation in regions with suitable wild stands
+    metric: share of reference runs where cultivation appears in 10000-7000 BCE in such regions
+    range: [0.4, 0.9]
+    sources_needed: domestication-centre chronologies
+    status: planned
+  - id: CAL-003
+    target: Instrument-limited observational discoveries
+    metric: years from instrument availability to discovery in a funded actor
+    range: [5, 80]
+    status: planned
+  - id: CAL-004
+    target: Theory discovery given full prerequisites and a scholarly community
+    metric: median years
+    range: [10, 120]
+    status: planned
+  - id: CAL-005
+    target: Engineering lag from theory to working prototype
+    metric: median years with funded development
+    range: [3, 40]
+    status: planned
+  - id: CAL-006
+    target: Industrial scale-up from prototype to commercial output
+    metric: years
+    range: [5, 30]
+    status: planned
+  - id: CAL-007
+    target: Crop and livestock improvement rate
+    metric: generations to a new landrace band
+    range: [20, 400]
+    status: planned
+  - id: CAL-008
+    target: FTL Grand Project duration once the first stage opens
+    metric: years in a well-resourced Grand Campaign
+    range: [40, 150]
+    note: owner tuning target; no physical basis (fictional)
+    status: prechecked
+    precheck: {model: tools/calibration_precheck.py single-world, runs: 60, median_years: 106, result: inside range}
+  - id: CAL-009
+    target: Reference-run pace from 10000 BCE to industrial steam
+    metric: in-game years to first steam_engine_rotary anywhere
+    range: [9000, 13000]
+    note: wide band; history is a reference, not a script (AX-1)
+    status: prechecked
+    precheck: {model: tools/calibration_precheck.py single-world, runs: 60, median_years: 10550, p10_year: -700, p90_year: 1502, result: inside range}
+  - id: CAL-010
+    target: Recipe and capacity values
+    metric: every recipe number within an order of magnitude of a cited reference
+    range: [0.1, 10.0]
+    status: planned
+
+development_styles:   # descriptive portfolios (K1 amended): a style is a label computed from what an actor holds and builds
+  - {id: conventional, name: Conventional industrial, signature: [t:coke_blast_furnace, t:steam_engine_rotary, t:ac_grid, t:internal_combustion_engine, t:petroleum_refining]}
+  - {id: solar, name: Solar and electric, signature: [t:passive_solar, t:solar_thermal, t:photovoltaic_cell, t:pv_manufacturing, t:lithium_battery, t:demand_response]}
+  - {id: nature, name: Biological and ecological, signature: [t:landrace_selection, t:scientific_breeding, t:bioprocess_engineering, t:conservation_science, t:controlled_ecology]}
+  - {id: cyber, name: Information and automation, signature: [t:electronic_computer, t:digital_networks, t:industrial_robotics, t:neural_networks, t:distributed_software]}
+  - {id: steampunk, name: Mechanical and steam-intensive, signature: [t:high_pressure_steam, t:programmable_mechanical, t:difference_engine, t:lighter_than_air, t:line_shafting]}
+  # score = share of signature held, weighted by installed capacity share (Doctrine 24.9); no exclusivity, no bonuses
+
+pathways:   # PATH-: alternative routes to the same capability target; used by the planner and comparison mode
+  - id: PATH-STEEL-COKE
+    target: t:steelmaking_converter
+    via: [t:coke_making, t:coke_blast_furnace, t:steelmaking_converter]
+    needs_world: [o:coal_seams, o:iron_ores]
+  - id: PATH-STEEL-CHARCOAL
+    target: t:open_hearth_steel
+    via: [t:blast_furnace, t:heat_recovery_regenerator, t:open_hearth_steel]
+    needs_world: [o:woodland, o:iron_ores]
+  - id: PATH-STEEL-EAF
+    target: t:electric_arc_furnace
+    via: [t:hydroelectric, t:ac_grid, t:electric_arc_furnace]
+    needs_world: [o:seasonal_floods]
+  - id: PATH-POWER-STEAM
+    target: t:dynamo_power_station
+    via: [t:steam_engine_rotary, t:dynamo, t:dynamo_power_station]
+  - id: PATH-POWER-HYDRO
+    target: t:hydroelectric
+    via: [t:water_turbine, t:alternator, t:hydroelectric]
+  - id: PATH-MOTOR-THEORY
+    target: t:electric_motor_induction
+    route: theory
+  - id: PATH-MOTOR-EMPIRICAL
+    target: t:electric_motor_induction
+    route: empirical
+  - id: PATH-COMPUTE-MECH
+    target: t:programmable_mechanical
+    via: [t:mechanical_calculator, t:difference_engine, t:programmable_loom]
+  - id: PATH-COMPUTE-ELEC
+    target: t:electronic_computer
+    via: [t:vacuum_tube, t:boolean_logic, t:computability_theory]
+  - id: PATH-DIODE-CRYSTAL
+    target: t:semiconductor_diode
+    route: empirical
+  - id: PATH-DIODE-THEORY
+    target: t:semiconductor_diode
+    route: theory
+  - id: PATH-RENEW-SOLAR
+    target: t:pv_manufacturing
+    via: [t:solid_state_physics, t:photovoltaic_cell, t:pv_manufacturing]
+  - id: PATH-RENEW-WIND
+    target: t:large_wind_turbine
+    via: [t:aerodynamics, t:wind_turbine, t:large_wind_turbine]
+
+fixtures:   # FX-: regression scenarios the validator replays against the static graph
+  - id: FX-INDUCTION-MOTOR
+    node: t:electric_motor_induction
+    cases:
+      - {case: knowledge_only, holds: [t:electric_motor_induction], lacks: [e:coil_winder, c:electrician], expect: {know: true, manufacture: false, operate_imported: false}}
+      - {case: imported_operation, holds: [t:electric_motor_induction, c:electrician], imports: [p:induction_motor], expect: {operate: true, manufacture: false, repair: rewind_requires_coil_winder}}
+      - {case: domestic_production, holds: [t:electric_motor_induction, t:silicon_steel, t:wire_drawing, t:ball_bearings], equipment: [coil_winder, metal_lathe, electrical_test_bench, lamination_press], expect: {manufacture: true}}
+      - {case: grid_constrained, holds_deploy: [p:induction_motor], services_missing: [svc_electricity_lv], expect: {deploy: false, reason: no_electricity_service}}
+      - {case: obsolescence, superseded_by: t:power_electronics, expect: {still_valid: true, demand_shift: variable_speed_drives}}
+      - {case: repair_and_recovery, recipes: [induction_motor_rewind, induction_motor_recover]}
+  - id: FX-GLASS-QUALITY
+    cases:
+      - {case: common_sand_caps_band, inputs: [silica_sand@COMMON], recipe: glass_melt_clear, expect: {runnable: false, best_band: COLOURED}}
+      - {case: optical_from_low_iron, inputs: [silica_sand@HIGH_PURITY], recipe: optical_glass_melt, expect: {runnable: true}}
+  - id: FX-SITE-FEASIBILITY
+    cases:
+      - {case: mill_needs_head, facility: mill_site, site: {hydro_head_m: 1}, expect: {feasible: false}}
+      - {case: fab_needs_vibration, facility: semiconductor_fab, site: {vibration: moderate}, expect: {feasible: false}}
+  - id: FX-STANDARDS
+    cases:
+      - {case: grid_50_60, standard: std_power_ac_freq, a: 50Hz, b: 60Hz, expect: {interconnect: conversion_required}}
+      - {case: gauge_break, standard: std_rail_gauge, a: standard, b: broad, expect: {through_running: false, transshipment: true}}
+  - id: FX-IMPORTED-STEPPER
+    cases:
+      - {case: operate_imported, equipment: lithography_stepper, route: imported, holds: [c:semiconductor_process], expect: {operate: true, maintain: needs_precision_spares, repair: needs_vendor_field_service, reproduce: false}}
+      - {case: embargo, removes: [vendor_field_service, svc_precision_spares], expect: {available_capacity_decays: true}}
+
+# ---- Adopted parameter set v1 (27 Nov 2026). Resolves RP-T01, RP-T02, RP-T03, RP-T08, RP-T10, RP-T15.
+# Ranges above stay as calibration bounds: calibration may move a value only inside its range.
+parameters:
+  lambda0_per_year:          # RP-T01: adopted baseline, median time at all factors 1 = ln2 / lambda0
+    INITIAL_ONLY: 0
+    CRAFT_EXPOSURE: 0.006    # median 116 y per community at reference practitioner mass
+    OBSERVATION: 0.015       # 46 y
+    THEORY_EFFORT: 0.03      # 23 y
+    SYNTHESIS: 0.015         # 46 y
+    ENGINEERING_WORK: 0.06   # 12 y
+    INDUSTRIAL_TRIAL: 0.035  # 20 y
+    BIO_GENERATIONAL: 0.0008 # 866 y; capped further by generation time in OS-ECOLOGY
+    FRONTIER_STAGED: 0.07    # 10 y per funded stage
+  factors:                   # RP-T02: every factor is clamped to [lo, hi]; product of factors clamped to [0.01, 16]
+    fC: {meaning: active practitioners or researchers C on the route's domain, formula: sqrt(C / C_ref), lo: 0.02, hi: 4.0,
+         C_ref: {CRAFT_EXPOSURE: 1000, BIO_GENERATIONAL: 2000, OBSERVATION: 50, THEORY_EFFORT: 100, SYNTHESIS: 100, ENGINEERING_WORK: 200, INDUSTRIAL_TRIAL: 200, FRONTIER_STAGED: 2000}}
+    fR: {meaning: funded effort E (person-years per year) on the route, formula: 1 + E / E_ref, lo: 1.0, hi: 4.0, E_ref: {THEORY_EFFORT: 20, SYNTHESIS: 20, ENGINEERING_WORK: 50, INDUSTRIAL_TRIAL: 100, FRONTIER_STAGED: 2000}, unfunded_families: [CRAFT_EXPOSURE, OBSERVATION, BIO_GENERATIONAL]}
+    fE: {meaning: share of the route's exposure needs met (phenomenon access, material band in stock, facility ready), formula: 0.1 + 0.9 * share, lo: 0.1, hi: 1.0}
+    fK: {meaning: competence depth, formula: (mean held level / required level) * weighted_multiplier, lo: 0.25, hi: 2.0}
+    fN: {meaning: network contact, formula: 1 + 0.5 * (holders in contact / actors in contact), lo: 1.0, hi: 1.5, note: contact itself is an OS-INFO fact}
+  weighted_enabler:          # RP-T03
+    multiplier_each: 1.25
+    max_counted: 2           # at most x1.5625, always inside the fK upper bound
+  licensed_transfer:         # RP-T10: a licence replaces the hazard with a deterministic learning duration
+    base_years: 3
+    formula: base_years * (1 + missing_prerequisite_depth) / fK
+    min_years: 1
+    max_years: 15
+  reverse_engineering: {lambda0_multiplier: 0.5, needs: held artefact plus competences one level below required}
+  documentary_recovery: {lambda0_multiplier: 0.7, grants: knowledge only; tacit competence must still form}
+  planner_estimate:          # RP-T15
+    own_state: exact         # an actor knows its own holdings, staff and budgets
+    exposure: believed share from OS-INFO (unknown deposits count as absent)
+    frontier_stub: family lambda0 x 0.5 (uncertainty discount), factors 1
+    never_reads: [thresholds, cumulative hazard, undiscovered world facts]
+  path_dependence:           # RP-T08
+    lock_in: L = s * k
+    switching_cost: stranded book value + sum(competence gap x training years x headcount x wage) + standards conversion + one interval of booked service cost per broken reservation
+    ai_switch_rule: switch when 20-year discounted benefit > S * (1 + L)
+    discount_rate_per_year: 0.04
+    wage_source: OS-MARKET occupational wage

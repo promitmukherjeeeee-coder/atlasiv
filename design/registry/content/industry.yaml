@@ -1,0 +1,292 @@
+# TIDR static content: equipment, facilities, services, standards.
+# Capability states (directive): design, manufacture, import, install, operate, diagnose, maintain, repair, refurbish, reproduce.
+# Each equipment class says which techs and competences each state needs. Holding one state never implies another.
+version: 0.1.0
+
+capability_states: [design, manufacture, import, install, operate, diagnose, maintain, repair, refurbish, reproduce]
+
+equipment:      # EQP-: capital-equipment classes (installed in facilities; stocks live in OS-PROD)
+  - id: hand_toolkit
+    name: Hand tool kit (generic, era-scaled)
+    family: mechanical_components
+    states: {manufacture: [t:stone_knapping], operate: [], maintain: [], repair: [t:stone_knapping]}
+    bootstrap: initial
+  - id: kiln
+    name: Pottery and brick kiln
+    family: ceramics_glass
+    states: {manufacture: [t:kiln_updraft], operate: [c:potting], maintain: [c:potting], repair: [t:fired_brick|t:mudbrick_construction]}
+    bootstrap: craft
+  - id: bloomery_furnace
+    name: Bloomery furnace
+    family: ferrous_metallurgy
+    states: {manufacture: [t:bloomery_iron], operate: [c:smithing], repair: [t:fired_brick|t:mudbrick_construction]}
+    bootstrap: craft
+  - id: forge
+    name: Smith's forge
+    family: ferrous_metallurgy
+    states: {manufacture: [t:bellows, t:iron_smithing], operate: [c:smithing], repair: [c:smithing]}
+    bootstrap: craft
+  - id: water_wheel_set
+    name: Waterwheel and gearing
+    family: energy_equipment
+    states: {design: [t:water_wheel], manufacture: [t:carpentry, t:gearing], install: [c:millwright], operate: [], maintain: [c:millwright], repair: [c:millwright]}
+    bootstrap: craft
+  - id: wood_lathe_eq
+    name: Pole or bow lathe
+    family: machine_tools
+    states: {manufacture: [t:wood_lathe], operate: [t:carpentry], repair: [t:carpentry]}
+    bootstrap: craft
+  - id: metal_lathe
+    name: Metal-turning lathe
+    family: machine_tools
+    tolerance_class: T3   # T1 coarse ... T6 nanometric (ordinal, provisional)
+    states: {design: [t:machine_tools_lathe], manufacture: [t:machine_tools_lathe, e:metal_lathe|e:wood_lathe_eq], import: [], install: [c:machinist], operate: [c:machinist], diagnose: [c:machinist], maintain: [c:machinist], repair: [c:machinist, e:metal_lathe], refurbish: [c:machinist, e:metal_lathe, t:cast_iron_foundry], reproduce: [t:screw_cutting_lathe, e:metal_lathe, c:machinist]}
+    bootstrap: self_reproducing   # the machine-tool bootstrap: lathe makes lathe; first unit via the wood lathe
+  - id: screw_lathe
+    name: Screw-cutting lathe
+    family: machine_tools
+    tolerance_class: T4
+    states: {design: [t:screw_cutting_lathe], manufacture: [t:screw_cutting_lathe, e:metal_lathe], operate: [c:machinist], maintain: [c:machinist], repair: [c:machinist, e:metal_lathe], reproduce: [e:screw_lathe, t:precision_metrology_mech]}
+    bootstrap: self_reproducing
+  - id: boring_mill_eq
+    name: Cylinder boring mill
+    family: machine_tools
+    tolerance_class: T3
+    states: {manufacture: [t:boring_mill, e:metal_lathe], operate: [c:machinist], repair: [c:machinist, e:metal_lathe]}
+    bootstrap: machine_tool_chain
+  - id: milling_machine_eq
+    name: Milling machine
+    family: machine_tools
+    tolerance_class: T4
+    states: {manufacture: [t:milling_machine, e:screw_lathe], operate: [c:machinist], repair: [c:machinist, e:screw_lathe], reproduce: [e:milling_machine_eq, e:screw_lathe]}
+    bootstrap: machine_tool_chain
+  - id: precision_grinder
+    name: Precision grinder
+    family: machine_tools
+    tolerance_class: T5
+    states: {manufacture: [t:precision_grinding, e:milling_machine_eq], operate: [c:machinist], repair: [c:machinist, e:milling_machine_eq]}
+    bootstrap: machine_tool_chain
+  - id: cnc_machine
+    name: CNC machining centre
+    family: machine_tools
+    tolerance_class: T5
+    states: {design: [t:cnc_machining], manufacture: [t:cnc_machining, e:precision_grinder, p:packaged_chip|t:programmable_controller], operate: [c:machinist, c:software_engineering], diagnose: [c:software_engineering, c:electrician], maintain: [c:electrician, c:machinist], repair: [c:electrician, p:packaged_chip], reproduce: [e:cnc_machine]}
+    bootstrap: machine_tool_chain
+  - id: blast_furnace_eq
+    name: Blast furnace
+    family: ferrous_metallurgy
+    states: {design: [t:blast_furnace], manufacture: [t:refractory_bricks, t:blast_furnace], install: [c:founding], operate: [c:founding], maintain: [c:founding], repair: [m:refractory@FIRECLAY]}
+    bootstrap: craft
+  - id: converter
+    name: Pneumatic steel converter
+    family: ferrous_metallurgy
+    states: {manufacture: [t:steelmaking_converter, e:boring_mill_eq], operate: [c:founding, c:chemist], repair: [m:refractory@FIRECLAY]}
+  - id: arc_furnace
+    name: Electric arc furnace
+    family: ferrous_metallurgy
+    states: {manufacture: [t:electric_arc_furnace, p:transformer_unit|e:generator_set], operate: [c:founding, c:electrician], repair: [m:refractory@HIGH_ALUMINA, c:electrician]}
+  - id: rolling_stand
+    name: Rolling-mill stand
+    family: ferrous_metallurgy
+    states: {manufacture: [t:rolling_mill, e:metal_lathe], operate: [c:founding], repair: [c:machinist]}
+  - id: steam_engine_eq
+    name: Stationary steam engine
+    family: energy_equipment
+    states: {design: [t:steam_engine_rotary], manufacture: [t:steam_engine_rotary, e:boring_mill_eq], install: [c:steam_engineering], operate: [c:steam_engineering], maintain: [c:steam_engineering], repair: [c:machinist, e:metal_lathe]}
+  - id: optical_melt_furnace
+    name: Optical-glass melting furnace
+    family: ceramics_glass
+    states: {manufacture: [t:refractory_crucibles, t:industrial_kiln|t:reverberatory_furnace], operate: [c:glassworking, c:chemist], repair: [m:refractory@HIGH_ALUMINA]}
+  - id: lens_grinding_bench
+    name: Lens grinding and polishing bench
+    family: scientific_instruments
+    states: {manufacture: [t:lens_grinding], operate: [c:glassworking], repair: [c:glassworking]}
+    bootstrap: craft
+  - id: electrical_test_bench
+    name: Electrical test bench (meters, loads)
+    family: electrical_equipment
+    states: {manufacture: [t:circuit_laws, t:electrical_components], operate: [c:electrical_engineering|c:electrician], repair: [c:electrician]}
+  - id: coil_winder
+    name: Coil winding machine
+    family: electrical_equipment
+    states: {manufacture: [t:electrical_components, e:metal_lathe], operate: [c:electrician], repair: [c:machinist]}
+  - id: lamination_press
+    name: Lamination punching press
+    family: machine_tools
+    states: {manufacture: [t:milling_machine, t:alloy_steel], operate: [c:machinist], repair: [c:machinist, e:milling_machine_eq]}
+  - id: generator_set
+    name: Generator set (dynamo or alternator)
+    family: electrical_equipment
+    states: {manufacture: [t:dynamo|t:alternator, e:coil_winder, e:metal_lathe], install: [c:electrical_engineering], operate: [c:power_systems|c:electrician], repair: [c:electrician, e:coil_winder]}
+  - id: chemical_reactor
+    name: Continuous chemical reactor train (abstract)
+    family: chemicals
+    states: {design: [t:continuous_process], manufacture: [t:boiler_making, t:alloy_steel], operate: [c:process_chemistry], diagnose: [c:process_chemistry], repair: [c:machinist, c:process_chemistry]}
+  - id: fermenter
+    name: Industrial fermenter (abstract)
+    family: pharmaceuticals
+    states: {manufacture: [t:controlled_fermentation, t:alloy_steel], operate: [c:process_chemistry, c:pharma_quality], repair: [c:machinist]}
+  - id: pharma_qa_lab
+    name: Pharmaceutical quality laboratory (abstract)
+    family: pharmaceuticals
+    states: {manufacture: [t:quantitative_chemistry, t:clear_glass, t:spectroscopy|t:microscope], operate: [c:pharma_quality, c:chemist], repair: [c:chemist]}
+  - id: wind_tunnel
+    name: Wind tunnel
+    family: aerospace_frontier
+    states: {manufacture: [t:fluid_mechanics, t:electric_motor_induction|t:steam_engine_rotary], operate: [c:mechanical_engineering]}
+  - id: crystal_puller
+    name: Crystal growth furnace
+    family: semiconductor_manufacturing
+    states: {manufacture: [t:semiconductor_purification, t:process_control], operate: [c:semiconductor_process], diagnose: [c:semiconductor_process], repair: [c:semiconductor_process]}
+  - id: deposition_tool
+    name: Deposition and etch tool (abstract)
+    family: semiconductor_manufacturing
+    states: {manufacture: [t:chemical_vapour_deposition, e:precision_grinder, p:packaged_chip|t:transistor], operate: [c:semiconductor_process], diagnose: [c:semiconductor_process], maintain: [c:semiconductor_process], repair: [c:semiconductor_process, s:precision_spares]}
+  - id: lithography_stepper
+    name: Lithography exposure tool
+    family: semiconductor_manufacturing
+    tolerance_class: T6
+    states: {design: [t:advanced_lithography|t:photolithography], manufacture: [t:photolithography, m:optical_glass@OPTICAL_PRECISION, t:interferometric_metrology, e:precision_grinder], import: [], install: [c:semiconductor_process], operate: [c:semiconductor_process], diagnose: [c:semiconductor_process], maintain: [c:semiconductor_process, s:precision_spares], repair: [s:vendor_field_service|c:semiconductor_process], refurbish: [s:vendor_field_service], reproduce: [t:advanced_lithography, e:lithography_stepper]}
+    note: the canonical imported-precision-equipment fixture; operating an imported stepper never grants manufacture or reproduce
+  - id: wafer_test_rig
+    name: Wafer probe and test rig
+    family: semiconductor_manufacturing
+    states: {manufacture: [t:electronic_instrumentation, p:packaged_chip|t:transistor], operate: [c:semiconductor_process]}
+  - id: pv_line_eq
+    name: PV cell and module line
+    family: energy_equipment
+    states: {manufacture: [t:pv_manufacturing, e:deposition_tool], operate: [c:semiconductor_process], repair: [c:electrician, s:precision_spares]}
+  - id: wind_turbine_set
+    name: Wind turbine set
+    family: energy_equipment
+    states: {manufacture: [t:large_wind_turbine|t:wind_turbine], install: [c:electrical_engineering], operate: [c:power_systems], maintain: [c:electrician], repair: [c:electrician, c:machinist]}
+  - id: grid_transformer
+    name: Grid transformer
+    family: electrical_equipment
+    states: {manufacture: [t:transformer, m:electrical_steel@SILICON_STEEL, e:coil_winder], install: [c:power_systems], operate: [c:power_systems], repair: [c:electrician, e:coil_winder]}
+  - id: superconducting_magnet_set
+    name: Superconducting magnet set
+    family: aerospace_frontier
+    states: {manufacture: [t:superconducting_magnets, t:cryogenics], operate: [c:frontier_physics]}
+  - id: ftl_field_rig
+    name: Exotic-field test rig (fictional)
+    family: aerospace_frontier
+    status: FIC
+    states: {manufacture: [t:ftl_bench_anomaly, e:superconducting_magnet_set, m:exotic_field_substrate@EXPERIMENTAL], operate: [c:frontier_physics]}
+
+  - id: electrolyser
+    name: Water electrolyser stack
+    family: energy_equipment
+    states: {manufacture: [t:green_hydrogen, t:membrane_separation, p:packaged_chip|t:power_electronics], operate: [c:process_chemistry], maintain: [c:electrician], repair: [c:electrician, s:precision_spares]}
+  - id: dri_furnace
+    name: Direct-reduction shaft furnace
+    family: ferrous_metallurgy
+    states: {manufacture: [t:direct_reduced_iron, t:refractory_bricks, t:alloy_steel], operate: [c:founding, c:process_chemistry], repair: [m:refractory@HIGH_ALUMINA]}
+  - id: continuous_caster
+    name: Continuous caster
+    family: ferrous_metallurgy
+    states: {manufacture: [t:continuous_casting, e:rolling_stand], operate: [c:founding], repair: [c:machinist]}
+  - id: tunnel_kiln_eq
+    name: Tunnel kiln
+    family: ceramics_glass
+    states: {manufacture: [t:tunnel_kiln, t:refractory_bricks], operate: [c:potting], repair: [m:refractory@FIRECLAY]}
+  - id: lng_train
+    name: Gas liquefaction train
+    family: petrochemicals
+    states: {manufacture: [t:liquefied_natural_gas, t:cryogenics, t:alloy_steel], operate: [c:process_chemistry], repair: [c:process_chemistry, s:precision_spares]}
+
+facilities:     # FAC-: site-bound archetypes (built and owned through OS-PROD; network assets OS-TRANSPORT)
+  # site: requirements read from the world at the site (OS-HYDRO, OS-TERRAIN, OS-CLIMATE); feasibility = all met
+  - {id: workshop, name: Craft workshop, equipment: [hand_toolkit], site: {}, services: []}
+  - {id: kiln_yard, name: Kiln yard, equipment: [kiln], site: {fuel: local_or_delivered, clay: any}, services: []}
+  - {id: bloomery_site, name: Bloomery site, equipment: [bloomery_furnace, forge], site: {fuel: charcoal, ore: iron_ores}, services: []}
+  - {id: mill_site, name: Water-mill site, equipment: [water_wheel_set], site: {hydro_head_m: [2, 10], river_regime: perennial_or_managed}, services: []}
+  - {id: foundry, name: Foundry, equipment: [blast_furnace_eq, metal_lathe], site: {fuel: charcoal_or_coke, flux: limestone, water: process}, services: [svc_transport_bulk]}
+  - {id: integrated_steelworks, name: Integrated steelworks, equipment: [blast_furnace_eq, converter, rolling_stand, steam_engine_eq], site: {transport: rail_or_water, water: cooling, land_ha: [100, 600]}, services: [svc_transport_bulk, svc_electricity_hv|svc_steam_power]}
+  - {id: machine_shop, name: Machine shop, equipment: [metal_lathe, screw_lathe, milling_machine_eq], site: {power: shaft_or_electric}, services: [svc_electricity_lv|svc_steam_power]}
+  - {id: glassworks, name: Glassworks, equipment: [kiln], site: {sand: pure_silica_sand_or_delivered, fuel: any}, services: []}
+  - {id: optical_works, name: Optical glassworks, equipment: [optical_melt_furnace, lens_grinding_bench], site: {vibration: low}, services: [svc_lab_testing]}
+  - {id: motor_works, name: Electrical machine works, equipment: [metal_lathe, coil_winder, lamination_press, electrical_test_bench], site: {}, services: [svc_electricity_lv, svc_transport_freight]}
+  - {id: power_station_thermal, name: Thermal power station, equipment: [steam_engine_eq, generator_set], site: {water: cooling, fuel: delivered}, services: [svc_transport_bulk]}
+  - {id: hydro_station, name: Hydroelectric station, equipment: [generator_set], site: {hydro_head_m: [10, 300], dam_site: true}, services: []}
+  - {id: substation, name: Substation, equipment: [grid_transformer], site: {}, services: []}
+  - {id: chemical_plant, name: Continuous chemical plant, equipment: [chemical_reactor], site: {water: process, hazard_buffer: required}, services: [svc_electricity_hv, svc_transport_bulk, svc_water_industrial]}
+  - {id: pharma_plant, name: Pharmaceutical plant (abstract), equipment: [chemical_reactor|fermenter, pharma_qa_lab], site: {water: purified}, services: [svc_electricity_lv, svc_water_industrial, svc_lab_testing, svc_regulatory_release]}
+  - {id: semiconductor_fab, name: Semiconductor fabrication plant, equipment: [crystal_puller, deposition_tool, lithography_stepper, wafer_test_rig], site: {seismic: low, vibration: very_low, land_ha: [20, 100]}, services: [svc_electricity_hv_reliable, svc_water_ultrapure, svc_process_gases, svc_precision_spares, svc_clean_logistics]}
+  - {id: pv_factory, name: PV module factory, equipment: [pv_line_eq], site: {}, services: [svc_electricity_hv, svc_process_gases]}
+  - {id: wind_farm, name: Wind farm, equipment: [wind_turbine_set], site: {wind_class: [3, 5], grid_connection: required}, services: [svc_grid_connection]}
+  - {id: solar_farm, name: Solar farm, equipment: [], site: {insolation_class: [3, 5], land_ha: [5, 500], grid_connection: required}, services: [svc_grid_connection]}
+  - {id: research_lab, name: Research laboratory, equipment: [], site: {}, services: [svc_lab_testing]}
+  - {id: frontier_facility, name: Integrated frontier research facility, equipment: [superconducting_magnet_set], site: {land_ha: [50, 300], vibration: very_low}, services: [svc_electricity_hv_reliable, svc_cryogenic_supply, svc_compute_hpc]}
+  - {id: ftl_test_range, name: FTL test range (fictional), status: FIC, equipment: [ftl_field_rig], site: {exclusion_zone: required}, services: [svc_electricity_hv_reliable, svc_cryogenic_supply, svc_compute_hpc]}
+
+services:       # SVC-: infrastructure and institutional services consumed by facilities (reservation is a booking, not a stock)
+  # provider: owner system; reservation: capacity is booked per interval (ADR-011 cadence), never duplicated
+  - {id: svc_transport_bulk, name: Bulk freight transport, provider: OS-TRANSPORT, unit: t_km_per_day, needs: [t:navigation_canal|t:railway_system|t:built_roads|t:steamship]}
+  - {id: svc_transport_freight, name: General freight transport, provider: OS-TRANSPORT, unit: t_km_per_day, needs: [t:built_roads|t:railway_system]}
+  - {id: svc_clean_logistics, name: Controlled-condition logistics, provider: OS-TRANSPORT, unit: shipments_per_month, needs: [t:cold_chain, t:quality_inspection]}
+  - {id: svc_steam_power, name: Shaft and steam power, provider: OS-PROD, unit: kW, needs: [t:steam_engine_rotary, t:line_shafting]}
+  - {id: svc_electricity_lv, name: Low-voltage electricity, provider: OS-TRANSPORT, unit: kW, needs: [t:dc_local_grid|t:ac_grid]}
+  - {id: svc_electricity_hv, name: High-voltage electricity, provider: OS-TRANSPORT, unit: MW, needs: [t:ac_grid]}
+  - {id: svc_electricity_hv_reliable, name: High-reliability electricity, provider: OS-TRANSPORT, unit: MW, needs: [t:grid_interconnection, t:circuit_breakers], quality: {interruption_class: [1, 2]}}
+  - {id: svc_grid_connection, name: Grid connection capacity, provider: OS-TRANSPORT, unit: MW, needs: [t:ac_grid]}
+  - {id: svc_water_industrial, name: Industrial water supply, provider: OS-HYDRO, unit: m3_per_day, needs: [t:pipe_networks]}
+  - {id: svc_water_ultrapure, name: Ultrapure water, provider: OS-PROD, unit: m3_per_day, needs: [t:membrane_separation, t:water_treatment]}
+  - {id: svc_process_gases, name: Process gas supply, provider: OS-PROD, unit: kg_per_day, needs: [t:cryogenics|t:continuous_process]}
+  - {id: svc_cryogenic_supply, name: Cryogenic supply, provider: OS-PROD, unit: kg_per_day, needs: [t:cryogenics]}
+  - {id: svc_lab_testing, name: Laboratory testing, provider: OS-INST, unit: tests_per_month, needs: [t:quantitative_chemistry]}
+  - {id: svc_regulatory_release, name: Regulatory batch release, provider: OS-INST, unit: batches_per_month, needs: [t:drug_regulation|t:standardised_pharma]}
+  - {id: svc_precision_spares, name: Precision spares and consumables, provider: OS-MARKET, unit: orders_per_month, needs: []}
+  - {id: precision_spares, name: Precision spares (alias token for equipment states), provider: OS-MARKET, unit: orders_per_month, needs: [], alias_of: svc_precision_spares}
+  - {id: vendor_field_service, name: Vendor field service (foreign or domestic supplier), provider: OS-MARKET, unit: visits_per_year, needs: [], note: contract-gated; an embargo removes it (E-series)}
+  - {id: svc_compute_hpc, name: High-performance computing, provider: OS-INST, unit: node_hours, needs: [t:supercomputing]}
+  - {id: svc_telecom, name: Telecommunications, provider: OS-TRANSPORT, unit: circuits, needs: [t:electric_telegraph|t:telephone|t:digital_networks]}
+  - {id: svc_heritage_dating, name: Scientific dating service, provider: OS-RECORD, unit: samples_per_year, needs: [t:radiometric_dating]}
+  - {id: svc_translation, name: Translation service, provider: OS-INST, unit: pages_per_month, needs: [t:grammar_lexicography]}
+
+standards:      # STD-: interface standards; incompatibility is a conversion cost, not a prohibition
+  - {id: std_power_dc, name: DC distribution, domain: electrical, values: [110V_DC, 220V_DC], requires: [t:dc_local_grid]}
+  - {id: std_power_ac_freq, name: AC grid frequency, domain: electrical, values: [25Hz, 50Hz, 60Hz], requires: [t:ac_grid], incompatible_pairs: [[50Hz, 60Hz], [25Hz, 50Hz], [25Hz, 60Hz]], conversion: {via: [t:rectification|t:power_electronics], efficiency_loss_pct: [2, 8], status: provisional}}
+  - {id: std_rail_gauge, name: Rail gauge, domain: transport, values: [narrow, standard, broad], requires: [t:railway_system], incompatible_pairs: [[narrow, standard], [standard, broad], [narrow, broad]], conversion: {via: [transshipment|dual_gauge], cost: transshipment_time_and_labour}}
+  - {id: std_screw_thread, name: Screw-thread system, domain: mechanical, values: [national_a, national_b, metric], requires: [t:screw_cutting_lathe], incompatible_pairs: [[national_a, metric], [national_b, metric], [national_a, national_b]], conversion: {via: [retooling], cost: tooling_and_spares_duplication}}
+  - {id: std_weights_measures, name: Weights and measures system, domain: metrology, values: [customary_local, imperial_like, metric], requires: [t:measure_standards]}
+  - {id: std_container, name: Intermodal container, domain: transport, values: [iso_like, none], requires: [t:container_shipping]}
+  - {id: std_network_protocol, name: Network protocol family, domain: information, values: [proprietary_a, proprietary_b, open], requires: [t:digital_networks], incompatible_pairs: [[proprietary_a, proprietary_b]], conversion: {via: [t:interoperability_standards], cost: gateway_capacity}}
+  - {id: std_pharmacopoeia, name: Pharmacopoeia, domain: health, values: [national, harmonised], requires: [t:standardised_pharma], note: mismatched pharmacopoeia blocks import release until re-testing (svc_regulatory_release)}
+  - {id: std_writing_script, name: Writing system, domain: information, values: [dynamic], requires: [t:written_record], note: scripts are L-series language objects (L1-L10); the registry only records that a script standard is required}
+
+# ---- Adopted parameter set v1 (27 Nov 2026). Resolves RP-T06, RP-T07, RP-T09.
+parameters:
+  availability_by_family:    # RP-T09: share of installed capacity available in a normal interval (maintenance, failures, relines)
+    mechanical_components: 0.95
+    machine_tools: 0.85
+    ferrous_metallurgy: 0.80     # furnace campaigns and relines
+    non_ferrous_metallurgy: 0.82
+    ceramics_glass: 0.85
+    energy_equipment: 0.85
+    electrical_equipment: 0.92
+    chemicals: 0.88
+    pharmaceuticals: 0.85        # includes cleaning and validation downtime
+    semiconductor_manufacturing: 0.90
+    scientific_instruments: 0.90
+    aerospace_frontier: 0.60
+    default: 0.85
+  availability_modifiers:
+    competence_shortfall: multiply by (held level / required level), floor 0.3
+    no_spares_service: multiply by 0.97 per interval since loss, floor 0.2   # imported precision equipment under embargo
+    no_maintain_state: multiply by 0.9 per interval, floor 0.3
+  tolerance_rule:            # RP-T06
+    reproduce_step_with_metrology: +1
+    reproduce_step_without_metrology: 0
+    ceiling: metrology tolerance class of the facility
+    metrology_class_by_tech: {measure_standards: T1, balance_scales: T2, precision_metrology_mech: T4, interferometric_metrology: T6}
+  standards_conversion:      # RP-T07
+    std_power_ac_freq: {rotary_converter_loss_pct: 4, power_electronics_loss_pct: 2, converter_capex: per MW, status: adopted}
+    std_power_dc: {conversion_loss_pct: 3}
+    std_rail_gauge: {transshipment_days: 1, labour_ph_per_t: 0.5, dual_gauge_track_cost_multiplier: 1.3}
+    std_screw_thread: {spares_cost_multiplier: 1.15, retooling_cost: 0.1 of machine-shop book value}
+    std_weights_measures: {trade_friction_pct: 1}
+    std_network_protocol: {gateway_capacity_overhead_pct: 5}
+    std_pharmacopoeia: {import_retest_days: 30}
+    std_container: {non_container_handling_multiplier: 3}
+    std_writing_script: {note: translation through K71 capacity, no fixed loss}

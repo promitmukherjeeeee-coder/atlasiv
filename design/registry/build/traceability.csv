@@ -1,0 +1,490 @@
+mechanic,title,owner,owner_basis,entities,link_status,interactions,commands_or_processes,events,invariants,implementation_pass,calibration,implementation
+A1,Entity AI,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+A2,Level of detail,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A3,Determinism,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A4,Explainability,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+A5,Validation suite,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A6,Data tables,STATIC,derived,,engine_or_static,0,0,0,0,Pass 2,uncalibrated,not implemented
+A7,Precision classes,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A8,Adaptive resolution,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A9,Deterministic parallelism,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A10,Save persistence and migration,OS-CAMPAIGN,derived,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+A11,Invariant assertions,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A12,Benchmark worlds,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A13,"AI horizons, objectives and coordination",OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+A14,Information access modes,OS-INFO,derived,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+A15,Knowledge and history storage scaling,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+A16,Mandates and delegation,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+A17,Urban delegation and development packages,OS-AI,explicit,ENT-AI_PLAN,owner_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+A18,Scenario manifest and package,OS-CAMPAIGN,explicit,ENT-CAMPAIGN,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+A19,Authoring transactions,OS-CAMPAIGN,derived,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+A20,Developer override and Debug Laboratory,ENGINE,derived,,engine_or_static,0,0,0,4,Pass 1,uncalibrated,not implemented
+A21,State reflection registry,STATIC,derived,,engine_or_static,0,0,0,0,Pass 2,uncalibrated,not implemented
+A22,Rule parameter registry and mechanic switches,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+A23,Universal lineage index,OS-IDENT,explicit,ENT-PLACE ENT-GEOMETRY_VERSION,owner_linked,1,0,0,2,Pass 2,uncalibrated,not implemented
+A24,Technology & Industrial Dependency Registry service,STATIC,derived,,engine_or_static,0,0,0,0,Pass 2,uncalibrated,not implemented
+D1,Contact and knowledge,OS-INFO,derived,ENT-OBSERVATION,owner_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+D2,Opinion and reputation,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D3,Treaties,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D4,Imperial structures,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D5,Colonial nations,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D6,International bodies,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D7,Religious diplomacy,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D8,Corporate diplomacy,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D9,Civilian and military channels,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D10,Casus belli and peace,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D11,Covert operations,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D12,AI personalities,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+D13,Global commons and climate treaties,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D14,Territorial claims and sovereignty,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D15,Treaty lifecycle,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D16,Global governance,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D17,Borders and migration policy,OS-POLITY,derived,ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+D18,Cultural and language diplomacy,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D19,Treaty architecture,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D20,Trust from memory,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D21,Intelligence estimates,OS-INFO,derived,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+D22,Information leverage,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D23,Belief-based decisions and anticipation,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+E1,Local economy,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E2,Trade nodes and routes,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E3,Markets and prices,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E4,Money,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E5,Exchange and reserves,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E6,Banking,OS-LEDGER,derived,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E7,Debt,OS-LEDGER,derived,ENT-CLAIM,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E8,Corporations,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+E9,Monopolies,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E10,Embargo and sanctions,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+E11,Taxation and budgets,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+E12,Media economy,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+E13,Internet,OS-TRANSPORT,derived,ENT-NETWORK ENT-NETWORK_EDGE ENT-SERVICE_ALLOCATION,owner_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+E14,Labor and informal economy,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E15,Inequality,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E16,Insurance,OS-LEDGER,derived,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E17,Property and contract law,OS-LEDGER,derived,ENT-CONTRACT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E18,Business cycles,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E19,Global finance,OS-LEDGER,derived,ENT-ACCOUNT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E20,Labor migration,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E21,Trade policy,OS-POLITY,derived,ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+E22,Intellectual property,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E23,Aid and development finance,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+E24,Illicit economy,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E25,Services and tourism,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E26,Digital economy,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E27,Market clearing,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E28,Money regimes,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E29,Bank balance sheets,OS-LEDGER,derived,ENT-ACCOUNT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E30,Government finance,OS-POLITY,derived,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+E31,Inflation from a basket,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E32,Foreign exchange regimes,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E33,Economic aggregation,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E34,Informal-economy accounting,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E35,Crisis propagation,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E36,Nominal and real separation,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+E37,International financial institutions,OS-LEDGER,derived,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+E38,Credit lifecycle,OS-LEDGER,derived,ENT-CLAIM,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+I1,Institution entity model,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I2,Institution types,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I3,Institutional lifecycle,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I4,Separated power dimensions,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I5,Company sovereignty,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I6,Institutional governance evolution,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I7,Research institutions as actors,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I8,Regulatory capture and political finance,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I9,Institutional memory and agency,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I10,Charters in legal memory,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I11,Internal institutional hierarchy,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I12,Institutional research reform,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I13,Research institution formation,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I14,Institutional research autonomy,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I15,Institutional competence transfer,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I16,Institutional research networks,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I17,Institutional concentration and resilience,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I18,Institutional scientific identity and memory,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I19,Land and development rights,OS-LEDGER,explicit,ENT-RIGHT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+I20,"Development proposals, competition and partnerships",OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+I21,Heritage institutions and collections,OS-INST,explicit,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+I22,"Heritage designation, custody and restitution",OS-LEDGER,explicit,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+K1,Branching tech tree,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K2,Independent invention,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K3,Diffusion,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K4,Absorptive capacity and loss,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K5,Research institutions,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K6,Civic trees,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+K7,First-mover rents,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K8,Espionage and theft,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+K9,Era transitions,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K10,Lost knowledge,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K11,Science system,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K12,Skilled labor pipeline,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K13,Dual-use control,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+K14,Technology accidents,OS-HAZARD,derived,ENT-HAZARD_EPISODE,owner_linked,3,1,1,0,Pass 3,uncalibrated,not implemented
+K15,Obsolescence,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+K16,"Biotech, automation, AI and geoengineering",OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K17,Four knowledge concepts,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K18,Discovery hazard,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K19,Mastery,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K20,Misinformation and scientific uncertainty,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K21,Parallel invention provenance,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K22,Institutional research production,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K23,Research domain differentiation,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K24,Institutional capability prerequisites,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K25,Progressive scientific specialisation,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K26,Research competence and maturity,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K27,Research portfolio and allocation,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K28,Interdisciplinary research,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K29,Research activity differentiation,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K30,Scientific labour mobility and succession,OS-INST,derived,ENT-OFFICE,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K31,Scientific freedom and research restrictions,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K32,Research infrastructure dependencies,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K33,Scientific collaboration and competition,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K34,Institutional knowledge continuity and loss,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K35,Scientific discovery and institutional feedback,OS-INST,derived,ENT-INSTITUTION,entity_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K36,Research contribution and provenance accounting,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K37,Research aggregation and explainability,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K38,Research resolution and conservation,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K39,Research scalability,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+K40,Knowledge artifact entity,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K41,Claim-level knowledge,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K42,"Content, copies and editions",OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K43,"Custody, ownership, rights and access",OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K44,Knowledge lifecycle,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K45,Acquisition channels,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K46,Transmission media,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K47,Open-network publication,OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K48,Absorptive capacity,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K49,Forms of knowledge,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K50,Operational capability and deployment,OS-PROD,derived,ENT-CAPABILITY,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+K51,Capability regression and restoration,OS-PROD,derived,ENT-CAPABILITY,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+K52,Institutional knowledge collections,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K53,Knowledge synthesis,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K54,Source independence and provenance,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K55,Theories and hypotheses,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K56,"Peer review, publication, replication and consensus",OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K57,Grand Intellectual Works,OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K58,"Intellectual first-mover, diffusion and obsolescence",OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K59,Intellectual diplomacy and knowledge agreements,OS-DIPLO,derived,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+K60,Intellectual genealogy and legacy,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K61,Knowledge benefit rule,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K62,Comparative disciplinary research,OS-KNOW,derived,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K63,Separated information properties,OS-INFO,derived,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+K64,Credibility assessment,OS-INFO,derived,ENT-OBSERVATION,owner_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+K65,Consequence persistence,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K66,"Detection, discovery and site knowledge",OS-KNOW,explicit,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K67,Survey and excavation projects,OS-PROD,explicit,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+K68,"Interpretation, dating and provenance",OS-KNOW,explicit,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K69,Recovery of lost techniques,OS-KNOW,explicit,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K70,Biotechnology capability ecosystem,OS-KNOW,explicit,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K71,Translation and linguistic infrastructure,OS-KNOW,explicit,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K72,Decipherment,OS-KNOW,explicit,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K73,"Literary traditions, canons and movements",OS-KNOW,explicit,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K74,Discovery episodes and routes,OS-KNOW,explicit,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K75,Technology Development Planner,OS-KNOW,explicit,ENT-KNOWLEDGE_STATE,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+K76,Path dependence and transition,OS-PROD,explicit,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+L1,Multidimensional political model,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L2,Civilisational Governance Ledger,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L3,"Claim, law and practice",OS-POLITY,derived,ENT-POLITY ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L4,Five-layer legal order,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L5,Precedent weight and constitutional inertia,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L6,Codification event chain,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L7,Governing documents as artifacts,OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+L8,Constitutional erosion and failure,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L9,"Rupture, inheritance and reinterpretation",OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+L10,Legal validity and revolution,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+M1,Forces by era,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M2,Logistics and attrition,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M3,Terrain and fortification,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M4,Combat resolution,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M5,Naval and amphibious,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M6,Air and space,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M7,Sieges,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M8,Occupation,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M9,War support,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M10,Military industry,OS-PROD,derived,ENT-PROCESS_RUN,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+M11,Nuclear weapons,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M12,Mercenaries and irregulars,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M13,Doctrine and tradition,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M14,Arms trade,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+M15,Arms control and deterrence,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M16,Civil-military relations,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+M17,Defense industry,OS-PROD,derived,ENT-PROCESS_RUN,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+M18,Laws of war,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+M19,Alliances,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M20,Proxy wars and insurgency,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M21,Peacekeeping and reconstruction,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M22,Military hierarchy,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M23,Command delay,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M24,Morale and cohesion,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M25,Occupation versus control,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M26,War termination,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M27,Postwar accounting,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M28,Military AI planning,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+M29,Strategic command and war planning,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M30,Military institutions and command authority,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M31,Operational campaign engine,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M32,Military intelligence and reconnaissance,OS-INFO,derived,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+M33,Military personnel lifecycle,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M34,Equipment lifecycle and readiness,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M35,Military engineering,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M36,Coalition and allied command,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M37,War termination and peace implementation,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M38,Military political economy,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M39,Civil-military relations,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+M40,Strategic deterrence and escalation,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M41,Military learning and institutional memory,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M42,Command delegation,OS-MIL,derived,ENT-FORMATION,owner_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M43,Conditional military interruptions,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+M44,Event-driven military time,OS-MIL,derived,ENT-FORMATION,entity_linked,6,4,3,1,Pass 7c,uncalibrated,not implemented
+N1,Entity model,OS-ENTITY,derived,ENT-CIV_ENTITY,entity_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N2,Entity forms,OS-ENTITY,derived,ENT-CIV_ENTITY,entity_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N3,Cultural pull,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+N4,Assimilation and absorption,OS-CULTURE,derived,ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+N5,Trait inheritance,OS-ENTITY,derived,ENT-CIV_ENTITY,owner_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N6,Fission and fusion,OS-ENTITY,derived,ENT-CIV_ENTITY,owner_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N7,National projects,OS-PROJ,derived,ENT-PROJECT,entity_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+N8,Joint and special projects,OS-PROJ,derived,ENT-PROJECT,entity_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+N9,Lineage,OS-IDENT,derived,ENT-PLACE ENT-GEOMETRY_VERSION,owner_linked,1,0,0,2,Pass 2,uncalibrated,not implemented
+N10,Subjects,OS-ENTITY,derived,ENT-CIV_ENTITY,owner_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N11,Nomadic and pastoral lifeways,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+N12,Administrative reach,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+N13,Exploration and navigation,OS-INFO,derived,ENT-OBSERVATION,owner_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+N14,Ruler perspective,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+N15,Knowledge states and uncertainty,OS-INFO,derived,ENT-OBSERVATION,owner_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+N16,Collapse taxonomy and recovery,OS-ENTITY,derived,ENT-CIV_ENTITY,owner_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N17,Civilization lineage network,OS-ENTITY,derived,ENT-CIV_ENTITY,owner_linked,1,1,1,0,Pass 5,uncalibrated,not implemented
+N18,Player career record,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+P1,Population groups,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P2,Demography,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P3,Carrying capacity,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P4,Migration,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P5,Settlement formation,OS-SETTLE,derived,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P6,Settlement costs,OS-SETTLE,derived,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P7,Districts and buildings,OS-SETTLE,derived,ENT-DISTRICT ENT-FACILITY,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P8,Adjacency,OS-SETTLE,derived,ENT-FACILITY,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P9,Infrastructure,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P10,Land use,OS-SETTLE,derived,ENT-DISTRICT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P11,Health and education,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P12,Class and occupation,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P13,Language and writing,OS-CULTURE,derived,ENT-LANGUAGE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+P14,Urban planning,OS-SETTLE,derived,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P15,Real estate,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P16,Public services,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P17,Transport systems,OS-TRANSPORT,derived,ENT-SHIPMENT,entity_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+P18,Telecommunications,OS-TRANSPORT,derived,ENT-NETWORK,entity_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+P19,Healthcare systems,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+P20,Civil protection,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P21,Waste management,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P22,Quality of life,OS-SETTLE,derived,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P23,Aging and pensions,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P24,Land tenure and labor,OS-LEDGER,derived,ENT-RIGHT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+P25,Cohort key and age operator,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P26,Migration decisions and conservation,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P27,Compartmental disease,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P28,Households and families,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P29,Urban land consumption,OS-SETTLE,derived,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P30,Collective behavior,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P31,Demographic reconciliation,OS-POP,derived,ENT-COHORT,entity_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P32,Nested geography and settlement-driven subdivision,OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+P33,Settlement identity and lifecycle,OS-SETTLE,explicit,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P34,Urban land development,OS-SETTLE,explicit,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P35,"Districts, specialisation, mixed use and profiles",OS-SETTLE,explicit,ENT-DISTRICT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P36,Employer and institutional housing and services,OS-SETTLE,explicit,ENT-SETTLEMENT ENT-DISTRICT ENT-SITE,owner_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+P37,Censuses and population knowledge,OS-INFO,explicit,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+P38,Administrative units below the province,OS-POLITY,explicit,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+P39,Human ancestry layer,OS-POP,explicit,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+P40,Language and variety identity and competence,OS-CULTURE,explicit,ENT-LANGUAGE ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+P41,"Linguistic profiles, drift, contact and naming",OS-CULTURE,explicit,ENT-LANGUAGE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+P42,Writing systems and script literacy,OS-CULTURE,explicit,ENT-LANGUAGE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+R1,Raw resources,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R2,Food,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R3,Processing chains,OS-PROD,derived,ENT-PROCESS_RUN,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R4,Man-made resources,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R5,Energy,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R6,Nuclear materials,OS-PROD,derived,ENT-STOCK,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R7,Logistics and stockpiles,OS-TRANSPORT,derived,ENT-NETWORK,entity_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+R8,Construction,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R9,Pollution and waste,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+R10,Electricity generation,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R11,Grid,OS-TRANSPORT,derived,ENT-NETWORK,entity_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+R12,Dispatch and storage,OS-PROD,derived,ENT-STOCK,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R13,Electrification,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R14,Energy security,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R15,Fuel cycles,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R16,Energy-water link,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
+R17,Agricultural systems,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R18,Food security,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R19,Water supply,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
+R20,Materials,OS-PROD,derived,ENT-STOCK,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R21,Industrial base,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R22,Supply-chain resilience,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
+R23,Standards,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+R24,Shipping,OS-TRANSPORT,derived,ENT-NETWORK ENT-NETWORK_EDGE ENT-SERVICE_ALLOCATION,owner_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+R25,Forestry,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R26,Conservation ledgers,OS-LEDGER,derived,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+R27,Production constraint and substitution,OS-PROD,derived,ENT-PROCESS_RUN,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R28,Capital formation and depreciation,OS-PROD,derived,ENT-ASSET,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R29,Ownership versus control,OS-LEDGER,derived,ENT-RIGHT,entity_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+R30,Grid failure cascades,OS-TRANSPORT,derived,ENT-NETWORK,entity_linked,6,5,5,2,Pass 3,uncalibrated,not implemented
+R31,Shared construction project lifecycle,OS-PROD,explicit,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R32,"Building families, significant assets and landmarks",OS-PROD,explicit,ENT-ASSET,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R33,Multidimensional capacity and functional proximity,OS-SETTLE,explicit,ENT-SETTLEMENT,entity_linked,9,5,5,4,Pass 4,uncalibrated,not implemented
+R34,Selective breeding and seed systems,OS-PROD,explicit,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R35,Genetic repositories and viability,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+R36,Material quality bands and specification matching,OS-PROD,explicit,ENT-STOCK,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R37,Equipment capability states and the machine-tool bootstrap,OS-PROD,explicit,ENT-ASSET ENT-CAPABILITY,entity_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R38,Service catalogue and reservation,OS-PROD,derived,ENT-ASSET ENT-STOCK ENT-PROCESS_RUN,owner_linked,24,12,13,6,Pass 3,uncalibrated,not implemented
+R39,Interface standards and conversion,OS-INST,explicit,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+S1,Factions and approval,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S2,Government and legitimacy,OS-POLITY,derived,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S3,Culture,OS-CULTURE,derived,ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S4,Religion,OS-CULTURE,derived,ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S5,Leaders,OS-CHAR,derived,ENT-CHARACTER,owner_linked,1,1,2,1,Pass 5,uncalibrated,not implemented
+S6,Families and dynasties,OS-CHAR,derived,ENT-CHARACTER,owner_linked,1,1,2,1,Pass 5,uncalibrated,not implemented
+S7,Unrest,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S8,Law and corruption,OS-POLITY,derived,ENT-POLITY ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S9,Soft power,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S10,Ideologies,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S11,Education systems,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+S12,Civil society and press,OS-INST,derived,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+S13,Elections and parties,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S14,Courts and constitutions,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S15,State capacity,OS-POLITY,derived,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S16,Policing and surveillance,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S17,Family and gender,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S18,Mobility and divides,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S19,Movements and nationalism,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S20,Information ecosystem,OS-INFO,derived,ENT-OBSERVATION,entity_linked,4,2,2,1,Pass 2,uncalibrated,not implemented
+S21,Entertainment and sport,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S22,Humanitarian crises,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+S23,Extremism and terrorism,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S24,Philosophy and ideas,OS-CULTURE,derived,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S25,Culture production and heritage,OS-CULTURE,derived,ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S26,"Piracy, banditry and outlaw zones",OS-POLITY,derived,ENT-POLITY ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S27,Authority requirement,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S28,Administrative capacity,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S29,Emergent government forms,OS-POLITY,derived,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S30,Legitimacy by group,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S31,Institutional continuity,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S32,Revolution conditions,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S33,Fragmentation allocation,OS-POLITY,derived,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S34,Divided polity,OS-POLITY,explicit,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S35,"Offices, seats and appointment",OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S36,Authority graph and resolution,OS-LEDGER,explicit,ENT-ACCOUNT ENT-CURRENCY ENT-CLAIM,owner_linked,11,12,9,5,Pass 3,uncalibrated,not implemented
+S37,Command pipeline and order revalidation,OS-TIME,explicit,ENT-STANDING_ORDER ENT-COMMAND_REQUEST,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+S38,Acting capacity and concurrent control,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+S39,"Office succession, vacancy and revocation",OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S40,Officeholder workload and staff throughput,OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S41,"Linguistic policy, transmission and vitality",OS-POLITY,explicit,ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+SP1,Launch and orbit,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+SP2,Satellite services,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+SP3,Debris and space law,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+SP4,Planetary defense,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+SP5,Space-derived Earth economy,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+T1,Variable turn length,OS-TIME,derived,ENT-CLOCK,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T2,Standing orders,OS-TIME,derived,ENT-STANDING_ORDER,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T3,Seasonal aggregation,OS-TIME,derived,ENT-CLOCK,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T4,Event queue,OS-TIME,derived,ENT-PENDING_EVENT,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T5,Calendar,OS-TIME,derived,ENT-CLOCK,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T6,History log,OS-EVENT,derived,ENT-EVENT_RECORD,entity_linked,3,0,0,0,Pass 6,uncalibrated,not implemented
+T7,Country switching,OS-AI,derived,ENT-AI_PLAN,owner_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+T8,Action phases,OS-TIME,derived,ENT-CLOCK ENT-STANDING_ORDER ENT-COMMAND_REQUEST,owner_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T9,Phase resolution order and phase deltas,OS-TIME,derived,ENT-STANDING_ORDER,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T10,Advance until and exceptions,OS-TIME,derived,ENT-STANDING_ORDER,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T11,Tempo trigger,OS-TIME,derived,ENT-CLOCK ENT-STANDING_ORDER ENT-COMMAND_REQUEST,owner_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T12,Integer clock,OS-TIME,derived,ENT-CLOCK,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T13,Interruption classes,OS-TIME,derived,ENT-CLOCK ENT-STANDING_ORDER ENT-COMMAND_REQUEST,owner_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T14,Standing-order failure,OS-TIME,derived,ENT-STANDING_ORDER,entity_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+T15,Pacing separation,OS-TIME,derived,ENT-CLOCK ENT-STANDING_ORDER ENT-COMMAND_REQUEST,owner_linked,4,7,4,3,Pass 1,uncalibrated,not implemented
+U1,Navigation state,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U2,Shared entity selection,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U3,Dossiers,OS-UI,derived,ENT-UI_STATE,entity_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U4,Map layer combinations,OS-UI,derived,ENT-UI_STATE,entity_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U5,Semantic zoom,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U6,Data provenance,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U7,Action states and permissions,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U8,Alert priority,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U9,Accessibility,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U10,Screen scaling,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U11,Knowledge and historiography interface integration,OS-UI,derived,ENT-UI_STATE,entity_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U12,The Living City view (WS-A1/V1),OS-UI,explicit,ENT-UI_STATE,entity_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U13,Cartographic presentation,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U14,"Urban map layers, selection and planning preview",OS-UI,explicit,ENT-UI_STATE,entity_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U15,Campaign Setup and Scenario Studio,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U16,Debug Laboratory,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U17,Player Authority and Office Portfolio,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U18,Archaeological Atlas (WS-H2/V2),OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U19,Atlas of Life and Biological Heritage (WS-H1/V1),OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U20,Atlas of Languages and Scripts (WS-F1/V1),OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U21,Atlas of Origins (WS-A3/V1),OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+U22,WS-E1/V1 The Great Technology & Industrial Dependency Tree,OS-UI,explicit,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+W1,Height field,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL ENT-DEPOSIT,owner_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
+W2,Tectonics,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL,entity_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
+W3,Hydrology,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
+W4,Soil and erosion,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL,entity_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
+W5,Sea level and ice,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL,entity_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
+W6,Climate model,OS-CLIMATE,derived,ENT-CLIMATE_CELL,entity_linked,4,1,1,0,Pass 7d,uncalibrated,not implemented
+W7,Greenhouse feedback,OS-CLIMATE,derived,ENT-CLIMATE_CELL,owner_linked,4,1,1,0,Pass 7d,uncalibrated,not implemented
+W8,Biome dynamics,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,entity_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W9,Vegetation and fire,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W10,Disasters,OS-HAZARD,derived,ENT-HAZARD_EPISODE,entity_linked,3,1,1,0,Pass 3,uncalibrated,not implemented
+W11,Deposits,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL ENT-DEPOSIT,entity_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
+W12,Animal populations,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W13,Extinction and extirpation,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W14,Animal kingdoms and biocycles,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W15,Natural exploitation,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W16,Disease ecology,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,entity_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W17,Domestication,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W18,Pollution and ecosystem services,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W19,Conservation,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W23,Contact epidemics,OS-POP,derived,ENT-COHORT,owner_linked,14,4,4,3,Pass 4,uncalibrated,not implemented
+W24,Transboundary water,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
+W25,Space weather,OS-CLIMATE,derived,ENT-CLIMATE_CELL,entity_linked,4,1,1,0,Pass 7d,uncalibrated,not implemented
+W26,Catchment water graph,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
+W27,"Hazard, exposure, vulnerability",OS-HAZARD,derived,ENT-HAZARD_EPISODE,entity_linked,3,1,1,0,Pass 3,uncalibrated,not implemented
+W28,Ecological thresholds,OS-ECOLOGY,derived,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W29,Hierarchical climate,OS-CLIMATE,derived,ENT-CLIMATE_CELL,entity_linked,4,1,1,0,Pass 7d,uncalibrated,not implemented
+W30,Material record and site formation,OS-RECORD,explicit,ENT-REMAIN,owner_linked,4,2,2,0,Pass 6,uncalibrated,not implemented
+W31,Stratigraphic context graph,OS-RECORD,explicit,ENT-REMAIN,owner_linked,4,2,2,0,Pass 6,uncalibrated,not implemented
+W32,Taphonomy and preservation,OS-RECORD,explicit,ENT-REMAIN,owner_linked,4,2,2,0,Pass 6,uncalibrated,not implemented
+W33,Biological hierarchy and population identity,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W34,Heritable traits and generation operator,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W35,Emergent domestication,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W36,Ecological networks and memory,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W37,Biological exchange and invasion,OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+W38,Pathogen lineages and public-health response (abstract),OS-ECOLOGY,explicit,ENT-BIOTIC_STOCK,owner_linked,4,1,1,1,Pass 4,uncalibrated,not implemented
+X1,Story engine,OS-EVENT,derived,ENT-EVENT_RECORD,owner_linked,3,0,0,0,Pass 6,uncalibrated,not implemented
+X2,Chronicle,OS-EVENT,derived,ENT-EVENT_RECORD,entity_linked,3,0,0,0,Pass 6,uncalibrated,not implemented
+X3,Special projects,OS-PROJ,derived,ENT-PROJECT,entity_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+X4,FTL project,OS-PROJ,derived,ENT-PROJECT,entity_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+X5,FTL pressure,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+X6,Scoring,OS-OBS,derived,ENT-SCORE,entity_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X7,Game creation,OS-CAMPAIGN,derived,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X8,Black swans,OS-HAZARD,derived,ENT-HAZARD_EPISODE,owner_linked,3,1,1,0,Pass 3,uncalibrated,not implemented
+X9,Archaeology and memory,OS-RECORD,derived,ENT-REMAIN,entity_linked,4,2,2,0,Pass 6,uncalibrated,not implemented
+X10,Event identity and causal attribution,OS-EVENT,derived,ENT-EVENT_RECORD,entity_linked,3,0,0,0,Pass 6,uncalibrated,not implemented
+X11,Counterfactuals,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X12,Historical replay,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X13,Uncertainty presentation,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X14,Forecasting,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X15,Narrative selection and explainability checks,OS-OBS,derived,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X16,Historiography layers,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X17,Universal historical coverage and contextual significance,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X18,Geographic and entity continuity,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X19,Historical memory forms,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X20,"Historians, authors and perspectives",OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X21,"Editions, revisionism and time distinctions",OS-KNOW,derived,ENT-INTELLECTUAL_WORK,entity_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X22,"Archives, evidence and archaeology",OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X23,Natural and physical history,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X24,Historical memory as a gameplay input,OS-KNOW,derived,ENT-KNOWLEDGE_STATE ENT-INTELLECTUAL_WORK ENT-RESEARCH_PROGRAMME,owner_linked,8,5,5,3,Pass 7a,uncalibrated,not implemented
+X25,Publication rendering architecture,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+X26,Historical reader and intellectual library,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+X27,Export,OS-UI,derived,ENT-UI_STATE,owner_linked,1,1,1,1,Pass 10,uncalibrated,not implemented
+X28,FTL horizon value,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
+X29,Wonders of the World,OS-OBS,explicit,ENT-SCORE,entity_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X30,Campaign controller and lifecycle,OS-CAMPAIGN,explicit,ENT-CAMPAIGN,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X31,Starting sources and initialisation,OS-CAMPAIGN,explicit,ENT-CAMPAIGN,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X32,Conditions and triggers,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X33,"Objectives, outcomes and assessment",OS-CAMPAIGN,explicit,ENT-CAMPAIGN,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X34,Branching and continuation,OS-CAMPAIGN,explicit,ENT-BRANCH,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X35,Autonomous prelude,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented

@@ -1,0 +1,1039 @@
+{
+ "content_hash": "sha256:16a7a6b55a98bcfaa22555ba1b3a97bed8c8f87fc3ba7b32b688ee0ea9e48a48",
+ "families": [
+  {
+   "family": "AGR",
+   "name": "Agriculture",
+   "planned": 40,
+   "original": 13,
+   "retained_valid": 10,
+   "amended": 0,
+   "nonqualifying_original": 3,
+   "new_qualifying": 39,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 49,
+   "reported_separately": 3
+  },
+  {
+   "family": "FOOD",
+   "name": "Food processing",
+   "planned": 50,
+   "original": 6,
+   "retained_valid": 6,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 42,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 48,
+   "reported_separately": 0
+  },
+  {
+   "family": "FORS",
+   "name": "Forestry and timber",
+   "planned": 30,
+   "original": 8,
+   "retained_valid": 8,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 27,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 35,
+   "reported_separately": 0
+  },
+  {
+   "family": "TEXT",
+   "name": "Textiles and clothing",
+   "planned": 35,
+   "original": 0,
+   "retained_valid": 0,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 35,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 35,
+   "reported_separately": 0
+  },
+  {
+   "family": "CONS",
+   "name": "Construction materials",
+   "planned": 40,
+   "original": 11,
+   "retained_valid": 8,
+   "amended": 0,
+   "nonqualifying_original": 3,
+   "new_qualifying": 37,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 45,
+   "reported_separately": 3
+  },
+  {
+   "family": "FERR",
+   "name": "Ferrous metallurgy",
+   "planned": 55,
+   "original": 29,
+   "retained_valid": 27,
+   "amended": 1,
+   "nonqualifying_original": 1,
+   "new_qualifying": 37,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 65,
+   "reported_separately": 1
+  },
+  {
+   "family": "NONF",
+   "name": "Non-ferrous metallurgy",
+   "planned": 50,
+   "original": 20,
+   "retained_valid": 20,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 38,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 58,
+   "reported_separately": 0
+  },
+  {
+   "family": "SPEC",
+   "name": "Specialty materials",
+   "planned": 45,
+   "original": 7,
+   "retained_valid": 7,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 36,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 43,
+   "reported_separately": 0
+  },
+  {
+   "family": "CERG",
+   "name": "Ceramics and glass",
+   "planned": 35,
+   "original": 18,
+   "retained_valid": 17,
+   "amended": 0,
+   "nonqualifying_original": 1,
+   "new_qualifying": 17,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 34,
+   "reported_separately": 1
+  },
+  {
+   "family": "CHEM",
+   "name": "Chemicals",
+   "planned": 60,
+   "original": 11,
+   "retained_valid": 11,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 49,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 60,
+   "reported_separately": 0
+  },
+  {
+   "family": "PETR",
+   "name": "Petrochemicals",
+   "planned": 40,
+   "original": 5,
+   "retained_valid": 5,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 36,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 41,
+   "reported_separately": 0
+  },
+  {
+   "family": "BIOM",
+   "name": "Biological manufacturing",
+   "planned": 35,
+   "original": 1,
+   "retained_valid": 1,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 33,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 34,
+   "reported_separately": 0
+  },
+  {
+   "family": "PHAR",
+   "name": "Pharmaceuticals",
+   "planned": 30,
+   "original": 9,
+   "retained_valid": 7,
+   "amended": 0,
+   "nonqualifying_original": 2,
+   "new_qualifying": 25,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 32,
+   "reported_separately": 2
+  },
+  {
+   "family": "MECH",
+   "name": "Mechanical components",
+   "planned": 55,
+   "original": 12,
+   "retained_valid": 12,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 44,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 56,
+   "reported_separately": 0
+  },
+  {
+   "family": "MTOOL",
+   "name": "Machine tools",
+   "planned": 45,
+   "original": 2,
+   "retained_valid": 2,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 44,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 46,
+   "reported_separately": 0
+  },
+  {
+   "family": "ELEC",
+   "name": "Electrical equipment",
+   "planned": 55,
+   "original": 12,
+   "retained_valid": 12,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 41,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 53,
+   "reported_separately": 0
+  },
+  {
+   "family": "SEMI",
+   "name": "Semiconductor manufacturing",
+   "planned": 45,
+   "original": 10,
+   "retained_valid": 10,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 31,
+   "new_nonqualifying": 2,
+   "accepted_canonical": 41,
+   "reported_separately": 2
+  },
+  {
+   "family": "COMP",
+   "name": "Computing systems",
+   "planned": 35,
+   "original": 0,
+   "retained_valid": 0,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 31,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 31,
+   "reported_separately": 0
+  },
+  {
+   "family": "COMM",
+   "name": "Communications equipment",
+   "planned": 30,
+   "original": 2,
+   "retained_valid": 2,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 27,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 29,
+   "reported_separately": 0
+  },
+  {
+   "family": "ENER",
+   "name": "Energy equipment",
+   "planned": 50,
+   "original": 14,
+   "retained_valid": 8,
+   "amended": 0,
+   "nonqualifying_original": 6,
+   "new_qualifying": 36,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 44,
+   "reported_separately": 6
+  },
+  {
+   "family": "TRAN",
+   "name": "Transportation equipment",
+   "planned": 45,
+   "original": 0,
+   "retained_valid": 0,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 40,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 40,
+   "reported_separately": 0
+  },
+  {
+   "family": "SCIN",
+   "name": "Scientific instruments",
+   "planned": 30,
+   "original": 2,
+   "retained_valid": 2,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 28,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 30,
+   "reported_separately": 0
+  },
+  {
+   "family": "ENVI",
+   "name": "Environmental equipment",
+   "planned": 30,
+   "original": 0,
+   "retained_valid": 0,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 29,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 29,
+   "reported_separately": 0
+  },
+  {
+   "family": "AERO",
+   "name": "Aerospace and frontier systems",
+   "planned": 35,
+   "original": 3,
+   "retained_valid": 3,
+   "amended": 0,
+   "nonqualifying_original": 0,
+   "new_qualifying": 27,
+   "new_nonqualifying": 0,
+   "accepted_canonical": 30,
+   "reported_separately": 0
+  }
+ ],
+ "totals": {
+  "planned": 1000,
+  "original": 195,
+  "retained_valid": 178,
+  "amended": 1,
+  "nonqualifying_original": 16,
+  "new_qualifying": 829,
+  "new_nonqualifying": 2,
+  "accepted_canonical": 1008,
+  "reported_separately": 18
+ },
+ "reconciliation": {
+  "original_records": 195,
+  "original_check": true,
+  "final_records": 1026,
+  "final_check": true,
+  "accepted_canonical_check": true,
+  "minimum_1000_met": true,
+  "deprecated_or_merged": 0
+ },
+ "by_kind": {
+  "MFG": 290,
+  "ASM": 249,
+  "REC": 53,
+  "BIO": 31,
+  "REF": 158,
+  "BEN": 15,
+  "FIN": 54,
+  "REM": 37,
+  "CON": 7,
+  "HAR": 45,
+  "FOO": 47,
+  "EXT": 29,
+  "QA": 4,
+  "SVC": 5,
+  "LOG": 2
+ },
+ "by_grade": {
+  "L1": 455,
+  "G1": 200,
+  "G2": 143,
+  "G4": 14,
+  "G3": 130,
+  "L0": 66
+ },
+ "by_exec": {
+  "B": 558,
+  "R": 83,
+  "P": 93,
+  "C": 171,
+  "D": 69,
+  "S": 52
+ },
+ "by_horizon": {
+  "H0": 50,
+  "H1": 101,
+  "H2": 94,
+  "H3": 58,
+  "H4": 181,
+  "H5": 235,
+  "H6": 173,
+  "H7": 92,
+  "H8": 24
+ },
+ "groups": {
+  "SPEC": {
+   "high_temp": 6,
+   "composites": 9,
+   "frontier": 7,
+   "electronic": 6,
+   "optical": 5,
+   "metallic": 3
+  },
+  "MTOOL": {
+   "precision": 9,
+   "advanced": 3,
+   "automated": 10,
+   "conventional": 10,
+   "maintenance": 4,
+   "early": 8
+  },
+  "COMP": {
+   "hpc": 6,
+   "early": 6,
+   "recovery": 3,
+   "components": 7,
+   "general": 5,
+   "frontier": 4
+  },
+  "AERO": {
+   "research": 4,
+   "integrated": 3,
+   "orbital": 6,
+   "ftl": 6,
+   "propulsion": 5,
+   "structures": 3
+  },
+  "SCIN": {
+   "optical": 4,
+   "advanced": 7,
+   "early": 6,
+   "physical": 7,
+   "calibration": 2,
+   "lab": 2
+  },
+  "CHEM": {
+   "recovery": 6,
+   "agricultural": 8,
+   "traditional": 7,
+   "bulk": 10,
+   "formulation": 8,
+   "specialty": 10
+  },
+  "ENVI": {
+   "wastewater": 6,
+   "pollution": 6,
+   "recycling": 4,
+   "water": 7,
+   "monitoring": 3,
+   "restoration": 3
+  },
+  "CONS": {
+   "earthen": 5,
+   "concrete": 6,
+   "recovery": 4,
+   "stone": 6,
+   "binders": 7,
+   "finishing": 9
+  },
+  "SEMI": {
+   "ic": 6,
+   "packaging": 4,
+   "equipment": 6,
+   "materials": 4,
+   "recovery": 3,
+   "devices": 10
+  },
+  "PHAR": {
+   "advanced": 4,
+   "traditional": 4,
+   "biopharma": 5,
+   "conventional": 6,
+   "sterile": 5,
+   "quality": 1
+  },
+  "FORS": {
+   "primary": 7,
+   "harvest": 7,
+   "secondary": 5,
+   "engineered": 4,
+   "pulp": 4
+  },
+  "TRAN": {
+   "recovery": 6,
+   "aviation": 5,
+   "road": 9,
+   "early": 5,
+   "maritime": 7,
+   "rail": 8
+  },
+  "FERR": {
+   "alloy": 6,
+   "forming": 13,
+   "ore": 7,
+   "steel": 3,
+   "primary": 4,
+   "recovery": 4
+  },
+  "ELEC": {
+   "machines": 7,
+   "recovery": 6,
+   "conductors": 5,
+   "power_electronics": 8,
+   "distribution": 10,
+   "passive": 5
+  },
+  "CERG": {
+   "advanced": 3,
+   "ordinary": 3,
+   "optical": 3,
+   "recovery": 1,
+   "structural": 1,
+   "traditional": 6
+  },
+  "NONF": {
+   "aluminium": 5,
+   "copper": 7,
+   "secondary": 6,
+   "precious": 7,
+   "zinc_lead_tin": 5,
+   "nickel_mg_ti": 8
+  },
+  "BIOM": {
+   "industrial": 7,
+   "traditional": 7,
+   "biomaterials": 7,
+   "advanced": 4,
+   "recovery": 3,
+   "agbiotech": 5
+  },
+  "AGR": {
+   "livestock": 10,
+   "fisheries": 5,
+   "advanced": 5,
+   "field": 9,
+   "inputs": 7,
+   "horticulture": 3
+  },
+  "ENER": {
+   "thermal": 6,
+   "renewable": 5,
+   "generation": 7,
+   "storage": 4,
+   "recovery": 5,
+   "advanced": 3,
+   "traditional": 6
+  },
+  "FOOD": {
+   "grain": 8,
+   "oils": 9,
+   "meat": 7,
+   "dairy": 7,
+   "produce": 6,
+   "industrial": 5
+  },
+  "COMM": {
+   "wireless": 7,
+   "early": 2,
+   "repair": 3,
+   "wired": 7,
+   "optical": 4,
+   "network": 4
+  },
+  "TEXT": {
+   "technical": 5,
+   "garment": 8,
+   "fibre": 6,
+   "fabric": 7,
+   "recovery": 4,
+   "yarn": 5
+  },
+  "MECH": {
+   "repair": 8,
+   "fluid": 11,
+   "basic": 8,
+   "motion": 8,
+   "precision": 5,
+   "drives": 4
+  },
+  "PETR": {
+   "recovery": 5,
+   "feedstock": 8,
+   "recovery_prep": 6,
+   "refinery": 5,
+   "polymers": 8,
+   "lubricants": 4
+  }
+ },
+ "provenance": {
+  "provisional_abstraction": 831,
+  "legacy_tidr_v0.2": 195
+ },
+ "chains": [
+  {
+   "id": "CC-01",
+   "name": "Mechanical precision",
+   "structural_pass": true,
+   "targets": [
+    "e:cnc_machine",
+    "p:gauge_set"
+   ],
+   "witness_depth": {
+    "e:cnc_machine": 0,
+    "p:gauge_set": 5
+   },
+   "witness_nodes": {
+    "e:cnc_machine": 1,
+    "p:gauge_set": 16
+   }
+  },
+  {
+   "id": "CC-02",
+   "name": "Bearings and motion transmission",
+   "structural_pass": true,
+   "targets": [
+    "p:ball_bearing",
+    "p:gearbox_unit"
+   ],
+   "witness_depth": {
+    "p:ball_bearing": 7,
+    "p:gearbox_unit": 6
+   },
+   "witness_nodes": {
+    "p:ball_bearing": 22,
+    "p:gearbox_unit": 25
+   }
+  },
+  {
+   "id": "CC-03",
+   "name": "Industrial heat and cooling",
+   "structural_pass": true,
+   "targets": [
+    "p:heat_exchanger",
+    "p:refrigeration_unit",
+    "p:industrial_burner"
+   ],
+   "witness_depth": {
+    "p:heat_exchanger": 6,
+    "p:refrigeration_unit": 9,
+    "p:industrial_burner": 7
+   },
+   "witness_nodes": {
+    "p:heat_exchanger": 36,
+    "p:refrigeration_unit": 60,
+    "p:industrial_burner": 43
+   }
+  },
+  {
+   "id": "CC-04",
+   "name": "Water purification",
+   "structural_pass": true,
+   "targets": [
+    "p:treatment_plant_module",
+    "p:desal_module"
+   ],
+   "witness_depth": {
+    "p:treatment_plant_module": 8,
+    "p:desal_module": 7
+   },
+   "witness_nodes": {
+    "p:treatment_plant_module": 134,
+    "p:desal_module": 51
+   }
+  },
+  {
+   "id": "CC-05",
+   "name": "Electrical distribution",
+   "structural_pass": true,
+   "targets": [
+    "e:grid_transformer",
+    "p:switchgear_unit",
+    "p:electricity_meter_unit"
+   ],
+   "witness_depth": {
+    "e:grid_transformer": 0,
+    "p:switchgear_unit": 8,
+    "p:electricity_meter_unit": 8
+   },
+   "witness_nodes": {
+    "e:grid_transformer": 1,
+    "p:switchgear_unit": 55,
+    "p:electricity_meter_unit": 52
+   }
+  },
+  {
+   "id": "CC-06",
+   "name": "Optical and measurement systems",
+   "structural_pass": true,
+   "targets": [
+    "p:microscope_unit",
+    "p:reference_standard",
+    "p:spectrometer"
+   ],
+   "witness_depth": {
+    "p:microscope_unit": 4,
+    "p:reference_standard": 6,
+    "p:spectrometer": 7
+   },
+   "witness_nodes": {
+    "p:microscope_unit": 18,
+    "p:reference_standard": 32,
+    "p:spectrometer": 76
+   }
+  },
+  {
+   "id": "CC-07",
+   "name": "Packaging and preservation",
+   "structural_pass": true,
+   "targets": [
+    "m:food_products@CANNED",
+    "m:plastic_goods@PACKAGING",
+    "m:paperboard@ANY"
+   ],
+   "witness_depth": {
+    "m:food_products@CANNED": 5,
+    "m:plastic_goods@PACKAGING": 4,
+    "m:paperboard@ANY": 3
+   },
+   "witness_nodes": {
+    "m:food_products@CANNED": 19,
+    "m:plastic_goods@PACKAGING": 10,
+    "m:paperboard@ANY": 9
+   }
+  },
+  {
+   "id": "CC-08",
+   "name": "Industrial control and automation",
+   "structural_pass": true,
+   "targets": [
+    "p:plc_unit",
+    "e:industrial_robot",
+    "p:motion_controller"
+   ],
+   "witness_depth": {
+    "p:plc_unit": 8,
+    "e:industrial_robot": 10,
+    "p:motion_controller": 9
+   },
+   "witness_nodes": {
+    "p:plc_unit": 106,
+    "e:industrial_robot": 104,
+    "p:motion_controller": 94
+   }
+  },
+  {
+   "id": "CC-09",
+   "name": "Construction and prefabrication",
+   "structural_pass": true,
+   "targets": [
+    "p:precast_element",
+    "p:structural_assembly",
+    "m:concrete@REINFORCED_GRADE"
+   ],
+   "witness_depth": {
+    "p:precast_element": 9,
+    "p:structural_assembly": 6,
+    "m:concrete@REINFORCED_GRADE": 2
+   },
+   "witness_nodes": {
+    "p:precast_element": 62,
+    "p:structural_assembly": 44,
+    "m:concrete@REINFORCED_GRADE": 8
+   }
+  },
+  {
+   "id": "CC-10",
+   "name": "Repair and spare parts",
+   "structural_pass": true,
+   "targets": [
+    "p:induction_motor",
+    "p:gearbox_unit",
+    "e:metal_lathe"
+   ],
+   "witness_depth": {
+    "p:induction_motor": 5,
+    "p:gearbox_unit": 6,
+    "e:metal_lathe": 0
+   },
+   "witness_nodes": {
+    "p:induction_motor": 15,
+    "p:gearbox_unit": 25,
+    "e:metal_lathe": 1
+   }
+  },
+  {
+   "id": "CC-11",
+   "name": "Material recovery",
+   "structural_pass": true,
+   "targets": [
+    "m:scrap_steel@SORTED",
+    "m:aluminium@COMMERCIAL",
+    "m:polymer@COMMODITY"
+   ],
+   "witness_depth": {
+    "m:scrap_steel@SORTED": 0,
+    "m:aluminium@COMMERCIAL": 3,
+    "m:polymer@COMMODITY": 2
+   },
+   "witness_nodes": {
+    "m:scrap_steel@SORTED": 1,
+    "m:aluminium@COMMERCIAL": 10,
+    "m:polymer@COMMODITY": 7
+   }
+  },
+  {
+   "id": "CC-12",
+   "name": "Advanced research infrastructure",
+   "structural_pass": true,
+   "targets": [
+    "p:accelerator_section",
+    "p:particle_detector",
+    "p:hpc_rack"
+   ],
+   "witness_depth": {
+    "p:accelerator_section": 12,
+    "p:particle_detector": 7,
+    "p:hpc_rack": 10
+   },
+   "witness_nodes": {
+    "p:accelerator_section": 104,
+    "p:particle_detector": 77,
+    "p:hpc_rack": 89
+   }
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "IF-01",
+   "name": "Prehistoric household workshop",
+   "structural": "no_formal_firm_or_money_input",
+   "structural_pass": true,
+   "detail": "no service or institutional input",
+   "runtime_status": "not executed - Pass 3 production accounting"
+  },
+  {
+   "id": "IF-02",
+   "name": "Agricultural settlement surplus",
+   "structural": "seed_loop_closed",
+   "structural_pass": true,
+   "detail": "seed produced from harvest",
+   "runtime_status": "not executed - Gate 1 prototype (population-water-food)"
+  },
+  {
+   "id": "IF-03",
+   "name": "Seasonal disruption",
+   "structural": "seasonal_exec_pattern",
+   "structural_pass": true,
+   "detail": "seasonal execution",
+   "runtime_status": "not executed - Gate 1 prototype with OS-CLIMATE input"
+  },
+  {
+   "id": "IF-04",
+   "name": "Primitive industrial bootstrap",
+   "structural": "bootstrap_rounds_increase",
+   "structural_pass": true,
+   "detail": "rounds [2, 3, 4, 4, 4]",
+   "runtime_status": "not executed - Pass 3"
+  },
+  {
+   "id": "IF-05",
+   "name": "Medieval craft town",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8 market coupling"
+  },
+  {
+   "id": "IF-06",
+   "name": "Early publishing industry",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8 knowledge diffusion; writing/printing calibration open (CAL)"
+  },
+  {
+   "id": "IF-07",
+   "name": "Industrial railway construction",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 3 project-to-capital commissioning"
+  },
+  {
+   "id": "IF-08",
+   "name": "Competing manufacture",
+   "structural": "shared_input steel_product@BILLET|steel_product@PLATE",
+   "structural_pass": true,
+   "detail": "3 recipes share input",
+   "runtime_status": "not executed - Pass 3 allocation (assertion A-01"
+  },
+  {
+   "id": "IF-09",
+   "name": "Workshop versus factory",
+   "structural": "same_output_distinct_routes",
+   "structural_pass": true,
+   "detail": "same output, different capital",
+   "runtime_status": "not executed - Pass 8 economics"
+  },
+  {
+   "id": "IF-10",
+   "name": "Material substitution",
+   "structural": "quality_band_order silica_sand",
+   "structural_pass": true,
+   "detail": "band order",
+   "runtime_status": "not executed - Pass 3 qualification"
+  },
+  {
+   "id": "IF-11",
+   "name": "Quality rejection",
+   "structural": "yield_below_one",
+   "structural_pass": true,
+   "detail": "rejects declared through yield or output shortfall",
+   "runtime_status": "not executed - Pass 3 disposition (assertion A-07)"
+  },
+  {
+   "id": "IF-12",
+   "name": "Electrification transition",
+   "structural": "service_alternatives_mechanical_or_electric",
+   "structural_pass": true,
+   "detail": "mechanical or electric drive",
+   "runtime_status": "not executed - Pass 3 service coupling"
+  },
+  {
+   "id": "IF-13",
+   "name": "Imported advanced machinery",
+   "structural": "reproduce_state_requires_domestic_tech",
+   "structural_pass": true,
+   "detail": "stepper reproduce state",
+   "runtime_status": "not executed - Pass 8"
+  },
+  {
+   "id": "IF-14",
+   "name": "Spare-parts shortage",
+   "structural": "repair_consumes_unit",
+   "structural_pass": true,
+   "detail": "repair consumes the worn unit",
+   "runtime_status": "not executed - Pass 3 maintenance backlog"
+  },
+  {
+   "id": "IF-15",
+   "name": "Factory insolvency",
+   "structural": "none_static",
+   "structural_pass": true,
+   "detail": "none_static",
+   "runtime_status": "not executed - Pass 8 finance (OS-LEDGER)"
+  },
+  {
+   "id": "IF-16",
+   "name": "Regional logistics disruption",
+   "structural": "none_static",
+   "structural_pass": true,
+   "detail": "none_static",
+   "runtime_status": "not executed - Pass 3 logistics (assertion A-06)"
+  },
+  {
+   "id": "IF-17",
+   "name": "Environmental regulation",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8 institutions"
+  },
+  {
+   "id": "IF-18",
+   "name": "Industrial symbiosis",
+   "structural": "residue_to_recipient",
+   "structural_pass": true,
+   "detail": "slag, scrubber gypsum and slag wool routes runnable",
+   "runtime_status": "not executed - Pass 3"
+  },
+  {
+   "id": "IF-19",
+   "name": "Closed-loop recovery",
+   "structural": "recovery_yield_below_one",
+   "structural_pass": true,
+   "detail": "recovery declares losses",
+   "runtime_status": "not executed - Pass 3 (assertion A-05)"
+  },
+  {
+   "id": "IF-20",
+   "name": "Postwar restoration",
+   "structural": "repair_consumes_unit",
+   "structural_pass": true,
+   "detail": "repair consumes the worn unit",
+   "runtime_status": "not executed - Pass 3 identity continuity"
+  },
+  {
+   "id": "IF-21",
+   "name": "Obsolete factory conversion",
+   "structural": "conversion_keeps_identity_note",
+   "structural_pass": true,
+   "detail": "conversion consumes and returns the same physical unit",
+   "runtime_status": "not executed - Pass 2 identity (OS-IDENT)"
+  },
+  {
+   "id": "IF-22",
+   "name": "International supply disruption",
+   "structural": "alternative_routes_exist",
+   "structural_pass": true,
+   "detail": "alternative magnet and cell chemistries present",
+   "runtime_status": "not executed - Pass 8 trade"
+  },
+  {
+   "id": "IF-23",
+   "name": "Alternative energy transition",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8"
+  },
+  {
+   "id": "IF-24",
+   "name": "Semiconductor economy",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8"
+  },
+  {
+   "id": "IF-25",
+   "name": "University research bottleneck",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8 research (OS-KNOW"
+  },
+  {
+   "id": "IF-26",
+   "name": "Collapse with preserved knowledge",
+   "structural": "none_static",
+   "structural_pass": true,
+   "detail": "none_static",
+   "runtime_status": "not executed - Pass 8 capability regression"
+  },
+  {
+   "id": "IF-27",
+   "name": "Custom historical campaign",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 2 scenario initialisation"
+  },
+  {
+   "id": "IF-28",
+   "name": "FTL research consortium",
+   "structural": "all_runnable",
+   "structural_pass": true,
+   "detail": "all_runnable",
+   "runtime_status": "not executed - Pass 8 Grand Project"
+  }
+ ],
+ "failures": []
+}

@@ -1,0 +1,36 @@
+# id	family	group	tech	kind	grade	inputs	outputs	equipment	competences	services	labour_ph	duration_d	yield	exec	notes
+wool_scouring	TEXT	fibre	fleece_breeds	FIN	L1	wool@RAW=1.5,soap@SOAP=0.05	wool@SCOURED=1	-	weaving=1	svc_water_industrial	3	1	1.0	B	grease co-product to lanolin abstraction
+flax_hackling	TEXT	fibre	cordage	FIN	L1	plant_fibre@COARSE=1.6	plant_fibre@FINE=1	hand_toolkit	weaving=1	-	40	2	1.0	B	tow by-product stays COARSE
+cotton_ginning	TEXT	fibre	spinning_machine	BEN	L1	cotton@SEED=3	cotton@LINT=1,oilseed=1.8	mill_press	weaving=1	svc_mechanical_power|svc_electricity_lv	4	1	1.0	C	cottonseed to oil pressing
+hand_cotton_cleaning	TEXT	fibre	spinning	BEN	L1	cotton@SEED=3	cotton@LINT=0.9,oilseed=1.7	hand_toolkit	weaving=1	-	80	3	1.0	B	roller-gin and bowing, manual route
+silk_reeling	TEXT	fibre	spinning	BEN	L1	silk@COCOON=8,fuelwood@ANY=0.5	silk@REELED=1	hand_toolkit	weaving=2	-	60	2	1.0	B	-
+synthetic_staple_prep	TEXT	fibre	synthetic_fibres	BEN	L1	synthetic_fibre@POLYESTER|synthetic_fibre@NYLON=1.02	yarn@SYNTHETIC=1	synthetic_fibre_line	weaving=1	svc_electricity_lv	1	1	1.0	C	filament texturing and staple spinning
+hand_spinning_wool	TEXT	yarn	spinning	MFG	L1	wool@SCOURED=1.1	yarn@WOOL=1	hand_toolkit	weaving=1	-	300	10	1.0	B	spindle and wheel
+hand_spinning_linen	TEXT	yarn	spinning	MFG	L1	plant_fibre@FINE=1.15	yarn@LINEN=1	hand_toolkit	weaving=1	-	350	10	1.0	B	-
+machine_spinning_cotton	TEXT	yarn	spinning_machine	MFG	L1	cotton@LINT=1.1	yarn@COTTON=1	spinning_frame	weaving=1	svc_mechanical_power|svc_steam_power|svc_electricity_lv	6	1	1.0	C	-
+machine_spinning_wool	TEXT	yarn	spinning_machine	MFG	L1	wool@SCOURED=1.15	yarn@WOOL=1	spinning_frame	weaving=1	svc_mechanical_power|svc_steam_power|svc_electricity_lv	8	1	1.0	C	carding and worsted combing
+silk_throwing	TEXT	yarn	spinning_machine	MFG	L1	silk@REELED=1.05	yarn@SILK=1	spinning_frame	weaving=2	svc_mechanical_power	20	2	1.0	B	-
+hand_loom_weaving	TEXT	fabric	loom_weaving	MFG	L1	yarn@WOOL|yarn@LINEN|yarn@COTTON|yarn@SILK=1.05	cloth@COARSE=0.6,cloth@FINE=0.4	loom	weaving=2	-	400	20	1.0	B	-
+power_loom_weaving	TEXT	fabric	power_loom	MFG	L1	yarn@COTTON|yarn@WOOL|yarn@SYNTHETIC=1.03	cloth@FINE=1	power_loom_eq	weaving=1	svc_steam_power|svc_electricity_lv	15	1	1.0	C	-
+jacquard_weaving	TEXT	fabric	programmable_loom	MFG	L1	yarn@SILK|yarn@COTTON=1.05,punched_card_lot=1	cloth@FINE=1	power_loom_eq	weaving=3	svc_mechanical_power|svc_electricity_lv	60	3	1.0	B	patterned fabric controlled by card chains
+knitting	TEXT	fabric	eyed_needle_sewing	MFG	L1	yarn@WOOL|yarn@COTTON|yarn@SYNTHETIC=1.03	cloth@KNIT=1	hand_toolkit|sewing_machine	weaving=1	-	200	5	1.0	B	hand or machine knitting
+felt_making	TEXT	fabric	animal_herding	MFG	L1	wool@RAW|wool@SCOURED=1.2,soap@SOAP=0.05	cloth@FELT=1	-	weaving=1	-	100	3	1.0	B	pastoral felting, no spinning needed
+technical_weaving	TEXT	fabric	synthetic_fibres	MFG	L1	yarn@SYNTHETIC=1.05,carbon_fibre_mat@STANDARD|technical_fibre@ARAMID|glass_fibre_mat@E_GLASS=0.1	cloth@TECHNICAL=1	power_loom_eq	weaving=2	svc_electricity_lv	12	1	1.0	C	reinforcement and protective fabrics
+nonwoven_bonding	TEXT	fabric	synthetic_fibres	MFG	L1	synthetic_fibre@POLYESTER=1.05	cloth@INDUSTRIAL=1	synthetic_fibre_line	weaving=1	svc_heat_industrial	1	1	1.0	C	-
+cloth_dyeing	TEXT	garment	natural_dyes	FIN	L1	cloth@COARSE|cloth@FINE=1,dyestuff@NATURAL|dyestuff@SYNTHETIC=20,tannin@MINERAL=2	cloth@FINE=0.98	-	weaving=2	svc_water_industrial	30	3	1.0	B	mordant from alum class
+cloth_roller_printing	TEXT	garment	calico_printing	FIN	L1	cloth@FINE=1,dyestuff@SYNTHETIC|dyestuff@NATURAL=15	cloth@FINE=0.99	power_loom_eq	weaving=2	svc_water_industrial	6	1	1.0	C	roller printing
+vegetable_tanning	TEXT	garment	leatherworking	FIN	L1	hide@RAW=1.3,tannin@VEGETABLE=40,quicklime=0.05	hide@TANNED=1	-	weaving=1	svc_water_industrial	80	60	1.0	B	pits; effluent is a declared residue
+mineral_tanning	TEXT	garment	empirical_chemistry	FIN	L1	hide@RAW=1.25,tannin@MINERAL=30,sulfuric_acid=0.02	hide@TANNED=1	chemical_reactor	chemist=1	svc_wastewater	10	2	1.0	B	faster mineral route; regulated effluent
+hand_tailoring	TEXT	garment	eyed_needle_sewing	MFG	G1	cloth@FINE|cloth@COARSE|cloth@KNIT=0.002	garment=1	hand_toolkit	weaving=1	-	8	1	1.0	D	bespoke and household sewing
+garment_factory	TEXT	garment	mass_production	MFG	G1	cloth@FINE|cloth@KNIT=0.0018,fastener_lot=1	garment=1000	sewing_machine	weaving=1	svc_electricity_lv	700	1	0.98	R	-
+footwear_making	TEXT	garment	leatherworking	MFG	G1	hide@TANNED=0.0012,natural_rubber@VULCANISED|synthetic_rubber_mat=0.0003	footwear=1	hand_toolkit|sewing_machine	weaving=2	-	4	1	1.0	D	-
+bedding_upholstery	TEXT	garment	loom_weaving	MFG	G1	cloth@COARSE|cloth@FINE=0.004,wool@RAW|cotton@LINT=0.003	bedding_furnishing=1	hand_toolkit|sewing_machine	weaving=1	-	6	1	1.0	D	bedding, coverings and upholstery
+ropewalk	TEXT	technical	cordage	MFG	G1	plant_fibre@COARSE|synthetic_fibre@NYLON=0.012	rope_coil=1	hand_toolkit	weaving=1	-	10	1	1.0	B	-
+sack_weaving	TEXT	technical	loom_weaving	MFG	G1	plant_fibre@COARSE=0.06	sack_bale=1	loom|power_loom_eq	weaving=1	-	30	1	1.0	B	jute and hemp sacking
+filter_fabric_making	TEXT	technical	hepa_filtration	MFG	G1	cloth@INDUSTRIAL|cloth@TECHNICAL=0.004	filter_fabric=1	sewing_machine	weaving=2	-	1	1	0.98	B	-
+protective_garment_making	TEXT	technical	safety_engineering	MFG	G1	cloth@TECHNICAL=0.003,plastic_goods@FILM=0.0005	protective_garment=1	sewing_machine	weaving=2	svc_inspection	2	1	0.97	B	qualified protective clothing
+basket_weaving	TEXT	technical	basketry	MFG	G1	plant_fibre@COARSE|bamboo=0.003	basket=1	-	-	-	4	1	1.0	B	prehistoric container technology
+rag_recovery	TEXT	recovery	metal_recycling	REC	L1	garment=200	textile_waste@SORTED=0.12,textile_waste@MIXED=0.06	hand_toolkit	-	-	20	1	1.0	B	worn garments sorted; mixed fraction to paper or shoddy
+shoddy_respinning	TEXT	recovery	spinning_machine	REC	L1	textile_waste@SORTED=1.3	yarn@WOOL=1	spinning_frame	weaving=1	svc_electricity_lv|svc_mechanical_power	8	1	1.0	C	recovered wool fibre
+garment_repair	TEXT	recovery	eyed_needle_sewing	REM	G1	~garment:worn=1,cloth@COARSE=0.0002	garment=1	hand_toolkit	weaving=1	-	1	1	0.95	D	mending restores condition; does not create a new garment
+rag_paper_feedstock	TEXT	recovery	paper_making	REC	L1	textile_waste@MIXED=1.2	paper_mat@WRITING=0.6	water_wheel_set	weaving=1	-	40	3	1.0	B	historical rag paper route distinct from wood pulp

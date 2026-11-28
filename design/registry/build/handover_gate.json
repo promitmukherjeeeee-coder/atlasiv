@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "no": 1,
+   "check": "canonical documents and registries in durable files",
+   "status": "pass",
+   "evidence": "20/20 present"
+  },
+  {
+   "no": 2,
+   "check": "latest version of every specification identifiable",
+   "status": "pass",
+   "evidence": "build/version_manifest.json: 89 files hashed; TIDR sha256:16a7a6b55a98bcfaa22555ba1b3a97bed8c8f87fc3ba7b32b688ee0ea9e48a48"
+  },
+  {
+   "no": 3,
+   "check": "every mechanic has structural representation and traceability",
+   "status": "pass",
+   "evidence": "489 mechanics: {'entity_linked': 193, 'engine_or_static': 12, 'owner_linked': 284}; field-level mapping of owner-linked rows is the Pass 2b worklist"
+  },
+  {
+   "no": 4,
+   "check": "registry validators executable and reproducible",
+   "status": "pass",
+   "evidence": "build x2 hash equal=True; phase0 x2 report equal=True; census/negative/reference exit {'census': 0, 'negative_tests': 0, 'reference_checks': 0}"
+  },
+  {
+   "no": 5,
+   "check": "outstanding decisions recorded individually with responsible pass",
+   "status": "pass",
+   "evidence": "19 records; missing pass: none"
+  },
+  {
+   "no": 6,
+   "check": "no unresolved architectural contradiction blocks the first implementation milestone",
+   "status": "pass",
+   "evidence": "blockers none; J7 fields specified=True"
+  },
+  {
+   "no": 7,
+   "check": "development environment installed, configured and tested",
+   "status": "pass (this machine only)",
+   "evidence": "dotnet 10.0.404; C# reference build+run ok; Godot, VS Code, Claude Code, MCP and graphics tools: run scripts/verify_environment on the owner machine"
+  },
+  {
+   "no": 8,
+   "check": "Claude Code can read, modify, compile, execute and test the project",
+   "status": "owner-side",
+   "evidence": "verified by the first Claude Code step of Job 7 (environment check, dotnet build, dotnet test, scripts/verify_all) on the owner repository"
+  }
+ ],
+ "automated_pass": true
+}

@@ -1,0 +1,3010 @@
+schema: atlasiv.state_ownership/0.2.0
+date: '2026-11-27'
+status: rebuilt; owner names attested where marked; derived mechanic assignments need Pass 2b review
+provenance:
+- Draft 0.1.0 of this file (28 owner systems, ADR-038) lived in an earlier workspace and is not recoverable from any artifact, doc tab or share
+  link available here.
+- 26 of its 28 names survive in the corpus (doc tabs and the Interface Architecture chart); OS-CAMPAIGN and OS-RECORD were approved on 27 Nov
+  2026 (OD-1).
+- 'One state family, the geosphere, has no surviving owner: OS-TERRAIN is reconstructed for it. No other unowned state family exists, so the second
+  unrecovered draft name has no remaining scope.'
+- 'Total: 29 owner systems. ADR-038 and the Ledger count of 30 are amended to 29 (proposed ADR-084).'
+rules:
+- Every authoritative variable has exactly one owner system.
+- Other systems change it only through declared events, orders or ledger transactions.
+- Knowledge (OS-KNOW), actor belief (OS-INFO) and capability (OS-PROD) are separate owners.
+- OS-UI, OS-OBS and OS-CAMPAIGN write no world variable.
+non_state_classes:
+  ENGINE: engine property, no owned variables
+  STATIC: static content or registry, no live state
+  DERIVED: derived view computed from owners
+owner_systems:
+- id: OS-TIME
+  name: Time, clock and orders
+  layer: L0
+  status: attested
+  owns:
+  - integer clock and calendar
+  - turn and phase state
+  - event queue (time-to-event schedule)
+  - standing and pending orders, order revalidation queue
+  - interruption and tempo state
+  - RNG counter keys (ADR-006)
+  writes_by: scheduler only; domain owners execute orders
+  primary_mechanics:
+  - S37
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T8
+  - T9
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  mechanic_count: 14
+- id: OS-TERRAIN
+  name: Geosphere and terrain
+  layer: L1
+  status: reconstructed
+  owns:
+  - height field and bathymetry
+  - tectonic plates and stress
+  - soil profiles and erosion state
+  - sea level and land ice
+  - mineral deposits and their true extent (W11)
+  - geological site properties (seismicity, foundation class)
+  writes_by: world physics stage; extraction depletes deposits through OS-PROD extraction events
+  note: Owner name not attested in the surviving corpus; reconstructed because the geosphere variables (W1, W2, W4, W5, W11) have no other owner.
+    Supersedes the TIDR pending tag for deposits.
+  primary_mechanics:
+  - W1
+  - W2
+  - W4
+  - W5
+  - W11
+  mechanic_count: 5
+- id: OS-CLIMATE
+  name: Climate and atmosphere
+  layer: L1
+  status: attested
+  owns:
+  - hierarchical climate state (W29)
+  - weather fields and seasons
+  - greenhouse forcing and feedback
+  - space weather
+  - insolation and wind classes per cell
+  writes_by: climate stage
+  note: Replaces TIDR PENDING-CLIMATE-OWNER.
+  primary_mechanics:
+  - W6
+  - W7
+  - W25
+  - W29
+  mechanic_count: 4
+- id: OS-HYDRO
+  name: Hydrology and water
+  layer: L1
+  status: attested
+  owns:
+  - catchment water graph and river flows
+  - groundwater and aquifers
+  - water allocations and abstractions
+  - transboundary water
+  - water quality
+  - hydro head per site
+  writes_by: hydrology stage; abstractions booked by owners through allocation orders
+  primary_mechanics:
+  - R16
+  - R19
+  - W3
+  - W24
+  - W26
+  mechanic_count: 5
+- id: OS-HAZARD
+  name: Natural and technological hazards
+  layer: L1
+  status: attested
+  owns:
+  - hazard events (disasters, accidents, black swans)
+  - hazard, exposure and vulnerability fields
+  - technology accident events (K14)
+  writes_by: hazard stage
+  note: Replaces TIDR PENDING-HAZARD-OWNER.
+  primary_mechanics:
+  - K14
+  - W10
+  - W27
+  - X8
+  mechanic_count: 4
+- id: OS-ECOLOGY
+  name: Living biological order
+  layer: L1
+  status: attested
+  owns:
+  - biological hierarchy and populations (W33)
+  - heritable traits and generations (W34)
+  - domestic and wild populations, including viable seed (ADR-069)
+  - ecological networks, thresholds and memory
+  - biomes, vegetation and fire
+  - pathogen lineages (W38)
+  - pollution in ecosystems and ecosystem services
+  - genetic repositories and viability (R35)
+  writes_by: ecology stage; harvest and breeding through recorded events
+  primary_mechanics:
+  - R9
+  - R35
+  - W8
+  - W9
+  - W12
+  - W13
+  - W14
+  - W15
+  - W16
+  - W17
+  - W18
+  - W19
+  - W28
+  - W33
+  - W34
+  - W35
+  - W36
+  - W37
+  - W38
+  mechanic_count: 19
+- id: OS-POP
+  name: Population
+  layer: L2
+  status: attested
+  owns:
+  - population groups, cohorts and households
+  - demography (births, deaths, ageing)
+  - migration decisions
+  - health and disease compartments (P27)
+  - education attainment and occupation, competence holders and levels (K26, K49)
+  - human ancestry layer (P39)
+  - linguistic competence of populations
+  writes_by: population stage
+  primary_mechanics:
+  - N11
+  - P1
+  - P2
+  - P3
+  - P4
+  - P11
+  - P12
+  - P23
+  - P25
+  - P26
+  - P27
+  - P28
+  - P30
+  - P31
+  - P39
+  - S22
+  - W23
+  mechanic_count: 17
+- id: OS-SETTLE
+  name: Settlements and built environment
+  layer: L2
+  status: attested
+  owns:
+  - settlement identity and lifecycle
+  - nested geography below the province
+  - districts, buildings and land development
+  - urban land consumption and planning
+  - public services provision state
+  - civil protection and waste services
+  - development proposals
+  writes_by: settlement stage; construction through R31 projects
+  primary_mechanics:
+  - P5
+  - P6
+  - P7
+  - P8
+  - P9
+  - P10
+  - P14
+  - P15
+  - P16
+  - P20
+  - P21
+  - P22
+  - P29
+  - P33
+  - P34
+  - P35
+  - P36
+  - R33
+  mechanic_count: 18
+- id: OS-PROD
+  name: Production and capability
+  layer: L2
+  status: attested
+  owns:
+  - installed equipment and facilities, with capability states (R37)
+  - stocks of materials, parts and products with quality bands (R36)
+  - recipes in operation and the capacity chain (24.5)
+  - operational capability and deployment states (K50, K51)
+  - capital formation and depreciation
+  - energy generation assets
+  - service capacity of production-side services (R38)
+  - military industry production
+  writes_by: production stage; allocation by proportional rationing (ADR-080)
+  primary_mechanics:
+  - K15
+  - K50
+  - K51
+  - K67
+  - K76
+  - M10
+  - M17
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R8
+  - R10
+  - R12
+  - R13
+  - R14
+  - R15
+  - R17
+  - R18
+  - R20
+  - R21
+  - R25
+  - R27
+  - R28
+  - R31
+  - R32
+  - R34
+  - R36
+  - R37
+  - R38
+  mechanic_count: 32
+- id: OS-TRANSPORT
+  name: Networks and flows
+  layer: L2
+  status: attested
+  owns:
+  - transport networks (roads, rail, canals, sea lanes, air) and their condition
+  - logistics flows and stockpile movements
+  - electricity transmission and distribution networks, grid state and cascades
+  - telecommunication and data carriage networks
+  - network service reservations (transport, grid, telecom)
+  writes_by: network flow stage
+  note: 'Attested readers: WS-D6, WS-E4 (energy and utility networks) and WS-E5 (communications). Replaces TIDR PENDING-UTILITY-OWNER.'
+  primary_mechanics:
+  - E13
+  - P17
+  - P18
+  - R7
+  - R11
+  - R24
+  - R30
+  mechanic_count: 7
+- id: OS-MARKET
+  name: Markets and prices
+  layer: L2
+  status: attested
+  owns:
+  - markets, prices and clearing
+  - trade nodes and routes economics
+  - money supply and exchange regimes
+  - inflation baskets and aggregates
+  - labour markets and informal economy accounts
+  - supply-chain contracts in force
+  - vendor service and spares markets
+  writes_by: market stage
+  primary_mechanics:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E9
+  - E14
+  - E15
+  - E18
+  - E20
+  - E22
+  - E24
+  - E25
+  - E26
+  - E27
+  - E28
+  - E31
+  - E32
+  - E33
+  - E34
+  - E35
+  - E36
+  - M14
+  - R22
+  mechanic_count: 24
+- id: OS-LEDGER
+  name: Ledger of holdings, rights and balances
+  layer: L2
+  status: attested
+  owns:
+  - balance sheets of every actor (banks, firms, states, households)
+  - debts and credit lifecycle
+  - property, contracts and rights relations (I19)
+  - office powers and holdings as relations (ADR-064)
+  - conservation ledgers (R26)
+  - ownership versus control
+  writes_by: ledger transactions only (double entry)
+  primary_mechanics:
+  - E6
+  - E7
+  - E16
+  - E17
+  - E19
+  - E29
+  - E37
+  - E38
+  - I19
+  - I22
+  - P24
+  - R26
+  - R29
+  - S36
+  mechanic_count: 14
+- id: OS-KNOW
+  name: Knowledge
+  layer: L3
+  status: attested
+  owns:
+  - knowledge artifacts, claims, editions and copies (K40 to K43)
+  - knowledge lifecycle states per actor (K44)
+  - discovery hazard records and thresholds (K74, ADR-079)
+  - theories, synthesis and peer review state
+  - historiography layers and historical works (X16 to X24)
+  - site knowledge and interpretations (K66, K68)
+  writes_by: knowledge stage; discovery episodes
+  primary_mechanics:
+  - A15
+  - K1
+  - K2
+  - K3
+  - K4
+  - K7
+  - K9
+  - K10
+  - K16
+  - K17
+  - K18
+  - K19
+  - K20
+  - K21
+  - K40
+  - K41
+  - K42
+  - K43
+  - K44
+  - K45
+  - K46
+  - K47
+  - K48
+  - K49
+  - K52
+  - K53
+  - K54
+  - K55
+  - K56
+  - K57
+  - K58
+  - K60
+  - K61
+  - K62
+  - K65
+  - K66
+  - K68
+  - K69
+  - K70
+  - K71
+  - K72
+  - K73
+  - K74
+  - K75
+  - L7
+  - X16
+  - X17
+  - X18
+  - X19
+  - X20
+  - X21
+  - X22
+  - X23
+  - X24
+  mechanic_count: 54
+- id: OS-INFO
+  name: Actor information and belief
+  layer: L3
+  status: attested
+  owns:
+  - what each actor observes and believes
+  - intelligence estimates and contact knowledge
+  - census and population knowledge
+  - credibility and information properties
+  - exploration knowledge of the map
+  - information access modes
+  writes_by: observation events; never writes truth
+  primary_mechanics:
+  - A14
+  - D1
+  - D21
+  - K63
+  - K64
+  - M32
+  - N13
+  - N15
+  - P37
+  - S20
+  mechanic_count: 10
+- id: OS-CULTURE
+  name: Culture, language and religion
+  layer: L3
+  status: attested
+  owns:
+  - cultural identities and traits
+  - religions and their bodies of belief
+  - languages, varieties, profiles and drift
+  - writing systems and scripts
+  - literary traditions and canons
+  - ideologies and philosophies
+  - media and entertainment content economy
+  writes_by: culture stage
+  primary_mechanics:
+  - E12
+  - N3
+  - N4
+  - P13
+  - P40
+  - P41
+  - P42
+  - S3
+  - S4
+  - S9
+  - S10
+  - S17
+  - S18
+  - S19
+  - S21
+  - S24
+  - S25
+  mechanic_count: 17
+- id: OS-POLITY
+  name: Polities, government and law
+  layer: L4
+  status: attested
+  owns:
+  - government forms, legitimacy and authority requirements
+  - constitutional order and legal layers (L1 to L10)
+  - factions, approval and unrest
+  - taxation, budgets and public finance decisions
+  - policy (trade, borders, dual-use, language)
+  - administrative reach and capacity
+  - office records of polities (ADR-064)
+  writes_by: political resolution stage
+  primary_mechanics:
+  - D17
+  - E10
+  - E11
+  - E21
+  - E30
+  - I20
+  - K6
+  - K13
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - L8
+  - L9
+  - L10
+  - M16
+  - M39
+  - N12
+  - P32
+  - P38
+  - S1
+  - S2
+  - S7
+  - S8
+  - S13
+  - S14
+  - S15
+  - S16
+  - S23
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S31
+  - S32
+  - S33
+  - S34
+  - S35
+  - S39
+  - S40
+  - S41
+  mechanic_count: 44
+- id: OS-INST
+  name: Institutions
+  layer: L4
+  status: attested
+  owns:
+  - institution entities, charters and lifecycles (I1 to I18)
+  - research institutions, portfolios and competence (K22 to K39)
+  - companies and corporate governance
+  - education, health and civil-society institutions
+  - heritage institutions and collections (I21, I22)
+  - standards bodies and adopted standards (R39)
+  - office records of institutions (ADR-064)
+  writes_by: institution stage
+  primary_mechanics:
+  - E8
+  - I1
+  - I2
+  - I3
+  - I4
+  - I5
+  - I6
+  - I7
+  - I8
+  - I9
+  - I10
+  - I11
+  - I12
+  - I13
+  - I14
+  - I15
+  - I16
+  - I17
+  - I18
+  - I21
+  - K5
+  - K11
+  - K12
+  - K22
+  - K23
+  - K24
+  - K25
+  - K26
+  - K27
+  - K28
+  - K29
+  - K30
+  - K31
+  - K32
+  - K33
+  - K34
+  - K35
+  - K36
+  - K37
+  - K38
+  - K39
+  - P19
+  - R23
+  - R39
+  - S11
+  - S12
+  mechanic_count: 46
+- id: OS-DIPLO
+  name: Diplomacy and international order
+  layer: L4
+  status: attested
+  owns:
+  - opinion, trust and reputation between actors
+  - treaties and their lifecycle
+  - imperial and subject structures
+  - international bodies and governance
+  - covert operations state
+  - territorial claims
+  - aid and development programmes
+  writes_by: diplomacy stage
+  primary_mechanics:
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  - D8
+  - D9
+  - D10
+  - D11
+  - D13
+  - D14
+  - D15
+  - D16
+  - D18
+  - D19
+  - D20
+  - D22
+  - E23
+  - K8
+  - K59
+  - M18
+  mechanic_count: 22
+- id: OS-MIL
+  name: Military
+  layer: L4
+  status: attested
+  owns:
+  - forces, hierarchy, morale and readiness
+  - campaigns, operations, sieges and occupation
+  - military personnel and equipment lifecycle
+  - doctrine and military learning
+  - deterrence and escalation state
+  writes_by: military resolution stage
+  primary_mechanics:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  - M9
+  - M11
+  - M12
+  - M13
+  - M15
+  - M19
+  - M20
+  - M21
+  - M22
+  - M23
+  - M24
+  - M25
+  - M26
+  - M27
+  - M29
+  - M30
+  - M31
+  - M33
+  - M34
+  - M35
+  - M36
+  - M37
+  - M38
+  - M40
+  - M41
+  - M42
+  - M43
+  - M44
+  mechanic_count: 36
+- id: OS-ENTITY
+  name: Civilisation entities
+  layer: L4
+  status: attested
+  owns:
+  - entity model, forms and subject status
+  - fission, fusion and collapse state
+  - entity traits and inheritance
+  - civilisation lineage network nodes
+  writes_by: entity transformation events
+  primary_mechanics:
+  - N1
+  - N2
+  - N5
+  - N6
+  - N10
+  - N16
+  - N17
+  mechanic_count: 7
+- id: OS-CHAR
+  name: Characters and families
+  layer: L4
+  status: attested
+  owns:
+  - characters, leaders and their attributes
+  - families and dynasties
+  - acting capacity, workload and staff
+  writes_by: character stage
+  primary_mechanics:
+  - S5
+  - S6
+  mechanic_count: 2
+- id: OS-PROJ
+  name: Projects
+  layer: L4
+  status: attested
+  owns:
+  - national, joint and special projects
+  - Grand Projects including FTL (X4)
+  - survey and excavation projects (K67)
+  - space programmes (SP1 to SP5)
+  writes_by: project stage
+  primary_mechanics:
+  - N7
+  - N8
+  - SP1
+  - SP2
+  - SP3
+  - SP4
+  - SP5
+  - X3
+  - X4
+  - X5
+  - X28
+  mechanic_count: 11
+- id: OS-IDENT
+  name: Identity and geometry
+  layer: L0
+  status: attested
+  owns:
+  - permanent identities of every object
+  - geometry identities (borders, parcels, districts)
+  - universal lineage index (A23)
+  writes_by: identity service; append-only
+  primary_mechanics:
+  - A23
+  - N9
+  mechanic_count: 2
+- id: OS-EVENT
+  name: Event history
+  layer: L5
+  status: attested
+  owns:
+  - history log and chronicle
+  - event identity and causal attribution
+  - story-engine selections
+  writes_by: append-only from every owner
+  primary_mechanics:
+  - T6
+  - X1
+  - X2
+  - X10
+  mechanic_count: 4
+- id: OS-OBS
+  name: Observation, scoring and analysis
+  layer: L5
+  status: attested
+  owns:
+  - scores and assessments
+  - statistics and forecasts
+  - counterfactual and replay views
+  - player career record
+  writes_by: derived; writes no world variable
+  primary_mechanics:
+  - A4
+  - N18
+  - X6
+  - X11
+  - X12
+  - X13
+  - X14
+  - X15
+  - X29
+  mechanic_count: 9
+- id: OS-RECORD
+  name: Surviving material record
+  layer: L1
+  status: approved
+  owns:
+  - material record and site formation (W30)
+  - stratigraphic context graph (W31)
+  - taphonomy and preservation (W32)
+  - physical changes from excavation
+  writes_by: record stage; OD-1 approved 27 Nov 2026
+  primary_mechanics:
+  - W30
+  - W31
+  - W32
+  - X9
+  mechanic_count: 4
+- id: OS-CAMPAIGN
+  name: Campaign controller
+  layer: L5
+  status: approved
+  owns:
+  - campaign configuration and manifest
+  - progress, objectives and assessments
+  - branching and continuation records
+  - authoring transactions and rule-parameter overrides
+  writes_by: controller only; writes no world variable (ADR-057, OD-1)
+  primary_mechanics:
+  - A10
+  - A18
+  - A19
+  - A22
+  - X7
+  - X30
+  - X31
+  - X32
+  - X33
+  - X34
+  - X35
+  mechanic_count: 11
+- id: OS-AI
+  name: AI controllers
+  layer: L5
+  status: attested
+  owns:
+  - AI objectives, horizons and plans
+  - AI personalities
+  - delegation mandates
+  - controller assignment of actors
+  writes_by: issues orders through OS-TIME only
+  primary_mechanics:
+  - A1
+  - A13
+  - A16
+  - A17
+  - D12
+  - D23
+  - M28
+  - T7
+  mechanic_count: 8
+- id: OS-UI
+  name: Interface state
+  layer: L5
+  status: attested
+  owns:
+  - navigation, selection, layers and views
+  - UI context and preferences
+  writes_by: owns nothing authoritative
+  primary_mechanics:
+  - N14
+  - S38
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
+  - U9
+  - U10
+  - U11
+  - U12
+  - U13
+  - U14
+  - U15
+  - U16
+  - U17
+  - U18
+  - U19
+  - U20
+  - U21
+  - U22
+  - X25
+  - X26
+  - X27
+  mechanic_count: 27
+mechanic_owner_index:
+  A1:
+    owner: OS-AI
+    basis: derived
+    title: Entity AI
+  A2:
+    owner: ENGINE
+    basis: derived
+    title: Level of detail
+  A3:
+    owner: ENGINE
+    basis: derived
+    title: Determinism
+  A4:
+    owner: OS-OBS
+    basis: derived
+    title: Explainability
+  A5:
+    owner: ENGINE
+    basis: derived
+    title: Validation suite
+  A6:
+    owner: STATIC
+    basis: derived
+    title: Data tables
+  A7:
+    owner: ENGINE
+    basis: derived
+    title: Precision classes
+  A8:
+    owner: ENGINE
+    basis: derived
+    title: Adaptive resolution
+  A9:
+    owner: ENGINE
+    basis: derived
+    title: Deterministic parallelism
+  A10:
+    owner: OS-CAMPAIGN
+    basis: derived
+    title: Save persistence and migration
+  A11:
+    owner: ENGINE
+    basis: derived
+    title: Invariant assertions
+  A12:
+    owner: ENGINE
+    basis: derived
+    title: Benchmark worlds
+  A13:
+    owner: OS-AI
+    basis: derived
+    title: AI horizons, objectives and coordination
+  A14:
+    owner: OS-INFO
+    basis: derived
+    title: Information access modes
+  A15:
+    owner: OS-KNOW
+    basis: derived
+    title: Knowledge and history storage scaling
+  A16:
+    owner: OS-AI
+    basis: derived
+    title: Mandates and delegation
+  A17:
+    owner: OS-AI
+    basis: explicit
+    statement: OS-AI (orders through OS-TIME)
+    title: Urban delegation and development packages
+  A18:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN (manifest), files outside hashed state
+    title: Scenario manifest and package
+  A19:
+    owner: OS-CAMPAIGN
+    basis: derived
+    title: Authoring transactions
+  A20:
+    owner: ENGINE
+    basis: derived
+    title: Developer override and Debug Laboratory
+  A21:
+    owner: STATIC
+    basis: derived
+    title: State reflection registry
+  A22:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: content definitions plus manifest overrides (OS-CAMPAIGN)
+    title: Rule parameter registry and mechanic switches
+  A23:
+    owner: OS-IDENT
+    basis: explicit
+    statement: derived index in OS-IDENT
+    title: Universal lineage index
+  A24:
+    owner: STATIC
+    basis: derived
+    title: Technology & Industrial Dependency Registry service
+  D1:
+    owner: OS-INFO
+    basis: derived
+    title: Contact and knowledge
+  D2:
+    owner: OS-DIPLO
+    basis: derived
+    title: Opinion and reputation
+  D3:
+    owner: OS-DIPLO
+    basis: derived
+    title: Treaties
+  D4:
+    owner: OS-DIPLO
+    basis: derived
+    title: Imperial structures
+  D5:
+    owner: OS-DIPLO
+    basis: derived
+    title: Colonial nations
+  D6:
+    owner: OS-DIPLO
+    basis: derived
+    title: International bodies
+  D7:
+    owner: OS-DIPLO
+    basis: derived
+    title: Religious diplomacy
+  D8:
+    owner: OS-DIPLO
+    basis: derived
+    title: Corporate diplomacy
+  D9:
+    owner: OS-DIPLO
+    basis: derived
+    title: Civilian and military channels
+  D10:
+    owner: OS-DIPLO
+    basis: derived
+    title: Casus belli and peace
+  D11:
+    owner: OS-DIPLO
+    basis: derived
+    title: Covert operations
+  D12:
+    owner: OS-AI
+    basis: derived
+    title: AI personalities
+  D13:
+    owner: OS-DIPLO
+    basis: derived
+    title: Global commons and climate treaties
+  D14:
+    owner: OS-DIPLO
+    basis: derived
+    title: Territorial claims and sovereignty
+  D15:
+    owner: OS-DIPLO
+    basis: derived
+    title: Treaty lifecycle
+  D16:
+    owner: OS-DIPLO
+    basis: derived
+    title: Global governance
+  D17:
+    owner: OS-POLITY
+    basis: derived
+    title: Borders and migration policy
+  D18:
+    owner: OS-DIPLO
+    basis: derived
+    title: Cultural and language diplomacy
+  D19:
+    owner: OS-DIPLO
+    basis: derived
+    title: Treaty architecture
+  D20:
+    owner: OS-DIPLO
+    basis: derived
+    title: Trust from memory
+  D21:
+    owner: OS-INFO
+    basis: derived
+    title: Intelligence estimates
+  D22:
+    owner: OS-DIPLO
+    basis: derived
+    title: Information leverage
+  D23:
+    owner: OS-AI
+    basis: derived
+    title: Belief-based decisions and anticipation
+  E1:
+    owner: OS-MARKET
+    basis: derived
+    title: Local economy
+  E2:
+    owner: OS-MARKET
+    basis: derived
+    title: Trade nodes and routes
+  E3:
+    owner: OS-MARKET
+    basis: derived
+    title: Markets and prices
+  E4:
+    owner: OS-MARKET
+    basis: derived
+    title: Money
+  E5:
+    owner: OS-MARKET
+    basis: derived
+    title: Exchange and reserves
+  E6:
+    owner: OS-LEDGER
+    basis: derived
+    title: Banking
+  E7:
+    owner: OS-LEDGER
+    basis: derived
+    title: Debt
+  E8:
+    owner: OS-INST
+    basis: derived
+    title: Corporations
+  E9:
+    owner: OS-MARKET
+    basis: derived
+    title: Monopolies
+  E10:
+    owner: OS-POLITY
+    basis: derived
+    title: Embargo and sanctions
+  E11:
+    owner: OS-POLITY
+    basis: derived
+    title: Taxation and budgets
+  E12:
+    owner: OS-CULTURE
+    basis: derived
+    title: Media economy
+  E13:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Internet
+  E14:
+    owner: OS-MARKET
+    basis: derived
+    title: Labor and informal economy
+  E15:
+    owner: OS-MARKET
+    basis: derived
+    title: Inequality
+  E16:
+    owner: OS-LEDGER
+    basis: derived
+    title: Insurance
+  E17:
+    owner: OS-LEDGER
+    basis: derived
+    title: Property and contract law
+  E18:
+    owner: OS-MARKET
+    basis: derived
+    title: Business cycles
+  E19:
+    owner: OS-LEDGER
+    basis: derived
+    title: Global finance
+  E20:
+    owner: OS-MARKET
+    basis: derived
+    title: Labor migration
+  E21:
+    owner: OS-POLITY
+    basis: derived
+    title: Trade policy
+  E22:
+    owner: OS-MARKET
+    basis: derived
+    title: Intellectual property
+  E23:
+    owner: OS-DIPLO
+    basis: derived
+    title: Aid and development finance
+  E24:
+    owner: OS-MARKET
+    basis: derived
+    title: Illicit economy
+  E25:
+    owner: OS-MARKET
+    basis: derived
+    title: Services and tourism
+  E26:
+    owner: OS-MARKET
+    basis: derived
+    title: Digital economy
+  E27:
+    owner: OS-MARKET
+    basis: derived
+    title: Market clearing
+  E28:
+    owner: OS-MARKET
+    basis: derived
+    title: Money regimes
+  E29:
+    owner: OS-LEDGER
+    basis: derived
+    title: Bank balance sheets
+  E30:
+    owner: OS-POLITY
+    basis: derived
+    title: Government finance
+  E31:
+    owner: OS-MARKET
+    basis: derived
+    title: Inflation from a basket
+  E32:
+    owner: OS-MARKET
+    basis: derived
+    title: Foreign exchange regimes
+  E33:
+    owner: OS-MARKET
+    basis: derived
+    title: Economic aggregation
+  E34:
+    owner: OS-MARKET
+    basis: derived
+    title: Informal-economy accounting
+  E35:
+    owner: OS-MARKET
+    basis: derived
+    title: Crisis propagation
+  E36:
+    owner: OS-MARKET
+    basis: derived
+    title: Nominal and real separation
+  E37:
+    owner: OS-LEDGER
+    basis: derived
+    title: International financial institutions
+  E38:
+    owner: OS-LEDGER
+    basis: derived
+    title: Credit lifecycle
+  I1:
+    owner: OS-INST
+    basis: derived
+    title: Institution entity model
+  I2:
+    owner: OS-INST
+    basis: derived
+    title: Institution types
+  I3:
+    owner: OS-INST
+    basis: derived
+    title: Institutional lifecycle
+  I4:
+    owner: OS-INST
+    basis: derived
+    title: Separated power dimensions
+  I5:
+    owner: OS-INST
+    basis: derived
+    title: Company sovereignty
+  I6:
+    owner: OS-INST
+    basis: derived
+    title: Institutional governance evolution
+  I7:
+    owner: OS-INST
+    basis: derived
+    title: Research institutions as actors
+  I8:
+    owner: OS-INST
+    basis: derived
+    title: Regulatory capture and political finance
+  I9:
+    owner: OS-INST
+    basis: derived
+    title: Institutional memory and agency
+  I10:
+    owner: OS-INST
+    basis: derived
+    title: Charters in legal memory
+  I11:
+    owner: OS-INST
+    basis: derived
+    title: Internal institutional hierarchy
+  I12:
+    owner: OS-INST
+    basis: derived
+    title: Institutional research reform
+  I13:
+    owner: OS-INST
+    basis: derived
+    title: Research institution formation
+  I14:
+    owner: OS-INST
+    basis: derived
+    title: Institutional research autonomy
+  I15:
+    owner: OS-INST
+    basis: derived
+    title: Institutional competence transfer
+  I16:
+    owner: OS-INST
+    basis: derived
+    title: Institutional research networks
+  I17:
+    owner: OS-INST
+    basis: derived
+    title: Institutional concentration and resilience
+  I18:
+    owner: OS-INST
+    basis: derived
+    title: Institutional scientific identity and memory
+  I19:
+    owner: OS-LEDGER
+    basis: explicit
+    statement: OS-LEDGER
+    title: Land and development rights
+  I20:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY for allocation decisions, contracts in OS-DIPLO and OS-MARKET as today
+    title: Development proposals, competition and partnerships
+  I21:
+    owner: OS-INST
+    basis: explicit
+    statement: OS-INST
+    title: Heritage institutions and collections
+  I22:
+    owner: OS-LEDGER
+    basis: explicit
+    statement: OS-LEDGER, OS-POLITY
+    title: Heritage designation, custody and restitution
+  K1:
+    owner: OS-KNOW
+    basis: derived
+    title: Branching tech tree
+  K2:
+    owner: OS-KNOW
+    basis: derived
+    title: Independent invention
+  K3:
+    owner: OS-KNOW
+    basis: derived
+    title: Diffusion
+  K4:
+    owner: OS-KNOW
+    basis: derived
+    title: Absorptive capacity and loss
+  K5:
+    owner: OS-INST
+    basis: derived
+    title: Research institutions
+  K6:
+    owner: OS-POLITY
+    basis: derived
+    title: Civic trees
+  K7:
+    owner: OS-KNOW
+    basis: derived
+    title: First-mover rents
+  K8:
+    owner: OS-DIPLO
+    basis: derived
+    title: Espionage and theft
+  K9:
+    owner: OS-KNOW
+    basis: derived
+    title: Era transitions
+  K10:
+    owner: OS-KNOW
+    basis: derived
+    title: Lost knowledge
+  K11:
+    owner: OS-INST
+    basis: derived
+    title: Science system
+  K12:
+    owner: OS-INST
+    basis: derived
+    title: Skilled labor pipeline
+  K13:
+    owner: OS-POLITY
+    basis: derived
+    title: Dual-use control
+  K14:
+    owner: OS-HAZARD
+    basis: derived
+    title: Technology accidents
+  K15:
+    owner: OS-PROD
+    basis: derived
+    title: Obsolescence
+  K16:
+    owner: OS-KNOW
+    basis: derived
+    title: Biotech, automation, AI and geoengineering
+  K17:
+    owner: OS-KNOW
+    basis: derived
+    title: Four knowledge concepts
+  K18:
+    owner: OS-KNOW
+    basis: derived
+    title: Discovery hazard
+  K19:
+    owner: OS-KNOW
+    basis: derived
+    title: Mastery
+  K20:
+    owner: OS-KNOW
+    basis: derived
+    title: Misinformation and scientific uncertainty
+  K21:
+    owner: OS-KNOW
+    basis: derived
+    title: Parallel invention provenance
+  K22:
+    owner: OS-INST
+    basis: derived
+    title: Institutional research production
+  K23:
+    owner: OS-INST
+    basis: derived
+    title: Research domain differentiation
+  K24:
+    owner: OS-INST
+    basis: derived
+    title: Institutional capability prerequisites
+  K25:
+    owner: OS-INST
+    basis: derived
+    title: Progressive scientific specialisation
+  K26:
+    owner: OS-INST
+    basis: derived
+    title: Research competence and maturity
+  K27:
+    owner: OS-INST
+    basis: derived
+    title: Research portfolio and allocation
+  K28:
+    owner: OS-INST
+    basis: derived
+    title: Interdisciplinary research
+  K29:
+    owner: OS-INST
+    basis: derived
+    title: Research activity differentiation
+  K30:
+    owner: OS-INST
+    basis: derived
+    title: Scientific labour mobility and succession
+  K31:
+    owner: OS-INST
+    basis: derived
+    title: Scientific freedom and research restrictions
+  K32:
+    owner: OS-INST
+    basis: derived
+    title: Research infrastructure dependencies
+  K33:
+    owner: OS-INST
+    basis: derived
+    title: Scientific collaboration and competition
+  K34:
+    owner: OS-INST
+    basis: derived
+    title: Institutional knowledge continuity and loss
+  K35:
+    owner: OS-INST
+    basis: derived
+    title: Scientific discovery and institutional feedback
+  K36:
+    owner: OS-INST
+    basis: derived
+    title: Research contribution and provenance accounting
+  K37:
+    owner: OS-INST
+    basis: derived
+    title: Research aggregation and explainability
+  K38:
+    owner: OS-INST
+    basis: derived
+    title: Research resolution and conservation
+  K39:
+    owner: OS-INST
+    basis: derived
+    title: Research scalability
+  K40:
+    owner: OS-KNOW
+    basis: derived
+    title: Knowledge artifact entity
+  K41:
+    owner: OS-KNOW
+    basis: derived
+    title: Claim-level knowledge
+  K42:
+    owner: OS-KNOW
+    basis: derived
+    title: Content, copies and editions
+  K43:
+    owner: OS-KNOW
+    basis: derived
+    title: Custody, ownership, rights and access
+  K44:
+    owner: OS-KNOW
+    basis: derived
+    title: Knowledge lifecycle
+  K45:
+    owner: OS-KNOW
+    basis: derived
+    title: Acquisition channels
+  K46:
+    owner: OS-KNOW
+    basis: derived
+    title: Transmission media
+  K47:
+    owner: OS-KNOW
+    basis: derived
+    title: Open-network publication
+  K48:
+    owner: OS-KNOW
+    basis: derived
+    title: Absorptive capacity
+  K49:
+    owner: OS-KNOW
+    basis: derived
+    title: Forms of knowledge
+  K50:
+    owner: OS-PROD
+    basis: derived
+    title: Operational capability and deployment
+  K51:
+    owner: OS-PROD
+    basis: derived
+    title: Capability regression and restoration
+  K52:
+    owner: OS-KNOW
+    basis: derived
+    title: Institutional knowledge collections
+  K53:
+    owner: OS-KNOW
+    basis: derived
+    title: Knowledge synthesis
+  K54:
+    owner: OS-KNOW
+    basis: derived
+    title: Source independence and provenance
+  K55:
+    owner: OS-KNOW
+    basis: derived
+    title: Theories and hypotheses
+  K56:
+    owner: OS-KNOW
+    basis: derived
+    title: Peer review, publication, replication and consensus
+  K57:
+    owner: OS-KNOW
+    basis: derived
+    title: Grand Intellectual Works
+  K58:
+    owner: OS-KNOW
+    basis: derived
+    title: Intellectual first-mover, diffusion and obsolescence
+  K59:
+    owner: OS-DIPLO
+    basis: derived
+    title: Intellectual diplomacy and knowledge agreements
+  K60:
+    owner: OS-KNOW
+    basis: derived
+    title: Intellectual genealogy and legacy
+  K61:
+    owner: OS-KNOW
+    basis: derived
+    title: Knowledge benefit rule
+  K62:
+    owner: OS-KNOW
+    basis: derived
+    title: Comparative disciplinary research
+  K63:
+    owner: OS-INFO
+    basis: derived
+    title: Separated information properties
+  K64:
+    owner: OS-INFO
+    basis: derived
+    title: Credibility assessment
+  K65:
+    owner: OS-KNOW
+    basis: derived
+    title: Consequence persistence
+  K66:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW (knowledge), OS-INFO (actor observations)
+    title: Detection, discovery and site knowledge
+  K67:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD (project), OS-RECORD (physical changes)
+    title: Survey and excavation projects
+  K68:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW
+    title: Interpretation, dating and provenance
+  K69:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW, OS-PROD
+    title: Recovery of lost techniques
+  K70:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW, OS-PROD
+    title: Biotechnology capability ecosystem
+  K71:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW, OS-INST
+    title: Translation and linguistic infrastructure
+  K72:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW
+    title: Decipherment
+  K73:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW, OS-CULTURE
+    title: Literary traditions, canons and movements
+  K74:
+    owner: OS-KNOW
+    basis: explicit
+    statement: OS-KNOW
+    title: Discovery episodes and routes
+  K75:
+    owner: OS-KNOW
+    basis: explicit
+    statement: derived view (OS-KNOW read)
+    title: Technology Development Planner
+  K76:
+    owner: OS-PROD
+    basis: explicit
+    statement: derived view (OS-PROD, OS-KNOW read)
+    title: Path dependence and transition
+  L1:
+    owner: OS-POLITY
+    basis: derived
+    title: Multidimensional political model
+  L2:
+    owner: OS-POLITY
+    basis: derived
+    title: Civilisational Governance Ledger
+  L3:
+    owner: OS-POLITY
+    basis: derived
+    title: Claim, law and practice
+  L4:
+    owner: OS-POLITY
+    basis: derived
+    title: Five-layer legal order
+  L5:
+    owner: OS-POLITY
+    basis: derived
+    title: Precedent weight and constitutional inertia
+  L6:
+    owner: OS-POLITY
+    basis: derived
+    title: Codification event chain
+  L7:
+    owner: OS-KNOW
+    basis: derived
+    title: Governing documents as artifacts
+  L8:
+    owner: OS-POLITY
+    basis: derived
+    title: Constitutional erosion and failure
+  L9:
+    owner: OS-POLITY
+    basis: derived
+    title: Rupture, inheritance and reinterpretation
+  L10:
+    owner: OS-POLITY
+    basis: derived
+    title: Legal validity and revolution
+  M1:
+    owner: OS-MIL
+    basis: derived
+    title: Forces by era
+  M2:
+    owner: OS-MIL
+    basis: derived
+    title: Logistics and attrition
+  M3:
+    owner: OS-MIL
+    basis: derived
+    title: Terrain and fortification
+  M4:
+    owner: OS-MIL
+    basis: derived
+    title: Combat resolution
+  M5:
+    owner: OS-MIL
+    basis: derived
+    title: Naval and amphibious
+  M6:
+    owner: OS-MIL
+    basis: derived
+    title: Air and space
+  M7:
+    owner: OS-MIL
+    basis: derived
+    title: Sieges
+  M8:
+    owner: OS-MIL
+    basis: derived
+    title: Occupation
+  M9:
+    owner: OS-MIL
+    basis: derived
+    title: War support
+  M10:
+    owner: OS-PROD
+    basis: derived
+    title: Military industry
+  M11:
+    owner: OS-MIL
+    basis: derived
+    title: Nuclear weapons
+  M12:
+    owner: OS-MIL
+    basis: derived
+    title: Mercenaries and irregulars
+  M13:
+    owner: OS-MIL
+    basis: derived
+    title: Doctrine and tradition
+  M14:
+    owner: OS-MARKET
+    basis: derived
+    title: Arms trade
+  M15:
+    owner: OS-MIL
+    basis: derived
+    title: Arms control and deterrence
+  M16:
+    owner: OS-POLITY
+    basis: derived
+    title: Civil-military relations
+  M17:
+    owner: OS-PROD
+    basis: derived
+    title: Defense industry
+  M18:
+    owner: OS-DIPLO
+    basis: derived
+    title: Laws of war
+  M19:
+    owner: OS-MIL
+    basis: derived
+    title: Alliances
+  M20:
+    owner: OS-MIL
+    basis: derived
+    title: Proxy wars and insurgency
+  M21:
+    owner: OS-MIL
+    basis: derived
+    title: Peacekeeping and reconstruction
+  M22:
+    owner: OS-MIL
+    basis: derived
+    title: Military hierarchy
+  M23:
+    owner: OS-MIL
+    basis: derived
+    title: Command delay
+  M24:
+    owner: OS-MIL
+    basis: derived
+    title: Morale and cohesion
+  M25:
+    owner: OS-MIL
+    basis: derived
+    title: Occupation versus control
+  M26:
+    owner: OS-MIL
+    basis: derived
+    title: War termination
+  M27:
+    owner: OS-MIL
+    basis: derived
+    title: Postwar accounting
+  M28:
+    owner: OS-AI
+    basis: derived
+    title: Military AI planning
+  M29:
+    owner: OS-MIL
+    basis: derived
+    title: Strategic command and war planning
+  M30:
+    owner: OS-MIL
+    basis: derived
+    title: Military institutions and command authority
+  M31:
+    owner: OS-MIL
+    basis: derived
+    title: Operational campaign engine
+  M32:
+    owner: OS-INFO
+    basis: derived
+    title: Military intelligence and reconnaissance
+  M33:
+    owner: OS-MIL
+    basis: derived
+    title: Military personnel lifecycle
+  M34:
+    owner: OS-MIL
+    basis: derived
+    title: Equipment lifecycle and readiness
+  M35:
+    owner: OS-MIL
+    basis: derived
+    title: Military engineering
+  M36:
+    owner: OS-MIL
+    basis: derived
+    title: Coalition and allied command
+  M37:
+    owner: OS-MIL
+    basis: derived
+    title: War termination and peace implementation
+  M38:
+    owner: OS-MIL
+    basis: derived
+    title: Military political economy
+  M39:
+    owner: OS-POLITY
+    basis: derived
+    title: Civil-military relations
+  M40:
+    owner: OS-MIL
+    basis: derived
+    title: Strategic deterrence and escalation
+  M41:
+    owner: OS-MIL
+    basis: derived
+    title: Military learning and institutional memory
+  M42:
+    owner: OS-MIL
+    basis: derived
+    title: Command delegation
+  M43:
+    owner: OS-MIL
+    basis: derived
+    title: Conditional military interruptions
+  M44:
+    owner: OS-MIL
+    basis: derived
+    title: Event-driven military time
+  N1:
+    owner: OS-ENTITY
+    basis: derived
+    title: Entity model
+  N2:
+    owner: OS-ENTITY
+    basis: derived
+    title: Entity forms
+  N3:
+    owner: OS-CULTURE
+    basis: derived
+    title: Cultural pull
+  N4:
+    owner: OS-CULTURE
+    basis: derived
+    title: Assimilation and absorption
+  N5:
+    owner: OS-ENTITY
+    basis: derived
+    title: Trait inheritance
+  N6:
+    owner: OS-ENTITY
+    basis: derived
+    title: Fission and fusion
+  N7:
+    owner: OS-PROJ
+    basis: derived
+    title: National projects
+  N8:
+    owner: OS-PROJ
+    basis: derived
+    title: Joint and special projects
+  N9:
+    owner: OS-IDENT
+    basis: derived
+    title: Lineage
+  N10:
+    owner: OS-ENTITY
+    basis: derived
+    title: Subjects
+  N11:
+    owner: OS-POP
+    basis: derived
+    title: Nomadic and pastoral lifeways
+  N12:
+    owner: OS-POLITY
+    basis: derived
+    title: Administrative reach
+  N13:
+    owner: OS-INFO
+    basis: derived
+    title: Exploration and navigation
+  N14:
+    owner: OS-UI
+    basis: derived
+    title: Ruler perspective
+  N15:
+    owner: OS-INFO
+    basis: derived
+    title: Knowledge states and uncertainty
+  N16:
+    owner: OS-ENTITY
+    basis: derived
+    title: Collapse taxonomy and recovery
+  N17:
+    owner: OS-ENTITY
+    basis: derived
+    title: Civilization lineage network
+  N18:
+    owner: OS-OBS
+    basis: derived
+    title: Player career record
+  P1:
+    owner: OS-POP
+    basis: derived
+    title: Population groups
+  P2:
+    owner: OS-POP
+    basis: derived
+    title: Demography
+  P3:
+    owner: OS-POP
+    basis: derived
+    title: Carrying capacity
+  P4:
+    owner: OS-POP
+    basis: derived
+    title: Migration
+  P5:
+    owner: OS-SETTLE
+    basis: derived
+    title: Settlement formation
+  P6:
+    owner: OS-SETTLE
+    basis: derived
+    title: Settlement costs
+  P7:
+    owner: OS-SETTLE
+    basis: derived
+    title: Districts and buildings
+  P8:
+    owner: OS-SETTLE
+    basis: derived
+    title: Adjacency
+  P9:
+    owner: OS-SETTLE
+    basis: derived
+    title: Infrastructure
+  P10:
+    owner: OS-SETTLE
+    basis: derived
+    title: Land use
+  P11:
+    owner: OS-POP
+    basis: derived
+    title: Health and education
+  P12:
+    owner: OS-POP
+    basis: derived
+    title: Class and occupation
+  P13:
+    owner: OS-CULTURE
+    basis: derived
+    title: Language and writing
+  P14:
+    owner: OS-SETTLE
+    basis: derived
+    title: Urban planning
+  P15:
+    owner: OS-SETTLE
+    basis: derived
+    title: Real estate
+  P16:
+    owner: OS-SETTLE
+    basis: derived
+    title: Public services
+  P17:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Transport systems
+  P18:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Telecommunications
+  P19:
+    owner: OS-INST
+    basis: derived
+    title: Healthcare systems
+  P20:
+    owner: OS-SETTLE
+    basis: derived
+    title: Civil protection
+  P21:
+    owner: OS-SETTLE
+    basis: derived
+    title: Waste management
+  P22:
+    owner: OS-SETTLE
+    basis: derived
+    title: Quality of life
+  P23:
+    owner: OS-POP
+    basis: derived
+    title: Aging and pensions
+  P24:
+    owner: OS-LEDGER
+    basis: derived
+    title: Land tenure and labor
+  P25:
+    owner: OS-POP
+    basis: derived
+    title: Cohort key and age operator
+  P26:
+    owner: OS-POP
+    basis: derived
+    title: Migration decisions and conservation
+  P27:
+    owner: OS-POP
+    basis: derived
+    title: Compartmental disease
+  P28:
+    owner: OS-POP
+    basis: derived
+    title: Households and families
+  P29:
+    owner: OS-SETTLE
+    basis: derived
+    title: Urban land consumption
+  P30:
+    owner: OS-POP
+    basis: derived
+    title: Collective behavior
+  P31:
+    owner: OS-POP
+    basis: derived
+    title: Demographic reconciliation
+  P32:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY, geometry identities in OS-IDENT
+    title: Nested geography and settlement-driven subdivision
+  P33:
+    owner: OS-SETTLE
+    basis: explicit
+    statement: OS-SETTLE
+    title: Settlement identity and lifecycle
+  P34:
+    owner: OS-SETTLE
+    basis: explicit
+    statement: OS-SETTLE
+    title: Urban land development
+  P35:
+    owner: OS-SETTLE
+    basis: explicit
+    statement: OS-SETTLE
+    title: Districts, specialisation, mixed use and profiles
+  P36:
+    owner: OS-SETTLE
+    basis: explicit
+    statement: OS-SETTLE, with costs in OS-MARKET and assets in OS-PROD
+    title: Employer and institutional housing and services
+  P37:
+    owner: OS-INFO
+    basis: explicit
+    statement: OS-INFO
+    title: Censuses and population knowledge
+  P38:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY, geometry identities in OS-IDENT
+    title: Administrative units below the province
+  P39:
+    owner: OS-POP
+    basis: explicit
+    statement: OS-POP
+    title: Human ancestry layer
+  P40:
+    owner: OS-CULTURE
+    basis: explicit
+    statement: OS-CULTURE (identities), OS-POP (competence)
+    title: Language and variety identity and competence
+  P41:
+    owner: OS-CULTURE
+    basis: explicit
+    statement: OS-CULTURE
+    title: Linguistic profiles, drift, contact and naming
+  P42:
+    owner: OS-CULTURE
+    basis: explicit
+    statement: OS-CULTURE (scripts), OS-POP (literacy)
+    title: Writing systems and script literacy
+  R1:
+    owner: OS-PROD
+    basis: derived
+    title: Raw resources
+  R2:
+    owner: OS-PROD
+    basis: derived
+    title: Food
+  R3:
+    owner: OS-PROD
+    basis: derived
+    title: Processing chains
+  R4:
+    owner: OS-PROD
+    basis: derived
+    title: Man-made resources
+  R5:
+    owner: OS-PROD
+    basis: derived
+    title: Energy
+  R6:
+    owner: OS-PROD
+    basis: derived
+    title: Nuclear materials
+  R7:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Logistics and stockpiles
+  R8:
+    owner: OS-PROD
+    basis: derived
+    title: Construction
+  R9:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Pollution and waste
+  R10:
+    owner: OS-PROD
+    basis: derived
+    title: Electricity generation
+  R11:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Grid
+  R12:
+    owner: OS-PROD
+    basis: derived
+    title: Dispatch and storage
+  R13:
+    owner: OS-PROD
+    basis: derived
+    title: Electrification
+  R14:
+    owner: OS-PROD
+    basis: derived
+    title: Energy security
+  R15:
+    owner: OS-PROD
+    basis: derived
+    title: Fuel cycles
+  R16:
+    owner: OS-HYDRO
+    basis: derived
+    title: Energy-water link
+  R17:
+    owner: OS-PROD
+    basis: derived
+    title: Agricultural systems
+  R18:
+    owner: OS-PROD
+    basis: derived
+    title: Food security
+  R19:
+    owner: OS-HYDRO
+    basis: derived
+    title: Water supply
+  R20:
+    owner: OS-PROD
+    basis: derived
+    title: Materials
+  R21:
+    owner: OS-PROD
+    basis: derived
+    title: Industrial base
+  R22:
+    owner: OS-MARKET
+    basis: derived
+    title: Supply-chain resilience
+  R23:
+    owner: OS-INST
+    basis: derived
+    title: Standards
+  R24:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Shipping
+  R25:
+    owner: OS-PROD
+    basis: derived
+    title: Forestry
+  R26:
+    owner: OS-LEDGER
+    basis: derived
+    title: Conservation ledgers
+  R27:
+    owner: OS-PROD
+    basis: derived
+    title: Production constraint and substitution
+  R28:
+    owner: OS-PROD
+    basis: derived
+    title: Capital formation and depreciation
+  R29:
+    owner: OS-LEDGER
+    basis: derived
+    title: Ownership versus control
+  R30:
+    owner: OS-TRANSPORT
+    basis: derived
+    title: Grid failure cascades
+  R31:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD
+    title: Shared construction project lifecycle
+  R32:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD
+    title: Building families, significant assets and landmarks
+  R33:
+    owner: OS-SETTLE
+    basis: explicit
+    statement: OS-SETTLE
+    title: Multidimensional capacity and functional proximity
+  R34:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD (project), OS-ECOLOGY (stock)
+    title: Selective breeding and seed systems
+  R35:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY (stock), OS-INST, OS-LEDGER
+    title: Genetic repositories and viability
+  R36:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD
+    title: Material quality bands and specification matching
+  R37:
+    owner: OS-PROD
+    basis: explicit
+    statement: OS-PROD
+    title: Equipment capability states and the machine-tool bootstrap
+  R38:
+    owner: OS-PROD
+    basis: derived
+    title: Service catalogue and reservation
+  R39:
+    owner: OS-INST
+    basis: explicit
+    statement: OS-INST (standard bodies) and the adopting owners
+    title: Interface standards and conversion
+  S1:
+    owner: OS-POLITY
+    basis: derived
+    title: Factions and approval
+  S2:
+    owner: OS-POLITY
+    basis: derived
+    title: Government and legitimacy
+  S3:
+    owner: OS-CULTURE
+    basis: derived
+    title: Culture
+  S4:
+    owner: OS-CULTURE
+    basis: derived
+    title: Religion
+  S5:
+    owner: OS-CHAR
+    basis: derived
+    title: Leaders
+  S6:
+    owner: OS-CHAR
+    basis: derived
+    title: Families and dynasties
+  S7:
+    owner: OS-POLITY
+    basis: derived
+    title: Unrest
+  S8:
+    owner: OS-POLITY
+    basis: derived
+    title: Law and corruption
+  S9:
+    owner: OS-CULTURE
+    basis: derived
+    title: Soft power
+  S10:
+    owner: OS-CULTURE
+    basis: derived
+    title: Ideologies
+  S11:
+    owner: OS-INST
+    basis: derived
+    title: Education systems
+  S12:
+    owner: OS-INST
+    basis: derived
+    title: Civil society and press
+  S13:
+    owner: OS-POLITY
+    basis: derived
+    title: Elections and parties
+  S14:
+    owner: OS-POLITY
+    basis: derived
+    title: Courts and constitutions
+  S15:
+    owner: OS-POLITY
+    basis: derived
+    title: State capacity
+  S16:
+    owner: OS-POLITY
+    basis: derived
+    title: Policing and surveillance
+  S17:
+    owner: OS-CULTURE
+    basis: derived
+    title: Family and gender
+  S18:
+    owner: OS-CULTURE
+    basis: derived
+    title: Mobility and divides
+  S19:
+    owner: OS-CULTURE
+    basis: derived
+    title: Movements and nationalism
+  S20:
+    owner: OS-INFO
+    basis: derived
+    title: Information ecosystem
+  S21:
+    owner: OS-CULTURE
+    basis: derived
+    title: Entertainment and sport
+  S22:
+    owner: OS-POP
+    basis: derived
+    title: Humanitarian crises
+  S23:
+    owner: OS-POLITY
+    basis: derived
+    title: Extremism and terrorism
+  S24:
+    owner: OS-CULTURE
+    basis: derived
+    title: Philosophy and ideas
+  S25:
+    owner: OS-CULTURE
+    basis: derived
+    title: Culture production and heritage
+  S26:
+    owner: OS-POLITY
+    basis: derived
+    title: Piracy, banditry and outlaw zones
+  S27:
+    owner: OS-POLITY
+    basis: derived
+    title: Authority requirement
+  S28:
+    owner: OS-POLITY
+    basis: derived
+    title: Administrative capacity
+  S29:
+    owner: OS-POLITY
+    basis: derived
+    title: Emergent government forms
+  S30:
+    owner: OS-POLITY
+    basis: derived
+    title: Legitimacy by group
+  S31:
+    owner: OS-POLITY
+    basis: derived
+    title: Institutional continuity
+  S32:
+    owner: OS-POLITY
+    basis: derived
+    title: Revolution conditions
+  S33:
+    owner: OS-POLITY
+    basis: derived
+    title: Fragmentation allocation
+  S34:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY
+    title: Divided polity
+  S35:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY or OS-INST (office records); OS-LEDGER (holdings)
+    title: Offices, seats and appointment
+  S36:
+    owner: OS-LEDGER
+    basis: explicit
+    statement: OS-LEDGER (relations); resolver holds no state
+    title: Authority graph and resolution
+  S37:
+    owner: OS-TIME
+    basis: explicit
+    statement: OS-TIME (orders) with domain owners executing
+    title: Command pipeline and order revalidation
+  S38:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI (context, non-authoritative) and OS-AI (reservations)
+    title: Acting capacity and concurrent control
+  S39:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY or OS-INST
+    title: Office succession, vacancy and revocation
+  S40:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY or OS-INST
+    title: Officeholder workload and staff throughput
+  S41:
+    owner: OS-POLITY
+    basis: explicit
+    statement: OS-POLITY (law), OS-POP (transmission)
+    title: Linguistic policy, transmission and vitality
+  SP1:
+    owner: OS-PROJ
+    basis: derived
+    title: Launch and orbit
+  SP2:
+    owner: OS-PROJ
+    basis: derived
+    title: Satellite services
+  SP3:
+    owner: OS-PROJ
+    basis: derived
+    title: Debris and space law
+  SP4:
+    owner: OS-PROJ
+    basis: derived
+    title: Planetary defense
+  SP5:
+    owner: OS-PROJ
+    basis: derived
+    title: Space-derived Earth economy
+  T1:
+    owner: OS-TIME
+    basis: derived
+    title: Variable turn length
+  T2:
+    owner: OS-TIME
+    basis: derived
+    title: Standing orders
+  T3:
+    owner: OS-TIME
+    basis: derived
+    title: Seasonal aggregation
+  T4:
+    owner: OS-TIME
+    basis: derived
+    title: Event queue
+  T5:
+    owner: OS-TIME
+    basis: derived
+    title: Calendar
+  T6:
+    owner: OS-EVENT
+    basis: derived
+    title: History log
+  T7:
+    owner: OS-AI
+    basis: derived
+    title: Country switching
+  T8:
+    owner: OS-TIME
+    basis: derived
+    title: Action phases
+  T9:
+    owner: OS-TIME
+    basis: derived
+    title: Phase resolution order and phase deltas
+  T10:
+    owner: OS-TIME
+    basis: derived
+    title: Advance until and exceptions
+  T11:
+    owner: OS-TIME
+    basis: derived
+    title: Tempo trigger
+  T12:
+    owner: OS-TIME
+    basis: derived
+    title: Integer clock
+  T13:
+    owner: OS-TIME
+    basis: derived
+    title: Interruption classes
+  T14:
+    owner: OS-TIME
+    basis: derived
+    title: Standing-order failure
+  T15:
+    owner: OS-TIME
+    basis: derived
+    title: Pacing separation
+  U1:
+    owner: OS-UI
+    basis: derived
+    title: Navigation state
+  U2:
+    owner: OS-UI
+    basis: derived
+    title: Shared entity selection
+  U3:
+    owner: OS-UI
+    basis: derived
+    title: Dossiers
+  U4:
+    owner: OS-UI
+    basis: derived
+    title: Map layer combinations
+  U5:
+    owner: OS-UI
+    basis: derived
+    title: Semantic zoom
+  U6:
+    owner: OS-UI
+    basis: derived
+    title: Data provenance
+  U7:
+    owner: OS-UI
+    basis: derived
+    title: Action states and permissions
+  U8:
+    owner: OS-UI
+    basis: derived
+    title: Alert priority
+  U9:
+    owner: OS-UI
+    basis: derived
+    title: Accessibility
+  U10:
+    owner: OS-UI
+    basis: derived
+    title: Screen scaling
+  U11:
+    owner: OS-UI
+    basis: derived
+    title: Knowledge and historiography interface integration
+  U12:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI (owns nothing authoritative)
+    title: The Living City view (WS-A1/V1)
+  U13:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Cartographic presentation
+  U14:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Urban map layers, selection and planning preview
+  U15:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Campaign Setup and Scenario Studio
+  U16:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Debug Laboratory
+  U17:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Player Authority and Office Portfolio
+  U18:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: Archaeological Atlas (WS-H2/V2)
+  U19:
+    owner: OS-UI
+    basis: derived
+    title: Atlas of Life and Biological Heritage (WS-H1/V1)
+  U20:
+    owner: OS-UI
+    basis: derived
+    title: Atlas of Languages and Scripts (WS-F1/V1)
+  U21:
+    owner: OS-UI
+    basis: derived
+    title: Atlas of Origins (WS-A3/V1)
+  U22:
+    owner: OS-UI
+    basis: explicit
+    statement: OS-UI
+    title: WS-E1/V1 The Great Technology & Industrial Dependency Tree
+  W1:
+    owner: OS-TERRAIN
+    basis: derived
+    title: Height field
+  W2:
+    owner: OS-TERRAIN
+    basis: derived
+    title: Tectonics
+  W3:
+    owner: OS-HYDRO
+    basis: derived
+    title: Hydrology
+  W4:
+    owner: OS-TERRAIN
+    basis: derived
+    title: Soil and erosion
+  W5:
+    owner: OS-TERRAIN
+    basis: derived
+    title: Sea level and ice
+  W6:
+    owner: OS-CLIMATE
+    basis: derived
+    title: Climate model
+  W7:
+    owner: OS-CLIMATE
+    basis: derived
+    title: Greenhouse feedback
+  W8:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Biome dynamics
+  W9:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Vegetation and fire
+  W10:
+    owner: OS-HAZARD
+    basis: derived
+    title: Disasters
+  W11:
+    owner: OS-TERRAIN
+    basis: derived
+    title: Deposits
+  W12:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Animal populations
+  W13:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Extinction and extirpation
+  W14:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Animal kingdoms and biocycles
+  W15:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Natural exploitation
+  W16:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Disease ecology
+  W17:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Domestication
+  W18:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Pollution and ecosystem services
+  W19:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Conservation
+  W23:
+    owner: OS-POP
+    basis: derived
+    title: Contact epidemics
+  W24:
+    owner: OS-HYDRO
+    basis: derived
+    title: Transboundary water
+  W25:
+    owner: OS-CLIMATE
+    basis: derived
+    title: Space weather
+  W26:
+    owner: OS-HYDRO
+    basis: derived
+    title: Catchment water graph
+  W27:
+    owner: OS-HAZARD
+    basis: derived
+    title: Hazard, exposure, vulnerability
+  W28:
+    owner: OS-ECOLOGY
+    basis: derived
+    title: Ecological thresholds
+  W29:
+    owner: OS-CLIMATE
+    basis: derived
+    title: Hierarchical climate
+  W30:
+    owner: OS-RECORD
+    basis: explicit
+    statement: OS-RECORD (owner-approved 27 Nov 2026)
+    title: Material record and site formation
+  W31:
+    owner: OS-RECORD
+    basis: explicit
+    statement: OS-RECORD
+    title: Stratigraphic context graph
+  W32:
+    owner: OS-RECORD
+    basis: explicit
+    statement: OS-RECORD
+    title: Taphonomy and preservation
+  W33:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY
+    title: Biological hierarchy and population identity
+  W34:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY
+    title: Heritable traits and generation operator
+  W35:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY
+    title: Emergent domestication
+  W36:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY
+    title: Ecological networks and memory
+  W37:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY
+    title: Biological exchange and invasion
+  W38:
+    owner: OS-ECOLOGY
+    basis: explicit
+    statement: OS-ECOLOGY (lineages), OS-POP (compartments), OS-INST (response)
+    title: Pathogen lineages and public-health response (abstract)
+  X1:
+    owner: OS-EVENT
+    basis: derived
+    title: Story engine
+  X2:
+    owner: OS-EVENT
+    basis: derived
+    title: Chronicle
+  X3:
+    owner: OS-PROJ
+    basis: derived
+    title: Special projects
+  X4:
+    owner: OS-PROJ
+    basis: derived
+    title: FTL project
+  X5:
+    owner: OS-PROJ
+    basis: derived
+    title: FTL pressure
+  X6:
+    owner: OS-OBS
+    basis: derived
+    title: Scoring
+  X7:
+    owner: OS-CAMPAIGN
+    basis: derived
+    title: Game creation
+  X8:
+    owner: OS-HAZARD
+    basis: derived
+    title: Black swans
+  X9:
+    owner: OS-RECORD
+    basis: derived
+    title: Archaeology and memory
+  X10:
+    owner: OS-EVENT
+    basis: derived
+    title: Event identity and causal attribution
+  X11:
+    owner: OS-OBS
+    basis: derived
+    title: Counterfactuals
+  X12:
+    owner: OS-OBS
+    basis: derived
+    title: Historical replay
+  X13:
+    owner: OS-OBS
+    basis: derived
+    title: Uncertainty presentation
+  X14:
+    owner: OS-OBS
+    basis: derived
+    title: Forecasting
+  X15:
+    owner: OS-OBS
+    basis: derived
+    title: Narrative selection and explainability checks
+  X16:
+    owner: OS-KNOW
+    basis: derived
+    title: Historiography layers
+  X17:
+    owner: OS-KNOW
+    basis: derived
+    title: Universal historical coverage and contextual significance
+  X18:
+    owner: OS-KNOW
+    basis: derived
+    title: Geographic and entity continuity
+  X19:
+    owner: OS-KNOW
+    basis: derived
+    title: Historical memory forms
+  X20:
+    owner: OS-KNOW
+    basis: derived
+    title: Historians, authors and perspectives
+  X21:
+    owner: OS-KNOW
+    basis: derived
+    title: Editions, revisionism and time distinctions
+  X22:
+    owner: OS-KNOW
+    basis: derived
+    title: Archives, evidence and archaeology
+  X23:
+    owner: OS-KNOW
+    basis: derived
+    title: Natural and physical history
+  X24:
+    owner: OS-KNOW
+    basis: derived
+    title: Historical memory as a gameplay input
+  X25:
+    owner: OS-UI
+    basis: derived
+    title: Publication rendering architecture
+  X26:
+    owner: OS-UI
+    basis: derived
+    title: Historical reader and intellectual library
+  X27:
+    owner: OS-UI
+    basis: derived
+    title: Export
+  X28:
+    owner: OS-PROJ
+    basis: derived
+    title: FTL horizon value
+  X29:
+    owner: OS-OBS
+    basis: explicit
+    statement: OS-OBS
+    title: Wonders of the World
+  X30:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN (owner-approved 27 Nov 2026)
+    title: Campaign controller and lifecycle
+  X31:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN for the record; each world owner for its own initial state
+    title: Starting sources and initialisation
+  X32:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN (definitions); evaluation reads world snapshots only
+    title: Conditions and triggers
+  X33:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN; X6 stays OS-OBS
+    title: Objectives, outcomes and assessment
+  X34:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN
+    title: Branching and continuation
+  X35:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    statement: OS-CAMPAIGN (control only)
+    title: Autonomous prelude
+explicit_vs_rule_differences:
+- mechanic: P32
+  rule: OS-SETTLE
+  explicit: OS-POLITY
+  statement: OS-POLITY, geometry identities in OS-IDENT
+- mechanic: P38
+  rule: OS-SETTLE
+  explicit: OS-POLITY
+  statement: OS-POLITY, geometry identities in OS-IDENT
+- mechanic: R33
+  rule: OS-PROD
+  explicit: OS-SETTLE
+  statement: OS-SETTLE
+- mechanic: I20
+  rule: OS-SETTLE
+  explicit: OS-POLITY
+  statement: OS-POLITY for allocation decisions, contracts in OS-DIPLO and OS-MARKET as today
+- mechanic: S38
+  rule: OS-CHAR
+  explicit: OS-UI
+  statement: OS-UI (context, non-authoritative) and OS-AI (reservations)
+- mechanic: S40
+  rule: OS-CHAR
+  explicit: OS-POLITY
+  statement: OS-POLITY or OS-INST
+- mechanic: K67
+  rule: OS-PROJ
+  explicit: OS-PROD
+  statement: OS-PROD (project), OS-RECORD (physical changes)
+- mechanic: I22
+  rule: OS-INST
+  explicit: OS-LEDGER
+  statement: OS-LEDGER, OS-POLITY
+- mechanic: R34
+  rule: OS-ECOLOGY
+  explicit: OS-PROD
+  statement: OS-PROD (project), OS-ECOLOGY (stock)
+- mechanic: K71
+  rule: OS-CULTURE
+  explicit: OS-KNOW
+  statement: OS-KNOW, OS-INST
+- mechanic: K73
+  rule: OS-CULTURE
+  explicit: OS-KNOW
+  statement: OS-KNOW, OS-CULTURE
+- mechanic: S41
+  rule: OS-CULTURE
+  explicit: OS-POLITY
+  statement: OS-POLITY (law), OS-POP (transmission)
+- mechanic: K75
+  rule: DERIVED
+  explicit: OS-KNOW
+  statement: derived view (OS-KNOW read)
+- mechanic: K76
+  rule: DERIVED
+  explicit: OS-PROD
+  statement: derived view (OS-PROD, OS-KNOW read)
+counts:
+  owner_systems: 29
+  mechanics: 489
+  explicit: 70
+  derived: 419
+  by_owner:
+    ENGINE: 9
+    OS-AI: 8
+    OS-CAMPAIGN: 11
+    OS-CHAR: 2
+    OS-CLIMATE: 4
+    OS-CULTURE: 17
+    OS-DIPLO: 22
+    OS-ECOLOGY: 19
+    OS-ENTITY: 7
+    OS-EVENT: 4
+    OS-HAZARD: 4
+    OS-HYDRO: 5
+    OS-IDENT: 2
+    OS-INFO: 10
+    OS-INST: 46
+    OS-KNOW: 54
+    OS-LEDGER: 14
+    OS-MARKET: 24
+    OS-MIL: 36
+    OS-OBS: 9
+    OS-POLITY: 44
+    OS-POP: 17
+    OS-PROD: 32
+    OS-PROJ: 11
+    OS-RECORD: 4
+    OS-SETTLE: 18
+    OS-TERRAIN: 5
+    OS-TIME: 14
+    OS-TRANSPORT: 7
+    OS-UI: 27
+    STATIC: 3

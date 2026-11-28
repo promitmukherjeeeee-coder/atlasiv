@@ -1,0 +1,54 @@
+# Industrial convergence chains (directive s39) and dynamic reference fixtures (s65), 28 Nov 2026.
+# structural checks run now in tools/census.py; runtime assertions are contracts for the named engineering pass and are NOT reported as passed.
+version: 0.3.0
+convergence_chains:
+  - {id: CC-01, name: Mechanical precision, targets: [e:cnc_machine, p:gauge_set], recipes: [smith_hand_tool_set, first_lathe_bootstrap, lathe_from_lathe, screw_lathe_building, milling_machine_building, precision_grinder_building, production_gauge_making, cnc_building]}
+  - {id: CC-02, name: Bearings and motion transmission, targets: [p:ball_bearing, p:gearbox_unit], recipes: [alloy_bearing_steel, ball_bearing_line, precision_bearing_line, precision_gear_hobbing, gearbox_assembly, induction_motor_assembly, centrifugal_pump_build]}
+  - {id: CC-03, name: Industrial heat and cooling, targets: [p:heat_exchanger, p:refrigeration_unit, p:industrial_burner], recipes: [burner_making, shell_tube_exchanger, plate_exchanger_pressing, refrigeration_compressor_pack, heat_pump_assembly, solar_collector_making]}
+  - {id: CC-04, name: Water purification, targets: [p:treatment_plant_module, p:desal_module], recipes: [water_treatment_chemicals, rapid_filter_module, membrane_module_making, treatment_plant_assembly, ro_desal_module, msf_desal_module, activated_sludge_module, concrete_pipe_casting]}
+  - {id: CC-05, name: Electrical distribution, targets: [e:grid_transformer, p:switchgear_unit, p:electricity_meter_unit], recipes: [alternator_building, transformer_build, grid_transformer_building, circuit_breaker_making, switchgear_assembly, induction_meter_making, power_cable_line]}
+  - {id: CC-06, name: Optical and measurement systems, targets: [p:microscope_unit, p:reference_standard, p:spectrometer], recipes: [optical_glass_melt, lens_grind, achromat_lens_making, microscope_making, interferometer_making, reference_standard_making, spectrometer_building]}
+  - {id: CC-07, name: Packaging and preservation, targets: [m:food_products@CANNED, m:plastic_goods@PACKAGING, m:paperboard@ANY], recipes: [tinplate_line, fish_processing_line, food_canning_line, glass_jar_preserving, plastic_packaging_line, paperboard_line, meat_freezing]}
+  - {id: CC-08, name: Industrial control and automation, targets: [p:plc_unit, e:industrial_robot, p:motion_controller], recipes: [relay_assembly, plc_assembly, motion_controller_assembly, industrial_robot_building, mems_fabrication, pcb_assembly_line]}
+  - {id: CC-09, name: Construction and prefabrication, targets: [p:precast_element, p:structural_assembly, m:concrete@REINFORCED_GRADE], recipes: [cement_rotary, stone_crushing, rebar_rolling, structural_concrete, precast_casting, steel_fabrication, window_glazing]}
+  - {id: CC-10, name: Repair and spare parts, targets: [p:induction_motor, p:gearbox_unit, e:metal_lathe], recipes: [induction_motor_rewind, gearbox_rebuild, pump_overhaul, lathe_rebuild, turbine_overhaul, engine_rebuild, shaft_regrinding]}
+  - {id: CC-11, name: Material recovery, targets: [m:scrap_steel@SORTED, m:aluminium@COMMERCIAL, m:polymer@COMMODITY], recipes: [scrap_collection, scrap_sorting, eaf_scrap_heat, vehicle_shredding, secondary_aluminium, nonferrous_scrap_sorting, plastic_mechanical_recycling, cable_recovery]}
+  - {id: CC-12, name: Advanced research infrastructure, targets: [p:accelerator_section, p:particle_detector, p:hpc_rack], recipes: [cryostat_building, superconducting_magnet_set_build, accelerator_section_build, particle_detector_building, hpc_rack_integration, ftl_test_rig_build]}
+worked_slices_retained: [FX-INDUCTION-MOTOR, FX-GLASS-QUALITY, FX-SITE-FEASIBILITY, FX-STANDARDS, FX-IMPORTED-STEPPER, stone_tools, agriculture, pottery, writing, iron_steel, hydraulics, steam, electrification, pharma, semiconductors, renewables, ftl]
+dynamic_fixtures:
+  - {id: IF-01, name: Prehistoric household workshop, recipes: [knap_blades, bone_tool_working, basket_weaving, hearth_baking], structural: no_formal_firm_or_money_input, runtime: Pass 3 production accounting}
+  - {id: IF-02, name: Agricultural settlement surplus, recipes: [seed_selection, cereal_field_season, threshing_winnowing_batch, granary_drying, quern_flour], structural: seed_loop_closed, runtime: Gate 1 prototype (population-water-food)}
+  - {id: IF-03, name: Seasonal disruption, recipes: [cereal_field_season, rice_paddy_season, irrigated_field_season], structural: seasonal_exec_pattern, runtime: Gate 1 prototype with OS-CLIMATE input}
+  - {id: IF-04, name: Primitive industrial bootstrap, recipes: [forge_building, smith_hand_tool_set, wood_lathe_building, first_lathe_bootstrap, lathe_from_lathe], structural: bootstrap_rounds_increase, runtime: Pass 3}
+  - {id: IF-05, name: Medieval craft town, recipes: [hand_loom_weaving, vegetable_tanning, cooperage, smith_fasteners, watermill_flour], structural: all_runnable, runtime: Pass 8 market coupling}
+  - {id: IF-06, name: Early publishing industry, recipes: [paper_vat, ink_making_batch, press_printing, printed_books, rag_paper_feedstock], structural: all_runnable, runtime: Pass 8 knowledge diffusion; writing/printing calibration open (CAL)}
+  - {id: IF-07, name: Industrial railway construction, recipes: [rail_rolling, track_panel_making, steam_locomotive_build, rolling_stock_build], structural: all_runnable, runtime: Pass 3 project-to-capital commissioning}
+  - {id: IF-08, name: Competing manufacture, recipes: [steel_fabrication, rebar_rolling, welded_pipe_making], structural: shared_input steel_product@BILLET|steel_product@PLATE, runtime: Pass 3 allocation (assertion A-01, A-03)}
+  - {id: IF-09, name: Workshop versus factory, recipes: [hand_tailoring, garment_factory], structural: same_output_distinct_routes, runtime: Pass 8 economics}
+  - {id: IF-10, name: Material substitution, recipes: [glass_melt_clear, glass_melt_common], structural: quality_band_order silica_sand, runtime: Pass 3 qualification}
+  - {id: IF-11, name: Quality rejection, recipes: [seed_certification_lot, timber_grading, wafer_probe_test], structural: yield_below_one, runtime: Pass 3 disposition (assertion A-07)}
+  - {id: IF-12, name: Electrification transition, recipes: [mill_sawing, machine_spinning_cotton, power_loom_weaving], structural: service_alternatives_mechanical_or_electric, runtime: Pass 3 service coupling}
+  - {id: IF-13, name: Imported advanced machinery, recipes: [advanced_node_line, lithography_stepper_build], structural: reproduce_state_requires_domestic_tech, runtime: Pass 8}
+  - {id: IF-14, name: Spare-parts shortage, recipes: [pump_overhaul, gearbox_rebuild, bearing_reconditioning], structural: repair_consumes_unit, runtime: Pass 3 maintenance backlog}
+  - {id: IF-15, name: Factory insolvency, recipes: [garment_factory], structural: none_static, runtime: Pass 8 finance (OS-LEDGER)}
+  - {id: IF-16, name: Regional logistics disruption, recipes: [cement_rotary, ready_mix_concrete], structural: none_static, runtime: Pass 3 logistics (assertion A-06)}
+  - {id: IF-17, name: Environmental regulation, recipes: [bag_filter_making, esp_building, flue_gas_gypsum], structural: all_runnable, runtime: Pass 8 institutions}
+  - {id: IF-18, name: Industrial symbiosis, recipes: [slag_granulation, slag_cement_blend, mineral_wool_line, flue_gas_gypsum, plasterboard_line], structural: residue_to_recipient, runtime: Pass 3}
+  - {id: IF-19, name: Closed-loop recovery, recipes: [scrap_sorting, eaf_scrap_heat, paper_recycling, glass_cullet_crushing], structural: recovery_yield_below_one, runtime: Pass 3 (assertion A-05)}
+  - {id: IF-20, name: Postwar restoration, recipes: [machine_tool_reclamation, structural_steel_reuse, forging_reclamation], structural: repair_consumes_unit, runtime: Pass 3 identity continuity}
+  - {id: IF-21, name: Obsolete factory conversion, recipes: [cnc_retrofit, ship_refit, exchange_modernisation], structural: conversion_keeps_identity_note, runtime: Pass 2 identity (OS-IDENT)}
+  - {id: IF-22, name: International supply disruption, recipes: [ndfeb_magnet_making, ferrite_magnet_making, lfp_cell_line, battery_cell_line], structural: alternative_routes_exist, runtime: Pass 8 trade}
+  - {id: IF-23, name: Alternative energy transition, recipes: [thermal_generation_day, solar_farm_operate, wind_turbine_build, hydrogen_dri_run, eaf_scrap_heat, bof_heat], structural: all_runnable, runtime: Pass 8}
+  - {id: IF-24, name: Semiconductor economy, recipes: [silicon_purify, wafer_grow, photomask_writing, advanced_node_line, three_d_stacking], structural: all_runnable, runtime: Pass 8}
+  - {id: IF-25, name: University research bottleneck, recipes: [electron_microscope_building, spectrometer_building], structural: all_runnable, runtime: Pass 8 research (OS-KNOW, OS-INST)}
+  - {id: IF-26, name: Collapse with preserved knowledge, recipes: [lathe_rebuild, machine_tool_reclamation], structural: none_static, runtime: Pass 8 capability regression}
+  - {id: IF-27, name: Custom historical campaign, recipes: [coke_blast_furnace_day, steam_engine_build, power_loom_weaving], structural: all_runnable, runtime: Pass 2 scenario initialisation}
+  - {id: IF-28, name: FTL research consortium, recipes: [ftl_power_conditioner_build, ftl_containment_build, ftl_metric_sensor_build, ftl_drive_core_integration, ftl_demonstrator_integration], structural: all_runnable, runtime: Pass 8 Grand Project}
+assertions:   # directive s66; checked by tools/reference_checks.py (Python reference algorithms, not engine code)
+  - {id: A-01, test: shared stock, available: 100, demands: [70, 60], expect: total_allocated_le_available}
+  - {id: A-02, test: shared machine time, available: 12, demands: [8, 8], expect: total_allocated_le_available}
+  - {id: A-03, test: shared multi-industry allocation, available: 100, demands: [60, 45, 35], expect: total_allocated_le_available}
+  - {id: A-04, test: physical balance, input: 100, outputs: {product: 80, scrap: 15, loss: 5}, expect: balance_zero}
+  - {id: A-05, test: recovery, scrap: 15, outputs: {recovered: 12, loss: 3}, expect: balance_zero_and_scrap_consumed_once}
+  - {id: A-06, test: logistics, needed: 500, delivered: 300, buffer: 0, expect: available_le_delivered}
+  - {id: A-07, test: quality, units: 1000, rejected: 50, expect: accepted_plus_rejected_eq_units}
