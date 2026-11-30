@@ -16,7 +16,7 @@
    "no": 3,
    "check": "every mechanic has structural representation and traceability",
    "status": "pass",
-   "evidence": "489 mechanics: {'entity_linked': 193, 'engine_or_static': 12, 'owner_linked': 284}; field-level mapping of owner-linked rows is the Pass 2b worklist"
+   "evidence": "511 mechanics: {'entity_linked': 198, 'engine_or_static': 12, 'owner_linked': 301}; field-level mapping of owner-linked rows is the Pass 2b worklist"
   },
   {
    "no": 4,
@@ -28,7 +28,7 @@
    "no": 5,
    "check": "outstanding decisions recorded individually with responsible pass",
    "status": "pass",
-   "evidence": "32 records; missing pass: none"
+   "evidence": "67 records; missing pass: none"
   },
   {
    "no": 6,

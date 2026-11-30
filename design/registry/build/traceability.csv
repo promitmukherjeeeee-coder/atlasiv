@@ -23,6 +23,8 @@ A21,State reflection registry,STATIC,derived,,engine_or_static,0,0,0,0,Pass 2,un
 A22,Rule parameter registry and mechanic switches,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
 A23,Universal lineage index,OS-IDENT,explicit,ENT-PLACE ENT-GEOMETRY_VERSION,owner_linked,1,0,0,2,Pass 2,uncalibrated,not implemented
 A24,Technology & Industrial Dependency Registry service,STATIC,derived,,engine_or_static,0,0,0,0,Pass 2,uncalibrated,not implemented
+A25,Exception thresholds and escalation,OS-AI,explicit,ENT-AI_PLAN,owner_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+A26,Mandate scorecards,OS-AI,explicit,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
 D1,Contact and knowledge,OS-INFO,derived,ENT-OBSERVATION,owner_linked,5,2,2,1,Pass 2,uncalibrated,not implemented
 D2,Opinion and reputation,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
 D3,Treaties,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
@@ -46,6 +48,10 @@ D20,Trust from memory,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,un
 D21,Intelligence estimates,OS-INFO,derived,ENT-OBSERVATION,entity_linked,5,2,2,1,Pass 2,uncalibrated,not implemented
 D22,Information leverage,OS-DIPLO,derived,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
 D23,Belief-based decisions and anticipation,OS-AI,derived,ENT-AI_PLAN,entity_linked,2,1,1,1,Pass 5,uncalibrated,not implemented
+D24,Holy war coalitions,OS-DIPLO,explicit,ENT-TREATY,entity_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D25,Composite and layered sovereignty,OS-DIPLO,explicit,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D26,Paramountcy and indirect rule,OS-DIPLO,explicit,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
+D27,Rivalries and personal memory,OS-DIPLO,explicit,ENT-TREATY,owner_linked,3,4,4,0,Pass 5,uncalibrated,not implemented
 E1,Local economy,OS-MARKET,derived,ENT-MARKET ENT-OFFER,owner_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
 E2,Trade nodes and routes,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
 E3,Markets and prices,OS-MARKET,derived,ENT-MARKET,entity_linked,4,2,2,0,Pass 7b,uncalibrated,not implemented
@@ -376,6 +382,16 @@ S38,Acting capacity and concurrent control,OS-UI,explicit,ENT-UI_STATE,owner_lin
 S39,"Office succession, vacancy and revocation",OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
 S40,Officeholder workload and staff throughput,OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
 S41,"Linguistic policy, transmission and vitality",OS-POLITY,explicit,ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S42,Identity emergence and archetype matching,OS-CULTURE,explicit,ENT-CULTURE,entity_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S43,Religious founding and movements,OS-CULTURE,explicit,ENT-LANGUAGE ENT-CULTURE,owner_linked,3,1,1,0,Pass 7a,uncalibrated,not implemented
+S44,"Religious hierarchy, law and jurisdiction",OS-INST,explicit,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+S45,Religious sovereignty and theocratic forms,OS-POLITY,explicit,ENT-POLITY,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S46,Religious orders,OS-INST,explicit,ENT-INSTITUTION ENT-OFFICE ENT-MANDATE,owner_linked,6,8,8,3,Pass 5,uncalibrated,not implemented
+S47,Historical personas,OS-CHAR,explicit,ENT-CHARACTER,owner_linked,1,1,2,1,Pass 5,uncalibrated,not implemented
+S48,Territorial administration status and revenue systems,OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S49,Attention and intervention,OS-POLITY,explicit,ENT-POLITY ENT-JURISDICTION ENT-LAW,owner_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
+S50,"Office-holder competence, loyalty and ambition",OS-CHAR,explicit,ENT-CHARACTER,owner_linked,1,1,2,1,Pass 5,uncalibrated,not implemented
+S51,Regional policy templates,OS-POLITY,explicit,ENT-LAW,entity_linked,10,7,4,1,Pass 5,uncalibrated,not implemented
 SP1,Launch and orbit,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
 SP2,Satellite services,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
 SP3,Debris and space law,OS-PROJ,derived,ENT-PROJECT ENT-RESERVATION,owner_linked,6,11,7,2,Pass 5,uncalibrated,not implemented
@@ -418,6 +434,8 @@ U19,Atlas of Life and Biological Heritage (WS-H1/V1),OS-UI,derived,ENT-UI_STATE,
 U20,Atlas of Languages and Scripts (WS-F1/V1),OS-UI,derived,ENT-UI_STATE,owner_linked,2,1,1,1,Pass 10,uncalibrated,not implemented
 U21,Atlas of Origins (WS-A3/V1),OS-UI,derived,ENT-UI_STATE,owner_linked,2,1,1,1,Pass 10,uncalibrated,not implemented
 U22,WS-E1/V1 The Great Technology & Industrial Dependency Tree,OS-UI,explicit,ENT-UI_STATE,owner_linked,2,1,1,1,Pass 10,uncalibrated,not implemented
+U23,Council turn summary,OS-UI,explicit,ENT-UI_STATE,owner_linked,2,1,1,1,Pass 10,uncalibrated,not implemented
+U24,Spectacle and change visualisation,OS-UI,explicit,ENT-UI_STATE,owner_linked,2,1,1,1,Pass 10,uncalibrated,not implemented
 W1,Height field,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL ENT-DEPOSIT,owner_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
 W2,Tectonics,OS-TERRAIN,derived,ENT-ZONE_PHYSICAL,entity_linked,1,1,1,2,Pass 2,uncalibrated,not implemented
 W3,Hydrology,OS-HYDRO,derived,ENT-WATER_BODY,entity_linked,3,2,1,0,Pass 4,uncalibrated,not implemented
@@ -488,3 +506,7 @@ X32,Conditions and triggers,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_l
 X33,"Objectives, outcomes and assessment",OS-CAMPAIGN,explicit,ENT-CAMPAIGN,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
 X34,Branching and continuation,OS-CAMPAIGN,explicit,ENT-BRANCH,entity_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
 X35,Autonomous prelude,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X36,Story arcs and chains,OS-OBS,explicit,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X37,Pacing director (selection only),OS-OBS,explicit,ENT-SCORE,owner_linked,2,1,1,0,Pass 7e,uncalibrated,not implemented
+X38,Goals at every timescale,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
+X39,Observer and sandbox modes,OS-CAMPAIGN,explicit,ENT-CAMPAIGN ENT-BRANCH,owner_linked,3,8,5,2,Pass 2,uncalibrated,not implemented
