@@ -12,6 +12,7 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 - **T4 Event queue.** Scheduled and conditional events resolve in a fixed order each phase.
 - **T5 Calendar.** BCE/CE dating (owner decision 24 Nov 2026), era names, cultural calendars.
 - **T6 History log.** Every state change is logged. The log feeds scoring, the chronicle and replays.
+- **T7 Country switching.** The player can switch to any country at a phase boundary (Europa Universalis tag style). The country left returns to AI control, and each entity keeps its own history and score lineage. Acting through another office the character holds is not a switch (S38, 27 Nov 2026).
 
 * **T7 Country switching.** The player can switch to any country at a phase boundary (Europa Universalis tag style). The country left returns to AI control, and each entity keeps its own history and score lineage.
 
@@ -42,11 +43,11 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 **Animals and exploitation**
 
 - **W12 Animal populations.** Per-species density, carrying capacity, growth and decline, predator-prey links, migration routes.
-- **W13 Extinction and extirpation.** Overhunting, habitat loss, invasive species. Extinct species stay gone.
+- **W13 Extinction and extirpation.** Overhunting, habitat loss, invasive species. Extinct species stay gone; an engineered substitute is a new, labelled lineage (K70, 27 Nov 2026).
 - **W14 Animal kingdoms and biocycles.** Herbivore, predator, scavenger and marine guilds with seasonal and boom-bust cycles.
 - **W15 Natural exploitation.** Hunting, fishing, foraging, logging, quarrying, each with a sustainable yield and a collapse threshold.
-- **W16 Disease ecology.** Zoonoses, vectors, epidemics linked to density, trade and climate.
-- **W17 Domestication.** Plants and animals domesticated by region (real cradle packages), which sets farming and herding options.
+- **W16 Disease ecology.** Zoonoses, vectors, epidemics linked to density, trade and climate. Abstract pathogen lineages and public-health response in W38 (27 Nov 2026).
+- **W17 Domestication.** Reconstructed wild and early managed plant and animal populations by region set the initial opportunities for farming and herding; they are not fixed packages, and domestication itself emerges over generations (W35). The six cradles remain initial conditions (amended 27 Nov 2026).
 
 ## C. Population and settlement (L2)
 
@@ -62,14 +63,14 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 - **P10 Land use.** Farmland, pasture, forest, urban footprint and their competition.
 - **P11 Health and education.** Sanitation, medicine, literacy, schooling.
 - **P12 Class and occupation.** Specialization grows with surplus.
-- **P13 Language and writing.** Language families, drift, prestige, scripts and literacy.
+- **P13 Language and writing.** Language families, drift, prestige, scripts and literacy. Generalised 27 Nov 2026 into an umbrella entry: language identity and competence (P40), profiles, drift, contact and naming (P41), scripts and literacy (P42), translation (K71), decipherment (K72), literature (K73), policy and vitality (S41). Language is independent of culture, polity and ancestry.
 
 ## D. Resources and production (L2)
 
 - **R1 Raw resources.** Stone, wood, ores, fuels and minerals from deposit clusters.
-- **R2 Food.** Crops, livestock and fisheries by real regional package.
-- **R3 Processing chains.** Smelting, refining, chemistry. Discovering an ore makes its research path accessible; processing it still needs operational capability (K50) (bauxite, then aluminium smelting).
-- **R4 Man-made resources.** Four grades, from basic to advanced (for example transistors, SoCs). Grades follow purity and process complexity.
+- **R2 Food.** Crops, livestock and fisheries from the biological populations a society actually manages (W33 to W35, R34), starting from reconstructed regional populations rather than fixed packages (amended 27 Nov 2026).
+- **R3 Processing chains.** Smelting, refining, chemistry. Discovering an ore makes its research path accessible; processing it still needs operational capability (K50) (bauxite, then aluminium smelting). Recipes, input bands, equipment states and services are registry records (IMPL, R36 to R38; added 27 Nov 2026).
+- **R4 Man-made resources.** Four grades, from basic to advanced (for example transistors, SoCs). Grades follow purity and process complexity. Grades G1 to G4 stay per chain; material quality bands are a separate axis (R36; 27 Nov 2026).
 - **R5 Energy.** Muscle, biomass, water, wind, coal, oil, gas, nuclear, solar, fusion, with grids and storage.
 - **R6 Nuclear materials.** Uranium, thorium, plutonium and polonium from shared deposits, convertible by tech or breeder programs.
 - **R7 Logistics and stockpiles.** Transport capacity, spoilage, storage.
@@ -78,7 +79,7 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 
 ## E. Knowledge (L3)
 
-- **K1 Branching tech tree.** Prerequisite graph with path styles (normal, cyber, solar, nature, steampunk). Early choices shape later options. A technology node is never a Boolean unlock: it links knowledge artifacts (K40) to per-actor lifecycle and capability states (K44, K50) that can differ by region and institution and can regress.
+- **K1 Branching tech tree.** Prerequisite graph held in the TIDR registry (A24): typed AND/OR routes, alternative pathways and industrial dependencies. Development styles (conventional, solar, nature, cyber, steampunk) are descriptive portfolio scores, not branches or bonuses (amended 27 Nov 2026, ADR-083). Early choices shape later options only through installed capital, skills and standards (K76). A technology node is never a Boolean unlock: it links knowledge artifacts (K40) to per-actor lifecycle and capability states (K44, K50) that can differ by region and institution and can regress.
 - **K2 Independent invention.** Depends on population, connectivity, surplus, specialization, literacy, need and prerequisites.
 - **K3 Diffusion.** Channels (trade, migration, media, students, espionage, conquest, diplomacy) with permeability. Catch-up rises as more of the world holds a tech.
 - **K4 Absorptive capacity and loss.** Using a tech needs prerequisites and infrastructure. Small or collapsing populations lose techs.
@@ -126,7 +127,7 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 - **N2 Entity forms.** Emergent forms from band to supranational union.
 - **N3 Cultural pull.** Pull on nearby groups from prestige, surplus, tech, religion, language, trade, proximity, media.
 - **N4 Assimilation and absorption.** Voluntary shift by affinity, or conquest and union.
-- **N5 Trait inheritance.** Absorbed traits blend into the entity's culture.
+- **N5 Trait inheritance.** Absorbed traits blend into the entity's culture. Blending never creates, merges or renames a language (P40, P41; amended 27 Nov 2026).
 - **N6 Fission and fusion.** Bands split, merge, settle, collapse, revolt.
 - **N7 National projects.** Single-entity projects that change form or institutions.
 - **N8 Joint and special projects.** Multi-sponsor and rare projects (great works, FTL). Great works are built under R32 with no artificial global races; wonders are designated from them at each era's end (X29) (revised 26 Nov 2026).
@@ -169,10 +170,10 @@ The complete mechanics set for the grand 4X game, grouped by domain. Each entry 
 - **X1 Story engine.** Events generated from simulation state (famine, discovery, schism) with scripted overlays and anomalies.
 - **X2 Chronicle.** An auto-written history with named ages.
 - **X3 Special projects.** Great works and landmarks (R32), large national efforts, the FTL project.
-- **X4 FTL project.** Stages, sponsor shares, espionage, sanctions, secrecy, a final test run that ends the game.
+- **X4 FTL project.** Stages, sponsor shares, espionage, sanctions, secrecy, a final test run that ends the Grand Campaign (other campaign configurations: X30, X33).
 - **X5 FTL pressure.** Two sources, kept separate: emergent pressure from simulated scarcity, demand, project payoffs and competition; and the hard-coded FTL horizon value (X28), which stands for benefits outside the simulation (revised twice on 24 Nov 2026; owner-confirmed).
-- **X6 Scoring.** 24 categories ranked across all peoples.
-- **X7 Game creation.** Real-Earth start for 10,000 BCE, selectable peoples per zone and cradle.
+- **X6 Scoring.** 24 categories ranked across all peoples. Campaign-period results against baselines are X33 (27 Nov 2026).
+- **X7 Game creation.** Real-Earth start for 10,000 BCE, selectable peoples per zone and cradle. Generalised 27 Nov 2026: game creation is campaign creation (X30, X31, U15), and this start is the Grand Campaign default.
 
 ## L. AI and engine (cross-cutting)
 
@@ -291,7 +292,7 @@ These extend the domains above. A star (★) marks the twelve you approved. The 
 - **K12 Skilled labor pipeline.** Education to research capacity.
 - **K13 Dual-use control.** Export controls and nonproliferation.
 - **K14 Technology accidents.** Reactor and chemical accidents, lab leaks, AI failures.
-- **K15 Obsolescence.** Stranded assets, retraining, creative destruction.
+- **K15 Obsolescence.** Stranded assets, retraining, creative destruction. Stranded value and switching cost are computed by K76 (27 Nov 2026).
 - **K16 ★ Biotech, automation, AI and geoengineering.** Life extension and gene tech reshape demographics. Automation reshapes labor. AI affects decisions and risk. Geoengineering is a climate response with side effects.
 
 **Entities, administration, territory**
@@ -299,6 +300,7 @@ These extend the domains above. A star (★) marks the twelve you approved. The 
 - **N11 ★ Nomadic and pastoral lifeways.** Mobile camps, herd management, seasonal pasture rounds, horse and camel domestication, steppe confederations, raiding versus tribute versus trade.
 - **N12 ★ Administrative reach.** Control decays with distance and message speed. Governors gain autonomy, orders arrive late, overstretch drives revolt and fission.
 - **N13 ★ Exploration and navigation.** Wind- and current-driven sea lanes, ship types, navigational tech, fog of war, discovery rewards, chart trading, port networks.
+- **N14 Ruler perspective.** The player plays the character leading the country. The ruler's traits, health, family and ambitions limit and shape the available actions. Death passes play to the heir, with succession crises where claims conflict. Character detail scales with the era: an anonymous leader for bands and tribes, a named ruler, heir and notables for chiefdoms and early states, house members from 10-year turns, and full Crusader Kings-style detail from 5-year turns. Only notables are simulated per phase, and a ruler who dies mid-turn is replaced by the heir from the next phase.
 
 * **N14 Ruler perspective.** The player plays the character leading the country. The ruler's traits, health, family and ambitions limit and shape the available actions. Death passes play to the heir, with succession crises where claims conflict. Character detail scales with the era: an anonymous leader for bands and tribes, a named ruler, heir and notables for chiefdoms and early states, house members from 10-year turns, and full Crusader Kings-style detail from 5-year turns. Only notables are simulated per phase, and a ruler who dies mid-turn is replaced by the heir from the next phase.
 
@@ -330,7 +332,7 @@ These extend the domains above. A star (★) marks the twelve you approved. The 
 **Narrative**
 
 - **X8 Black swans.** Rare high-impact events (supervolcano, novel pandemic, technology surprise).
-- **X9 Archaeology and memory.** Ruins of collapsed peoples, rediscovered knowledge, how later peoples remember the past.
+- **X9 Archaeology and memory.** Ruins of collapsed peoples, rediscovered knowledge, how later peoples remember the past. Physical survivals live in the material record (W30 to W32) and are found only through K66 to K68 (27 Nov 2026).
 
 ## O. Key feedback loops
 
@@ -432,6 +434,24 @@ Mechanic ID, name, purpose, dependency layer, authoritative owner, state variabl
 - **K19 Mastery.** Accumulated practice that can be lost with people and institutions.
 - **K20 Misinformation and scientific uncertainty.** Wrong theories, misread evidence and fabrications, tested and corrected by institutions.
 - **K21 Parallel invention provenance.** Independent discoveries keep their own first-discovery claims.
+- **K22 Institutional research production.** Organised research originates from institutions, their personnel, infrastructure, resources and activities. Pre-institutional discovery continues through observation, craft practice, experimentation and accumulated experience. Extends K2, K5, K11 and K18.
+- **K23 Research domain differentiation.** Output is classified by knowledge domain, subtree, research activity and institutional competence. Output in unrelated disciplines is not freely interchangeable. Transferable knowledge and interdisciplinary contributions remain possible.
+- **K24 Institutional capability prerequisites.** Technologies and subtrees may require specific institutional competence, qualified personnel, organisational capacity, research infrastructure and accumulated expertise. Scientific accessibility does not grant research eligibility. Requirements are functional, not institution-name-specific. Extends K1, K4 and K18.
+- **K25 Progressive scientific specialisation.** Rising scientific complexity creates demand for specialised disciplines, departments, laboratories, programmes and independent research organisations. Generalist institutions keep historically appropriate capabilities and may develop specialised internal structures.
+- **K26 Research competence and maturity.** Competence accumulates through research activity, education, mentorship, experimentation, equipment use and organisational continuity. New institutions inherit only capabilities actually transferred to them. Competence decays through inactivity, disruption, obsolescence or loss of personnel.
+- **K27 Research portfolio and allocation.** Institutions allocate personnel, funding, equipment, compute, facilities and other inputs among eligible programmes by mandate, objectives, incentives and authority. Commitments cannot be duplicated across simultaneous programmes.
+- **K28 Interdisciplinary research.** Programmes can combine competence from several domains and institutions. Contributions depend on expertise, knowledge compatibility, coordination capacity, information access and contracts.
+- **K29 Research activity differentiation.** Basic research, applied research and engineering development have distinct objectives, inputs, institutional requirements and outputs. Discoveries, technical designs, validated prototypes, adoption and mastery are tracked separately.
+- **K30 Scientific labour mobility and succession.** Researchers migrate, retire, die, change employers, train successors and found scientific schools. Skilled labour and mentorship networks shape competence, continuity, diffusion and brain drain. Extends K12, K19, P4 and S5.
+- **K31 Scientific freedom and research restrictions.** Laws, religious authority, political interference, institutional governance, commercial secrecy, censorship and security restrictions affect eligibility, priorities, publication and collaboration, with context-specific consequences, not universal penalties.
+- **K32 Research infrastructure dependencies.** Laboratories, libraries, archives, observatories, experimental facilities, computing systems and testing infrastructure deliver research capability, subject to operating capacity, maintenance, energy, materials, skilled labour and technical compatibility.
+- **K33 Scientific collaboration and competition.** Institutions pursue discoveries alone or jointly. Parallel discoveries keep separate provenance. Collaboration creates attributable contributions, and competition shapes incentives, recruitment, secrecy, intellectual property and priorities. Extends K7, K21 and I7.
+- **K34 Institutional knowledge continuity and loss.** Dissolution, war, persecution, migration, destruction and decline can reduce research capacity, competence, technical knowledge or mastery independently. Archives, distributed expertise and successor institutions can preserve or recover part of the loss.
+- **K35 Scientific discovery and institutional feedback.** Discoveries open new institutional mandates, specialised capabilities and subtrees. Institutional development then widens eligible research and modifies the discovery hazard.
+- **K36 Research contribution and provenance accounting.** Discoveries and programmes keep attributable contributions from researchers, institutions, sponsors and collaborators. Financial contribution, scientific contribution, intellectual property ownership and operational control stay distinct. Shared achievements reconcile without duplicated scoring credit.
+- **K37 Research aggregation and explainability.** Aggregate research indicators derive from institution-specific and domain-specific activity, and distinguish available capacity, committed capacity, realised output, annual rates, accumulated progress and uncertainty. Aggregate output is not spendable research points.
+- **K38 Research resolution and conservation.** Invention, diffusion and competence updates follow the knowledge-system cadence (turn end). Relevant phase events change effective resources and institutional conditions through phase deltas. Calculations use elapsed time, deterministic resolution and seeded discovery streams. Funding, personnel, materials, equipment and compute reconcile with their authoritative systems.
+- **K39 Research scalability.** Ordinary researchers are population and occupational aggregates. Notable scientists are characters. Institutions have persistent identities, while departments and programmes are aggregated records unless significance requires more. Resolution evaluates eligible active programmes and their dependencies, not every institution-technology pair.
 
 * **K22 Institutional research production.** Organised research originates from institutions, their personnel, infrastructure, resources and activities. Pre-institutional discovery continues through observation, craft practice, experimentation and accumulated experience. Extends K2, K5, K11 and K18.
 * **K23 Research domain differentiation.** Output is classified by knowledge domain, subtree, research activity and institutional competence. Output in unrelated disciplines is not freely interchangeable. Transferable knowledge and interdisciplinary contributions remain possible.
@@ -533,7 +553,7 @@ Gameplay requirements are confirmed; formulations, parameters and algorithms are
 - **K49 Forms of knowledge.** Codified, tacit, institutional, embodied, distributed, operational and dormant knowledge, with tacit transfer through apprenticeship, education, migration, employment, joint research and assistance.
 - **K50 Operational capability and deployment.** Per actor, region, institution and industry: known, understood, demonstrated, prototype, limited reproduction, commercially feasible, deployed, adopted, unavailable, obsolete, known but no longer reproducible. Deployment consumes real resources through production chains. Extends K29, R21, R27.
 - **K51 Capability regression and restoration.** Regression from decayed dependencies with documentation surviving; restoration from surviving knowledge, expertise, infrastructure and relationships. Extends K10, K34.
-- **K52 Institutional knowledge collections.** Owned, custodial, licensed, shared, restricted, untranslated and damaged holdings; collection capabilities (cataloguing, translation, authentication, retrieval, dissemination); survival through succession and collapse. Extends I1, I15, K32.
+- **K52 Institutional knowledge collections.** Owned, custodial, licensed, shared, restricted, untranslated and damaged holdings; collection capabilities (cataloguing, translation, authentication, retrieval, dissemination); survival through succession and collapse. Includes archaeological collections, specimens and germplasm accessions, whose physical stock stays with OS-RECORD, OS-PROD or OS-ECOLOGY (27 Nov 2026). Extends I1, I15, K32.
 - **K53 Knowledge synthesis.** Universal, recursive research capability producing new attributable artifacts; feasibility and quality from coverage, independence, reliability, competence and hard prerequisites, never book counts.
 - **K54 Source independence and provenance.** Copies, translations, summaries, repetition and circular citation never count as independent evidence; sparse dependency structures.
 - **K55 Theories and hypotheses.** Bounded hypothesis spaces over accessible evidence, with no access to hidden simulation variables; theories can be correct, approximate, conditional, incomplete, wrong or superseded. Extends K20.
@@ -563,7 +583,7 @@ Implements the Truth–Evidence–Belief–Consequence Separation axiom (Final M
 - **X19 Historical memory forms.** Oral tradition to digital archives, emerging from capability.
 - **X20 Historians, authors and perspectives.** Situated, grounded bias; competing accounts; characters and institutions as authors. Extends S5, S20.
 - **X21 Editions, revisionism and time distinctions.** Dated, preserved editions; eight distinct times; no future knowledge in past works or decisions.
-- **X22 Archives, evidence and archaeology.** Loss and recovery of evidence; archaeology derived only from real surviving evidence. Extends X9.
+- **X22 Archives, evidence and archaeology.** Loss and recovery of evidence; archaeology derived only from real surviving evidence, which is the material record owned by OS-RECORD (W30 to W32) and investigated through K66 to K68 (27 Nov 2026). Extends X9.
 - **X23 Natural and physical history.** Independent of political ownership; reconstructable by later science.
 - **X24 Historical memory as a gameplay input.** Legitimacy, identity, claims, grievances and propaganda only through authorised systems.
 - **X25 Publication rendering architecture.** Deterministic offline baseline renderer; optional replaceable language-model renderers with claim validation and fallback; versioned publication metadata.
@@ -574,7 +594,7 @@ Implements the Truth–Evidence–Belief–Consequence Separation axiom (Final M
 
 ### Engine and interface
 
-- **A14 Information access modes.** Normal, authorised perspective, debug tag-switch and omniscient developer modes, with no leakage into actor knowledge and no effect on state hashes.
+- **A14 Information access modes.** Normal, authorised perspective, debug tag-switch and omniscient developer modes, with no leakage into actor knowledge and no effect on state hashes. These are read modes; debug writes use the separate developer-override path (A20, 27 Nov 2026).
 - **A15 Knowledge and history storage scaling.** Deduplicated content, shared scopes, sparse access and dependency graphs, lazy queries, candidate filtering, event-driven invalidation and cached rendering.
 - **A16 Mandates and delegation (added 25 Nov 2026).** In every domain the ruler can set mandates, appoint institutional leadership, allocate resources, set restrictions and intervene on exceptions, while institutions and characters carry out the work with their own competence, reliability, interests and authority. Close management is always possible but never compulsory. Delegation shifts decisions and risk, never grants an efficiency bonus. Generalises M42 and I14; works with T2, T10 and the hierarchical AI in A13.
 - **U11 Knowledge and historiography interface integration.** WS-E2 and WS-H2 extensions, WS-E2/V2, WS-H2/V1, DS-07 and dossier modules (Final Master Vision 9.11).
@@ -687,6 +707,97 @@ Rules in Final Master Vision 9.20; engineering in Computational Doctrine 22. IDs
 - **U14 Urban map layers, selection and planning preview.** Urban filters, city, district and building selection states, the boundary and hatch grammar, landmark labels, and planning previews that never change state. Owner: OS-UI.
 
 **Dependencies (inputs to Pass 2b).** Housing and jobs with migration and wages; construction with credit and material demand; new land use with food, habitat, runoff and pollution; transport with access, congestion and land value; utility capacity with feasible development and output; charters with project authority; service access with health, education and competence; population and revenue with local service demand; milestones with chronicle and scoring only through existing paths. Loops are checked for strongly connected components and given a bounded solver or a justified lag.
+
+## U. Campaigns, scenario creation, office agency and vertical orders (owner-directed, 27 Nov 2026)
+
+Rules in Final Master Vision 9.21 to 9.26; engineering in Computational Doctrine 23; ledger and owner decisions in the Integration Ledger tab. IDs continue X29, A17, S34, W29, K65, I20, R33, P38 and U14 after a full collision check (W20 to W22 stay unassigned). 51 entries; total 480. Requirements are owner-directed; the owner approved decisions OD-1 to OD-14 on 27 Nov 2026 (including OS-CAMPAIGN, OS-RECORD and the interface placements); formulations and all parameters remain proposals. Each entry gets the 21-field template (Doctrine 5) in its pass; Doctrine 23.1 already covers the fields at design level.
+
+### Campaign framework
+
+- **X30 Campaign controller and lifecycle.** Campaign configuration, progress, objectives, assessments and lifecycle (draft to archived, with branched and continued), separate from world simulation; own campaign hash beside the world hash; immutable configuration with versioned amendments that mark a campaign experimental. Extends X7, ADR-039. Owner: OS-CAMPAIGN (owner-approved 27 Nov 2026).
+- **X31 Starting sources and initialisation.** Generated 10,000 BCE world, authored bookmarks, saves and snapshots, AI prelude from an earlier state, authored worlds; deterministic materialisation, compatibility and migration checks, missing-data reports, initialisation invariants, no future-knowledge leakage. Extends X7, A10. Owner: OS-CAMPAIGN for the record; each world owner for its own initial state.
+- **X32 Conditions and triggers.** Typed, versioned condition language over dates, durations, counts, events, entities, state transitions, comparisons, rates, aggregates, thresholds, sustained and sequence conditions, edges, windows, resets, cooldowns and hysteresis, with four truth bases; evaluated by subscription after commits; deterministic precedence; hidden-trigger safeguards. Extends T4, T10, T13. Owner: OS-CAMPAIGN (definitions); evaluation reads world snapshots only.
+- **X33 Objectives, outcomes and assessment.** Mandatory, optional, exclusive, hidden and conditional objectives, milestones, partial completion, weights, timeouts, fallbacks and alternative endings; outcomes separate from ending; baselines, attribution and experimental marking; X29 and X28 coherence. Extends X6, X29, N18. Owner: OS-CAMPAIGN; X6 stays OS-OBS.
+- **X34 Branching and continuation.** Branches at valid decision points from snapshots or replays; continuation as a new or versioned campaign with an explicit baseline; immutable completion records; parent worlds never change. Extends X11, X12. Owner: OS-CAMPAIGN.
+- **X35 Autonomous prelude.** Advance an earlier state under ordinary AI until a date or trigger, with timeout, extinct-perspective fallback and a declared prelude report; prelude achievements credited to lineage and AI, never the player. Extends A13, T10. Owner: OS-CAMPAIGN (control only).
+
+### Campaign and Scenario Creator
+
+- **A18 Scenario manifest and package.** Versioned, checksummed, data-only package: schema and ruleset versions, seeds, initial-state deltas or full state, authored interventions, provenance and assumption labels, licence and source metadata, dependencies; local import and export; imported content is untrusted and never executes code. Extends ADR-039. Owner: OS-CAMPAIGN (manifest), files outside hashed state.
+- **A19 Authoring transactions.** Validated, atomic edits routed to each owner's API with dependent recomputation, invariant checks, preview, undo and redo, incremental validation while editing and full validation at publish or launch; opening balances and declared external inputs; deletion versus retirement. Extends A11. Owner: none (calls owners).
+- **A20 Developer override and Debug Laboratory.** Omniscient reads (hash-neutral, knowledge-neutral) and logged, reproducible writes on a distinct path; quarantined invalid fixtures; temporary derived overrides with invalidation; event-queue and random-stream controls; breakpoints, watches, traces, solver and invariant reports, batch runs and comparisons. Extends A14. Owner: none (calls owners through an override channel).
+- **A21 State reflection registry.** Schema-backed reflection over every owner's authoritative variables (types, units, ranges, references, invariants), so every implemented domain is inspectable and editable even without a specialised panel; generates the editor coverage matrix. Extends ADR-037 registries. Owner: generated from the data schema (document B).
+- **A22 Rule parameter registry and mechanic switches.** Exposed parameters with units, ranges, mutability class (initialisation only, phase boundary, new branch only), dependency closure, incompatibilities, replacement semantics, AI awareness and save compatibility; hard invariants not switchable outside quarantine. Extends A6. Owner: content definitions plus manifest overrides (OS-CAMPAIGN).
+
+### Office-derived agency
+
+- **S35 Offices, seats and appointment.** Offices as components of the defining organisation: title per culture, charter or legal basis, powers, eligibility, appointing authority, term, removal, co-holders, substitutes and regents, ex officio links, conflict rules; acquisition through appointment, election, inheritance, charter, purchase of control rights, delegation, founding, emergency mandate or attempted seizure. Extends S27, S31, I1, I6, L2. Owner: OS-POLITY or OS-INST (office records); OS-LEDGER (holdings).
+- **S36 Authority graph and resolution.** Typed power grants (domain, action class, scope, accounts, limits, conditions, approvals, exclusivity, delegability) as rights relations; ownership and voting distinct from managerial power; board and council voting; resolution query returning direct, proposal-only, contested or unavailable with redacted reasons, provenance and cached results invalidated by events. Extends I4, I19, S34, L3. Owner: OS-LEDGER (relations); resolver holds no state.
+- **S37 Command pipeline and order revalidation.** One command envelope for player and AI (issuer, acting basis, principal, target, jurisdiction, source account, information, legal basis, approval path, feasibility); checks at proposal, commitment and execution; institutional obligations persist, personal mandates lapse unless ratified; deduplication across routes; conflicts, vetoes and self-dealing resolved deterministically; illegal attempts only through the political-act path. Extends T2, T14, S27. Owner: OS-TIME (orders) with domain owners executing.
+- **S38 Acting capacity and concurrent control.** Command context selection across held offices without switching; Direct, Guided and Autonomous per office and domain; reservations prevent double issue with AI; separate accounts, staff and knowledge per organisation; country switch returns offices to AI. Extends T7, N14, A16, A17, M42. Owner: OS-UI (context, non-authoritative) and OS-AI (reservations).
+- **S39 Office succession, vacancy and revocation.** Each office follows its own law on death, abdication, deposition, expiry, court invalidation, seizure, merger or dissolution; ex officio versus personal versus elected; regency, incapacity, contest, exile and reinstatement; reconciliation at the next valid decision point. Extends S5, S6, S32 to S34, L9, L10. Owner: OS-POLITY or OS-INST.
+- **S40 Officeholder workload and staff throughput.** Decision demand per office versus the holder's staff, secretariat and communication capacity; overflow becomes execution delay or default delegation, never a cap on player decisions or a flat efficiency penalty. Extends S28, N12, M23. Owner: OS-POLITY or OS-INST. Owner-approved 27 Nov 2026 (OD-8).
+
+### Living Archaeological Record
+
+- **W30 Material record and site formation.** Material signatures from every physical activity and natural process, as aggregate stocks per context and material class, with significant contexts and objects as explicit records; sites as emergent classifications with permanent identities; separate creation, deposition, displacement, excavation, observation, interpretation, publication and revision times; bounded growth through context compaction. Extends X9, X22, X23, P33. Owner: OS-RECORD (owner-approved 27 Nov 2026).
+- **W31 Stratigraphic context graph.** Sparse dated relations (above, below, cuts, fills, seals, association, reuse, intrusion, redeposition, mixing) with a deposition partial order, explicit disturbance exceptions and no double counting of overlapping space; physical truth separate from reconstructed strata. Owner: OS-RECORD.
+- **W32 Taphonomy and preservation.** Material-specific survival over elapsed time from exposure, moisture, temperature, oxygen, acidity, chemistry, microbes and events (fire, flood, erosion, construction, looting, recycling); carrier damage separate from content; preservation and sampling bias carried into observed evidence. Extends W4, W10, R26. Owner: OS-RECORD.
+- **K66 Detection, discovery and site knowledge.** Existence, detectability, observation, identification, registration, investigation and public knowledge as separate states; channels from erosion and construction to survey and remote sensing; detection from real traces, instruments, competence, permission and effort; restricted site information. Extends K44, K45, N15. Owner: OS-KNOW (knowledge), OS-INFO (actor observations).
+- **K67 Survey and excavation projects.** Non-destructive survey, partial, rescue, underwater and long-term excavation and protection on the R31 lifecycle with permits, rights, consultation, conservation, specialists, storage and funds; irreversible removal with documentation quality; no refunds; heritage conflicts in development. Extends R31, I19, I20, P34. Owner: OS-PROD (project), OS-RECORD (physical changes).
+- **K68 Interpretation, dating and provenance.** Method-specific dating and analysis ranges; competing hypotheses scored from accessible, independence-collapsed evidence; forgery, misattribution, authentication and correction as new records; object, context, observation and analysis kept distinct. Extends K41, K53 to K56, K63 to K65. Owner: OS-KNOW.
+- **K69 Recovery of lost techniques.** Recovery only from surviving samples, structures, documents or expertise, through comprehension, testing, reconstruction, reproduction, operational capability and scaling, with independent modern development as an alternative and every prerequisite binding. Extends K50, K51. Owner: OS-KNOW, OS-PROD.
+- **I21 Heritage institutions and collections.** Museums, archaeological services, archives, conservation laboratories, historical societies, heritage authorities and parks as ordinary institutions: accession, catalogue, conserve, research, lend, exhibit, educate; prestige, visitors and goodwill from real flows; capacity, maintenance and funding. Extends I1, I2, K52. Owner: OS-INST.
+- **I22 Heritage designation, custody and restitution.** Designation, ownership, excavation rights, custody, access, marketability, cultural association, title and sovereignty as separate relations; sales, gifts, loans and restitution through existing markets, contracts and courts; claims that survive regime change; sacred contexts and human remains under legal and cultural rules. Extends I19, E17, K59. Owner: OS-LEDGER, OS-POLITY.
+
+### Living Biological Order
+
+- **W33 Biological hierarchy and population identity.** Guild, taxon, regional population, landrace, breed, cultivar or strain, specimen and collection tiers with deterministic significance-based promotion and demotion; identity, location, abundance, ancestry, phenotype and observations separate. Extends W12, W14. Owner: OS-ECOLOGY.
+- **W34 Heritable traits and generation operator.** Trait means, variances and limited covariances, effective size and diversity, advanced over elapsed generations by selection, drift, mutation input, migration and bottlenecks; phenotype from inherited potential, environment and management; stable under any legal subdivision. Extends W12, R17. Owner: OS-ECOLOGY.
+- **W35 Emergent domestication.** Gradual transitions from collection to management, cultivation or herding, managed reproduction and domestication driven by suitability, traits, management, knowledge, labour and time; alternative origins, dispersal, landraces, hybrids and loss; "domesticated" as a derived class. Supersedes the fixed-package reading of W17. Owner: OS-ECOLOGY.
+- **W36 Ecological networks and memory.** Functional guilds with sparse typed interactions; degradation, hysteresis and alternative stable states; restoration as projects; local extirpation versus global extinction. Extends W13, W14, W28, W19. Owner: OS-ECOLOGY.
+- **W37 Biological exchange and invasion.** Introduction by real transport and deliberate permitted release; transit, arrival, establishment, spread, persistence, integration and disruption separate; quarantine, inspection and surveillance as institutional choices. Extends W23, R24. Owner: OS-ECOLOGY.
+- **W38 Pathogen lineages and public-health response (abstract).** Coarse variant classes, aggregate immunity, resistance trends, prevalence, surveillance, trust and coverage; true state separate from reports and belief; case and death accounting once with demography; no sequences, protocols, mechanisms or trait engineering, with bounded editor and debug controls. Extends W16, P19, P27. Owner: OS-ECOLOGY (lineages), OS-POP (compartments), OS-INST (response).
+- **R34 Selective breeding and seed systems.** Project family from material acquisition to trials, validation, multiplication, distribution, adoption and monitoring, at high-level parameters only; adoption constraints; correlated vulnerability from concentration. Extends R2, R17, R31. Owner: OS-PROD (project), OS-ECOLOGY (stock).
+- **R35 Genetic repositories and viability.** Seed banks, gardens, breeding reserves and tissue repositories with physical viable stock, diversity, storage conditions, viability decay, regeneration, redundancy and loss; reference records separate from viable material; rights and access through existing legal systems. Extends W19, K52, E22. Owner: OS-ECOLOGY (stock), OS-INST, OS-LEDGER.
+- **P39 Human ancestry layer.** Aggregate ancestry proportions per population group, outside the cohort key; mixing through matched migration; founder and bottleneck records; unchanged by language shift or assimilation; no gameplay modifiers, rankings or rights. Extends P25, P26. Owner: OS-POP.
+- **K70 Biotechnology capability ecosystem.** Product and process-class capabilities through K50 stages with R-series inputs, facilities, quality, safety regulation and maintenance; designed versus self-sustaining ecosystems; substitutes for extinct lineages as labelled new lineages. Extends K16, K50. Owner: OS-KNOW, OS-PROD.
+
+### Living Linguistic Order
+
+- **P40 Language and variety identity and competence.** Persistent language, variety and modality identities with names and aliases; competence by skill (listen, speak, read, write, terminology), acquisition route and domain as sparse distributions on population groups; overlap-safe counts and bounded joint estimates; institutional competence separate. Generalises P13. Owner: OS-CULTURE (identities), OS-POP (competence).
+- **P41 Linguistic profiles, drift, contact and naming.** Compact generative profiles with dated sound changes, a representative lexicon, borrowings and naming conventions; divergence, continua, asymmetric intelligibility, contact varieties and shift; typed genealogy; stable generated names. Owner: OS-CULTURE.
+- **P42 Writing systems and script literacy.** Script identities with type, signs, direction, orthographies and media; emergence from use; adoption, adaptation, reform and replacement; script-specific literacy, numeracy and scribal skill separate. Extends P11, S11. Owner: OS-CULTURE (scripts), OS-POP (literacy).
+- **K71 Translation and linguistic infrastructure.** Translation and interpretation as projects and services; translations as linked artifacts with method, confidence and omissions; dictionaries, grammars, schools and translation offices; digital tools only with real infrastructure and coverage. Extends K42, K45, K54, D18. Owner: OS-KNOW, OS-INST.
+- **K72 Decipherment.** Staged identification of script, language, signs, lexicon, grammar, texts and claims, each fallible, from evidence such as bilinguals, formulae, names and related languages; no progress from copies. Extends K55, K56. Owner: OS-KNOW.
+- **K73 Literary traditions, canons and movements.** Works, traditions, genres, movements, communities and competing canons; translation, commentary, adaptation, canonisation and reception; no title or canon bonuses. Extends K40, K57, K60, S24, S25. Owner: OS-KNOW, OS-CULTURE.
+- **S41 Linguistic policy, transmission and vitality.** Language arrangements in law separate from teachers, interpreters, curricula, funding, acceptance and enforcement; transmission, vitality and revival as derived conditions; consequences through friction and access. Extends L3, S11, D18. Owner: OS-POLITY (law), OS-POP (transmission).
+
+### Lineage and interface
+
+- **A23 Universal lineage index.** Typed, dated relations over existing identities with valid time, record time and provenance (simulation, scenario assumption, actor claim); domain-owned edges; temporally monotonic descent; access-safe, time-bounded queries; incremental indexes, no transitive closure. Extends N9, N17, X18, K60, P33, X10. Owner: derived index in OS-IDENT.
+- **U15 Campaign Setup and Scenario Studio.** GS-01/V1, GS-01/V2 and GS-01/V4 (owner-approved 27 Nov 2026): setup flow, world browser, timeline and condition builder, objectives and outcome dashboard, branch manager, studio editors, validation and diagnostics. Owner: OS-UI.
+- **U16 Debug Laboratory.** GS-01/V3 (owner-approved 27 Nov 2026): reflection browser, typed editors, event and stream controls, traces, breakpoints, invariant and solver reports, batch and benchmark runs; distinct debug labels. Owner: OS-UI.
+- **U17 Player Authority and Office Portfolio.** WS-C4/V1 (owner-approved 27 Nov 2026): held offices, basis, powers, jurisdiction, term, contests, approvals, delegation, obligations, accounts and the active context; action states direct, proposal-only, contested and unavailable. Owner: OS-UI.
+- **U18 Archaeological Atlas (WS-H2/V2), U19 Atlas of Life and Biological Heritage (WS-H1/V1), U20 Atlas of Languages and Scripts (WS-F1/V1), U21 Atlas of Origins (WS-A3/V1).** Placements owner-approved 27 Nov 2026; knowledge-gated, with DS-02, DS-03, DS-04, DS-05, DS-06 and DS-07 modules and AN-01 to AN-06. Owner: OS-UI.
+
+### Dependencies and loops (inputs to Pass 2b)
+
+Material record from activity (every layer to OS-RECORD, turn end); detection and excavation to knowledge; knowledge and capability back to industry only through K50. Selection and phenotype to yields, markets and migration; trade and transport to invasion and disease; repositories to resilience. Contact and schooling to competence and transmission; competence to administration, trade, diplomacy and research access; translation to knowledge access, never to capability directly. Campaign conditions read every domain and write none. Offices read rights and write only through the command pipeline. Loops are checked for strongly connected components in Pass 2b (Doctrine 23.8).
+
+## V. Technology & Industrial Dependency Registry (owner-directed, 27 Nov 2026)
+
+These nine mechanics implement the TIDR directive. The total is now 489 mechanics. The specification is in the "TIDR Specification (27 Nov)" tab; the engineering is in Doctrine 24; the decisions are ADR-077 to ADR-083. Each entry follows the 21-field template in Pass 2b.
+
+- **A24 Technology & Industrial Dependency Registry service.** A static, content-hashed registry of domains, disciplines, subtrees, technology nodes, recipes, materials with quality bands, parts, equipment classes, facilities, services, standards, discovery models, calibration records, pathways and fixtures. It is a pure read API with six graph views. It owns no live state. Extends K1, K40, R3. Owner: registry service (static content).
+- **K74 Discovery episodes and routes.** Each node has typed discovery routes (empirical, theoretical, observational, engineering, industrial, synthesis, biological, frontier) made of AND groups of OR tokens. There are also four transfer templates: licensed, imported, reverse engineering and documentary. A gated hazard λ = λ0 · Π f accumulates in fixed point against a once-drawn threshold. A crossing advances one K44 or K50 transition. There are no rerolls. Extends K2, K3, K44, K50. Owner: OS-KNOW.
+- **K75 Technology Development Planner.** An advisory planner over the actor's known graph. It returns the cheapest hyperpath to a goal, the critical chain and the effort cost, computed with Knuth's generalised Dijkstra on the AND/OR graph. It never queues work by itself. Extends K1, A-series. Owner: derived view (OS-KNOW read).
+- **K76 Path dependence and transition.** A lock-in index L = installed share × complementarity, and a switching cost covering stranded value, retraining, standards conversion and reservation penalties. Development styles (conventional, solar, nature, cyber, steampunk) are descriptive portfolio scores with no effect on any rate. Extends K1, K15. Owner: derived view (OS-PROD, OS-KNOW read).
+- **R36 Material quality bands and specification matching.** Ordered bands per material and sparse property vectors. Recipe slots name a minimum band. Lowest-acceptable-band allocation is used. Quality gates cap output bands when inputs or metrology fall short. Extends R3, R4. Owner: OS-PROD.
+- **R37 Equipment capability states and the machine-tool bootstrap.** Ten states per equipment class: design, manufacture, import, install, operate, diagnose, maintain, repair, refurbish and reproduce. Each state has its own requirements, and holding one state never implies another. Tolerance classes run from T1 to T6. Self-reproduction can rise at most one class per generation, and only with metrology. Imported precision equipment depends on spares and vendor service. Extends K50, R21, R27. Owner: OS-PROD.
+- **R38 Service catalogue and reservation.** Facilities consume services: electricity at three qualities, water, ultrapure water, gases, cryogenics, transport, testing, regulatory release, spares, vendor service, computing, telecoms, dating and translation. A service is booked per interval against provider capacity, never as a stock. Embargoes remove contract-gated services. Extends R-series, E-series. Owner: the providing owner.
+- **R39 Interface standards and conversion.** Standards covered: power frequency, DC distribution, rail gauge, screw thread, weights and measures, containers, network protocols, pharmacopoeia and writing system. Incompatibility costs conversion, efficiency or transshipment; it never forbids. Standards feed lock-in (K76). Extends D-series, L-series. Owner: OS-INST (standard bodies) and the adopting owners.
+- **U22 WS-E1/V1 The Great Technology & Industrial Dependency Tree.** The showcase view of WS-E1. It has seven modes: Atlas, Disciplines & Subtrees, Pathways, Industrial Dependencies, Infrastructure Readiness, Comparison and Knowledge Frontiers. It has four semantic zoom levels, a precomputed deterministic layout and truth-isolated content. Visibility mode is pending OD-15. Extends U-series, WS-E1. Owner: OS-UI.
 
 ## S. Next pass
 
