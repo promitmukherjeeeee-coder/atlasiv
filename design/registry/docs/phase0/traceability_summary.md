@@ -25,7 +25,7 @@ No mechanic is implemented or calibrated; columns say so explicitly.
 | OS-HAZARD | 4 | 2 | 2 | 0 | 3 | 1 | 0 | Pass 3 |
 | OS-HYDRO | 5 | 5 | 0 | 0 | 3 | 2 | 0 | Pass 4 |
 | OS-IDENT | 2 | 0 | 2 | 0 | 1 | 0 | 2 | Pass 2 |
-| OS-INFO | 10 | 6 | 4 | 0 | 4 | 2 | 1 | Pass 2 |
+| OS-INFO | 10 | 6 | 4 | 0 | 5 | 2 | 1 | Pass 2 |
 | OS-INST | 46 | 22 | 24 | 0 | 6 | 8 | 3 | Pass 5 |
 | OS-KNOW | 54 | 27 | 27 | 0 | 8 | 5 | 3 | Pass 7a |
 | OS-LEDGER | 14 | 8 | 6 | 0 | 11 | 12 | 5 | Pass 3 |
@@ -41,5 +41,5 @@ No mechanic is implemented or calibrated; columns say so explicitly.
 | OS-TERRAIN | 5 | 4 | 1 | 0 | 1 | 1 | 2 | Pass 2 |
 | OS-TIME | 14 | 10 | 4 | 0 | 4 | 7 | 3 | Pass 1 |
 | OS-TRANSPORT | 7 | 5 | 2 | 0 | 6 | 5 | 2 | Pass 3 |
-| OS-UI | 27 | 5 | 22 | 0 | 1 | 1 | 1 | Pass 10 |
+| OS-UI | 27 | 5 | 22 | 0 | 2 | 1 | 1 | Pass 10 |
 | STATIC | 3 | 0 | 0 | 3 | 0 | 0 | 0 | Pass 2 |

@@ -33,7 +33,8 @@ entities:
     f.place.kind: "-|F|enum:zone/province/admin_region/development_area/district/site/footprint/route|-|enum|R|N|A|R", f.place.geometry_version: "-|F|ref:ENT-GEOMETRY_VERSION|-|existing|R|E|A|R",
     f.place.parent: "-|F|ref:ENT-PLACE|-|acyclic|O|E|A|R", f.place.ancestry: "-|H|set:ENT-PLACE|-|predecessors on split or merge|O|E|A|R"}}
   ENT-GEOMETRY_VERSION: {owner: OS-IDENT, rep: RC-REC, key: id, keywords: [geometry, cartography, map], fields: {
-    f.geom.shape: "-|F|struct:Polygon|m2|valid, non-self-intersecting|R|N|A|R", f.geom.valid_from: "-|F|clock|timestamp|-|R|N|A|R", f.geom.source: "-|F|enum:generated/licensed/reconstructed/authored|-|enum|R|N|P|S"}}
+    f.geom.shape: "-|F|struct:Polygon|m2|valid, non-self-intersecting|R|N|A|R", f.geom.valid_from: "-|F|clock|timestamp|-|R|N|A|R", f.geom.source: "-|F|enum:generated/licensed/reconstructed/authored|-|enum|R|N|P|S",
+    f.geom.kind: "-|D|enum:polygon/multipolygon/line/point|-|enum (cartography G0, 30 Nov 2026)|R|N|A|R", f.geom.topology_ref: "-|F|int64|-|shared-arc topology version; full model in Pass 2|O|N|P|R"}}
   ENT-ZONE_PHYSICAL: {owner: OS-TERRAIN, rep: RC-IND, key: zone place id (750 zones), keywords: [terrain, soil, tectonic, sea level, elevation, deposit], fields: {
     f.zone.elevation_m: "-|F|int64|-|-11000..9000|R|T|O|R", f.zone.terrain_class: "-|D|enum:plain/hill/mountain/wetland/desert/coast/ice|-|enum|R|T|O|R",
     f.zone.soil_class: "-|D|enum:poor/medium/fertile/saline/degraded|-|enum|R|T|O|R", f.zone.land_area: "-|F|fx64|ha|> 0, sum of children equals parent|R|T|A|R"}}

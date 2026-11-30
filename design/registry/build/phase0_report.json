@@ -1,11 +1,11 @@
 {
  "counts": {
   "entities": 57,
-  "fields": 235,
+  "fields": 237,
   "relationships": 10,
-  "interactions": 76,
+  "interactions": 77,
   "interactions_by_status": {
-   "deferred_model": 14,
+   "deferred_model": 15,
    "specified": 62
   },
   "commands": 89,

@@ -4,5 +4,5 @@ $miss = 0
 foreach ($t in $req) { if (Get-Command $t -ErrorAction SilentlyContinue) { "OK   $t" } else { "MISS $t (required)"; $miss = 1 } }
 foreach ($t in $opt) { if (Get-Command $t -ErrorAction SilentlyContinue) { "OK   $t" } else { "skip $t (needed later)" } }
 if (-not $env:GODOT_BIN) { 'note: set GODOT_BIN and GODOT_PATH to the Godot .NET editor executable' }
-python -c "import yaml" 2>$null; if ($LASTEXITCODE) { 'MISS pyyaml (pip install pyyaml)'; $miss = 1 }
+python -c "import yaml, numpy" 2>$null; if ($LASTEXITCODE) { 'MISS python packages (pip install pyyaml numpy shapely)'; $miss = 1 }
 exit $miss

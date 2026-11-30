@@ -1,6 +1,6 @@
 # Pass 1 amendment, 28 Nov 2026 (J7 detail and test toolset)
 
-Source: design/registry/docs/Toolset_and_Roadmap_Amendment_28Nov2026.md, section 2. Phase 0 records: design/registry/specs/phase0/world_state.yaml#ENT-STANDING_ORDER, commands.yaml (CMD-ORDER-*, PROC-ORDER-EXPIRY), invariants.yaml#INV-TIME-03.
+Phase 0 records: design/registry/specs/phase0/world_state.yaml#ENT-STANDING_ORDER, commands.yaml (CMD-ORDER-*, PROC-ORDER-EXPIRY), invariants.yaml#INV-TIME-03. The cartography amendment of 30 Nov 2026 does not change Pass 1.
 
 ## 2. Effect on Pass 1
 

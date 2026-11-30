@@ -8,6 +8,8 @@ owner_decisions:
   - {id: OD-19, topic: P8 adjacency interpretation, proposed: "fixed bonus is a local development-suitability statistic; physical deliveries counted separately; never double-counted with R33", status: needs owner confirmation, decide_by: Pass 3, blocks_job7: false}
   - {id: OD-20, topic: Placement classes PC-URB..PC-MOB, proposed: "six classes; remote development needs rights, access and authority and creates no settlement by itself", status: needs owner confirmation, decide_by: Pass 4, blocks_job7: false}
   - {id: OD-21, topic: Adopt ADR-085 to ADR-087 (Phase 0 specs as documents B and D; TIDR compact authoring format; toolset), proposed: adopt, status: needs owner approval, decide_by: before Pass 2, blocks_job7: false}
+  - {id: OD-22, topic: "Projection ratification: ALPMP v0.1 16:9 (43,440 x 24,435) versus ADR-050 12:7 (43,200 x 25,200) and alternatives", proposed: "decide at step P-R after a full-globe land-weighted comparison (design/cartography/docs/G0_Audit_and_Gate_Plan.md section 4)", status: open, decide_by: "P-R on the data track; no later than the start of Pass 10", blocks_job7: false}
+  - {id: OD-23, topic: "Adopt ADR-088 (cartography package v2.0 as the Pass 10 U13 input; gate placement) and ADR-089 (MAP-01..16 as sub-tests of UR-09/UR-10)", proposed: adopt, status: needs owner approval, decide_by: before Pass 2, blocks_job7: false}
 specification_items:
   - {id: UNR-D-01, topic: supply-chain cascade solver inside E4, pass: Pass 3, blocks_job7: false}
   - {id: UNR-D-02, topic: market settlement in phase versus turn-end, pass: Pass 7b, blocks_job7: false}
@@ -18,6 +20,15 @@ specification_items:
   - {id: OPEN-06, topic: prices, working capital and insolvency runtime, pass: Pass 7b, blocks_job7: false}
   - {id: OPEN-07, topic: families below plan (COMP, COMM, ENVI, AERO) - add only where coupling shows gaps, pass: Pass 8, blocks_job7: false}
   - {id: OPEN-08, topic: EL4CTEO Godot Agent Skills - source not located by web search on 28 Nov 2026; owner to supply repository URL, pass: toolset setup, blocks_job7: false}
+  - {id: CARTO-01, topic: "G3-a global natural data: Natural Earth 1:10m/1:50m/1:110m, HydroSHEDS, Copernicus DEM GLO-90, ESA WorldCover; immutable staging with URL, date, licence, checksum", pass: "data track after Gate 1 (needed by P-R and Prototype P1)", blocks_job7: false}
+  - {id: CARTO-02, topic: "G3-p palaeogeography for 10,000 BCE: sea level, ice, coastlines, rivers, climate, vegetation, soils with uncertainty; coarse zone-level set first", pass: "coarse set before Pass 4 Prototype P1; full audited set before Gate 3", blocks_job7: false}
+  - {id: CARTO-03, topic: "G3-m modern full-resolution fixture (Kolkata): dated OSM PBF, riverbanks, building footprints, networks, municipal geometry, DEM, land cover, 9 control points", pass: "data track before Pass 10 G4", blocks_job7: false}
+  - {id: CARTO-04, topic: "G1-b C# geospatial kernel: geometry types, projection interface, LUT parity with build/projection_evaluation.json, seam splitting, geodesics, topology", pass: Pass 2, blocks_job7: false}
+  - {id: CARTO-05, topic: "G2 renderer skeleton in Godot on coarse fixtures (the roadmap's early small tiled-renderer test)", pass: "Prototype P2 (Gate 2), before Pass 10", blocks_job7: false}
+  - {id: CARTO-06, topic: "licence audit: GSHHG/WDBII (Basemap data), Natural Earth, OSM ODbL derivative obligations, Copernicus, ESA WorldCover", pass: "before any data is redistributed (G3) and again at G6", blocks_job7: false}
+  - {id: CARTO-07, topic: "commit the Interface Architecture Registry file listing the six compositions, 18 filter families and 12 expressions (U13 counts confirmed, names not in repo)", pass: before Pass 10, blocks_job7: false}
+  - {id: CARTO-08, topic: "verify province counts (~15,000, 20,000 envelope) cited by the package against the Final Master Vision", pass: Pass 2, blocks_job7: false}
+  - {id: CARTO-09, topic: "geometry schema extension: line/polygon hydrography, riverbanks, shared-arc topology model, network levels (bridges, tunnels)", pass: Pass 2, blocks_job7: false}
 calibration:
   - {id: CAL-OPEN-01, topic: writing and printing emerge too early in the simplified discovery pre-check, pass: Gate 1 prototype then Pass 7a, blocks_job7: false}
   - {id: CAL-OPEN-02, topic: all 1,026 recipe quantity sets are provisional abstractions, pass: data and calibration pass after Pass 9, blocks_job7: false}

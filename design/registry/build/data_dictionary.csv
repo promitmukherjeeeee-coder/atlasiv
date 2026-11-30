@@ -90,8 +90,10 @@ f.formation.equipment,ENT-FORMATION,OS-MIL,fact,struct:AssetBundle,unit,held as 
 f.formation.location,ENT-FORMATION,OS-MIL,fact,ref:ENT-PLACE,-,existing,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-DEPLOY
 f.formation.personnel,ENT-FORMATION,OS-MIL,fact,int64,person,drawn from cohorts; conserved,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-DEMOBILISE CMD-MIL-MOBILISE IC-MIL-POP-01 IC-POP-MIL-01
 f.formation.supply,ENT-FORMATION,OS-MIL,fact,fx64,t,>= 0,required,phase_stage,objective (OS-INFO projection for actors),replay_critical,CMD-MIL-RESUPPLY IC-PROD-MIL-01
+f.geom.kind,ENT-GEOMETRY_VERSION,OS-IDENT,definition_ref,enum:polygon/multipolygon/line/point,-,"enum (cartography G0, 30 Nov 2026)",required,creation_only,public,replay_critical,
 f.geom.shape,ENT-GEOMETRY_VERSION,OS-IDENT,fact,struct:Polygon,m2,"valid, non-self-intersecting",required,creation_only,public,replay_critical,
 f.geom.source,ENT-GEOMETRY_VERSION,OS-IDENT,fact,enum:generated/licensed/reconstructed/authored,-,enum,required,creation_only,privileged,significant_history,
+f.geom.topology_ref,ENT-GEOMETRY_VERSION,OS-IDENT,fact,int64,-,shared-arc topology version; full model in Pass 2,optional,creation_only,privileged,replay_critical,
 f.geom.valid_from,ENT-GEOMETRY_VERSION,OS-IDENT,fact,clock,timestamp,-,required,creation_only,public,replay_critical,
 f.hazard.episode_key,ENT-HAZARD_EPISODE,OS-HAZARD,fact,int128,-,ADR-006,required,creation_only,privileged,replay_critical,
 f.hazard.footprint,ENT-HAZARD_EPISODE,OS-HAZARD,fact,set:ENT-PLACE,-,existing,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,PROC-HAZARD
@@ -222,7 +224,7 @@ f.treaty.parties,ENT-TREATY,OS-DIPLO,fact,set:ENT-POLITY,-,>= 2,required,creatio
 f.treaty.state,ENT-TREATY,OS-DIPLO,fact,enum:lifecycle,-,-,required,transaction_or_event,public,replay_critical,CMD-DIPLO-PROPOSE CMD-DIPLO-RATIFY CMD-DIPLO-RECOGNISE CMD-DIPLO-TERMINATE
 f.treaty.terms,ENT-TREATY,OS-DIPLO,commitment,struct:TreatyTerms,-,typed obligations,required,transaction_or_event,objective (OS-INFO projection for actors),replay_critical,CMD-DIPLO-PROPOSE
 f.ui.notifications_seen,ENT-UI_STATE,OS-UI,fact,set:ENT-EVENT_RECORD,-,-,optional,transaction_or_event,privileged,derived_rebuildable,PROC-UI
-f.ui.view_state,ENT-UI_STATE,OS-UI,fact,struct:ViewState,-,never read by simulation,optional,transaction_or_event,privileged,derived_rebuildable,IC-INFO-UI-01 PROC-UI
+f.ui.view_state,ENT-UI_STATE,OS-UI,fact,struct:ViewState,-,never read by simulation,optional,transaction_or_event,privileged,derived_rebuildable,IC-INFO-UI-01 IC-INFO-UI-02 PROC-UI
 f.water.inflow,ENT-WATER_BODY,OS-HYDRO,fact,fx64,ML,>= 0 per turn,required,turn_end_stage,objective (OS-INFO projection for actors),aggregated,IC-CLIMATE-HYDRO-01
 f.water.quality_class,ENT-WATER_BODY,OS-HYDRO,definition_ref,enum:raw/potable/ultrapure/waste,-,enum,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,IC-PROD-HYDRO-01
 f.water.storage,ENT-WATER_BODY,OS-HYDRO,fact,fx64,ML,>= 0,required,turn_end_stage,objective (OS-INFO projection for actors),replay_critical,process:OS-HYDRO

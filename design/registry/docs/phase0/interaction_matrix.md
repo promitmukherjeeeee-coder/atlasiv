@@ -16,7 +16,7 @@ Rows are sources, columns recipients. Cells list interaction types with edge cou
 | **HAZARD** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PHY |  |  |  | PHY |  |  | PHY |  |
 | **HYDRO** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | MAT |  |  |  |  |  |  |  |
 | **IDENT** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PHY |  |  |  |  |
-| **INFO** | INF |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | INF |
+| **INFO** | INF |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | INF2 |
 | **INST** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | RGT |  |  |  |  |  | AUT |  |  |  |  | AUT |  |  |
 | **KNOW** |  | TRG |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CAP | CAP |  |  |  |  |  |  |  |
 | **LEDGER** |  |  |  |  |  |  |  |  |  |  |  |  |  | FIN |  |  |  | FIN |  | BEH |  | FIN | FIN |  | RGT |  |  |  |  |
@@ -104,6 +104,7 @@ Rows are sources, columns recipients. Cells list interaction types with edge cou
 | IC-INFO-AI-01 | OS-INFO → OS-AI | INF | P2 | specified | Pass 5 |
 | IC-AI-TIME-01 | OS-AI → OS-TIME | BEH | P2 | specified | Pass 5 |
 | IC-INFO-UI-01 | OS-INFO → OS-UI | INF | P11 | specified | Pass 10 |
+| IC-INFO-UI-02 | OS-INFO → OS-UI | INF | P11 | deferred_model | Pass 10 |
 | IC-TIME-EVENT-01 | OS-TIME → OS-EVENT | HIS | P10 | specified | Pass 6 |
 | IC-EVENT-OBS-01 | OS-EVENT → OS-OBS | HIS | E9 | specified | Pass 7e |
 | IC-CAMPAIGN-TIME-01 | OS-CAMPAIGN → OS-TIME | TRG | P1 | specified | Pass 2 |

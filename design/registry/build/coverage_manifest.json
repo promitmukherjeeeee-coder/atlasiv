@@ -4035,19 +4035,19 @@
   },
   {
    "members": [
-    "atmospheric_steam_engine",
-    "boiler_making",
-    "boring_mill",
-    "rolling_mill",
-    "steam_engine_rotary"
+    "dynamo",
+    "electric_motor_dc"
    ],
    "status": "bootstrapped_loop",
    "science_only": false
   },
   {
    "members": [
-    "dynamo",
-    "electric_motor_dc"
+    "atmospheric_steam_engine",
+    "boiler_making",
+    "boring_mill",
+    "rolling_mill",
+    "steam_engine_rotary"
    ],
    "status": "bootstrapped_loop",
    "science_only": false
