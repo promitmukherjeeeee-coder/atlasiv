@@ -45,9 +45,9 @@ No owner was added. OS-RECIPE and OS-INDUSTRY were not invented.
 - 8 campaign modes;
 - an explicit coverage register of remaining content by pass.
 
-**Decision P0-01 (DC3).** P8 adjacency is a local development-suitability statistic. Physical deliveries are accounted separately, so one pair of places is never counted twice under R33. This is the directive's proposed interpretation and needs owner confirmation; it is recorded as **OD-19**.
+**Decision P0-01 (DC3).** P8 adjacency is a local development-suitability statistic. Physical deliveries are accounted separately, so one pair of places is never counted twice under R33. Owner-confirmed 30 Nov 2026 (**OD-19**).
 
-**Decision P0-02 (DC3).** The placement classes extend older wording. The classes affected are remote development (PC-REM) and network-dependent placement (PC-NET). This is recorded as **OD-20** for owner confirmation. Until then, existing settlement rules apply.
+**Decision P0-02 (DC3).** The placement classes extend older wording. The classes affected are remote development (PC-REM) and network-dependent placement (PC-NET). Owner-confirmed 30 Nov 2026 (**OD-20**).
 
 ## 3. World-State Schema, document B (WP 1A)
 

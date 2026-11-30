@@ -97,7 +97,7 @@ Rules for every step:
 
 **Projection ratification** (OD-22, step P-R)
 
-ADR-050 keeps its 12:7 target until you ratify. G1-a already shows:
+**Owner decision, 30 Nov 2026 (OD-22):** ADR-050's 12:7 canvas (43,200 x 25,200) is kept, with ALPMP as the projection. ALPMP is re-derived for 12:7 in G1-b (CARTO-04, Pass 2), with pole endpoint 7*pi/12, d1 about 1.2296 and a new lookup table. Maximum zoom is the Z11 Web Mercator equivalent, about 12.1x. P-R now verifies this choice: the MAP tests plus the 10,000 BCE palaeogeography topology tests. The G1-a findings behind the decision:
 - The ALPMP construction admits a 12:7 canvas: the polar derivative becomes 1.230 instead of 1.146.
 - On the package's own land objective (shape plus a quarter of area distortion), computed on coarse Old-World land, the 12:7 variant scores slightly better (0.392) than the packaged 16:9 version (0.415). Winkel Tripel scores 0.393; Equal Earth scores worst of the full-globe candidates, 0.512, because it has the most shape distortion.
 - Capped Mercator scores lowest on that objective (0.14 to 0.16) only because it is conformal. It inflates polar areas enormously and drops polar caps; the 12:7 cap at 71.8° would drop 4.9% of the sphere's area. The objective alone is therefore not enough: P-R must use several criteria (maximum area ratio, polar coverage, seam, picking, labels and memory).
@@ -134,7 +134,7 @@ Full metrics are in `docs/projection_evaluation.md` and `build/projection_evalua
 
 **ADR-089 (proposed):** MAP-01 to MAP-16 are sub-tests of UR-09 and UR-10. They are never marked passed without being run.
 
-**ADR-050 amendment:** pending OD-22. The candidates are listed in section 4. The decision is due before Pass 10.
+**ADR-050 amendment:** decided 30 Nov 2026 (OD-22): 12:7 canvas with ALPMP re-derived for 12:7. The re-derivation is due in Pass 2 (CARTO-04).
 
 ## 7. Risks
 
