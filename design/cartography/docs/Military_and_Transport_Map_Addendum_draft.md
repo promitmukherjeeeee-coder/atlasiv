@@ -31,16 +31,20 @@ This note covers how armies, fleets and transport appear on the main map. It add
 
 - Markers are engraved, standard-style symbols in the atlas look. They are never sprites.
 - Each marker shows a strength bar, the commander's banner and supply status.
-- Marker style follows the formation's own organisation and equipment, not the calendar date, because dates are never gates: banner tokens for early armies, regimental standards for early modern ones, and NATO-style counters for modern ones.
+- Marker style follows the formation's own organisation and equipment, not the calendar date, because dates are never gates: banner tokens for early armies, regimental standards for early modern ones, and NATO-style counters for modern ones (owner-decided 30 Nov 2026).
+- Besides its marker, an army has engraved map details that show what it is doing, drawn in the same engraved style as the rest of the map: for example camp tents, a column on the road, siege lines or earthworks.
 - Fleets get a small hull outline.
 - When zoomed out, formations merge into one army marker per theatre. When zoomed in, they split back into formations. Merging changes only what is drawn; it never merges anything in the simulation.
 
-### 3.2 Movement
+### 3.2 Movement: the map is repainted, never animated
+
+Owner-decided 30 Nov 2026: no formation moves on screen in real time.
 
 - Planned routes show as dashed arrows, with expected arrival dates taken from the forecast (X14). They are previews only.
-- During the turn presentation, markers move along the paths they actually took, driven by the committed movement events, so a march, a retreat or an interception plays out on the map. This builds on U24.
-- The last turn's movements can be replayed, and a whole war can be shown as a timelapse (U24, X12).
-- Foreign formations move on screen only as the player's own reports describe them.
+- Movement is shown as changes to the map picture, not as motion. Each time a committed movement event records a new position or activity, the map is repainted: the army's marker is drawn at its new position, and its engraved details change to match (for example from camp tents, to a column on the road, to siege lines on arrival).
+- This happens at each recorded step during the move and again when the move completes. Nothing glides, slides or tweens between positions; each picture is a still map detail.
+- The last turn's changes can be stepped through, and a whole war can be shown as a timelapse of still pictures (U24, X12).
+- Foreign formations are repainted only as the player's own reports place them.
 
 ### 3.3 Trains, ships and caravans: flows, not vehicles
 
@@ -66,7 +70,7 @@ The four corrections made to the original proposal:
 1. **Wrong reports come only from the simulation** (section 3.4). Mistaken sightings appear only where the intelligence system holds a mistaken belief. The renderer never invents them and draws no random numbers.
 2. **No invented quantities.** "10,000 tonnes per glyph" was an invented value. Under CLAUDE.md rule 8, the quantity per glyph is a named placeholder marked CALIBRATE, and it scales with the zoom level (section 5).
 3. **The animated-glyph cap is a new rule.** The package requires batching, not a cap, and calls its limits budget suggestions. The cap is proposed here as new, with a placeholder value (section 3.5).
-4. **Movement animation builds on U24.** Animating between turns, replaying the last turn and the timelapse already exist in U24 and X12. This addendum adds only what is new: marker styles, marker merging, flow lines and movement shown during the turn presentation.
+4. **Movement display builds on U24.** Showing changes between turns, replaying the last turn and the timelapse already exist in U24 and X12. This addendum adds only what is new: marker styles, engraved army details, marker merging, flow lines and step-by-step repainting during a move. Following the owner's decision (section 3.2), army movement is never animated.
 
 Also required by the package (specification 04, functional grammar):
 - Every new symbol (army and fleet markers, hull outlines, travelling vehicle glyphs) must pass the package's legibility tests and appear in the legend before use ("legend parity").
@@ -81,7 +85,11 @@ Also required by the package (specification 04, functional grammar):
 | `MARKER_MERGE_THRESHOLD[zoom]` | Screen spacing at which formations merge into one marker |
 | `LAST_SEEN_FADE` | How quickly a last-seen foreign position fades with age |
 
-## 6. Open questions for the owner
+## 6. Owner decisions and open questions
 
-- Should NATO-style counters be used in the modern period, or a game-specific engraved counter set in the same spirit?
-- Should the turn presentation show movement for every formation, or only for formations the player selects or that are involved in an engagement?
+Decided 30 Nov 2026:
+- Modern armies use NATO-style counters.
+- No formation moves on screen. Army markers and engraved army details are repainted at each recorded step and on arrival, never animated (section 3.2).
+
+Open:
+- Should transport glyphs (section 3.3) and U24's between-turn changes (borders, coastlines, rivers, forests, cities) follow the same rule, repainted in steps and never animated?
