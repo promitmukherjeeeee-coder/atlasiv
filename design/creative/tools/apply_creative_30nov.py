@@ -1,7 +1,15 @@
 """One-off, idempotent: records the owner decisions of 30 Nov 2026 (creative content, religious and
 politico-religious order, story arcs, language engine) in the ATLASIV repository. Run from the repository root.
-Safe to run more than once: every step checks whether it was already applied, and sections from an earlier version are replaced. Prints APPLIED, UPDATED, ALREADY or SKIPPED per step."""
-import os, re, sys
+Safe to run more than once: every step checks whether it was already applied, and sections from an earlier version are replaced. Prints APPLIED, UPDATED, ALREADY or SKIPPED per step.
+
+RETIRED 30 Nov 2026 on the owner's instruction. It has been applied, and running it again would revert later
+amendments (for example U24, amended for CARTO-10). The guard below stops it before it touches any file.
+Kept only as a record of what was applied."""
+import sys
+sys.exit('apply_creative_30nov.py is retired: it was applied once on 30 Nov 2026 and must not run again. '
+         'Running it would revert later amendments (for example U24, amended for CARTO-10). Nothing was changed.')
+
+import os, re
 import yaml
 
 def rd(p): return open(p, encoding='utf-8').read()

@@ -8,3 +8,6 @@ Design content, not engine code. Owner decisions OD-25 to OD-50 (Decision Ledger
 
 Check: `python3 design/creative/tools/check_creative.py design/creative design/registry`
 Regenerate Creative 04 after registry changes: `python3 design/creative/tools/build_encyclopaedia.py design/registry/build/tidr_registry.json design/registry/specs/phase0/amcr.yaml design/creative/ATLASIV_Creative_04_Encyclopaedia.md design/creative/ATLASIV_Creative_04_Encyclopaedia.md`
+Do not run `tools/apply_creative_30nov.py`. It was a one-off, applied on 30 Nov 2026, and is retired: it now stops before touching any file, because running it again would revert later amendments such as U24 (CARTO-10).
+
+The repository copy of Creative 03 section 14 (Spectacle) was edited on 30 Nov 2026, on the owner's instruction, to match the two-layer map rule (CARTO-10). It therefore differs from the owner's uploaded source until the owner issues the next version.

@@ -1,6 +1,6 @@
 # Map layers and change: engraved cartography is repainted, overlays may animate (draft addendum)
 
-Draft, 30 Nov 2026. The owner approved saving this as a draft design note. It is not binding until the owner confirms it. It is tracked as **CARTO-10** in `design/registry/registries/outstanding.yaml` and is scheduled for the Pass 10 map stage (gates G4 and G5), together with the WS-G3 Military Grand Command interface. Under CLAUDE.md rule 15, no map, projection or client work starts before that gate.
+Draft, 30 Nov 2026; owner-confirmed the same day, including the layer classification in section 3.3. The owner first approved saving this as a draft design note. It is tracked as **CARTO-10** in `design/registry/registries/outstanding.yaml` and is scheduled for the Pass 10 map stage (gates G4 and G5), together with the WS-G3 Military Grand Command interface. Under CLAUDE.md rule 15, no map, projection or client work starts before that gate.
 
 The note began as an addendum on how armies, fleets and transport appear on the main map. With the owner's decisions of 30 Nov 2026 it now also sets how the whole map is layered and how it shows change (section 3). It adds to the cartography package v2.0 and to U24 (Spectacle and change visualisation). It changes no simulation rule: everything here is presentation, drawn from committed records, and never changes the world hash.
 
@@ -60,7 +60,7 @@ Owner-decided 30 Nov 2026. This rule is the visual style of the whole map.
 - Labels on overlays (for example "+6,400/yr" on a migration arrow, or "~58,000" on a reported enemy corps) come from records and estimates the viewer actually holds, never from hidden truth.
 - Order previews stay non-mutating: drawing them never changes the game.
 
-### 3.3 Which layer each element belongs to (proposed classification)
+### 3.3 Which layer each element belongs to (owner-confirmed 30 Nov 2026)
 
 | Element | Engraved map (never animated, repainted) | Overlay (may animate where marked) |
 |---|---|---|
@@ -80,7 +80,7 @@ Owner-decided 30 Nov 2026. This rule is the visual style of the whole map.
 | Intelligence: reported positions, estimated areas, confidence | none | static; last-seen positions drawn fainter as reports age |
 | Grid index, scale bar, legend, labels | yes | none |
 
-The classification is a proposal for Pass 10. Any element moves between columns only with the owner's agreement.
+The owner confirmed this classification on 30 Nov 2026, and it applies from the Pass 10 map stage. Any element moves between columns only with the owner's agreement.
 
 ### 3.4 Sequence when something changes
 
@@ -170,7 +170,7 @@ Decided 30 Nov 2026:
 - Facts with an overlay may also be painted statically into the engraved map, for example an army's camp or column, and repainted as they change.
 - When something changes, the overlay shows the change first, then the engraved map is repainted (section 3.4).
 - The player's pan and zoom stay smooth; automatic camera moments are an instant re-centring or a clickable prompt.
-- U24 is amended to match.
+- U24 is amended to match, and so is the matching text in Creative 03 section 14.
+- The layer classification in section 3.3 is confirmed as proposed.
 
-Open:
-- Confirm the layer classification in section 3.3, or move elements between layers.
+Open: none. The quantities in section 5 remain placeholders, to be calibrated in Pass 10.
