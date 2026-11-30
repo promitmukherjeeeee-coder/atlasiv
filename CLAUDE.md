@@ -28,6 +28,7 @@ Out of scope: the world state store and identifiers (Pass 2), ledgers and solver
 - Registry and specifications: `python3 design/registry/tools/build.py`, then `census.py`, `phase0_validate.py`, `negative_tests.py` and `reference_checks.py`.
 - Everything at once: `scripts/verify_all.sh` (or `scripts/verify_all.ps1` on Windows).
 - Cartography (design-side): `python3 design/cartography/tools/verify_package.py` and `python3 design/cartography/tools/projection_eval.py`.
+- Creative content: `python3 design/creative/tools/check_creative.py design/creative design/registry`. After any registry change, regenerate the encyclopaedia with `design/creative/tools/build_encyclopaedia.py` (usage in `design/creative/README.md`).
 
 ## Hard rules
 
@@ -52,7 +53,7 @@ Out of scope: the world state store and identifiers (Pass 2), ledgers and solver
 12. Tests. Use the project's existing test framework, FsCheck for properties and BenchmarkDotNet for performance. Never report a test as passing unless it ran. Godot client tests (later passes) use GdUnit4Net.
 13. Scope. Implement only the job asked for.
 14. Content safety. Hazardous domains stay at a strategic, abstract level: weapons, pathogens, nuclear processing and cyber. FTL is fictional.
-15. **Cartography.** Do no map, projection or Godot client work unless the job names a cartography gate (G1-b in Pass 2, G2 at Prototype P2, G4 and G5 in Pass 10). Never take geography from concept art or screenshots. ADR-050 stays at 12:7 until the owner ratifies a projection (OD-22).
+15. **Cartography.** Do no map, projection or Godot client work unless the job names a cartography gate (G1-b in Pass 2, G2 at Prototype P2, G4 and G5 in Pass 10). Never take geography from concept art or screenshots. ADR-050 is 12:7, with ALPMP re-derived for 12:7 in Pass 2 (OD-22, decided 30 Nov 2026).
 
 ## Working method for each job
 
@@ -92,3 +93,4 @@ scripts/                   verification scripts
 ```
 
 - `design/cartography/`: the in-game map directive (package v2.0, kept verbatim in `package_v2.0/`), its G0 audit and gate plan, and design-side validation tools. The map is **not** part of Pass 1.
+- `design/creative/`: creative content (language seeds, culture and religion archetypes, personas, great works, event catalogue, dilemmas, story arcs, encyclopaedia) and its tools. Design data, not engine code.
