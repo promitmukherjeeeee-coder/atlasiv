@@ -4,7 +4,7 @@
    "no": 1,
    "check": "canonical documents and registries in durable files",
    "status": "pass",
-   "evidence": "20/20 present; not yet inside a git repository (owner commits on copy)"
+   "evidence": "20/20 present"
   },
   {
    "no": 2,
@@ -28,7 +28,7 @@
    "no": 5,
    "check": "outstanding decisions recorded individually with responsible pass",
    "status": "pass",
-   "evidence": "30 records; missing pass: none"
+   "evidence": "31 records; missing pass: none"
   },
   {
    "no": 6,
@@ -40,7 +40,7 @@
    "no": 7,
    "check": "development environment installed, configured and tested",
    "status": "pass (this machine only)",
-   "evidence": "dotnet 8.0.134; C# reference build+run ok; Godot, VS Code, Claude Code, MCP and graphics tools: run scripts/verify_environment on the owner machine"
+   "evidence": "dotnet 10.0.404; C# reference build+run ok; Godot, VS Code, Claude Code, MCP and graphics tools: run scripts/verify_environment on the owner machine"
   },
   {
    "no": 8,

@@ -117,4 +117,4 @@ if __name__ == '__main__':
     st = sorted(res['steam_engine_rotary']); med = st[len(st)//2] + 10000
     print(f"CAL-009 years from 10,000 BCE to rotary steam: median {med:.0f} (target 9,000 to 13,000)")
     json.dump({'runs': runs, 'targets': out, 'ftl_duration_median': ftl[len(ftl)//2] if ftl else None, 'steam_years_median': med},
-              open(os.path.join(ROOT, 'build', 'calibration_precheck.json'), 'w'), indent=1)
+              open(os.path.join(ROOT, 'build', 'calibration_precheck.json'), 'w', encoding='utf-8', newline='\n'), indent=1)

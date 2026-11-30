@@ -25,7 +25,7 @@ for d in ('content', 'registries', 'specs', 'tools', 'docs'):
     for dp, _, fs in os.walk(os.path.join(ROOT, d)):
         if '__pycache__' in dp: continue
         for f in sorted(fs):
-            p = os.path.join(dp, f); canon.append((os.path.relpath(p, ROOT), hashlib.sha256(open(p, 'rb').read()).hexdigest()))
+            p = os.path.join(dp, f); canon.append((os.path.relpath(p, ROOT).replace(os.sep, '/'), hashlib.sha256(open(p, 'rb').read()).hexdigest()))
 schemas = {}
 for p in ('specs/phase0/manifest.yaml', 'specs/phase0/amcr.yaml', 'specs/phase0/world_state.yaml', 'specs/phase0/interactions.yaml', 'specs/phase0/commands.yaml', 'specs/phase0/events.yaml', 'specs/phase0/invariants.yaml', 'specs/phase0/fixtures.yaml', 'registries/state_ownership.yaml', 'registries/outstanding.yaml'):
     schemas[p] = (yaml.safe_load(open(os.path.join(ROOT, p))) or {}).get('schema')
@@ -36,7 +36,7 @@ p1, _ = run('tools/phase0_validate.py'); r1 = hashlib.sha256(open(os.path.join(B
 p2, _ = run('tools/phase0_validate.py'); r2 = hashlib.sha256(open(os.path.join(B, 'phase0_report.json'), 'rb').read()).hexdigest()
 others = {t: run(f'tools/{t}.py')[0] for t in ('census', 'negative_tests', 'reference_checks')}
 manifest = {'tidr_content_hash': h1, 'phase0_report_sha256': r1, 'schemas': schemas, 'files': dict(canon)}
-json.dump(manifest, open(os.path.join(B, 'version_manifest.json'), 'w'), indent=1, sort_keys=True)
+json.dump(manifest, open(os.path.join(B, 'version_manifest.json'), 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
 row(2, 'latest version of every specification identifiable', 'pass' if all(schemas.values()) and h1 else 'fail', f'build/version_manifest.json: {len(canon)} files hashed; TIDR {h1}')
 # 3 mechanics: structural representation and traceability
 rep = json.load(open(os.path.join(B, 'phase0_report.json')))
@@ -68,7 +68,7 @@ else:
 # 8 Claude Code can read, modify, compile, execute and test the project
 row(8, 'Claude Code can read, modify, compile, execute and test the project', 'owner-side', 'verified by the first Claude Code step of Job 7 (environment check, dotnet build, dotnet test, scripts/verify_all) on the owner repository')
 auto_fail = [x for x in rows if x['status'] == 'fail']
-json.dump({'rows': rows, 'automated_pass': not auto_fail}, open(os.path.join(B, 'handover_gate.json'), 'w'), indent=1)
+json.dump({'rows': rows, 'automated_pass': not auto_fail}, open(os.path.join(B, 'handover_gate.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
 for x in rows: print(f'{x["no"]}. [{x["status"]}] {x["check"]} - {x["evidence"]}')
 print('HANDOVER GATE:', 'automated checks PASS; owner-side items pending' if not auto_fail else 'FAIL')
 sys.exit(1 if auto_fail else 0)

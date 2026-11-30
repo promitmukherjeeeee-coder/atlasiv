@@ -19,9 +19,9 @@ L.append("\n## Explicit statements that differ from the series rules\n\nIn each 
 L.append("| Mechanic | Series rule | Explicit owner | Statement |\n| --- | --- | --- | --- |")
 for x in d['explicit_vs_rule_differences']: L.append(f"| {x['mechanic']} | {x['rule']} | {x['explicit']} | {x['statement']} |")
 L.append(f"\n## Status\n\nThe {d['counts']['derived']} derived assignments are proposed and need Pass 2b review, together with owned-variable entries at variable level. The decision is ADR-084 (proposed). The full per-mechanic index is in the sub-tab \"Mechanic owner index (generated)\".\n")
-open(os.path.join(ROOT, 'docs', 'owner_register.md'), 'w').write('\n'.join(L))
+open(os.path.join(ROOT, 'docs', 'owner_register.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 M = ["# Mechanic owner index (generated)\n", "Generated from `registries/state_ownership.yaml`. Basis \"explicit\" means the owner is stated in the Mechanics tab; \"derived\" means it follows the series rules and awaits Pass 2b review.\n",
      "| Mechanic | Title | Owner | Basis |", "| --- | --- | --- | --- |"]
 for k, v in d['mechanic_owner_index'].items(): M.append(f"| {k} | {v['title'].replace('|', '/')} | {v['owner']} | {v['basis']} |")
-open(os.path.join(ROOT, 'docs', 'mechanic_owner_index.md'), 'w').write('\n'.join(M) + '\n')
+open(os.path.join(ROOT, 'docs', 'mechanic_owner_index.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(M) + '\n')
 print('written')
