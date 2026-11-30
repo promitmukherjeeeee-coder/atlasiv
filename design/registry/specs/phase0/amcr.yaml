@@ -29,7 +29,7 @@ facility_grammar:   # directive s10: a facility is a composition, not a monolith
   functions: [shelter, storage, processing, assembly, generation, conversion, distribution, treatment, education, care, research, administration, worship, exhibition, defence, exchange, finance, communication, computing, transport_terminal, repair]
   lifecycle: [proposed, authorised, under_construction, partially_commissioned, commissioned, operating, idle, mothballed, damaged, under_repair, converting, decommissioning, ruin, removed]
   lifecycle_owner: OS-SETTLE (structure and site), OS-PROD (installed equipment), OS-PROJ (construction work), OS-RECORD (ruins and surviving remains)
-placement_classes:   # directive s13 proposal; P8 preserved exactly
+placement_classes:   # directive s13; owner-confirmed 30 Nov 2026 (OD-20); P8 preserved exactly (OD-19)
   - {id: PC-URB, name: settlement-dependent urban}
   - {id: PC-LOC, name: settlement-associated local}
   - {id: PC-REG, name: regional or city-authorised}

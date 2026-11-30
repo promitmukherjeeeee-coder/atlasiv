@@ -191,3 +191,17 @@ Checked section by section against the directive. "Designed" means specified at 
 | 18 Data and maths | Doctrine 23 | Designed |
 | 19 Tests | Doctrine 23.10 | Specified |
 Known limits of this stage. Per-screen production specifications for the five proposed showcase views and the four GS-01 sub-views (layout, states, filters, accessibility) are summarised in U15 to U21 but not yet written as full screen specifications; they belong to Pass 10 or can be written next on request. Data-model diagrams are given as tables and schema sketches rather than drawn diagrams. Exact YAML for the registries waits for the files themselves.
+
+## Owner decisions, 30 Nov 2026
+
+| Item | Decision | Status |
+|---|---|---|
+| OD-15 | Technology tree visibility: immersive by default, with an optional per-campaign Atlas reveal (static content only) | Owner-approved 30 Nov |
+| OD-16 | Starting knowledge at 10,000 BCE: 51 technologies (34 universal, 17 regional) | Owner-approved 30 Nov |
+| OD-17 | FTL stages and ending: the owner will author these personally. The six-stage draft is a placeholder only | Open, owner-authored, needed by Pass 7e |
+| OD-19 | P8 adjacency is a local development-suitability score; physical deliveries are counted separately and never double-counted under R33 | Owner-approved 30 Nov |
+| OD-20 | Six placement classes: PC-URB, PC-LOC, PC-REG, PC-REM, PC-NET, PC-MOB | Owner-approved 30 Nov |
+| OD-21 | ADR-085 (Phase 0 specifications binding), ADR-086 (compact TSV recipe format), ADR-087 (toolset) | Owner-approved 30 Nov |
+| OD-22 | Keep the ADR-050 12:7 canvas (43,200 x 25,200) with ALPMP, re-derived for 12:7 in Pass 2. Maximum zoom is the Z11 Web Mercator equivalent | Owner-decided 30 Nov |
+| OD-23 | ADR-088 and ADR-089 | Owner-approved 30 Nov |
+| OD-24 | ADR-053 wonder score. Technical ambition and renown follow the owner's definitions, with formulas proposed. Weights, delegated by the owner to Claude: grandeur 25, renown 25, uniqueness 20, technical ambition 15, cost 15 | Decided 30 Nov; calibration in Pass 7e |
