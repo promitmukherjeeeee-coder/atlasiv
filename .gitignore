@@ -5,3 +5,5 @@ obj/
 BenchmarkDotNet.Artifacts/
 TestResults/
 .DS_Store
+__pycache__/
+*.pyc
