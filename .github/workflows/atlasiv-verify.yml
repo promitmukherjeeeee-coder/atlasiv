@@ -1,16 +1,28 @@
-# ATLASIV verification (28 Nov 2026). Registry/specification validators on every push; engine build, test and
-# determinism hash on the Pass 1 platform matrix. If an equivalent engine workflow already exists from J1-J6, keep yours
-# and delete the 'engine' job here (the 'registry' job is new).
+# ATLASIV registry and specification checks (added 28 Nov 2026, tidied 29 Nov 2026).
+# The engine build, tests and the reference allocation program run on the platform matrix in ci.yml,
+# so the package's duplicate 'engine' job was dropped as the Pass 1 amendment of 28 Nov 2026 directs.
+# See docs/decisions-log.md, ENG-015.
 name: atlasiv-verify
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   registry:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: design/registry } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      # handover_gate.py builds and runs the C# reference program, so it needs the pinned SDK.
+      - uses: actions/setup-dotnet@v5
+        with: { global-json-file: global.json }
       - run: pip install pyyaml numpy shapely
       - run: python tools/build.py
       - run: python tools/census.py
@@ -19,35 +31,6 @@ jobs:
       - run: python tools/reference_checks.py
       - run: python tools/phase0_validate.py
       - run: python tools/handover_gate.py --ci
+      # Cartography (design-side, package v2.0 integrity and G1-a projection evaluation); not part of Pass 1.
       - run: python ../cartography/tools/verify_package.py
       - run: python ../cartography/tools/projection_eval.py
-  engine:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: '8.0.x' }
-      - run: dotnet build -c Release
-      - run: dotnet test -c Release --no-build --logger trx
-      - name: reference allocation program
-        run: dotnet run -c Release --project design/registry/verification/AllocationReference
-      - name: replay hash (Pass 1 exit test)
-        shell: bash
-        run: |
-          if [ -f scripts/replay_hash.sh ]; then scripts/replay_hash.sh > hash-${{ matrix.os }}.txt; else echo "no replay hash script yet" > hash-${{ matrix.os }}.txt; fi
-      - uses: actions/upload-artifact@v4
-        with: { name: hash-${{ matrix.os }}, path: hash-${{ matrix.os }}.txt }
-  compare-hashes:
-    needs: engine
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: hashes }
-      - shell: bash
-        run: |
-          cat hashes/*/*.txt
-          n=$(cat hashes/*/*.txt | sort -u | wc -l); test "$n" -eq 1 || { echo "replay hashes differ across platforms"; exit 1; }
