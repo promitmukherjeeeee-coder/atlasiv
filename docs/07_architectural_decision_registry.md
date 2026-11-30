@@ -68,3 +68,44 @@ Engineering document F: every significant engineering decision, its alternatives
 - **ADR-054 Population known only through counts.** Every population figure an actor sees, the player's own included, comes from a census, register or estimate with coverage, accuracy and date; none equals the truth. Supersedes the Vision statement that the player sees exact own statistics. Alternatives: exact own statistics (previous wording). Status: owner-confirmed 26 Nov 2026; error model proposed.
 - **ADR-055 Administrative units below the province as jurisdiction relations.** Municipalities, wards, boroughs, village councils and special areas are administration relations over geography at any level, separate from physical districts. Alternatives: fixed administrative tiers; reusing districts as administrative units (mixes physical and legal). Status: requirement owner-confirmed 26 Nov 2026; schema in Pass 2.
 - **ADR-056 Divided polity with per-domain control and common components.** A coup or civil war leaves one entity with claimant factions; control is resolved per domain and per place; uncaptured components stay common to all factions; the player leads one faction. Alternatives: an immediate split into two entities (loses the in-between state); a single owner field (cannot express divided control). Status: requirement owner-confirmed 26 Nov 2026; resolution rules proposed in Pass 5.
+
+## Amendment, 30 Nov 2026 (owner decisions)
+
+- ADR-085, ADR-086 and ADR-087: owner-approved 30 Nov 2026 (OD-21). ADR-085 adopts the Phase 0 specification set as engineering documents B and D, validated in CI. ADR-086 adopts the compact TSV authoring format for TIDR industrial records, compiled into the single registry. ADR-087 adopts the toolset in section 1 of the Toolset and Roadmap Amendment of 28 Nov 2026.
+- ADR-088 and ADR-089: owner-approved 30 Nov 2026 (OD-23). ADR-088 makes cartography package v2.0 the Pass 10 U13 input, with its gate placement. ADR-089 makes MAP-01 to MAP-16 sub-tests of UR-09 and UR-10.
+- ADR-050: owner-confirmed 30 Nov 2026 (OD-22). The 12:7 canvas (43,200 x 25,200) is kept. The projection is ALPMP, the land-adjusted modified Web Mercator, re-derived for 12:7 in G1-b (CARTO-04, Pass 2): pole endpoint Y(90 deg) = 7*pi/12, plateau slope d1 about 1.2296, and a new 721 x 721 lookup table and reference file. Maximum zoom is the Z11 Web Mercator equivalent, about 12.1x the full-world width on this canvas (Z10 about 6.07x). Step P-R now verifies the chosen projection rather than selecting one: it runs the MAP tests and the 10,000 BCE palaeogeography topology tests on 12:7 ALPMP. Detail at Z11 needs the G3-m full-resolution data; zooming in does not create detail.
+- Placement classes: owner-confirmed 30 Nov 2026 (OD-20). The six classes are PC-URB (inside a town or city), PC-LOC (in or next to any settlement), PC-REG (regionally authorised, serves the region), PC-REM (at a geographic resource; needs rights, access, materials, services and authority; creates no settlement by itself), PC-NET (works only as part of a network) and PC-MOB (mobile or temporary).
+- P8 adjacency: owner-confirmed 30 Nov 2026 (OD-19). It is a local development-suitability statistic. Physical deliveries are accounted separately and never double-counted under R33.
+
+### ADR-053 amendment: wonder score factors and weights (OD-24)
+
+Score of each candidate great work in an era = wG*G + wR*Ren + wU*U + wA*A + wC*C. Each factor is the candidate's within-era percentile rank, from 0 to 100. Ties are broken by completion date, then identity.
+
+Weights: grandeur 25, renown 25, uniqueness 20, technical ambition 15, cost 15, totalling 100. The owner delegated the choice to Claude on 30 Nov 2026 and may revise the weights before calibration in Pass 7e.
+- Grandeur and renown weigh most because they best match what history remembers as wonders.
+- Cost is lower because it overlaps with grandeur.
+- Uniqueness keeps seven similar works from filling one era.
+- Technical ambition separates candidates weakly in the early eras, when few technologies are in use.
+
+Technical ambition (A). The owner's definition: the work used technology not yet widely adopted in the world at the time.
+- E = the technologies the work's construction actually used: the recipes and equipment in its OS-PROJ project record and their TIDR technology gates.
+- For each technology t in E, a_t = the share of world population living in polities where t is practised (OS-KNOW state x OS-POP). It is measured at the completion turn and then frozen.
+- lead_t = 1 - a_t.
+- A = the mean of the three largest lead_t values (or of all of them, if there are fewer than three).
+
+Renown (Ren). The owner's definition: connections with other countries and outside actors, external trade routes through the site, and how many people know of it. No new owner system is added.
+1. Awareness K. OS-INFO keeps, for each polity i and each registered great work, a knowledge share k_i between 0 and 1.
+   - The holder polity and the populations in the site's catchment are seeded at completion.
+   - Each turn, the exposure is s_i = sum over j of c_ij * k_j. Here c_ij (0 to 1) is the contact intensity between polities i and j: trade value, diplomatic ties, migration, pilgrimage, shared language or religion, read from OS-MARKET, OS-DIPLO, OS-POP and OS-CULTURE.
+   - Update: k_i <- k_i + (1 - k_i)*(1 - exp(-beta*s_i)) - delta*k_i, where beta is the spread rate and delta is the rate of forgetting. delta is lower where written records of the work exist.
+   - K = sum(P_i*k_i) / sum(P_i), the share of the world's people who know of the work.
+2. Connections N. n = the number of distinct foreign actors (polities, religious bodies, trading companies and other organisations) with an active tie to the holder polity or the site, averaged per turn from completion to designation. N = ln(1+n) / ln(1+n_max), where n_max is the largest n among the era's candidates.
+3. Routes R. r = the number of distinct external trade routes through the site's settlement or catchment, averaged per turn (OS-TRANSPORT, OS-MARKET). R = ln(1+r) / ln(1+r_max).
+
+Ren = 0.5*K + 0.25*N + 0.25*R.
+
+Determinism and cost: all values are fixed-point (ADR-004), exp comes from a lookup table, and polities are processed in ID order. Awareness is belief state only and grants no bonus by itself. The cost is one value per registered great work per polity per turn.
+
+Known bias: a work completed late in an era has had less time to become known.
+
+Status: the definitions are owner-given, the weights are set as above, and the formulas, beta, delta and the internal weights are proposed. Calibration belongs to Pass 7e. Owners: OS-OBS computes the score; OS-INFO owns awareness.
