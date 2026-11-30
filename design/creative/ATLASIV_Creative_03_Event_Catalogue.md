@@ -750,10 +750,10 @@ X38 (OS-CAMPAIGN; extends X33, N14, S50) generates goals from the current state,
 ## 14. Spectacle (U24)
 
 U24 (OS-UI; extends U13, R32, X12) presents real changes so the player can watch history happen:
-- **Great works** show their construction stages on the map (foundations, rising structure, completion, ageing, damage, ruin), driven by project progress (OS-PROJ) and asset state.
-- **Borders, coastlines, river courses, forests and cities** animate between turns when they change, with an option to replay the last turn's changes.
-- **Timelapse:** a replay of the whole history at any speed, with filters (borders, religions, languages, population, great works). Exact replay is X12; the timelapse is a presentation view of it.
-- **Event moments:** a short camera move to a newly completed great work, a founded capital or a battle site (strategic level), skippable and rate-limited by X37.
+- **Great works** show their construction stages on the map (foundations, rising structure, completion, ageing, damage, ruin), driven by project progress (OS-PROJ) and asset state. Each stage is repainted into the map; it is never animated.
+- **Borders, coastlines, river courses, forests and cities:** when they change, map overlays show the change and may animate it; the engraved map is then repainted in its new state. The cartography itself is never animated (amended 30 Nov 2026, CARTO-10). The last turn's changes can be replayed.
+- **Timelapse:** a replay of the whole history at any speed, as a sequence of repainted maps with their change overlays, with filters (borders, religions, languages, population, great works). Exact replay is X12; the timelapse is a presentation view of it.
+- **Event moments:** an instant re-centring on, or a clickable prompt to, a newly completed great work, a founded capital or a battle site (strategic level), never a camera glide; skippable and rate-limited by X37.
 - None of this changes the world hash. Everything is drawn from committed records.
 
 ## 15. Rivals and discovery
