@@ -205,3 +205,53 @@ Known limits of this stage. Per-screen production specifications for the five pr
 | OD-22 | Keep the ADR-050 12:7 canvas (43,200 x 25,200) with ALPMP, re-derived for 12:7 in Pass 2. Maximum zoom is the Z11 Web Mercator equivalent | Owner-decided 30 Nov |
 | OD-23 | ADR-088 and ADR-089 | Owner-approved 30 Nov |
 | OD-24 | ADR-053 wonder score. Technical ambition and renown follow the owner's definitions, with formulas proposed. Weights, delegated by the owner to Claude: grandeur 25, renown 25, uniqueness 20, technical ambition 15, cost 15 | Decided 30 Nov; calibration in Pass 7e |
+
+## Owner decisions, 30 Nov 2026 (creative content)
+
+| Item | Decision | Status |
+|---|---|---|
+| OD-25 | Place names are generated from in-game languages. An optional "Modern names" map overlay shows real present-day names; it is presentation only (OS-UI), sourced from G3-a GIS names, and never in the world hash | Owner-decided 30 Nov |
+| OD-26 | Real cultures and religions appear only where geography and history make them plausible. Identities emerge and can hybridise; real names come only from archetype matching (S42, Creative 02) | Owner-decided 30 Nov; matching rule proposed |
+| OD-27 | Written dilemmas with options, the stakeholders involved (factions, institutions, offices, enclaves, foreign actors), driving factors and forecasts. Options issue existing commands only | Owner-decided 30 Nov; card aligned with the owner's five reference screens (Creative 03 section 4.1) |
+| OD-28 | Three chronicle voices: Keeper of Memory, Annalist, Historian | Owner-decided 30 Nov (2 to 3 voices); designs proposed |
+| OD-29 | Optional offline language engine, grounded in recorded facts, never needed for play | Owner-decided 30 Nov; engine fixed by OD-36 |
+| OD-30 | English is the only shipped language; all strings externalised | Owner-decided 30 Nov |
+| OD-31 | Respect and safety policy for real traditions and people (Creative 02 section 6) | Owner-decided 30 Nov (evening); depiction of the Prophet in OD-45 |
+| OD-32 | Event scale: 16 domains, 233 story types, about 900 subtypes, 102 dilemmas (target 100 to 120) | Proposed; tuned in Gate 2 |
+
+## Owner decisions, 30 Nov 2026 (religious order, sovereignty, arcs, names)
+
+| Item | Decision | Status |
+|---|---|---|
+| OD-33 | Religions are founded by people: figures the state sponsors, institutions, or independent people and communities. Real religions appear when their conditions are met; otherwise generated religions arise. Full politico-religious complexity (hierarchy, law, papal-state type sovereignty, religious orders, holy wars) is a core capability: S42 to S46, D24, ADR-090 | Owner-decided 30 Nov; specifications proposed |
+| OD-34 | Holy-Roman-type composite empires, British-India-type paramountcy and religious states arise naturally from prerequisites: D25, D26, S45, ADR-091 | Owner-decided 30 Nov; specifications proposed |
+| OD-35 | Story chains and progressions are causally linked arcs: X36, ADR-092, Creative 03 section 8 | Owner-decided 30 Nov; specification proposed |
+| OD-36 | The language engine is llama.cpp in the Godot client through a GDExtension: ADR-093 | Owner-decided 30 Nov; extension chosen in a Pass 10 spike |
+| OD-37 | British spelling throughout player-facing and design text | Owner-decided 30 Nov |
+| OD-38 | A mix of generated and real characters; real personas by deed matching (S47) | Owner-decided 30 Nov; safeguards in OD-31 |
+| OD-39 | Great works of matched real cultures use their real names (Creative 02 section 9) | Owner-decided 30 Nov |
+| OD-40 | Dates as fixed in Pass 1: epoch 1 January 10,000 BCE on the proleptic Gregorian calendar; internal astronomical year numbering; BCE/CE display with no year zero; "A.E." is not used | Confirmed 30 Nov (Pass 1, already confirmed) |
+
+New mechanics: S42 to S48, D24 to D26 and X36 (Mechanics, 30 Nov section); total 500. The handover gate now reads the mechanic count from `registries/state_ownership.yaml`.
+
+## Owner decisions, 30 Nov 2026 (evening: founding, personas, composite empires)
+
+| Item | Decision | Status |
+|---|---|---|
+| OD-41 | Religious founding lifecycle: a figure arises (with a portrait) and heads an independent group. If sponsored, the religion forms under the sponsor; if not, it forms as an independent pantheon after about two generations. Later endorsement leads to defender of the faith (Creative 02 section 7.1) | Owner-decided 30 Nov |
+| OD-42 | Real founders, such as Jesus of Nazareth, appear only if their birthplace is held by the matching culture and faith at the real time of birth; otherwise a generated figure arises and can still found the matching religion under its real name | Owner-decided 30 Nov |
+| OD-43 | 500 to 600 real personas; 570 listed with legal-review flags (Creative 02 section 8) | Owner-decided 30 Nov |
+| OD-44 | Composite empires at full depth (500 to 1,000 or more members, houses, votes, elections, reform, with the papacy layered on top), achievable anywhere its prerequisites hold (Creative 02 section 7.2) | Owner-decided 30 Nov |
+| OD-45 | Depiction of the Prophet Muhammad: aniconic, as a calligraphic name or a veiled figure | Owner-decided 30 Nov |
+| OD-46 | Historical political structures emerge from mechanics by prerequisites rather than scripts: shogunate, bureaucratic mandate empire (Imperial China type), company and crown paramountcy with presidencies and princely states, and others (Creative 02 section 7.4). S48 territorial administration status and revenue systems added; D25 gains member obligations | Owner-directed 30 Nov; specification proposed |
+
+## Owner decisions, 30 Nov 2026 (night: player experience and delegation)
+
+| Item | Decision | Status |
+|---|---|---|
+| OD-47 | Delegation as strategy: attention budget (S49), exception thresholds (A25), delegate competence, loyalty and ambition (S50), mandate scorecards (A26), regional policy templates (S51) | Owner-directed 30 Nov; specifications proposed |
+| OD-48 | Council turn summary (U23) and pacing by selection, never fabrication (X37) | Owner-directed 30 Nov; specifications proposed |
+| OD-49 | Goals at every timescale (X38), spectacle (U24), rivalries and personal memory (D27); discovery confirmed as already covered (N13, D1, K51, K66 to K69, K72) | Owner-directed 30 Nov; specifications proposed |
+| OD-50 | Several ways in: observer and sandbox modes (X39), scenario starts SC-01 to SC-06, challenge campaigns CH-01 to CH-08, tutorial path (Creative 03 section 16) | Owner-directed 30 Nov; content to author |
+
+New mechanics: S49 to S51, A25, A26, D27, U23, U24 and X37 to X39; total 511.

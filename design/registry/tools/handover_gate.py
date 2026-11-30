@@ -41,7 +41,7 @@ row(2, 'latest version of every specification identifiable', 'pass' if all(schem
 # 3 mechanics: structural representation and traceability
 rep = json.load(open(os.path.join(B, 'phase0_report.json')))
 t = rep['traceability']; total = sum(t.values())
-row(3, 'every mechanic has structural representation and traceability', 'pass' if total == 489 and t.get('unlinked', 0) == 0 and not rep['errors'] else 'fail',
+row(3, 'every mechanic has structural representation and traceability', 'pass' if total == yaml.safe_load(open(os.path.join(ROOT, 'registries', 'state_ownership.yaml')))['counts']['mechanics'] and t.get('unlinked', 0) == 0 and not rep['errors'] else 'fail',
     f'{total} mechanics: {t}; field-level mapping of owner-linked rows is the Pass 2b worklist')
 ok4 = c1 == c2 == 0 and h1 == h2 and p1 == p2 == 0 and r1 == r2 and all(v == 0 for v in others.values())
 row(4, 'registry validators executable and reproducible', 'pass' if ok4 else 'fail', f'build x2 hash equal={h1 == h2}; phase0 x2 report equal={r1 == r2}; census/negative/reference exit {others}')

@@ -888,6 +888,94 @@ owner_systems:
   - X27
   mechanic_count: 27
 mechanic_owner_index:
+  S42:
+    owner: OS-CULTURE
+    basis: explicit
+    title: Identity emergence and archetype matching
+  S43:
+    owner: OS-CULTURE
+    basis: explicit
+    title: Religious founding and movements
+  S44:
+    owner: OS-INST
+    basis: explicit
+    title: Religious hierarchy, law and jurisdiction
+  S45:
+    owner: OS-POLITY
+    basis: explicit
+    title: Religious sovereignty and theocratic forms
+  S46:
+    owner: OS-INST
+    basis: explicit
+    title: Religious orders
+  S47:
+    owner: OS-CHAR
+    basis: explicit
+    title: Historical personas
+  S48:
+    owner: OS-POLITY
+    basis: explicit
+    title: Territorial administration status and revenue systems
+  D24:
+    owner: OS-DIPLO
+    basis: explicit
+    title: Holy war coalitions
+  D25:
+    owner: OS-DIPLO
+    basis: explicit
+    title: Composite and layered sovereignty
+  D26:
+    owner: OS-DIPLO
+    basis: explicit
+    title: Paramountcy and indirect rule
+  X36:
+    owner: OS-OBS
+    basis: explicit
+    title: Story arcs and chains
+  S49:
+    owner: OS-POLITY
+    basis: explicit
+    title: Attention and intervention
+  S50:
+    owner: OS-CHAR
+    basis: explicit
+    title: Office-holder competence, loyalty and ambition
+  S51:
+    owner: OS-POLITY
+    basis: explicit
+    title: Regional policy templates
+  A25:
+    owner: OS-AI
+    basis: explicit
+    title: Exception thresholds and escalation
+  A26:
+    owner: OS-AI
+    basis: explicit
+    title: Mandate scorecards
+  D27:
+    owner: OS-DIPLO
+    basis: explicit
+    title: Rivalries and personal memory
+  U23:
+    owner: OS-UI
+    basis: explicit
+    title: Council turn summary
+  U24:
+    owner: OS-UI
+    basis: explicit
+    title: Spectacle and change visualisation
+  X37:
+    owner: OS-OBS
+    basis: explicit
+    title: Pacing director (selection only)
+  X38:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    title: Goals at every timescale
+  X39:
+    owner: OS-CAMPAIGN
+    basis: explicit
+    title: Observer and sandbox modes
   A1:
     owner: OS-AI
     basis: derived
@@ -2973,17 +3061,17 @@ explicit_vs_rule_differences:
   statement: derived view (OS-PROD, OS-KNOW read)
 counts:
   owner_systems: 29
-  mechanics: 489
-  explicit: 70
+  mechanics: 511
+  explicit: 92
   derived: 419
   by_owner:
     ENGINE: 9
-    OS-AI: 8
-    OS-CAMPAIGN: 11
-    OS-CHAR: 2
+    OS-AI: 10
+    OS-CAMPAIGN: 13
+    OS-CHAR: 4
     OS-CLIMATE: 4
-    OS-CULTURE: 17
-    OS-DIPLO: 22
+    OS-CULTURE: 19
+    OS-DIPLO: 26
     OS-ECOLOGY: 19
     OS-ENTITY: 7
     OS-EVENT: 4
@@ -2991,13 +3079,13 @@ counts:
     OS-HYDRO: 5
     OS-IDENT: 2
     OS-INFO: 10
-    OS-INST: 46
+    OS-INST: 48
     OS-KNOW: 54
     OS-LEDGER: 14
     OS-MARKET: 24
     OS-MIL: 36
-    OS-OBS: 9
-    OS-POLITY: 44
+    OS-OBS: 11
+    OS-POLITY: 48
     OS-POP: 17
     OS-PROD: 32
     OS-PROJ: 11
@@ -3006,5 +3094,5 @@ counts:
     OS-TERRAIN: 5
     OS-TIME: 14
     OS-TRANSPORT: 7
-    OS-UI: 27
+    OS-UI: 29
     STATIC: 3

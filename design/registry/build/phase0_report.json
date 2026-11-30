@@ -15,12 +15,12 @@
   "facility_families": 32,
   "vertical_slices": 5,
   "adversarial_cases": 28,
-  "mechanics_traced": 489
+  "mechanics_traced": 511
  },
  "traceability": {
-  "entity_linked": 193,
+  "entity_linked": 198,
   "engine_or_static": 12,
-  "owner_linked": 284
+  "owner_linked": 301
  },
  "fields_without_writer": [],
  "sccs": [
