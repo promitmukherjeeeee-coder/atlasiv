@@ -51,7 +51,7 @@ Proposed ADRs: ADR-085 (Phase 0 specification set), ADR-086 (TIDR compact author
 - Not located by web search on 28 Nov 2026 (OPEN-08).
 - The owner supplies the repository URL; it is then installed into `.claude/skills/`.
 
-**ATLASIV custom skills (8)**
+**ATLASIV custom skills (9; atlasiv-cartography added 30 Nov 2026)**
 - They are in `.claude/skills/`:
   - `atlasiv-pass-job`
   - `atlasiv-determinism`
@@ -61,6 +61,7 @@ Proposed ADRs: ADR-085 (Phase 0 specification set), ADR-086 (TIDR compact author
   - `atlasiv-registry`
   - `atlasiv-godot-client`
   - `atlasiv-assets`
+  - `atlasiv-cartography`
 - Check: they appear in the Claude Code skill list.
 
 **Python 3.12 + PyYAML**

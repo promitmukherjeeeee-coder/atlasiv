@@ -1,0 +1,132 @@
+{
+  "candidate": "ALPMP v0.1",
+  "selected_alpha": 0.2,
+  "seam_deg": -160.0,
+  "polar_derivative": 1.1463089681637486,
+  "aspect": 1.7777777777777775,
+  "min_horizontal_derivative": 0.8635141304495686,
+  "min_vertical_sample_derivative": 1.0000031731132257,
+  "roundtrip_max_lon_deg": 8.096634473986342e-12,
+  "roundtrip_max_lat_deg": 1.0231815394945443e-11,
+  "sweep": [
+    {
+      "alpha": 0,
+      "land": {
+        "rms_log_anisotropy": 0.44174697376078165,
+        "rms_log_area_scale": 0.6253764693393663,
+        "median_anisotropy": 1.2708140299043573
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.3237996173501674,
+        "rms_log_area_scale": 0.5006342460555471,
+        "median_anisotropy": 1.0451752108442258
+      },
+      "objective": 0.5980910910956232
+    },
+    {
+      "alpha": 0.1,
+      "land": {
+        "rms_log_anisotropy": 0.4338367458506834,
+        "rms_log_area_scale": 0.611298708497961,
+        "median_anisotropy": 1.215334788831346
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.33292723272067104,
+        "rms_log_area_scale": 0.5076589584778497,
+        "median_anisotropy": 1.0713178426057992
+      },
+      "objective": 0.5866614229751737
+    },
+    {
+      "alpha": 0.2,
+      "land": {
+        "rms_log_anisotropy": 0.4342568993683137,
+        "rms_log_area_scale": 0.5970744307499124,
+        "median_anisotropy": 1.2316022399142483
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.3468666705202119,
+        "rms_log_area_scale": 0.5146479335344114,
+        "median_anisotropy": 1.0955084701315787
+      },
+      "objective": 0.5835255070557918
+    },
+    {
+      "alpha": 0.3,
+      "land": {
+        "rms_log_anisotropy": 0.4435939686840972,
+        "rms_log_area_scale": 0.582740262399653,
+        "median_anisotropy": 1.2793947260348257
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.3647218117236707,
+        "rms_log_area_scale": 0.5215861931899187,
+        "median_anisotropy": 1.1209365973053198
+      },
+      "objective": 0.5892790342840104
+    },
+    {
+      "alpha": 0.4,
+      "land": {
+        "rms_log_anisotropy": 0.4618602015147703,
+        "rms_log_area_scale": 0.5683465204490648,
+        "median_anisotropy": 1.348164460961493
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.38558658903814746,
+        "rms_log_area_scale": 0.5284626373772109,
+        "median_anisotropy": 1.1376740094359608
+      },
+      "objective": 0.6039468316270364
+    },
+    {
+      "alpha": 0.5,
+      "land": {
+        "rms_log_anisotropy": 0.48854401065985187,
+        "rms_log_area_scale": 0.5539616671786879,
+        "median_anisotropy": 1.433459849569876
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.4086448736682069,
+        "rms_log_area_scale": 0.5352691828874816,
+        "median_anisotropy": 1.158952494254583
+      },
+      "objective": 0.6270344274545239
+    },
+    {
+      "alpha": 0.6,
+      "land": {
+        "rms_log_anisotropy": 0.5227886582992719,
+        "rms_log_area_scale": 0.5396783496354651,
+        "median_anisotropy": 1.5299784940831156
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.4332158933948161,
+        "rms_log_area_scale": 0.5420001118019997,
+        "median_anisotropy": 1.171023429239139
+      },
+      "objective": 0.6577082457081382
+    },
+    {
+      "alpha": 0.7,
+      "land": {
+        "rms_log_anisotropy": 0.5636048897531032,
+        "rms_log_area_scale": 0.5256216569439326,
+        "median_anisotropy": 1.6152692625139833
+      },
+      "ocean": {
+        "rms_log_anisotropy": 0.4587605071344402,
+        "rms_log_area_scale": 0.5486515760715521,
+        "median_anisotropy": 1.1933843216719362
+      },
+      "objective": 0.6950103039890864
+    }
+  ],
+  "limitations": [
+    "Land mask is coarse bundled Natural Earth, unknown vintage; diagnostic samples exclude |latitude| >=80.",
+    "Not equal-area or conformal outside \u00b130 degrees; not final optimum.",
+    "Poles are finite edges; physical pole has no unique longitude.",
+    "Seam crosses Alaska; seam-safe canonical geometry required.",
+    "Spherical distortion diagnostics, not ellipsoidal geodesic truth."
+  ]
+}

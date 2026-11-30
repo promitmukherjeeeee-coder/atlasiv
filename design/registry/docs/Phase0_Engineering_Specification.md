@@ -53,7 +53,7 @@ No owner was added. OS-RECIPE and OS-INDUSTRY were not invented.
 
 `specs/phase0/world_state.yaml` contains:
 - 57 entity types;
-- 235 fields, including 5 common header fields;
+- 237 fields, including 5 common header fields (2 geometry fields added 30 Nov 2026 by cartography G0);
 - 10 typed relationships;
 - aggregation and promotion rules;
 - the persistence envelope.
@@ -86,9 +86,9 @@ Fields that matter most for Job 7:
 
 ## 4. Interaction Matrix, contracts and dependency graph, document D (WP 1B)
 
-`specs/phase0/interactions.yaml` holds 76 typed, directed contracts:
+`specs/phase0/interactions.yaml` holds 77 typed, directed contracts (IC-INFO-UI-02, the map read model, added 30 Nov 2026):
 - 62 specified;
-- 14 marked `deferred_model`, each with a named model and closure pass;
+- 15 marked `deferred_model`, each with a named model and closure pass;
 - 3 unresolved items (UNR-D-01 to UNR-D-03).
 
 Each contract has:

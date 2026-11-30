@@ -1,0 +1,339 @@
+{
+  "version": "2.0-proposed",
+  "status": "owner-approved visual direction; numerical defaults tunable; not mechanics registry",
+  "units": "reference screen px at 4096x2160; convert via DPI and user scaling",
+  "palette": {
+    "paper": "#F3E8CE",
+    "ink": "#514536",
+    "contour": "#8C6D46",
+    "water": [
+      "#397a91",
+      "#75afc0",
+      "#9cc7ca",
+      "#bad5cd"
+    ],
+    "woodland": [
+      "#315d36",
+      "#668344",
+      "#98aa61",
+      "#b7be83"
+    ],
+    "productive": [
+      "#d7b45e",
+      "#e8cc80",
+      "#b6ac70",
+      "#83b0a4"
+    ],
+    "specialised": [
+      "#a39988",
+      "#8d7c99",
+      "#66869c",
+      "#b18d61"
+    ],
+    "engraving": [
+      "#eee0bd",
+      "#d7c7a5",
+      "#967a51",
+      "#392f24"
+    ],
+    "terrain_baseline": {
+      "lowlands": "#E3D7AF",
+      "plateau": "#CFBC92",
+      "highland": "#B5A080",
+      "mountain": "#958574",
+      "bare_rock": "#AAA39A",
+      "snow": "#F1F1E8",
+      "deep_ocean": "#5C8298",
+      "open_sea": "#7CA4B6",
+      "shelf": "#A0C1CA",
+      "coast": "#BAD5D8",
+      "river": "#7FB2C3",
+      "lakes": "#8BB9C8",
+      "aquaculture": "#91B7AD",
+      "mudflat": "#C6C6AC",
+      "agriculture": "#EDE2B8",
+      "paddy_verified_only": "#CDD39B",
+      "grassland": "#C4CA98",
+      "forest": "#8FA86B",
+      "dense_forest": "#738D57",
+      "mangrove": "#628E77",
+      "orchard": "#A9B178",
+      "marsh": "#AEC8C0",
+      "public_green": "#9CB789",
+      "construction": "#D8B578"
+    },
+    "precedence": "Terrain baseline retained from original directive; refined urban and network registry overrides earlier generic built-up style. Palette values are tunable design anchors, not encoded geographic truth."
+  },
+  "morphology": [
+    {
+      "id": "historic_organic",
+      "label": "Historic organic core",
+      "ink": "#a44737",
+      "ground": "#e9b58b",
+      "texture": "Irregular fine blocks; compact interconnected streets; textured roof clusters"
+    },
+    {
+      "id": "dense_residential",
+      "label": "Dense residential",
+      "ink": "#bf6855",
+      "ground": "#f0c6a1",
+      "texture": "Close blocks, narrow streets, courtyards, varied density"
+    },
+    {
+      "id": "planned_residential",
+      "label": "Planned residential",
+      "ink": "#d59b80",
+      "ground": "#eed4ae",
+      "texture": "Regular planned blocks, gardens and ordered roads"
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial estates",
+      "ink": "#a7a093",
+      "ground": "#ded2b8",
+      "texture": "Large roofs, compounds, yards; rail access where present"
+    },
+    {
+      "id": "institutional",
+      "label": "Institutional precincts",
+      "ink": "#887a9c",
+      "ground": "#d5c5d8",
+      "texture": "Campus/open-space pattern, large civic buildings"
+    },
+    {
+      "id": "commercial",
+      "label": "Modern commercial districts",
+      "ink": "#6a8298",
+      "ground": "#d0dce1",
+      "texture": "Larger buildings, plazas, modern density; era appropriate"
+    },
+    {
+      "id": "peripheral",
+      "label": "Peripheral development",
+      "ink": "#cba37c",
+      "ground": "#e8dbb0",
+      "texture": "Discontinuous built fabric and open land"
+    },
+    {
+      "id": "ribbon",
+      "label": "Ribbon development",
+      "ink": "#b66a48",
+      "ground": "#e9d3a0",
+      "texture": "Linear clusters along existing transport corridors"
+    },
+    {
+      "id": "rail_installation",
+      "label": "Rail installations",
+      "ink": "#918c77",
+      "ground": "#e4d5af",
+      "texture": "Aligned tracks, sidings, terminal/yard geometry"
+    },
+    {
+      "id": "port_dockland",
+      "label": "Port and docklands",
+      "ink": "#8e8170",
+      "ground": "#b7d1cd",
+      "texture": "Actual basins, quays, warehouses, access links"
+    },
+    {
+      "id": "rural_cluster",
+      "label": "Rural settlement",
+      "ink": "#c7a77e",
+      "ground": "#e5d7af",
+      "texture": "Clustered/sparse small roofs among fields and ponds"
+    },
+    {
+      "id": "urban_green",
+      "label": "Urban gardens and parks",
+      "ink": "#78904d",
+      "ground": "#c5ce90",
+      "texture": "Lawn, paths and vegetation density, no invented paths"
+    }
+  ],
+  "network": [
+    {
+      "id": "expressway",
+      "color": "#bb7836",
+      "reference_width_px": 6,
+      "pattern": "cased"
+    },
+    {
+      "id": "primary_arterial",
+      "color": "#d3a24f",
+      "reference_width_px": 4,
+      "pattern": "cased"
+    },
+    {
+      "id": "secondary_road",
+      "color": "#ad8f66",
+      "reference_width_px": 2.5,
+      "pattern": "solid"
+    },
+    {
+      "id": "local_street",
+      "color": "#bcb099",
+      "reference_width_px": 1,
+      "pattern": "solid"
+    },
+    {
+      "id": "rail_main",
+      "color": "#3f3931",
+      "reference_width_px": 2,
+      "pattern": "ticks"
+    },
+    {
+      "id": "rail_siding",
+      "color": "#6c6659",
+      "reference_width_px": 1,
+      "pattern": "ticks"
+    },
+    {
+      "id": "metro_surface",
+      "color": "#805693",
+      "reference_width_px": 2,
+      "pattern": "solid_station_nodes"
+    },
+    {
+      "id": "metro_elevated",
+      "color": "#805693",
+      "reference_width_px": 2,
+      "pattern": "double_pier"
+    },
+    {
+      "id": "metro_underground",
+      "color": "#805693",
+      "reference_width_px": 2,
+      "pattern": "dash"
+    },
+    {
+      "id": "navigable_waterway",
+      "color": "#559ba9",
+      "reference_width_px": 4,
+      "pattern": "solid"
+    },
+    {
+      "id": "rural_path",
+      "color": "#88764d",
+      "reference_width_px": 1,
+      "pattern": "dash"
+    },
+    {
+      "id": "tram",
+      "color": "#98734d",
+      "reference_width_px": 1.5,
+      "pattern": "dash_double"
+    },
+    {
+      "id": "bridge",
+      "color": "#514536",
+      "reference_width_px": 2,
+      "pattern": "span_integrated"
+    },
+    {
+      "id": "canal",
+      "color": "#75afc0",
+      "reference_width_px": 1.5,
+      "pattern": "solid"
+    },
+    {
+      "id": "drainage",
+      "color": "#9cc7ca",
+      "reference_width_px": 1,
+      "pattern": "solid"
+    }
+  ],
+  "priority": [
+    "geographic_skeleton",
+    "dominant_settlements",
+    "secondary_settlements_and_regions",
+    "network_skeleton",
+    "morphology_landcover",
+    "significant_facilities",
+    "local_settlements",
+    "ordinary_facilities",
+    "fine_texture"
+  ],
+  "zoom": [
+    "global",
+    "regional",
+    "local",
+    "detailed"
+  ],
+  "fixture_zoom": {
+    "K01": "global",
+    "K02": "global",
+    "K03": "regional",
+    "K04": "regional",
+    "K05": "regional",
+    "K06": "local",
+    "K07": "local",
+    "K08": "local",
+    "K09": "detailed",
+    "K10": "detailed"
+  },
+  "label_budget_reference_4k": {
+    "global": [
+      70,
+      150
+    ],
+    "regional": [
+      100,
+      240
+    ],
+    "local": [
+      120,
+      300
+    ],
+    "detailed": [
+      150,
+      350
+    ]
+  },
+  "label_min_reference_px": {
+    "important": 18,
+    "primary": 22
+  },
+  "glyph_reference_px": {
+    "settlement": [
+      12,
+      30
+    ],
+    "standard": [
+      14,
+      22
+    ],
+    "major": [
+      22,
+      32
+    ]
+  },
+  "index_roles": [
+    "identity_settlements",
+    "networks_boundaries_orientation",
+    "landcover_morphology_scale",
+    "functional_significance_provenance"
+  ],
+  "index_coverage_target_fraction": {
+    "global": [
+      0.07,
+      0.12
+    ],
+    "regional": [
+      0.09,
+      0.15
+    ],
+    "local": [
+      0.09,
+      0.15
+    ],
+    "detailed": [
+      0.12,
+      0.18
+    ]
+  },
+  "legend_policy": "exact visible encoded classes only; dynamic; no phantom class; swatch uses same material/style",
+  "no_oversized_vignettes": true,
+  "no_opaque_political_fill": true,
+  "no_visible_computational_grid": true,
+  "no_visual_geometry_from_concept_art": true
+}

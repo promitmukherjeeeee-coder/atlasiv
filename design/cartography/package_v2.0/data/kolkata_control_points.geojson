@@ -1,0 +1,185 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.40902,
+          22.56904
+        ]
+      },
+      "properties": {
+        "name": "Salt Lake Stadium",
+        "functional_class": "SPORT.STADIUM",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/28223030",
+        "source": "https://mapcarta.com/W28223030",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.34255,
+          22.54496
+        ]
+      },
+      "properties": {
+        "name": "Victoria Memorial",
+        "functional_class": "CULT.MEMORIAL",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/36165294",
+        "source": "https://mapcarta.com/W36165294",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3468,
+          22.58509
+        ]
+      },
+      "properties": {
+        "name": "Howrah Bridge",
+        "functional_class": "TRANS.BRIDGE",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/325369042",
+        "source": "https://mapcarta.com/W325369042",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.35754,
+          22.65486
+        ]
+      },
+      "properties": {
+        "name": "Dakshineswar Kali Temple",
+        "functional_class": "REL.TEMPLE",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/291865633",
+        "source": "https://mapcarta.com/W291865633",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.35641,
+          22.6324
+        ]
+      },
+      "properties": {
+        "name": "Belur Math",
+        "functional_class": "REL.MONASTERY",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/356008793",
+        "source": "https://mapcarta.com/W356008793",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3428,
+          22.5829
+        ]
+      },
+      "properties": {
+        "name": "Howrah Station",
+        "functional_class": "TRANS.RAIL_TERMINAL",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "node/3321321335",
+        "source": "https://mapcarta.com/Howrah_Station",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.39601,
+          22.54004
+        ]
+      },
+      "properties": {
+        "name": "Science City",
+        "functional_class": "CULT.SCIENCE_CENTRE",
+        "display_significance_proposed": "signature_candidate",
+        "osm_reference": "way/187721429",
+        "source": "https://mapcarta.com/W187721429",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.40308,
+          22.57311
+        ]
+      },
+      "properties": {
+        "name": "Salt Lake Stadium metro station",
+        "functional_class": "TRANS.METRO_STATION",
+        "display_significance_proposed": "standard_candidate",
+        "osm_reference": "",
+        "source": "https://en.wikipedia.org/wiki/Salt_Lake_Stadium_metro_station",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.37002,
+          22.56642
+        ]
+      },
+      "properties": {
+        "name": "Sealdah Station reference",
+        "functional_class": "TRANS.RAIL_TERMINAL",
+        "display_significance_proposed": "major_candidate",
+        "osm_reference": "",
+        "source": "https://mapcarta.com/14859532",
+        "date_status": "public reference consulted 2026-11-30; not validated at target 2025-12-31",
+        "geometry_status": "point only; not surveyed footprint",
+        "wonder_status": "not assessed"
+      }
+    }
+  ]
+}

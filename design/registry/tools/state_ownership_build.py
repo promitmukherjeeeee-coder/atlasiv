@@ -261,7 +261,7 @@ def main():
                      'derived': sum(1 for v in index.values() if v['basis'] == 'derived'),
                      'by_owner': dict(sorted(Counter(v['owner'] for v in index.values()).items()))}
     os.makedirs(os.path.join(ROOT, 'registries'), exist_ok=True)
-    yaml.safe_dump(out, open(os.path.join(ROOT, 'registries', 'state_ownership.yaml'), 'w'), sort_keys=False, allow_unicode=True, width=140)
+    yaml.safe_dump(out, open(os.path.join(ROOT, 'registries', 'state_ownership.yaml'), 'w', encoding='utf-8', newline='\n'), sort_keys=False, allow_unicode=True, width=140)
     print(json.dumps(out['counts'], indent=0)); print('differences', len(conflicts))
     for c in conflicts: print(c[:3])
     empty = [s['id'] for s in SYSTEMS if not per.get(s['id'])]

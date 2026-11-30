@@ -1,4 +1,4 @@
-<!-- exported from the ATLASIV master design document, text dump of 27 Nov 2026; the design doc remains the editing source -->
+<!-- text export of the ATLASIV master design document (27 Nov 2026 dump). Amendments of 28 and 30 Nov 2026 are in design/registry/docs and design/cartography/docs; the design doc remains the editing source -->
 
 REV 25 COMPLETE True
 [mmhfaw76gfd.0] # Deep Dives v1

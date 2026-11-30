@@ -1,0 +1,234 @@
+{
+ "reproduction_MAP01": {
+  "lut_shape": [
+   721,
+   721
+  ],
+  "alpha_matches_record": true,
+  "polar_derivative_matches_record": true,
+  "aspect_16_9": true,
+  "x_strictly_monotone": true,
+  "min_horizontal_derivative": 0.8635141304495576,
+  "y_strictly_monotone": true,
+  "finite_poles": true,
+  "roundtrip_max_lon_deg": 1.1368683772161603e-13,
+  "roundtrip_max_lat_deg": 4.263256414560601e-14,
+  "roundtrip_within_1e-9_deg": true,
+  "seam_maps_to_edges": true
+ },
+ "frames_MAP02": {
+  "max_extent_error_rad_K02_K10": 0.0,
+  "K10_half_of_K09": true,
+  "same_centre": true,
+  "pixel_affine_consistent": true
+ },
+ "D1_16_9": 1.1463089681637486,
+ "D1_12_7": 1.229642301497082,
+ "D1_12_7_positive": true,
+ "mercator_cap_for_12_7_deg": 71.81970091897553,
+ "land_weighting": "K01 Old World envelope coarse land polygons",
+ "candidates": {
+  "ALPMP v0.1 (16:9)": {
+   "aspect_w_h": 1.7777777777777775,
+   "canvas_at_43200_wide": [
+    43200,
+    24300
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 0.45596081022916923,
+    "rms_log_area_scale": 0.4561302222998206,
+    "p95_anisotropy": 11.131735755535566,
+    "max_area_ratio": 131.36338097523742
+   },
+   "sphere_area_not_represented": 0.0,
+   "oldworld_land": {
+    "rms_log_anisotropy": 0.33033230714512735,
+    "rms_log_area_scale": 0.3384420875478123,
+    "p95_anisotropy": 2.8178779251156576,
+    "max_area_ratio": 8.44894854226905
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 0.30875387209113847,
+    "rms_log_area_scale": 0.35046588054463557,
+    "p95_anisotropy": 4.240086059487396,
+    "max_area_ratio": 8.926203673586269
+   },
+   "objective_land": 0.4149428290320804
+  },
+  "ALPMP-12:7 variant": {
+   "aspect_w_h": 1.7142857142857142,
+   "canvas_at_43200_wide": [
+    43200,
+    25200
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 0.4270910123692029,
+    "rms_log_area_scale": 0.4802228234818511,
+    "p95_anisotropy": 10.37734615549776,
+    "max_area_ratio": 140.91311731797933
+   },
+   "sphere_area_not_represented": 0.0,
+   "oldworld_land": {
+    "rms_log_anisotropy": 0.3013976146615353,
+    "rms_log_area_scale": 0.3636405538097314,
+    "p95_anisotropy": 2.62841978506556,
+    "max_area_ratio": 9.063162566622827
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 0.2887061814582777,
+    "rms_log_area_scale": 0.3690382113488616,
+    "p95_anisotropy": 3.953058479714298,
+    "max_area_ratio": 9.575112760098762
+   },
+   "objective_land": 0.39230775311396815
+  },
+  "Equal Earth": {
+   "aspect_w_h": 2.0517285437111825,
+   "canvas_at_43200_wide": [
+    43200,
+    21055
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 0.7286767443848137,
+    "rms_log_area_scale": 1.68699250213597e-10,
+    "p95_anisotropy": 43.10116010416439,
+    "max_area_ratio": 1.0000000045358237
+   },
+   "sphere_area_not_represented": 0.0,
+   "oldworld_land": {
+    "rms_log_anisotropy": 0.5116472204137094,
+    "rms_log_area_scale": 1.4283350018714746e-10,
+    "p95_anisotropy": 3.989231078052434,
+    "max_area_ratio": 1.0000000012698753
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 0.5352325682899647,
+    "rms_log_area_scale": 1.6402875745570295e-10,
+    "p95_anisotropy": 7.034616183565197,
+    "max_area_ratio": 1.0000000013890584
+   },
+   "objective_land": 0.5116472204494177
+  },
+  "Winkel Tripel": {
+   "aspect_w_h": 1.6343466893504042,
+   "canvas_at_43200_wide": [
+    43200,
+    26433
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 0.4948094765840273,
+    "rms_log_area_scale": 0.23046638187831836,
+    "p95_anisotropy": 5.490281940996503,
+    "max_area_ratio": 45.528084010185886
+   },
+   "sphere_area_not_represented": 0.0,
+   "oldworld_land": {
+    "rms_log_anisotropy": 0.34818559749915146,
+    "rms_log_area_scale": 0.17860284223956036,
+    "p95_anisotropy": 2.400338445157972,
+    "max_area_ratio": 3.7793625818105743
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 0.4237840028228375,
+    "rms_log_area_scale": 0.16035832427453,
+    "p95_anisotropy": 2.823906523353375,
+    "max_area_ratio": 3.8652022648590654
+   },
+   "objective_land": 0.3928363080590416
+  },
+  "Mercator capped 85.05 deg": {
+   "aspect_w_h": 0.9986129619470638,
+   "canvas_at_43200_wide": [
+    43200,
+    43260
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 7.361675863167289e-09,
+    "rms_log_area_scale": 0.7763544133623235,
+    "p95_anisotropy": 1.0000000204993693,
+    "max_area_ratio": 108.8481828959439
+   },
+   "sphere_area_not_represented": 0.0038053019082544682,
+   "oldworld_land": {
+    "rms_log_anisotropy": 7.0810396695881565e-09,
+    "rms_log_area_scale": 0.6406816888787219,
+    "p95_anisotropy": 1.0000000204993693,
+    "max_area_ratio": 58.69101077616487
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 7.432869685607811e-09,
+    "rms_log_area_scale": 0.5917163890966168,
+    "p95_anisotropy": 1.0000000207056425,
+    "max_area_ratio": 58.69101077616487
+   },
+   "objective_land": 0.16017042930072015
+  },
+  "Mercator capped 71.82 deg (12:7)": {
+   "aspect_w_h": 1.7119047619047614,
+   "canvas_at_43200_wide": [
+    43200,
+    25235
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 7.402581001553472e-09,
+    "rms_log_area_scale": 0.5428671488076776,
+    "p95_anisotropy": 1.0000000206710775,
+    "max_area_ratio": 9.931481448434768
+   },
+   "sphere_area_not_represented": 0.048943483704846434,
+   "oldworld_land": {
+    "rms_log_anisotropy": 7.0833633554065e-09,
+    "rms_log_area_scale": 0.5605163060016926,
+    "p95_anisotropy": 1.0000000204993693,
+    "max_area_ratio": 9.931481448434768
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 7.458381951054574e-09,
+    "rms_log_area_scale": 0.3747663167467719,
+    "p95_anisotropy": 1.000000020714395,
+    "max_area_ratio": 9.931481448434768
+   },
+   "objective_land": 0.1401290835837865
+  },
+  "Equirectangular": {
+   "aspect_w_h": 1.9972222222222225,
+   "canvas_at_43200_wide": [
+    43200,
+    21630
+   ],
+   "sphere": {
+    "rms_log_anisotropy": 0.5215611330808955,
+    "rms_log_area_scale": 0.42169675454119226,
+    "p95_anisotropy": 12.745494843182367,
+    "max_area_ratio": 114.58865018876187
+   },
+   "sphere_area_not_represented": 0.0,
+   "oldworld_land": {
+    "rms_log_anisotropy": 0.41707962813089505,
+    "rms_log_area_scale": 0.32034084443505595,
+    "p95_anisotropy": 3.3255095232115033,
+    "max_area_ratio": 7.661005861266301
+   },
+   "oldworld_ocean": {
+    "rms_log_anisotropy": 0.3473353611964179,
+    "rms_log_area_scale": 0.2958581945549665,
+    "p95_anisotropy": 4.620226315933094,
+    "max_area_ratio": 7.661005861266301
+   },
+   "objective_land": 0.49716483923965904
+  }
+ },
+ "qualitative": {
+  "ALPMP v0.1 (16:9)": "finite pole edges; seam -160 deg (cuts Alaska); LUT inverse; land-weighted warp",
+  "ALPMP-12:7 variant": "as ALPMP; polar derivative refitted (D1=1.2296); not the packaged LUT aspect",
+  "Equal Earth": "equal area; pole lines; analytic forward, iterative inverse; curved meridians complicate tiling and picking",
+  "Winkel Tripel": "compromise; no closed-form inverse (Newton); curved edges",
+  "Mercator capped 85.05 deg": "conformal; square canvas; extreme polar area inflation; drops polar caps",
+  "Equirectangular": "baseline only"
+ },
+ "failures": [],
+ "limits": [
+  "coarse land only; full-globe land weighting, palaeogeography, label density, tiling memory and picking benchmarks are G1-b/G2/G3 work",
+  "Python reference, not the C# runtime kernel"
+ ]
+}

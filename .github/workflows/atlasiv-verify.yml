@@ -23,7 +23,7 @@ jobs:
       # handover_gate.py builds and runs the C# reference program, so it needs the pinned SDK.
       - uses: actions/setup-dotnet@v5
         with: { global-json-file: global.json }
-      - run: pip install pyyaml
+      - run: pip install pyyaml numpy shapely
       - run: python tools/build.py
       - run: python tools/census.py
       - run: python tools/industrial_reports.py
@@ -31,3 +31,6 @@ jobs:
       - run: python tools/reference_checks.py
       - run: python tools/phase0_validate.py
       - run: python tools/handover_gate.py --ci
+      # Cartography (design-side, package v2.0 integrity and G1-a projection evaluation); not part of Pass 1.
+      - run: python ../cartography/tools/verify_package.py
+      - run: python ../cartography/tools/projection_eval.py

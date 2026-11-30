@@ -64,6 +64,8 @@ Lifecycle: created → active → merged → split → retired
 | `f.geom.shape` | OS-IDENT | fact | `struct:Polygon` | m2 | valid, non-self-intersecting | required | creation_only | public | replay_critical | — |
 | `f.geom.valid_from` | OS-IDENT | fact | `clock` | timestamp | - | required | creation_only | public | replay_critical | — |
 | `f.geom.source` | OS-IDENT | fact | `enum:generated/licensed/reconstructed/authored` | - | enum | required | creation_only | privileged | significant_history | — |
+| `f.geom.kind` | OS-IDENT | definition_ref | `enum:polygon/multipolygon/line/point` | - | enum (cartography G0, 30 Nov 2026) | required | creation_only | public | replay_critical | — |
+| `f.geom.topology_ref` | OS-IDENT | fact | `int64` | - | shared-arc topology version; full model in Pass 2 | optional | creation_only | privileged | replay_critical | — |
 
 ## ENT-ZONE_PHYSICAL — owner OS-TERRAIN, representation RC-IND, key zone place id (750 zones)
 
@@ -540,6 +542,6 @@ Lifecycle: proposed → authorised → funded → scheduled → executing → su
 
 | Field | Owner | Category | Type | Unit | Domain | Presence | Update | Visibility | Persistence | Writers |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `f.ui.view_state` | OS-UI | fact | `struct:ViewState` | - | never read by simulation | optional | transaction_or_event | privileged | derived_rebuildable | IC-INFO-UI-01, PROC-UI |
+| `f.ui.view_state` | OS-UI | fact | `struct:ViewState` | - | never read by simulation | optional | transaction_or_event | privileged | derived_rebuildable | IC-INFO-UI-01, IC-INFO-UI-02, PROC-UI |
 | `f.ui.notifications_seen` | OS-UI | fact | `set:ENT-EVENT_RECORD` | - | - | optional | transaction_or_event | privileged | derived_rebuildable | PROC-UI |
 

@@ -1,0 +1,36 @@
+name,proposed_function_id,proposed_significance,latitude,longitude,osm_reference,source,geometry_status,notes
+Salt Lake Stadium,SPORT.STADIUM,signature_candidate,22.56904,88.40902,way/28223030,https://mapcarta.com/W28223030,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Victoria Memorial,CULT.MEMORIAL,signature_candidate,22.54496,88.34255,way/36165294,https://mapcarta.com/W36165294,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Howrah Bridge,TRANS.BRIDGE,signature_candidate,22.58509,88.3468,way/325369042,https://mapcarta.com/W325369042,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Dakshineswar Kali Temple,REL.TEMPLE,signature_candidate,22.65486,88.35754,way/291865633,https://mapcarta.com/W291865633,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Belur Math,REL.MONASTERY,signature_candidate,22.6324,88.35641,way/356008793,https://mapcarta.com/W356008793,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Howrah Station,TRANS.RAIL_TERMINAL,signature_candidate,22.5829,88.3428,node/3321321335,https://mapcarta.com/Howrah_Station,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Science City,CULT.SCIENCE_CENTRE,signature_candidate,22.54004,88.39601,way/187721429,https://mapcarta.com/W187721429,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Salt Lake Stadium metro station,TRANS.METRO_STATION,standard_candidate,22.57311,88.40308,,https://en.wikipedia.org/wiki/Salt_Lake_Stadium_metro_station,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Sealdah Station reference,TRANS.RAIL_TERMINAL,major_candidate,22.56642,88.37002,,https://mapcarta.com/14859532,reference point verified; footprint pending,no wonder designation; target-date validation pending
+Vidyasagar Setu,TRANS.BRIDGE,signature_candidate,,,,,candidate; geometry not acquired,cable-stayed bridge; footprint and alignment pending
+Vivekananda Setu,TRANS.BRIDGE,signature_candidate,,,,,candidate; geometry not acquired,road/rail truss
+Nivedita Setu,TRANS.BRIDGE,major_candidate,,,,,candidate; geometry not acquired,extradosed road crossing; separate from Vivekananda
+Eden Gardens,SPORT.STADIUM,signature_candidate,,,,,candidate; geometry not acquired,cricket stadium; do not use heritage as function
+Fort William,DEF.FORT,signature_candidate,,,,,candidate; geometry not acquired,fortification footprint
+Writers’ Building,GOV.ADMIN,signature_candidate,,,,,candidate; geometry not acquired,historic administrative building; current use verify
+Raj Bhavan,GOV.RESIDENCE,signature_candidate,,,,,candidate; geometry not acquired,official residence
+St Paul’s Cathedral,REL.CHURCH,signature_candidate,,,,,candidate; geometry not acquired,cathedral
+Indian Museum,CULT.MUSEUM,signature_candidate,,,,,candidate; geometry not acquired,museum
+National Library,CULT.LIBRARY,signature_candidate,,,,,candidate; geometry not acquired,library
+Marble Palace,CULT.HISTORIC_RESIDENCE,signature_candidate,,,,,candidate; geometry not acquired,historic residence; verify public function
+Shaheed Minar,CULT.MEMORIAL,signature_candidate,,,,,candidate; geometry not acquired,commemorative monument
+Biswa Bangla Gate,CULT.OBSERVATION,signature_candidate,,,,,candidate; geometry not acquired,observation/visitor landmark
+Netaji Subhas Chandra Bose Airport,TRANS.AIRPORT,major_candidate,,,,,candidate; geometry not acquired,runway polygon and airport campus
+Kolkata Dock System,TRANS.PORT,major_candidate,,,,,candidate; geometry not acquired,port complex; multiple docks
+Haldia Dock Complex,TRANS.PORT,major_candidate,,,,,candidate; geometry not acquired,"K07 candidate, not K09"
+Jadavpur University,EDU.UNIVERSITY,major_candidate,,,,,candidate; geometry not acquired,campus; separate institution record
+University of Calcutta,EDU.UNIVERSITY,major_candidate,,,,,candidate; geometry not acquired,multi-site institution; do not draw one false footprint
+Bose Institute,SCI.RESEARCH,major_candidate,,,,,candidate; geometry not acquired,research campus; verify site
+Indian Statistical Institute,SCI.RESEARCH,major_candidate,,,,,candidate; geometry not acquired,research institute and educational function
+Maidan,REC.PARK,major_candidate,,,,,candidate; geometry not acquired,open public grounds; area
+Eco Park,REC.PARK,major_candidate,,,,,candidate; geometry not acquired,park and water body
+East Kolkata Wetlands,ENV.WETLAND,protected_area,,,,,candidate; geometry not acquired,not building; Ramsar status; fisheries and agriculture overlay
+Acharya Jagadish Chandra Bose Indian Botanic Garden,ENV.BOTANIC_GARDEN,major_candidate,,,,,candidate; geometry not acquired,botanic garden; land-use and conservation
+Salt Lake Sector V,ECON.COMMERCIAL_DISTRICT,district_candidate,,,,,candidate; geometry not acquired,"functional district, not one building"
+New Town,SETTLEMENT.PLANNED,settlement_candidate,,,,,candidate; geometry not acquired,"settlement/urban morphology, not one building"

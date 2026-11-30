@@ -1,0 +1,66 @@
+{
+  "status": "package structural validation passed; game implementation not executed",
+  "original_files_byte_identical": 29,
+  "preserved_paths": [
+    "build.log",
+    "data/COPYING",
+    "data/COPYING.LESSER",
+    "data/K01_coarse_geometry.json",
+    "data/K02_coarse_geometry.json",
+    "data/K03_coarse_geometry.json",
+    "data/K04_coarse_geometry.json",
+    "data/K05_coarse_geometry.json",
+    "data/K06_coarse_geometry.json",
+    "data/K07_coarse_geometry.json",
+    "data/K08_coarse_geometry.json",
+    "data/K09_coarse_geometry.json",
+    "data/feature_registry.csv",
+    "data/functional_glyph_paths.json",
+    "data/kolkata_control_points.geojson",
+    "data/projection_lut.npz",
+    "data/projection_validation.json",
+    "functional_symbol_sheet.svg",
+    "make_registry.py",
+    "references/K01_registered_reference.png",
+    "references/K02_registered_reference.png",
+    "references/K03_registered_reference.png",
+    "references/K04_registered_reference.png",
+    "references/K05_registered_reference.png",
+    "references/K06_registered_reference.png",
+    "references/K07_registered_reference.png",
+    "references/K08_registered_reference.png",
+    "references/K09_control_points_overlay.png",
+    "references/K09_registered_reference.png"
+  ],
+  "K10_bbox_lonlat": [
+    88.12952499999997,
+    22.458424843684664,
+    88.59827499999997,
+    22.686680654604725
+  ],
+  "K10_center_lonlat": [
+    88.36389999999997,
+    22.5726
+  ],
+  "K10_reference_raster_size": [
+    4096,
+    2160
+  ],
+  "checks": [
+    "original nine frames identical as parsed JSON",
+    "K10 half extent exact within numerical tolerance",
+    "same centre",
+    "12 distinct morphology classes",
+    "Python script syntax compile",
+    "final concept image dimensions",
+    "individual prompts removed"
+  ],
+  "not_run": [
+    "full projection rebuild",
+    "OSM/GIS acquisition",
+    "Godot build",
+    "gameplay tests",
+    "performance tests",
+    "visual geographic accuracy validation"
+  ]
+}
