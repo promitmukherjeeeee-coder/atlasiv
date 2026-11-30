@@ -54,6 +54,7 @@ Out of scope: the world state store and identifiers (Pass 2), ledgers and solver
 13. Scope. Implement only the job asked for.
 14. Content safety. Hazardous domains stay at a strategic, abstract level: weapons, pathogens, nuclear processing and cyber. FTL is fictional.
 15. **Cartography.** Do no map, projection or Godot client work unless the job names a cartography gate (G1-b in Pass 2, G2 at Prototype P2, G4 and G5 in Pass 10). Never take geography from concept art or screenshots. ADR-050 is 12:7, with ALPMP re-derived for 12:7 in Pass 2 (OD-22, decided 30 Nov 2026).
+16. **Creative content.** Use `design/creative/` when a job needs names, culture or religion data, personas, great works, event text, dilemmas, story arcs or encyclopaedia text. Story types and arcs never create simulation events. Dilemma options issue existing commands only. Follow the respect policy in Creative 02 section 6. Use British spelling. Play never requires a language model.
 
 ## Working method for each job
 
