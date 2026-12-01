@@ -968,7 +968,12 @@ Related: ENG-002, ENG-003, ENG-008.
 
 - **For the design data (not edited here):** Phase 0 `ENT-STANDING_ORDER` should align its lifecycle with J7-Q1 and gain `f.order.fallback` (J7-Q4). Both are noted in `outstanding.yaml`.
 - **For J8:** the state hash and save/load should cover the book: orders in ascending ID, with their terms, state, reason, times, committed cost and active time. Until then, the amendment's "equal hashes" and "save/load or replay across expiry" tests compare the full order history and the timeline instead.
-- **Commits differ between steps.** An order commits once per phase, so the number of commits, and so the committed cost, differ between steps. Real executors must scale what a step does by the phase's elapsed time. The amendment's "equal hashes for 1-year and 50-year steps" can therefore hold for an order's lifecycle (state, reason, issue and end instants, active time), but not for its committed cost. Which fields J8's comparison covers is open for the owner (J7-Q6).
+- **Commits differ between steps.** An order commits once per phase, so the number of commits, and so the committed cost, differ between steps. Real executors must scale what a step does by the phase's elapsed time. The amendment's "equal hashes for 1-year and 50-year steps" can therefore hold for an order's lifecycle (state, reason, issue and end instants, active time), but not for its committed cost. **Owner decision J7-Q6 (1 Dec 2026), for J8:**
+  - The 1-year against 50-year comparison hashes only a projection of the order book. For each order, in ascending ID, it covers the ID, state, reason, issue and end instants, active seconds, current terms, and the full transition history with instants.
+  - It leaves out committed cost and the number of commits.
+  - Committed cost is checked under J9's convergence tolerance, once executors charge by elapsed time.
+  - The per-phase replay hash still covers the whole state, cost included.
+  - The lifecycle matches exactly only while an order's fate depends on its own timing. A pause triggered by a hook is seen at a phase start until real triggers arrive as timed events.
 - **Code review (1 Dec 2026).** A standards review and a spec review were run on the first commit. Fixed:
   - the exception type for negative money;
   - 128-bit committed cost;
