@@ -27,6 +27,9 @@ public sealed class SimulationTimeline
     public IEnumerable<EraTransition> EraTransitions =>
         Entries.Where(e => e.Announced is not null).Select(e => e.Announced!);
 
-    /// <summary>The event that stopped the run early, or null if it ran every turn it was asked for.</summary>
+    /// <summary>
+    /// The event that stopped the run early, or null if no event did: the run ran every turn it
+    /// was asked for, or its stop filter asked to stop after a phase or turn end.
+    /// </summary>
     public SimulationEvent<EventPayload>? StoppedBy { get; }
 }

@@ -148,7 +148,8 @@ public sealed class SimulationRun
     /// <summary>
     /// Runs phases and turn ends until <paramref name="turnEnds"/> more turn ends have completed,
     /// or until <paramref name="stopFilter"/> stops on a resolved event, in which case the run
-    /// finishes that phase or turn end and stops there. Returns what happened.
+    /// finishes that phase or turn end and stops there, or asks to stop after a phase or turn end
+    /// (<see cref="IStopFilter.StopsAfter"/>). Returns what happened.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="turnEnds"/> is negative.</exception>
     public SimulationTimeline RunTurns(long turnEnds, IStopFilter? stopFilter = null)
@@ -159,20 +160,25 @@ public sealed class SimulationRun
 
         var entries = new List<TimelineEntry>();
         long completed = 0;
-        while (completed < turnEnds && _stoppedBy is null)
+        var stopRequested = false;
+        while (completed < turnEnds && _stoppedBy is null && !stopRequested)
         {
             var turn = _controller.Turn;
+            TimelineEntry entry;
             if (_nextPhase <= turn.PhaseCount)
             {
-                entries.Add(RunPhase(_controller.TurnNumber, turn, _nextPhase));
+                entry = RunPhase(_controller.TurnNumber, turn, _nextPhase);
                 _nextPhase++;
             }
             else
             {
-                entries.Add(RunTurnEnd(_controller.TurnNumber, turn));
+                entry = RunTurnEnd(_controller.TurnNumber, turn);
                 _nextPhase = 1;
                 completed++;
             }
+
+            entries.Add(entry);
+            stopRequested = stopFilter is not null && stopFilter.StopsAfter(entry);
         }
 
         _stopFilter = null;
