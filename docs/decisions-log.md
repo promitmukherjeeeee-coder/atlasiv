@@ -827,3 +827,145 @@ Related: ADR-011, ADR-041, ENG-005, ENG-006, ENG-008, ENG-013.
 - J8 should add the cross-platform replay-hash comparison to `ci.yml`.
 
 Related: ENG-002, ENG-003, ENG-008.
+
+---
+
+## ENG-016: Standing orders and Advance Until
+
+- **Status:** Proposed (Pass 1, J7, 1 Dec 2026). Decisions 2, 3, 7 and 8 rest on owner rulings J7-Q1 to J7-Q4 of 1 Dec 2026, recorded in `design/registry/registries/outstanding.yaml`.
+- **Context:** Spec section 7 (Confirmed) does four things:
+  - lists the standing-order fields and states;
+  - says no irreversible action continues without authority, and committed costs are not refunded;
+  - gives Advance Until's default stop list;
+  - says filters never disable consistency checks.
+
+  Clarifications 9 to 11 say a mid-phase stop returns control at the phase's end, Advance Until runs through turn ends, and every phase is resolved. The 28 Nov 2026 amendment specifies expiry (Phase 0 `ENT-STANDING_ORDER`, `PROC-ORDER-EXPIRY` at P3, `INV-TIME-03`) and lists the required tests. Three things were open:
+  - the spec's states (active, paused, partial, failed, completed, plus expired) differ from the Phase 0 lifecycle (issued, active, suspended, expired, cancelled, superseded);
+  - nothing says what renew-prompt and fallback-order do;
+  - nothing says what state an order waiting to start is in.
+
+### Decisions
+
+1. **Types** (namespace `Atlasiv.Core.Orders` unless stated):
+   - `StandingOrderState` and `StandingOrderStateMachine`: the states and legal moves.
+   - `StandingOrderTerms`: the spec's ten fields, the expiry policy, the fallback and the command.
+     - Authority, start condition, constraints, suspension rules and the executor are hook interfaces (`StandingOrderHooks.cs`).
+     - `ExceptionPolicy` says pause or fail for each kind of block.
+     - `OrderLimits` holds a spending cap.
+   - `StandingOrderBook`: owns every order and is the only thing that changes them (OS-TIME).
+   - `StandingOrderSystem`: runs the book in phase stage 3 and publishes `StandingOrderEvent`s.
+   - `AdvanceUntil`, `AdvanceUntilFilter`, `IConsistencyCheck`, and the empty hooks `IInPhaseInterruptionPoint` and `IConditionalMilitaryInterruption`.
+   - `Events.StopCategory` and `Events.IStopCategorised` classify events.
+2. **States (owner ruling J7-Q1).** Active, paused, partial, failed, completed, expired, cancelled.
+   - The live states (active, paused, partial) can move between themselves and to any final state, except paused to completed.
+   - Phase 0's "suspended" is paused.
+   - A revision changes an order in place, so there is no "superseded".
+3. **Waiting (owner ruling J7-Q2).** An order whose start condition has not yet held is paused with the reason "waiting for start condition". Once it has started, the condition is not asked again.
+4. **Each phase's commit** visits orders in priority order (lower first), then ascending ID:
+   - An order awaiting renewal does nothing.
+   - A suspension rule that holds pauses the order.
+   - Otherwise the executor plans a step. The step is blocked in three cases:
+     - it is impossible or breaks a constraint (impossible);
+     - it is unaffordable or would pass the spending cap (unaffordable);
+     - it is irreversible while the authority does not hold (unauthorised).
+   - A blocked order pauses or fails as its exception policy says, and commits nothing. A paused order is tried again at the next commit.
+   - An unblocked step's cost is added to the order's committed cost, which only ever grows. The order becomes active, or partial for a partly fulfilled step.
+5. **Authority is checked for irreversible steps only**, as the spec words it. A reversible step continues while authority is withdrawn.
+6. **Expiry happens at its exact instant (INV-TIME-03).**
+   - At a phase's start, the book settles whatever is due at that instant before it commits. So an order expiring on a phase boundary never commits in the phase that starts there.
+   - Anything due later in the phase gets a `StandingOrderDue` event at that exact instant, in stage 3.
+   - Completion of a required active time works the same way.
+   - So an order ends at the same instant whatever the step.
+7. **Renew-prompt (owner ruling J7-Q3).** At expiry the order pauses ("awaiting renewal") and a decision-critical renewal event is published. Revising it with a later expiry makes it active again; otherwise the issuer cancels it.
+8. **Fallback (owner ruling J7-Q4).** The order ends as expired, and the fallback stored on its terms is issued at the same instant. It first commits at the next phase start. The book refuses terms where:
+   - the policy and the fallback do not match;
+   - a fallback would expire before it starts;
+   - a fallback has another issuer;
+   - a fallback's ID is already in use or kept for a live order's fallback.
+9. **Real elapsed time.** A command may set `RequiredActiveSeconds`. Time counts only while the order is active or partial, in exact seconds, so the requirement is the same on every step and across a step switch.
+10. **Commands** come from the input log as `IssueStandingOrder`, `ReviseStandingOrder` and `CancelStandingOrder`. They are settled at the phase's start with the Phase 0 outcome classes.
+    - Issue is idempotent per order ID: the same terms again change nothing.
+    - Revise and cancel apply to the order as it stands when the command is committed. An ended order cannot be changed.
+    - Only the issuer may change an order. Successor offices arrive with OS-INST (Pass 5).
+11. **Events.** The book's notices become `StandingOrderEvent`s: EV-ORDER-ISSUED, EV-ORDER-REVISED, EV-ORDER-ENDED and the renewal prompt.
+    - A failure carries the stop category "standing-order failure".
+    - A renewal prompt carries "standing-order renewal".
+    - Both are decision-critical. The rest are informational, with no category.
+12. **When Advance Until stops on an event.**
+    - An event whose payload has a stop category stops it if the filter holds that category.
+    - An event with no category stops it if it is decision-critical (spec section 5).
+    - The default filter is the spec's eleven categories plus the renewal prompt.
+    - The era-transition event now carries the category "era transition", which is off by default (clarification 10).
+13. **Consistency checks.** `IStopFilter` gains `StopsAfter(entry)`, a default method that returns false, which the run calls after every phase and turn end.
+    - Advance Until runs its checks there. A failure stops it at that boundary, whatever the filter.
+    - The filter type has no way to name a check, and `WithFilter` keeps the checks.
+    - Pass 1 has no state to check, so `AdvanceUntil.Standard` has none.
+14. **Empty hooks.** `AdvanceUntil.InPhaseInterruptionPoints` and `ConditionalMilitaryInterruptions` are always empty in Pass 1.
+15. **The book runs as a registered system** whose ID the setup chooses. Pass 1 has no owner registry; Pass 2 binds it to OS-TIME.
+
+### Tests
+
+- **State machine:** every pair of states against a hand-written table; final states have no exits.
+- **Book:**
+  - waiting for a start condition; suspension and resumption;
+  - each kind of block pausing or failing per policy; constraints; the spending cap;
+  - no irreversible step without authority, while a reversible one continues;
+  - partial and back to active; commit order by priority, then ID;
+  - FX0-INTERRUPT: no refund on suspension then cancellation; no refund on failure, expiry or cancellation;
+  - exact completion; paused time not counted;
+  - expiry on a phase boundary and mid-phase; completion and expiry at the same instant;
+  - each expiry policy;
+  - command checks: idempotent issue, malformed terms, issuer only, ended orders, revisions.
+- **Property (FsCheck, 300 random histories):**
+  - committed cost never falls;
+  - the spending cap is never passed;
+  - final states stick;
+  - every change follows the state machine;
+  - no irreversible step is applied without authority.
+- **In the run:**
+  - expiry on a phase boundary ends in the phase that starts there and never commits in it;
+  - expiry mid-phase ends at its instant;
+  - commands come through the input log;
+  - renewal and failure events are decision-critical;
+  - a fallback order, and a fallback completing within the same phase;
+  - the required time is met at the same instant on a steady 1-year run and on a run that switches step;
+  - the order history is identical on the 1-year and 50-year steps, with boundaries straddling the expiry and completions;
+  - a run stopped and continued across expiries records exactly what an uninterrupted run does.
+- **Advance Until:**
+  - the default list, and customisation;
+  - a mid-phase decision-critical event stops it at the end of its phase;
+  - a category on the list stops it, and one removed does not;
+  - an added informational category (era transition) stops it;
+  - order failure and renewal stop it by default;
+  - it runs through turn ends exactly as `RunTurns` does;
+  - several stops record the same as one run;
+  - checks see every entry and a failure stops it; no filter disables the checks;
+  - the empty hooks exist and are empty.
+- **Mutation check.** Each of these deliberate bugs failed at least one test:
+  - authority ignored;
+  - the cap check loosened;
+  - expiry on a boundary still committing;
+  - no settling before commit;
+  - no mid-phase due events;
+  - `StopsAfter` ignored;
+  - categories ignored;
+  - paused time counted;
+  - renewal not resuming;
+  - the fallback not started.
+
+### Alternatives considered
+
+- **Settle expiry only at phase starts.** Rejected. A 50-year phase would end an order up to 2.5 years late. The 1-year and 50-year results would differ, against the amendment's required test.
+- **Schedule every future expiry when an order is issued.** Rejected. Revisions would leave stale far-future events in the queue. Due events are scheduled only for the current phase.
+- **Let the interruption class alone decide every stop.** Rejected. "Standing-order failure" is on the spec's stop list, but Phase 0 gives EV-ORDER-ENDED no interruption, so the category must decide. The class still decides for events with no category.
+- **Check authority before every step.** Rejected. It is stricter than the spec's wording ("irreversible action").
+- **Run the book inside `SimulationRun` as part of the clock (system 0).** Rejected for Pass 1. It would put order logic into the scheduler, while a registered system uses the existing interface unchanged.
+
+### Consequences
+
+- **For the design data (not edited here):** Phase 0 `ENT-STANDING_ORDER` should align its lifecycle with J7-Q1 and gain `f.order.fallback` (J7-Q4). Both are noted in `outstanding.yaml`.
+- **For J8:** the state hash and save/load should cover the book: orders in ascending ID, with their terms, state, reason, times, committed cost and active time. Until then, the amendment's "equal hashes" and "save/load or replay across expiry" tests compare the full order history and the timeline instead.
+- **Commits differ between steps.** An order commits once per phase, so the number of commits differs between steps. Real executors must scale what a step does by the phase's elapsed time.
+- **No values are left open.** J7 adds no `// CALIBRATE` placeholders. Each order's issuer sets its spending cap and required active time.
+
+Related: ENG-012, ENG-013.
