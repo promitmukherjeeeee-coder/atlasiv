@@ -6,6 +6,7 @@ namespace Atlasiv.Core.Orders;
 /// How a standing-order command was settled (Phase 0 commands.yaml outcome classes). Only
 /// <see cref="Accepted"/> changes anything.
 /// </summary>
+/// <remarks>There is no value 0, so an outcome that was never set is never mistaken for a real one.</remarks>
 public enum OrderCommandOutcome
 {
     /// <summary>The command was carried out.</summary>

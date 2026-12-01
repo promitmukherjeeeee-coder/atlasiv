@@ -65,8 +65,9 @@ public sealed class StandingOrderBook
 
     /// <summary>
     /// Issues a standing order at <paramref name="now"/> (CMD-ORDER-ISSUE). It starts active, or
-    /// paused and waiting if it has a start condition. Issuing the same terms again under the same
-    /// ID changes nothing.
+    /// paused and waiting if it has a start condition. The order ID is the request's idempotency
+    /// key (CMD-ORDER-ISSUE): issuing again under an ID already used, in any phase, changes nothing,
+    /// so a retry or replay never issues an order twice.
     /// </summary>
     public OrderCommandResult Issue(ulong issuer, StandingOrderTerms terms, Instant now)
     {
@@ -76,11 +77,9 @@ public sealed class StandingOrderBook
             return Refused(OrderCommandOutcome.Unauthorised, "Order " + Id(terms.OrderId) + " names issuer " + Id(terms.Issuer) + " but was given by " + Id(issuer) + ".");
         }
 
-        if (Find(terms.OrderId) is { } existing)
+        if (Find(terms.OrderId) is not null)
         {
-            return existing.IssuedAt == now && existing.Terms == terms
-                ? new OrderCommandResult(OrderCommandOutcome.AlreadyApplied, null, NoNotices)
-                : Refused(OrderCommandOutcome.InvalidInput, "Order " + Id(terms.OrderId) + " already exists.");
+            return new OrderCommandResult(OrderCommandOutcome.AlreadyApplied, null, NoNotices);
         }
 
         if (ReservedAsFallback(terms.OrderId))
@@ -139,7 +138,7 @@ public sealed class StandingOrderBook
 
         order.Terms = revised;
         var notices = new List<StandingOrderNotice>();
-        if (order.Reason == OrderReason.AwaitingRenewal && expiry is not null)
+        if (order.IsAwaitingRenewal && expiry is not null)
         {
             Move(order, StandingOrderState.Active, null, now);
         }
@@ -165,18 +164,30 @@ public sealed class StandingOrderBook
     }
 
     /// <summary>
-    /// Phase stage 3 at the start of <paramref name="phase"/>: settles what is due at its start,
-    /// then commits each live order once (priority, then ID). Returns what to publish.
+    /// Settles whatever is due at <paramref name="at"/> for every live order (priority, then ID):
+    /// completion, then expiry under its policy. The run calls this at a phase's start before that
+    /// phase's commands, so an expiry at the start comes first, as it does mid-phase. A fallback
+    /// started here is committed by the <see cref="Commit"/> that follows. Returns what to publish.
     /// </summary>
-    public IReadOnlyList<StandingOrderNotice> Commit(TimeInterval phase)
+    public IReadOnlyList<StandingOrderNotice> SettleDue(Instant at)
     {
-        var now = phase.Start;
         var notices = new List<StandingOrderNotice>();
         foreach (var order in LiveInCommitOrder())
         {
-            SettleOrder(order, now, notices);
+            SettleOrder(order, at, notices, started: null);
         }
 
+        return notices;
+    }
+
+    /// <summary>
+    /// Phase stage 3 at the start of <paramref name="phase"/>: settles what is due at its start
+    /// (again, so a revision just applied is taken into account), then commits each live order
+    /// once (priority, then ID). Returns what to publish.
+    /// </summary>
+    public IReadOnlyList<StandingOrderNotice> Commit(TimeInterval phase)
+    {
+        var notices = new List<StandingOrderNotice>(SettleDue(phase.Start));
         foreach (var order in LiveInCommitOrder())
         {
             CommitOrder(order, phase, notices);
@@ -197,7 +208,7 @@ public sealed class StandingOrderBook
         }
 
         var completion = order.CompletionDue;
-        var expiry = order.Reason == OrderReason.AwaitingRenewal ? null : order.Terms.Expiry;
+        var expiry = order.IsAwaitingRenewal ? null : order.Terms.Expiry;
         return (completion, expiry) switch
         {
             ({ } c, { } e) => c < e ? c : e,
@@ -207,11 +218,13 @@ public sealed class StandingOrderBook
     }
 
     /// <summary>
-    /// Settles whatever is due for order <paramref name="orderId"/> at <paramref name="at"/>:
-    /// completion first, then expiry under its policy (PROC-ORDER-EXPIRY). Does nothing if nothing
-    /// is due, so a stale call is harmless. Returns what to publish.
+    /// Settles whatever is due for order <paramref name="orderId"/> at the start of
+    /// <paramref name="rest"/>, an instant inside a phase whose remainder is <paramref name="rest"/>:
+    /// completion first, then expiry under its policy (PROC-ORDER-EXPIRY). A fallback order
+    /// started here is committed at once for the rest of the phase, so it never runs unchecked.
+    /// Does nothing if nothing is due, so a stale call is harmless. Returns what to publish.
     /// </summary>
-    public IReadOnlyList<StandingOrderNotice> Settle(ulong orderId, Instant at)
+    public IReadOnlyList<StandingOrderNotice> Settle(ulong orderId, TimeInterval rest)
     {
         if (Find(orderId) is not { } order)
         {
@@ -219,11 +232,17 @@ public sealed class StandingOrderBook
         }
 
         var notices = new List<StandingOrderNotice>();
-        SettleOrder(order, at, notices);
+        var started = new List<StandingOrder>();
+        SettleOrder(order, rest.Start, notices, started);
+        foreach (var fallback in started)
+        {
+            CommitOrder(fallback, rest, notices);
+        }
+
         return notices;
     }
 
-    private void SettleOrder(StandingOrder order, Instant at, List<StandingOrderNotice> notices)
+    private void SettleOrder(StandingOrder order, Instant at, List<StandingOrderNotice> notices, List<StandingOrder>? started)
     {
         if (StandingOrderStateMachine.IsFinal(order.State))
         {
@@ -236,7 +255,7 @@ public sealed class StandingOrderBook
             return;
         }
 
-        if (order.Terms.Expiry is not { } expiry || expiry > at || order.Reason == OrderReason.AwaitingRenewal)
+        if (order.Terms.Expiry is not { } expiry || expiry > at || order.IsAwaitingRenewal)
         {
             return;
         }
@@ -252,7 +271,8 @@ public sealed class StandingOrderBook
                 break;
             case ExpiryPolicy.FallbackOrder:
                 End(order, StandingOrderState.Expired, null, at, notices);
-                Add(order.Terms.Fallback!, at, notices);
+                var fallback = Add(order.Terms.Fallback!, at, notices);
+                started?.Add(fallback);
                 break;
             default:
                 throw new InvalidOperationException("Order " + Id(order.OrderId) + " has an expiry but no expiry policy.");
@@ -263,7 +283,7 @@ public sealed class StandingOrderBook
     {
         var now = phase.Start;
         var terms = order.Terms;
-        if (order.Reason == OrderReason.AwaitingRenewal)
+        if (order.IsAwaitingRenewal)
         {
             return;
         }
@@ -286,6 +306,15 @@ public sealed class StandingOrderBook
                 Move(order, StandingOrderState.Paused, OrderReason.SuspensionRule, now);
                 return;
             }
+        }
+
+        // A paused order whose required time was revised below what it has already done is
+        // complete as soon as it may run again; it takes no further step.
+        if (terms.Command.RequiredActiveSeconds is { } required && order.ActiveSecondsAt(now) >= required)
+        {
+            Move(order, StandingOrderState.Active, null, now);
+            End(order, StandingOrderState.Completed, null, now, notices);
+            return;
         }
 
         var step = _executor.Plan(order, phase) ?? throw new InvalidOperationException("The executor planned no step for order " + Id(order.OrderId) + ".");
@@ -342,7 +371,7 @@ public sealed class StandingOrderBook
         return null;
     }
 
-    private void Add(StandingOrderTerms terms, Instant now, List<StandingOrderNotice> notices)
+    private StandingOrder Add(StandingOrderTerms terms, Instant now, List<StandingOrderNotice> notices)
     {
         var waiting = terms.StartCondition is not null;
         var order = new StandingOrder(
@@ -359,6 +388,7 @@ public sealed class StandingOrderBook
         _orders.Insert(~index, order);
         _history.Add(new StandingOrderTransition(order.OrderId, now, null, order.State, order.Reason));
         notices.Add(Notice(NoticeKind.Issued, order, now));
+        return order;
     }
 
     private void End(StandingOrder order, StandingOrderState to, OrderReason? reason, Instant at, List<StandingOrderNotice> notices)

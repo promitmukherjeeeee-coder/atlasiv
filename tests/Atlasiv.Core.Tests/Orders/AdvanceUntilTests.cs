@@ -152,6 +152,19 @@ public sealed class AdvanceUntilTests
     // ---- Consistency checks -------------------------------------------------------------------
 
     [Fact]
+    public void A_check_failing_in_the_same_phase_as_a_stop_event_reports_both()
+    {
+        var check = new ScriptedCheck(e => e is { Turn: 2, Slot.Value: 2 } ? "broken" : null);
+        var run = Start(TurnStep.OneYear, Once(Date(-9998, 4, 2), InterruptionClass.DecisionCritical, new Note("alarm")));
+
+        var result = new AdvanceUntil(AdvanceUntilFilter.Default, [check]).Run(run, maxTurnEnds: 5);
+
+        Assert.Equal(AdvanceUntilStop.ConsistencyCheckFailed, result.Stop);
+        Assert.Equal(new Note("alarm"), result.StoppedBy?.Payload);
+        Assert.Single(result.Failures);
+    }
+
+    [Fact]
     public void Consistency_checks_see_every_phase_and_turn_end_and_a_failure_stops_there()
     {
         var seen = new List<(long Turn, uint Slot)>();

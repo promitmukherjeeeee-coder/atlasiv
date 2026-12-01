@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using Atlasiv.Core.Numerics;
 using Atlasiv.Core.Orders;
 using Atlasiv.Core.Time;
 using Xunit;
@@ -291,7 +293,7 @@ public sealed class StandingOrderBookTests
         book.Commit(Quarter(-9999, 4));
 
         var due = book.NextDue(1);
-        var notices = book.Settle(1, due!.Value);
+        var notices = book.Settle(1, new TimeInterval(due!.Value, Date(-9999, 10, 1)));
 
         Assert.Equal(issued.AddSeconds(required), due);
         Assert.Equal([new StandingOrderNotice(NoticeKind.Ended, 1, issued.AddSeconds(required), StandingOrderState.Completed, null)], notices);
@@ -321,11 +323,11 @@ public sealed class StandingOrderBookTests
         var book = NewBook();
         book.Issue(Issuer, Terms(1, requiredActiveSeconds: 1_000_000), Date(-9999, 1, 1));
 
-        var notices = book.Settle(1, Date(-9999, 1, 2));
+        var notices = book.Settle(1, new TimeInterval(Date(-9999, 1, 2), Date(-9999, 4, 1)));
 
         Assert.Empty(notices);
         Assert.Equal(StandingOrderState.Active, book.Find(1)!.State);
-        Assert.Empty(book.Settle(42, Date(-9999, 1, 2)));
+        Assert.Empty(book.Settle(42, new TimeInterval(Date(-9999, 1, 2), Date(-9999, 4, 1))));
     }
 
     // ---- Expiry (INV-TIME-03, PROC-ORDER-EXPIRY) ----------------------------------------------
@@ -354,8 +356,8 @@ public sealed class StandingOrderBookTests
         book.Commit(Quarter(-9999, 4));
         var due = book.NextDue(1);
 
-        var early = book.Settle(1, expiry.AddSeconds(-1));
-        var onTime = book.Settle(1, expiry);
+        var early = book.Settle(1, new TimeInterval(expiry.AddSeconds(-1), Date(-9999, 7, 1)));
+        var onTime = book.Settle(1, new TimeInterval(expiry, Date(-9999, 7, 1)));
         book.Commit(Quarter(-9999, 7));
 
         Assert.Equal(expiry, due);
@@ -434,19 +436,78 @@ public sealed class StandingOrderBookTests
     // ---- Command checks -----------------------------------------------------------------------
 
     [Fact]
-    public void Issuing_the_same_order_again_changes_nothing_and_a_different_order_under_its_ID_is_refused()
+    public void Issuing_under_an_ID_already_used_changes_nothing_in_any_later_phase()
     {
+        // CMD-ORDER-ISSUE is idempotent per key: a retry or replay never issues the order twice.
         var book = NewBook();
         var terms = Terms(1);
         book.Issue(Issuer, terms, Date(-9999, 1, 1));
+        book.Cancel(Issuer, 1, Date(-9999, 4, 1));
 
         var again = book.Issue(Issuer, terms, Date(-9999, 1, 1));
-        var other = book.Issue(Issuer, Terms(1, label: "other"), Date(-9999, 1, 1));
+        var later = book.Issue(Issuer, Terms(1), Date(-9999, 7, 1));
 
         Assert.Equal((OrderCommandOutcome.AlreadyApplied, 0), (again.Outcome, again.Notices.Count));
-        Assert.Equal(OrderCommandOutcome.InvalidInput, other.Outcome);
-        Assert.Single(book.Orders);
-        Assert.Single(book.History);
+        Assert.Equal((OrderCommandOutcome.AlreadyApplied, 0), (later.Outcome, later.Notices.Count));
+        Assert.Equal(StandingOrderState.Cancelled, Assert.Single(book.Orders).State);
+        Assert.Equal(2, book.History.Count);
+    }
+
+    [Fact]
+    public void A_paused_order_whose_required_time_is_revised_below_what_it_has_done_completes_at_the_next_commit_without_a_step()
+    {
+        var book = NewBook();
+        var stop = new Switch();
+        book.Issue(Issuer, Terms(1, requiredActiveSeconds: 10_000_000, suspension: [stop]), Date(-9999, 1, 1));
+        book.Commit(Quarter(-9999, 1));
+        stop.On = true;
+        book.Commit(Quarter(-9999, 4));
+        book.Revise(Issuer, 1, new Work("short") { RequiredActiveSeconds = 1_000 }, null, Date(-9999, 7, 1));
+        stop.On = false;
+
+        var notices = book.Commit(Quarter(-9999, 7));
+
+        Assert.Equal([new StandingOrderNotice(NoticeKind.Ended, 1, Date(-9999, 7, 1), StandingOrderState.Completed, null)], notices);
+        Assert.Equal([Date(-9999, 1, 1)], _executor.Applied.Select(a => a.At));
+    }
+
+    [Fact]
+    public void A_fallback_starting_mid_phase_is_committed_at_once_for_the_rest_of_the_phase()
+    {
+        var book = NewBook();
+        var expiry = Date(-9999, 5, 10);
+        var authority = new Authority { Held = false };
+        book.Issue(Issuer, Terms(1, expiry: expiry, expiryPolicy: ExpiryPolicy.FallbackOrder, fallback: Terms(2, authority: authority, exceptions: FailOnAll)), Date(-9999, 1, 1));
+        book.Commit(Quarter(-9999, 1));
+        book.Commit(Quarter(-9999, 4));
+        _executor.Next(2, new OrderStep(Fulfilment.Full, cost: 5, irreversible: true));
+
+        var notices = book.Settle(1, new TimeInterval(expiry, Date(-9999, 7, 1)));
+
+        Assert.Equal(
+            [NoticeKind.Ended, NoticeKind.Issued, NoticeKind.Ended],
+            notices.Select(n => n.Kind));
+        Assert.Equal((StandingOrderState.Failed, (OrderReason?)OrderReason.Unauthorised, (Instant?)expiry), (book.Find(2)!.State, book.Find(2)!.Reason, book.Find(2)!.EndedAt));
+    }
+
+    [Fact]
+    public void Negative_money_from_game_data_is_a_simulation_domain_error()
+    {
+        Assert.Throws<SimulationDomainException>(() => new OrderLimits(spendingCap: -1));
+        Assert.Throws<SimulationDomainException>(() => new OrderStep(Fulfilment.Full, cost: -1, irreversible: false));
+    }
+
+    [Fact]
+    public void Committed_cost_accumulates_past_the_64_bit_range_without_overflow()
+    {
+        var book = NewBook();
+        book.Issue(Issuer, Terms(1), Date(-9999, 1, 1));
+        _executor.Default = new OrderStep(Fulfilment.Full, cost: long.MaxValue, irreversible: false);
+
+        book.Commit(Quarter(-9999, 1));
+        book.Commit(Quarter(-9999, 4));
+
+        Assert.Equal((Int128)long.MaxValue * 2, book.Find(1)!.CommittedCost);
     }
 
     public static TheoryData<string, StandingOrderTerms> MalformedTerms() => new()

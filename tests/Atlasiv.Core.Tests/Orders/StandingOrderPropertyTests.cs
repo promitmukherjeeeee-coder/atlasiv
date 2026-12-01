@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Atlasiv.Core.Orders;
@@ -43,8 +44,8 @@ public sealed class StandingOrderPropertyTests
             var book = new StandingOrderBook(executor);
             book.Issue(Issuer, Terms(1, authority: authority, exceptions: s.Policy, limits: new OrderLimits(s.Cap), suspension: [suspension]), Date(-9999, 1, 1));
 
-            var lastCost = 0L;
-            (StandingOrderState State, Instant? EndedAt, long Cost)? final = null;
+            Int128 lastCost = 0;
+            (StandingOrderState State, Instant? EndedAt, Int128 Cost)? final = null;
             var phase = Quarter(-9999, 1);
             foreach (var p in s.Phases)
             {

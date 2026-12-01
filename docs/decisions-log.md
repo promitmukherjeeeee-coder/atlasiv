@@ -868,23 +868,25 @@ Related: ENG-002, ENG-003, ENG-008.
      - it is impossible or breaks a constraint (impossible);
      - it is unaffordable or would pass the spending cap (unaffordable);
      - it is irreversible while the authority does not hold (unauthorised).
+   - An order whose required active time is already met (its requirement was revised below what it had done while paused) completes without taking a step.
    - A blocked order pauses or fails as its exception policy says, and commits nothing. A paused order is tried again at the next commit.
-   - An unblocked step's cost is added to the order's committed cost, which only ever grows. The order becomes active, or partial for a partly fulfilled step.
+   - An unblocked step's cost is added to the order's committed cost. The cost is a 64-bit amount in base money units. The committed total is summed in 128 bits (clarification 14) and only ever grows. The order becomes active, or partial for a partly fulfilled step.
+   - A negative cost or spending cap is game data, so it throws `SimulationDomainException` (ENG-004).
 5. **Authority is checked for irreversible steps only**, as the spec words it. A reversible step continues while authority is withdrawn.
 6. **Expiry happens at its exact instant (INV-TIME-03).**
-   - At a phase's start, the book settles whatever is due at that instant before it commits. So an order expiring on a phase boundary never commits in the phase that starts there.
+   - At a phase's start, the book settles whatever is due at that instant before that phase's commands and before it commits. So an order expiring on a phase boundary never commits in the phase that starts there. Its expiry also comes before a revise or cancel logged for that phase, as an expiry inside a phase comes before later commands. For example, the renewal prompt is raised first, and a cancel cannot stop a fallback that has already started. This ordering is an engineering reading of INV-TIME-03, put to the owner for confirmation (J7-Q5).
    - Anything due later in the phase gets a `StandingOrderDue` event at that exact instant, in stage 3.
    - Completion of a required active time works the same way.
    - So an order ends at the same instant whatever the step.
 7. **Renew-prompt (owner ruling J7-Q3).** At expiry the order pauses ("awaiting renewal") and a decision-critical renewal event is published. Revising it with a later expiry makes it active again; otherwise the issuer cancels it.
-8. **Fallback (owner ruling J7-Q4).** The order ends as expired, and the fallback stored on its terms is issued at the same instant. It first commits at the next phase start. The book refuses terms where:
+8. **Fallback (owner ruling J7-Q4).** The order ends as expired, and the fallback stored on its terms is issued at the same instant. It is committed at once for the rest of the phase, so its start condition, suspension rules, authority and limits are checked before any of its time counts. The book refuses terms where:
    - the policy and the fallback do not match;
    - a fallback would expire before it starts;
    - a fallback has another issuer;
    - a fallback's ID is already in use or kept for a live order's fallback.
 9. **Real elapsed time.** A command may set `RequiredActiveSeconds`. Time counts only while the order is active or partial, in exact seconds, so the requirement is the same on every step and across a step switch.
 10. **Commands** come from the input log as `IssueStandingOrder`, `ReviseStandingOrder` and `CancelStandingOrder`. They are settled at the phase's start with the Phase 0 outcome classes.
-    - Issue is idempotent per order ID: the same terms again change nothing.
+    - Issue is idempotent per order ID, which is the request's key: issuing again under an ID already used, in any phase, changes nothing (`AlreadyApplied`).
     - Revise and cancel apply to the order as it stands when the command is committed. An ended order cannot be changed.
     - Only the issuer may change an order. Successor offices arrive with OS-INST (Pass 5).
 11. **Events.** The book's notices become `StandingOrderEvent`s: EV-ORDER-ISSUED, EV-ORDER-REVISED, EV-ORDER-ENDED and the renewal prompt.
@@ -900,7 +902,8 @@ Related: ENG-002, ENG-003, ENG-008.
     - Advance Until runs its checks there. A failure stops it at that boundary, whatever the filter.
     - The filter type has no way to name a check, and `WithFilter` keeps the checks.
     - Pass 1 has no state to check, so `AdvanceUntil.Standard` has none.
-14. **Empty hooks.** `AdvanceUntil.InPhaseInterruptionPoints` and `ConditionalMilitaryInterruptions` are always empty in Pass 1.
+    - If a check fails in the same phase as a stop event, the result reports both: the failure and `StoppedBy`.
+14. **Empty hooks.** `AdvanceUntil.InPhaseInterruptionPoints` and `ConditionalMilitaryInterruptions` are always empty in Pass 1, and deliberately nothing consults them yet. Consulting one needs a mid-phase hand-back, which clarification 9 leaves to later passes.
 15. **The book runs as a registered system** whose ID the setup chooses. Pass 1 has no owner registry; Pass 2 binds it to OS-TIME.
 
 ### Tests
@@ -965,7 +968,17 @@ Related: ENG-002, ENG-003, ENG-008.
 
 - **For the design data (not edited here):** Phase 0 `ENT-STANDING_ORDER` should align its lifecycle with J7-Q1 and gain `f.order.fallback` (J7-Q4). Both are noted in `outstanding.yaml`.
 - **For J8:** the state hash and save/load should cover the book: orders in ascending ID, with their terms, state, reason, times, committed cost and active time. Until then, the amendment's "equal hashes" and "save/load or replay across expiry" tests compare the full order history and the timeline instead.
-- **Commits differ between steps.** An order commits once per phase, so the number of commits differs between steps. Real executors must scale what a step does by the phase's elapsed time.
+- **Commits differ between steps.** An order commits once per phase, so the number of commits, and so the committed cost, differ between steps. Real executors must scale what a step does by the phase's elapsed time. The amendment's "equal hashes for 1-year and 50-year steps" can therefore hold for an order's lifecycle (state, reason, issue and end instants, active time), but not for its committed cost. Which fields J8's comparison covers is open for the owner (J7-Q6).
+- **Code review (1 Dec 2026).** A standards review and a spec review were run on the first commit. Fixed:
+  - the exception type for negative money;
+  - 128-bit committed cost;
+  - fallback orders running unchecked until the next phase;
+  - completion missed for a phase after a revision;
+  - commands at an expiry instant acting before the expiry;
+  - idempotency limited to one phase;
+  - a lost stop reason.
+
+  Left as judgement calls: the size of `StandingOrderBook.cs`, a few hand-written range checks, and the spending cap as the one Pass 1 limit (from A17's "spending limits").
 - **No values are left open.** J7 adds no `// CALIBRATE` placeholders. Each order's issuer sets its spending cap and required active time.
 
 Related: ENG-012, ENG-013.

@@ -44,6 +44,11 @@ public interface IStandingOrderExecutor
     /// <summary>Plans <paramref name="order"/>'s step for <paramref name="phase"/>, without changing anything.</summary>
     OrderStep Plan(StandingOrder order, TimeInterval phase);
 
-    /// <summary>Carries out <paramref name="planned"/>, which the book has checked and committed.</summary>
+    /// <summary>
+    /// Carries out <paramref name="planned"/>, which the book has checked and committed. What it
+    /// changes belongs to other owners, so a real executor must make those changes through the
+    /// owners, using the transaction protocol in Phase 0 commands.yaml (CLAUDE.md rule 11), never
+    /// by writing their fields directly.
+    /// </summary>
     void Apply(StandingOrder order, OrderStep planned, TimeInterval phase);
 }

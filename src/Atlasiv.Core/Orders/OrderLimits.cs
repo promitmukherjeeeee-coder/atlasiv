@@ -1,4 +1,5 @@
 using System;
+using Atlasiv.Core.Numerics;
 
 namespace Atlasiv.Core.Orders;
 
@@ -13,12 +14,12 @@ public sealed record OrderLimits
 
     /// <summary>Creates limits.</summary>
     /// <param name="spendingCap">The most the order may ever commit, in the money's 64-bit base units; null for no cap.</param>
-    /// <exception cref="ArgumentOutOfRangeException">The cap is negative.</exception>
+    /// <exception cref="SimulationDomainException">The cap is negative (it comes from game data; ENG-004).</exception>
     public OrderLimits(long? spendingCap)
     {
         if (spendingCap is < 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(spendingCap), spendingCap, "A spending cap cannot be negative.");
+            throw new SimulationDomainException(nameof(spendingCap), spendingCap, "A spending cap cannot be negative.");
         }
 
         SpendingCap = spendingCap;

@@ -20,14 +20,15 @@ public sealed record StandingOrderCommandRecord(long Turn, TurnSlot Slot, Order 
 /// <remarks>
 /// <para>At each phase's start it:</para>
 /// <list type="number">
+/// <item>settles whatever is due exactly at the phase's start (an expiry on the boundary);</item>
 /// <item>applies the phase's issue, revise and cancel orders from the input log, in canonical
 /// order (orders with other payloads belong to other systems and are left alone);</item>
 /// <item>commits the book for the phase;</item>
 /// <item>publishes what the book reports as <see cref="StandingOrderEvent"/>s at the phase's start,
 /// in stage 3;</item>
 /// <item>schedules a <see cref="StandingOrderDue"/> marker at the exact instant of anything due
-/// later in the phase. Resolving it settles the order then and publishes the result at that
-/// instant.</item>
+/// later in the phase. Resolving it settles the order then, commits any fallback order that starts
+/// there for the rest of the phase, and publishes the result at that instant.</item>
 /// </list>
 /// <para>
 /// So expiry and completion happen at the same instants whatever the turn step. The order's state
@@ -68,6 +69,10 @@ public sealed class StandingOrderSystem : ISimulationSystem
     {
         ArgumentNullException.ThrowIfNull(context);
         var now = context.Now;
+
+        // Whatever is due at the phase's start (an expiry exactly on the boundary) is settled
+        // before the phase's commands, as an expiry inside a phase resolves before later commands.
+        Publish(context, Book.SettleDue(now));
         foreach (var order in context.Orders)
         {
             OrderCommandResult? result = order.Payload switch
@@ -102,7 +107,7 @@ public sealed class StandingOrderSystem : ISimulationSystem
             return;                                     // a published notice: nothing to do
         }
 
-        var notices = Book.Settle(due.OrderId, context.Now);
+        var notices = Book.Settle(due.OrderId, new TimeInterval(context.Now, context.SlotSpan.End));
         Publish(context, notices);
         foreach (var notice in notices)
         {

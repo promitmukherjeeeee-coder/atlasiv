@@ -99,7 +99,7 @@ public sealed class StandingOrdersInRunTests
     }
 
     [Fact]
-    public void A_fallback_order_starts_at_the_expiry_instant_and_commits_from_the_next_phase()
+    public void A_fallback_order_starts_at_the_expiry_instant_and_is_committed_there_for_the_rest_of_the_phase()
     {
         var executor = new ScriptedExecutor();
         var expiry = Date(-9999, 5, 10);
@@ -113,9 +113,30 @@ public sealed class StandingOrdersInRunTests
             [(NoticeKind.Issued, 1ul, Instant.Epoch), (NoticeKind.Ended, 1ul, expiry), (NoticeKind.Issued, 2ul, expiry)],
             OrderEvents(timeline).Select(e => (e.Event.Notice.Kind, e.Event.Notice.OrderId, e.Key.Timestamp)));
         Assert.Equal(
-            [(1ul, Date(-9999, 1, 1)), (1ul, Date(-9999, 4, 1)), (2ul, Date(-9999, 7, 1)), (2ul, Date(-9999, 10, 1))],
+            [(1ul, Date(-9999, 1, 1)), (1ul, Date(-9999, 4, 1)), (2ul, expiry), (2ul, Date(-9999, 7, 1)), (2ul, Date(-9999, 10, 1))],
             executor.Applied.Select(a => (a.OrderId, a.At)));
         Assert.Equal(StandingOrderState.Active, orders.Book.Find(2)!.State);
+    }
+
+    [Fact]
+    public void An_expiry_at_a_phase_start_is_settled_before_that_phases_commands()
+    {
+        // Mid-phase the expiry event comes first, so at a phase start it must too: the renewal
+        // prompt is raised before the cancel, and a cancel cannot stop a fallback that already started.
+        var log = new InputLog();
+        log.Add(1, 1, Issue(Terms(1, expiry: Date(-9999, 4, 1), expiryPolicy: ExpiryPolicy.RenewPrompt)));
+        log.Add(1, 1, Issue(Terms(2, expiry: Date(-9999, 4, 1), expiryPolicy: ExpiryPolicy.FallbackOrder, fallback: Terms(3))));
+        log.Add(1, 2, new Order(Issuer, 0, new CancelStandingOrder(1)));
+        log.Add(1, 2, new Order(Issuer, 1, new CancelStandingOrder(2)));
+        var (run, orders) = Start(TurnStep.OneYear, log, new ScriptedExecutor());
+
+        var timeline = run.RunTurns(1);
+
+        Assert.Equal(
+            [(NoticeKind.RenewalNeeded, 1ul), (NoticeKind.Ended, 2ul), (NoticeKind.Issued, 3ul), (NoticeKind.Ended, 1ul)],
+            OrderEvents(timeline).Where(e => e.Entry.Slot.Value == 2).Select(e => (e.Event.Notice.Kind, e.Event.Notice.OrderId)));
+        Assert.Equal([OrderCommandOutcome.Accepted, OrderCommandOutcome.RuleRejection], orders.Commands.Where(c => c.Slot.Value == 2).Select(c => c.Result.Outcome));
+        Assert.Equal(StandingOrderState.Active, orders.Book.Find(3)!.State);
     }
 
     [Fact]

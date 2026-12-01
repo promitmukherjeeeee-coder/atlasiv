@@ -1,4 +1,5 @@
 using System;
+using Atlasiv.Core.Numerics;
 
 namespace Atlasiv.Core.Orders;
 
@@ -29,7 +30,8 @@ public sealed record OrderStep
     /// <param name="fulfilment">How much of the step can be carried out.</param>
     /// <param name="cost">What committing it costs, in the money's 64-bit base units; never negative.</param>
     /// <param name="irreversible">Whether it cannot be undone. An irreversible step needs the order's authority to hold.</param>
-    /// <exception cref="ArgumentOutOfRangeException">The fulfilment is not a defined value, or the cost is negative.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The fulfilment is not a defined value.</exception>
+    /// <exception cref="SimulationDomainException">The cost is negative (it comes from game data; ENG-004).</exception>
     public OrderStep(Fulfilment fulfilment, long cost, bool irreversible)
     {
         if (fulfilment is < Fulfilment.Full or > Fulfilment.Unaffordable)
@@ -37,7 +39,10 @@ public sealed record OrderStep
             throw new ArgumentOutOfRangeException(nameof(fulfilment), fulfilment, "Not a fulfilment.");
         }
 
-        ArgumentOutOfRangeException.ThrowIfNegative(cost);
+        if (cost < 0)
+        {
+            throw new SimulationDomainException(nameof(cost), cost, "A step's cost cannot be negative.");
+        }
         Fulfilment = fulfilment;
         Cost = cost;
         Irreversible = irreversible;

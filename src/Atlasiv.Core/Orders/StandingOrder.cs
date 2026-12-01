@@ -42,16 +42,20 @@ public sealed class StandingOrder
     public Instant? EndedAt { get; private set; }
 
     /// <summary>
-    /// Everything it has committed, in base money units. It only ever grows: a pause, failure,
+    /// Everything it has committed, in base money units, summed in 128 bits (spec clarification
+    /// 14). It only ever grows: a pause, failure,
     /// expiry or cancellation never refunds a committed cost (spec section 7).
     /// </summary>
-    public long CommittedCost { get; private set; }
+    public Int128 CommittedCost { get; private set; }
 
     /// <summary>Whether its start condition has held (always true for an order without one).</summary>
     public bool Started { get; internal set; }
 
     /// <summary>Whether it is carrying out its command (active or partial), so its elapsed time counts.</summary>
     public bool IsProgressing => State is StandingOrderState.Active or StandingOrderState.Partial;
+
+    /// <summary>Whether it reached its expiry under the renew-prompt policy and waits for the issuer to renew or cancel it.</summary>
+    public bool IsAwaitingRenewal => Reason == OrderReason.AwaitingRenewal;
 
     /// <summary>The seconds it has spent active or partial up to <paramref name="at"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="at"/> is before the order's last change.</exception>

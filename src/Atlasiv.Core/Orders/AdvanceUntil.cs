@@ -28,7 +28,7 @@ public sealed record ConsistencyFailure(TimelineEntry Entry, IConsistencyCheck C
 /// <summary>What an Advance Until call did and why it stopped.</summary>
 /// <param name="Timeline">Every phase and turn end it resolved.</param>
 /// <param name="Stop">Why it returned control.</param>
-/// <param name="StoppedBy">The event that stopped it, for <see cref="AdvanceUntilStop.StopEvent"/>; null otherwise.</param>
+/// <param name="StoppedBy">The event that stopped it, for <see cref="AdvanceUntilStop.StopEvent"/>, or a stop event in the same phase or turn end as a failed check; null otherwise.</param>
 /// <param name="Failures">The consistency checks that failed, for <see cref="AdvanceUntilStop.ConsistencyCheckFailed"/>; empty otherwise.</param>
 public sealed record AdvanceUntilResult(
     SimulationTimeline Timeline, AdvanceUntilStop Stop, SimulationEvent<EventPayload>? StoppedBy, IReadOnlyList<ConsistencyFailure> Failures);
@@ -110,7 +110,8 @@ public sealed class AdvanceUntil
         var timeline = run.RunTurns(maxTurnEnds, stops);
         if (stops.Failures.Count > 0)
         {
-            return new AdvanceUntilResult(timeline, AdvanceUntilStop.ConsistencyCheckFailed, null, stops.Failures);
+            // A stop event in the same phase is kept too, so neither reason is lost.
+            return new AdvanceUntilResult(timeline, AdvanceUntilStop.ConsistencyCheckFailed, timeline.StoppedBy, stops.Failures);
         }
 
         return timeline.StoppedBy is { } stoppedBy
