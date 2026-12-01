@@ -874,7 +874,7 @@ Related: ENG-002, ENG-003, ENG-008.
    - A negative cost or spending cap is game data, so it throws `SimulationDomainException` (ENG-004).
 5. **Authority is checked for irreversible steps only**, as the spec words it. A reversible step continues while authority is withdrawn.
 6. **Expiry happens at its exact instant (INV-TIME-03).**
-   - At a phase's start, the book settles whatever is due at that instant before that phase's commands and before it commits. So an order expiring on a phase boundary never commits in the phase that starts there. Its expiry also comes before a revise or cancel logged for that phase, as an expiry inside a phase comes before later commands. For example, the renewal prompt is raised first, and a cancel cannot stop a fallback that has already started. This ordering is an engineering reading of INV-TIME-03, put to the owner for confirmation (J7-Q5).
+   - At a phase's start, the book settles whatever is due at that instant before that phase's commands and before it commits. So an order expiring on a phase boundary never commits in the phase that starts there. Its expiry also comes before a revise or cancel logged for that phase, as an expiry inside a phase comes before later commands. For example, the renewal prompt is raised first, and a cancel cannot stop a fallback that has already started. This ordering follows from INV-TIME-03 and was confirmed by the owner on 1 Dec 2026 (J7-Q5).
    - Anything due later in the phase gets a `StandingOrderDue` event at that exact instant, in stage 3.
    - Completion of a required active time works the same way.
    - So an order ends at the same instant whatever the step.
