@@ -75,7 +75,7 @@ public sealed class ReplayVerifierTests
         var result = ReplayVerifier.Verify(record, l => Start(l, seed: RunHarness.Seed + 1));
 
         Assert.Equal(ReplayOutcome.ManifestRefused, result.Outcome);
-        Assert.Equal("world seed", result.Detail);
+        Assert.Equal(ManifestField.WorldSeed, result.RefusedField);
         Assert.Equal(0, result.EntriesChecked);
     }
 
@@ -88,7 +88,7 @@ public sealed class ReplayVerifierTests
         var result = ReplayVerifier.Verify(record, l => Start(l, walkerStart: 3));
 
         Assert.Equal(ReplayOutcome.ManifestRefused, result.Outcome);
-        Assert.Equal("initial conditions", result.Detail);
+        Assert.Equal(ManifestField.InitialConditions, result.RefusedField);
     }
 
     [Fact]
@@ -129,13 +129,32 @@ public sealed class ReplayVerifierTests
         var b = ReplayRecord.Capture(six, Start(six).RunTurns(1).Entries);
 
         Assert.Equal(32, a.IntegrityDigest.Length);
-        Assert.NotEqual(a.IntegrityDigest, b.IntegrityDigest);
+        Assert.NotEqual(a.IntegrityDigest.ToArray(), b.IntegrityDigest.ToArray());
     }
 
     [Fact]
     public void A_log_that_no_run_has_started_from_cannot_be_captured()
     {
         Assert.Throws<System.InvalidOperationException>(() => ReplayRecord.Capture(new InputLog(), []));
+    }
+
+    [Fact]
+    public void A_record_with_no_hashes_is_refused_because_it_would_prove_nothing()
+    {
+        var log = Orders();
+        Start(log);
+
+        Assert.Throws<System.ArgumentException>(() => ReplayRecord.Capture(log, []));
+    }
+
+    [Fact]
+    public void A_replay_that_ignores_the_records_input_log_is_refused()
+    {
+        var log = Orders();
+        var record = ReplayRecord.Capture(log, Start(log).RunTurns(1).Entries);
+
+        // A fresh log would skip the manifest check and the recorded orders.
+        Assert.Throws<System.ArgumentException>(() => ReplayVerifier.Verify(record, _ => Start(new InputLog())));
     }
 
     private static InputLog Orders() =>

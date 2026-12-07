@@ -74,7 +74,7 @@ public sealed class StandingOrderBook
         writer.WriteCount(_history.Count);
         foreach (var transition in _history)
         {
-            WriteTransition(writer, transition);
+            transition.WriteCanonical(writer);
         }
     }
 
@@ -104,7 +104,7 @@ public sealed class StandingOrderBook
             writer.WriteCount(transitions.Count);
             foreach (var transition in transitions)
             {
-                WriteTransition(writer, transition);
+                transition.WriteCanonical(writer);
             }
         }
     }
@@ -612,15 +612,6 @@ public sealed class StandingOrderBook
         }
 
         return ~lo;
-    }
-
-    private static void WriteTransition(CanonicalWriter writer, StandingOrderTransition transition)
-    {
-        writer.WriteUInt64(transition.OrderId);
-        writer.WriteInstant(transition.At);
-        writer.WriteOptionalInt32((int?)transition.From);
-        writer.WriteInt32((int)transition.To);
-        writer.WriteOptionalInt32((int?)transition.Reason);
     }
 
     private static StandingOrderNotice Notice(NoticeKind kind, StandingOrder order, Instant at) =>

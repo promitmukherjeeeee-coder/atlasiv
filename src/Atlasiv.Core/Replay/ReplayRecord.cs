@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Atlasiv.Core.Scheduling;
 using Atlasiv.Core.Time;
@@ -37,7 +38,7 @@ public sealed class ReplayRecord : ICanonicalForm
     {
         Log = log;
         Hashes = hashes;
-        IntegrityDigest = Seal();
+        IntegrityDigest = [.. Seal()];
     }
 
     /// <summary>The input log, headed by the campaign manifest.</summary>
@@ -50,16 +51,17 @@ public sealed class ReplayRecord : ICanonicalForm
     public IReadOnlyList<RecordedHash> Hashes { get; }
 
     /// <summary>The SHA-256 of the record's canonical form, taken when it was captured.</summary>
-    public byte[] IntegrityDigest { get; }
+    public ImmutableArray<byte> IntegrityDigest { get; }
 
     /// <summary>Whether the record still has the canonical form it was sealed with.</summary>
-    public bool IsIntact => Seal().AsSpan().SequenceEqual(IntegrityDigest);
+    public bool IsIntact => Seal().AsSpan().SequenceEqual(IntegrityDigest.AsSpan());
 
     /// <summary>
     /// Records <paramref name="log"/> and the hashes of <paramref name="entries"/>: every phase and
     /// turn end a run has completed from the start, in order.
     /// </summary>
     /// <exception cref="InvalidOperationException">No run has started from the log, so it has no manifest.</exception>
+    /// <exception cref="ArgumentException">There are no entries: a record with no hashes would prove nothing.</exception>
     public static ReplayRecord Capture(InputLog log, IEnumerable<TimelineEntry> entries)
     {
         ArgumentNullException.ThrowIfNull(log);
@@ -69,7 +71,13 @@ public sealed class ReplayRecord : ICanonicalForm
             throw new InvalidOperationException("The input log has no campaign manifest: no run has started from it.");
         }
 
-        return new ReplayRecord(log, entries.Select(e => new RecordedHash(e.Turn, e.Slot, e.StateHash)).ToArray());
+        var hashes = entries.Select(e => new RecordedHash(e.Turn, e.Slot, e.StateHash)).ToArray();
+        if (hashes.Length == 0)
+        {
+            throw new ArgumentException("A replay record needs at least one phase or turn end.", nameof(entries));
+        }
+
+        return new ReplayRecord(log, hashes);
     }
 
     /// <summary>Writes the format version, the input log (with its manifest), then every recorded hash.</summary>

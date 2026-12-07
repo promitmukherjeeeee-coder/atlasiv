@@ -13,7 +13,7 @@ internal static class RunHarness
     public const ulong Seed = 0x5EED;
 
     /// <summary>The campaign identity every test run uses.</summary>
-    public static readonly CampaignIdentity Identity = new("test build", "test ruleset", "test schema", [], []);
+    public static readonly CampaignIdentity Identity = new("test ruleset", "test schema", [], []);
 
     public static Instant Date(long year, int month, int day) => Instant.FromDate(new CalendarDate(year, month, day));
 

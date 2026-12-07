@@ -15,7 +15,6 @@ namespace Atlasiv.Core.Tests.Replay;
 public sealed class CampaignManifestTests
 {
     private static readonly CampaignIdentity Identity = new(
-        "core 1.0+abc",
         "ruleset 1",
         "schema 1",
         [new ExpansionVersion("first", "1.0"), new ExpansionVersion("second", "2.1")],
@@ -30,6 +29,7 @@ public sealed class CampaignManifestTests
         var manifest = Assert.IsType<CampaignManifest>(log.Manifest);
         Assert.Same(run.Manifest, manifest);
         Assert.Equal(Identity, manifest.Identity);
+        Assert.Equal(CampaignIdentity.CurrentCoreBuild, manifest.Identity.CoreBuild);   // always the running build
         Assert.Equal(RunHarness.Seed, manifest.WorldSeed);
         Assert.Equal(new ExecutionConfiguration(SubstepBudget: 4), manifest.Execution);
         Assert.Equal(run.InitialStateHash, manifest.InitialConditionsHash);
@@ -46,35 +46,35 @@ public sealed class CampaignManifestTests
         Assert.Null(replay.Manifest.FirstDifference(log.Manifest!));
     }
 
-    public static TheoryData<string> Changes() =>
+    public static TheoryData<ManifestField> Changes() =>
     [
-        "core build", "ruleset version", "schema version", "expansions", "content hashes",
-        "execution configuration", "world seed", "initial conditions",
+        ManifestField.CoreBuild, ManifestField.RulesetVersion, ManifestField.SchemaVersion, ManifestField.Expansions,
+        ManifestField.ContentHashes, ManifestField.ExecutionConfiguration, ManifestField.WorldSeed, ManifestField.InitialConditions,
     ];
 
     [Theory]
     [MemberData(nameof(Changes))]
-    public void A_run_whose_manifest_differs_in_any_field_is_refused(string field)
+    public void A_run_whose_manifest_differs_in_any_field_is_refused(ManifestField field)
     {
         var log = new InputLog();
         Start(log);
 
         var identity = field switch
         {
-            "core build" => Identity with { CoreBuild = "core 1.0+def" },
-            "ruleset version" => Identity with { RulesetVersion = "ruleset 2" },
-            "schema version" => Identity with { SchemaVersion = "schema 2" },
-            "expansions" => Identity with { Expansions = [Identity.Expansions[1], Identity.Expansions[0]] },  // load order
-            "content hashes" => Identity with { ContentHashes = [new ContentHash("registry", "ab"), new ContentHash("creative", "bb")] },
+            ManifestField.CoreBuild => Identity with { CoreBuild = "another build" },   // stands for a replay on a different build
+            ManifestField.RulesetVersion => Identity with { RulesetVersion = "ruleset 2" },
+            ManifestField.SchemaVersion => Identity with { SchemaVersion = "schema 2" },
+            ManifestField.Expansions => Identity with { Expansions = [Identity.Expansions[1], Identity.Expansions[0]] },  // load order
+            ManifestField.ContentHashes => Identity with { ContentHashes = [new ContentHash("registry", "ab"), new ContentHash("creative", "bb")] },
             _ => Identity,
         };
 
         var error = Assert.Throws<CampaignManifestMismatchException>(() => Start(
             log,
             identity,
-            seed: field == "world seed" ? RunHarness.Seed + 1 : RunHarness.Seed,
-            budget: field == "execution configuration" ? 5 : 4,
-            walkerStart: field == "initial conditions" ? 1 : 0));
+            seed: field == ManifestField.WorldSeed ? RunHarness.Seed + 1 : RunHarness.Seed,
+            budget: field == ManifestField.ExecutionConfiguration ? 5 : 4,
+            walkerStart: field == ManifestField.InitialConditions ? 1 : 0));
 
         Assert.Equal(field, error.Field);
     }

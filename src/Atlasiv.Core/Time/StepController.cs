@@ -117,8 +117,7 @@ public sealed class StepController
         writer.WriteInt64(_lastSwitchTurn);
         writer.WriteInt32(_direction);
         writer.WriteInt32(_count);
-        writer.WriteBoolean(PendingSwitch is not null);
-        PendingSwitch?.WriteCanonical(writer);
+        writer.WriteOptional(PendingSwitch);
     }
 
     private void Observe(TurnStep candidate)

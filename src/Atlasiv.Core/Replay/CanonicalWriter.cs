@@ -30,6 +30,9 @@ namespace Atlasiv.Core.Replay;
 /// </remarks>
 public sealed class CanonicalWriter
 {
+    // Refuses text UTF-8 cannot hold (a lone surrogate) instead of replacing it, so two strings never write the same bytes.
+    private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
+
     private byte[] _bytes = new byte[256];
     private int _length;
 
@@ -98,12 +101,20 @@ public sealed class CanonicalWriter
     }
 
     /// <summary>Writes a string as its UTF-8 byte count, then the bytes.</summary>
+    /// <exception cref="EncoderFallbackException">The string is not valid UTF-16 (it has a lone surrogate).</exception>
     public void WriteString(string value)
     {
         ArgumentNullException.ThrowIfNull(value);
-        var count = Encoding.UTF8.GetByteCount(value);
+        var count = StrictUtf8.GetByteCount(value);
         WriteUInt32((uint)count);
-        Encoding.UTF8.GetBytes(value, Take(count));
+        StrictUtf8.GetBytes(value, Take(count));
+    }
+
+    /// <summary>Writes 0 for null; otherwise 1, then the value's fields (untagged: for a field whose type is fixed).</summary>
+    public void WriteOptional(ICanonicalForm? value)
+    {
+        WriteBoolean(value is not null);
+        value?.WriteCanonical(this);
     }
 
     /// <summary>

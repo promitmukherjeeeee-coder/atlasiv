@@ -52,6 +52,13 @@ public sealed class CanonicalWriterTests
     }
 
     [Fact]
+    public void A_string_with_a_lone_surrogate_is_refused_rather_than_replaced()
+    {
+        // Replacing it with U+FFFD would make two different strings write the same bytes.
+        Assert.Throws<System.Text.EncoderFallbackException>(() => new CanonicalWriter().WriteString("\uD800"));
+    }
+
+    [Fact]
     public void An_instant_is_its_seconds_since_the_epoch()
     {
         var writer = new CanonicalWriter();

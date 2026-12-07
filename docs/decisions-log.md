@@ -992,7 +992,7 @@ Related: ENG-012, ENG-013.
 
 ## ENG-017: Input log, canonical serializer and replay hash
 
-- **Status:** Proposed (Pass 1, J8, 7 Dec 2026). Decisions 4 and 6 rest on readings recorded for the owner as J8-Q1 and J8-Q2 in `design/registry/registries/outstanding.yaml`.
+- **Status:** Proposed (Pass 1, J8, 7 Dec 2026). Decisions 3, 4 and 6 rest on readings recorded for the owner as J8-Q3, J8-Q1 and J8-Q2 in `design/registry/registries/outstanding.yaml`.
 - **Context:** Spec section 11 (Confirmed) asks for:
   - a campaign manifest, with replay refusing a different one;
   - an ordered input log of each phase's validated orders;
@@ -1009,7 +1009,7 @@ Related: ENG-012, ENG-013.
 
 1. **One canonical writer** (`Replay.CanonicalWriter`).
    - Bytes and Booleans are 1 byte. 32-, 64- and 128-bit integers are little-endian at full width (128-bit: low half first). An instant is its signed 64-bit seconds since the epoch.
-   - A string is its UTF-8 byte count, then the bytes.
+   - A string is its UTF-8 byte count, then the bytes. Text UTF-8 cannot hold (a lone surrogate) is refused, never replaced, so two strings never write the same bytes.
    - A value of an open type (payload, command, hook) is "tagged": 0 for null; otherwise 1, its type's full name, its content length, then its contents. The name and the length mean two types, or two values, can never write the same bytes.
    - Generic types are refused, because their full names carry assembly versions.
    - The same bytes give XxHash128 (XXH3, 128-bit, seed 0, from `System.IO.Hashing` 10.0.15) and SHA-256 (.NET's built-in). Both are pinned to published test vectors.
@@ -1032,16 +1032,17 @@ Related: ENG-012, ENG-013.
    - the timeline, the order system's command record and the executors' effects, which are records or belong to other owners;
    - propagator caches (ENG-014).
 
-   The hash is of state, not history: two runs that reach the same state have the same hash. The test with a waiting event shows this. An event changes the hash while it waits and stops changing it once it has resolved.
+   The hash is of state, not history: two runs that reach the same state have the same hash. The test with a waiting event shows this. An event changes the hash while it waits and stops changing it once it has resolved. **Reading for the owner (J8-Q3):** the acceptance line "any single changed order or seed changes a hash from the affected phase onward" holds for every order or seed that changes the state. An order that is refused, or has no effect, changes no state and so no hash; the input log is still protected by the replay record's seal.
 4. **The campaign manifest** (`CampaignIdentity`, `CampaignManifest`, `ExecutionConfiguration`).
-   - The caller supplies the core build identifier, ruleset and schema versions, the expansions in load order (no repeated ID), and the content hashes. Content hashes are kept in name order, so the order they are given in does not matter.
-   - `CampaignIdentity.CurrentCoreBuild` reads the library's informational version, which the SDK stamps with the source revision.
+   - The core build identifier is always the running build's (`CampaignIdentity.CurrentCoreBuild`, the library's informational version, which the SDK stamps with the commit). The caller cannot choose it, so a replay on a different build is refused. A build with uncommitted changes is not told apart from its commit; marking a dirty tree would need a build step, and is left until a release process exists.
+   - The caller supplies the ruleset and schema versions, the expansions in load order (no repeated ID), and the content hashes. Content hashes are kept in name order, so the order they are given in does not matter.
    - The run adds the execution configuration, the world seed and the initial-conditions hash (its state hash before turn 1).
    - **Execution configuration (J8-Q1):** Pass 1 records only the substep budget. The worker count is left out, because hard rule 1 says it never changes a result, so a replay on any number of workers must be accepted.
-5. **The manifest heads the input log.** The first run started from a log writes its manifest there. A later run from the same log must have an identical manifest, or it throws `CampaignManifestMismatchException`, naming the first field that differs. The log now keeps its phases in a `SortedDictionary`, so it is written in (turn, phase) order with no unordered iteration.
+5. **The manifest heads the input log.** The first run started from a log writes its manifest there. A later run from the same log must have an identical manifest, or it throws `CampaignManifestMismatchException`, naming the first field that differs (`ManifestField`). The log now keeps its phases in a `SortedDictionary`, so it is written in (turn, phase) order with no unordered iteration.
 6. **Replay record and verifier** (`ReplayRecord`, `ReplayVerifier`).
    - A record holds the input log (with its manifest) and every recorded hash, and is sealed with SHA-256 over its canonical form.
    - The verifier checks four things, in order: the seal, then the manifest (by starting a run from the record's log with the caller's setup factory, that is, the initial state and seed), then each phase and turn end one at a time, against the recorded place and hash. It stops at the first difference.
+   - A record with no hashes is refused, because it would prove nothing. The verifier refuses a setup factory that does not start the run from the record's log, because the manifest and the orders would then go unchecked.
    - **Save integrity (J8-Q2):** Pass 1 has no state store, so a "save" is this replay record. Restoring a state snapshot arrives with the Pass 2 save envelope (roadmap Pass 2: "snapshot save and load"), which can reuse the canonical form.
 7. **Parallel reductions** (`Numerics.ParallelReduction`).
    - The items are cut into fixed chunks of 1,024. The cut depends only on the item count. Each chunk folds on any thread into its own slot, and the slots are combined in chunk order on one thread.
@@ -1095,6 +1096,22 @@ Related: ENG-012, ENG-013.
 - J9's exit run reuses `ReplayRecord` and `ReplayVerifier`, and compares per-phase hashes across runners. Until then, the pinned regression vector is the cross-platform check: CI runs it on every runner. ENG-015 asked J8 for a cross-platform hash comparison in `ci.yml`. The pinned vector does that for one scenario, and J9 extends it to the 1,000-turn run, as `docs/PASS1_PLAN.md` assigns.
 - Any change to the canonical form, to what a system writes, or to a payload's type name changes hashes and the pinned vector. `SimulationRun.StateFormatVersion` and `ReplayRecord.FormatVersion` are raised when the format changes.
 - Hashing serializes the whole state after every phase. That is fine for Pass 1's dummy systems. J10's benchmarks measure it against the 0.2-second phase budget.
+- **Code review (7 Dec 2026).** A standards review and a spec review were run on the first commit. Fixed:
+  - lone surrogates refused in strings;
+  - the core build taken from the running build, not the caller;
+  - the seal made read-only;
+  - manifest fields typed (`ManifestField`) in the error and the replay result;
+  - an empty record refused;
+  - a factory that ignores the record's log refused;
+  - notices and transitions write themselves, and one helper writes optional values.
+
+  Left as judgement calls:
+  - the per-phase copy and sort of the queue, and the per-order history scan in the lifecycle projection, which J10's benchmarks will measure;
+  - the full state and the lifecycle projection writing some of the same fields.
+
+  Noted, not changed:
+  - the input log holds every logged order and validation happens in the systems (since J6a);
+  - the run itself is single-threaded, so "the same hash on 1, 2 and 8 workers" is shown for the reductions here and for the run in J9.
 - No values are left open: J8 adds no `// CALIBRATE` placeholders.
 
 Related: ADR-039, ENG-011, ENG-012, ENG-013, ENG-014, ENG-015, ENG-016.

@@ -70,8 +70,7 @@ public sealed class InputLog
     public void WriteCanonical(CanonicalWriter writer)
     {
         ArgumentNullException.ThrowIfNull(writer);
-        writer.WriteBoolean(Manifest is not null);
-        Manifest?.WriteCanonical(writer);
+        writer.WriteOptional(Manifest);
         writer.WriteCount(_byPhase.Count);
         foreach (var ((turn, phase), orders) in _byPhase)
         {
@@ -100,7 +99,7 @@ public sealed class InputLog
         {
             throw new CampaignManifestMismatchException(
                 field,
-                "This input log was recorded with a different campaign manifest (first difference: " + field + "). A replay requires an identical manifest.");
+                "This input log was recorded with a different campaign manifest (first difference: " + field.ToString() + "). A replay requires an identical manifest.");
         }
     }
 

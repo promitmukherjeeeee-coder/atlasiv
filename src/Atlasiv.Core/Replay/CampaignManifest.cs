@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Atlasiv.Core.Replay;
 
@@ -38,28 +39,23 @@ public sealed class CampaignManifest : ICanonicalForm
     /// <summary>The state hash of the initial conditions: the run's state before turn 1.</summary>
     public UInt128 InitialConditionsHash { get; }
 
-    /// <summary>
-    /// The first field in which <paramref name="other"/> differs from this manifest, by the name used
-    /// in its documentation ("core build", "ruleset version", "schema version", "expansions",
-    /// "content hashes", "execution configuration", "world seed" or "initial conditions"); null if
-    /// they are identical.
-    /// </summary>
-    public string? FirstDifference(CampaignManifest other)
+    /// <summary>The first field, in the order of <see cref="ManifestField"/>, in which <paramref name="other"/> differs from this manifest; null if they are identical.</summary>
+    public ManifestField? FirstDifference(CampaignManifest other)
     {
         ArgumentNullException.ThrowIfNull(other);
         var (a, b) = (Identity, other.Identity);
-        return !string.Equals(a.CoreBuild, b.CoreBuild, StringComparison.Ordinal) ? "core build"
-            : !string.Equals(a.RulesetVersion, b.RulesetVersion, StringComparison.Ordinal) ? "ruleset version"
-            : !string.Equals(a.SchemaVersion, b.SchemaVersion, StringComparison.Ordinal) ? "schema version"
-            : !Same(a.WriteExpansions, b.WriteExpansions) ? "expansions"
-            : !Same(a.WriteContentHashes, b.WriteContentHashes) ? "content hashes"
-            : Execution != other.Execution ? "execution configuration"
-            : WorldSeed != other.WorldSeed ? "world seed"
-            : InitialConditionsHash != other.InitialConditionsHash ? "initial conditions"
+        return !string.Equals(a.CoreBuild, b.CoreBuild, StringComparison.Ordinal) ? ManifestField.CoreBuild
+            : !string.Equals(a.RulesetVersion, b.RulesetVersion, StringComparison.Ordinal) ? ManifestField.RulesetVersion
+            : !string.Equals(a.SchemaVersion, b.SchemaVersion, StringComparison.Ordinal) ? ManifestField.SchemaVersion
+            : !a.Expansions.SequenceEqual(b.Expansions) ? ManifestField.Expansions
+            : !a.ContentHashes.SequenceEqual(b.ContentHashes) ? ManifestField.ContentHashes
+            : Execution != other.Execution ? ManifestField.ExecutionConfiguration
+            : WorldSeed != other.WorldSeed ? ManifestField.WorldSeed
+            : InitialConditionsHash != other.InitialConditionsHash ? ManifestField.InitialConditions
             : null;
     }
 
-    /// <summary>Writes every field in the order listed in <see cref="FirstDifference"/>.</summary>
+    /// <summary>Writes every field in the order of <see cref="ManifestField"/>.</summary>
     public void WriteCanonical(CanonicalWriter writer)
     {
         ArgumentNullException.ThrowIfNull(writer);
@@ -68,14 +64,35 @@ public sealed class CampaignManifest : ICanonicalForm
         writer.WriteUInt64(WorldSeed);
         writer.WriteUInt128(InitialConditionsHash);
     }
+}
 
-    private static bool Same(Action<CanonicalWriter> a, Action<CanonicalWriter> b)
-    {
-        var (x, y) = (new CanonicalWriter(), new CanonicalWriter());
-        a(x);
-        b(y);
-        return x.Written.SequenceEqual(y.Written);
-    }
+/// <summary>A field of the campaign manifest (spec section 11), in the order it is compared and written.</summary>
+/// <remarks>There is no value 0, so a field that was never set is never mistaken for a real one.</remarks>
+public enum ManifestField
+{
+    /// <summary>The core build identifier.</summary>
+    CoreBuild = 1,
+
+    /// <summary>The simulation ruleset version.</summary>
+    RulesetVersion = 2,
+
+    /// <summary>The schema version.</summary>
+    SchemaVersion = 3,
+
+    /// <summary>The active first-party expansions, with versions, in load order.</summary>
+    Expansions = 4,
+
+    /// <summary>The content hashes.</summary>
+    ContentHashes = 5,
+
+    /// <summary>The execution configuration.</summary>
+    ExecutionConfiguration = 6,
+
+    /// <summary>The world seed.</summary>
+    WorldSeed = 7,
+
+    /// <summary>The initial-conditions hash.</summary>
+    InitialConditions = 8,
 }
 
 /// <summary>
@@ -102,12 +119,12 @@ public sealed class CampaignManifestMismatchException : InvalidOperationExceptio
     }
 
     /// <summary>Creates the error for a manifest that differs first in <paramref name="field"/>.</summary>
-    public CampaignManifestMismatchException(string field, string message)
+    public CampaignManifestMismatchException(ManifestField field, string message)
         : base(message)
     {
         Field = field;
     }
 
     /// <summary>The first field that differs; null if not given.</summary>
-    public string? Field { get; }
+    public ManifestField? Field { get; }
 }

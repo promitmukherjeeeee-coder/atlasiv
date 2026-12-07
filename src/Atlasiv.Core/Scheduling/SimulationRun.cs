@@ -154,6 +154,9 @@ public sealed class SimulationRun
         setup.InputLog.Begin(Manifest);
     }
 
+    // The input log the run reads its orders from; the replay verifier checks it is the recorded one.
+    internal InputLog InputLog => _setup.InputLog;
+
     /// <summary>The campaign manifest, which the run wrote at the head of its input log or found identical there.</summary>
     public CampaignManifest Manifest { get; }
 

@@ -16,9 +16,10 @@ public sealed record ExpansionVersion(string Id, string Version);
 public sealed record ContentHash(string Name, string Hash);
 
 /// <summary>
-/// The parts of the campaign manifest that the caller supplies (spec section 11; ADR-039): the core
-/// build identifier, the ruleset and schema versions, the active first-party expansions in load
-/// order, and the content hashes. The run adds the rest (<see cref="CampaignManifest"/>).
+/// The parts of the campaign manifest that describe the build and the content (spec section 11;
+/// ADR-039): the core build identifier, which is always the running build's, and the ruleset and
+/// schema versions, the active first-party expansions in load order and the content hashes, which
+/// the caller supplies. The run adds the rest (<see cref="CampaignManifest"/>).
 /// </summary>
 /// <remarks>
 /// <para>
@@ -36,16 +37,15 @@ public sealed record CampaignIdentity
     private readonly IReadOnlyList<ExpansionVersion> _expansions = [];
     private readonly IReadOnlyList<ContentHash> _contentHashes = [];
 
-    /// <summary>Creates an identity.</summary>
+    /// <summary>Creates an identity for the running build (<see cref="CurrentCoreBuild"/>).</summary>
     /// <exception cref="ArgumentException">Two expansions share an ID, or two content hashes share a name.</exception>
     public CampaignIdentity(
-        string coreBuild,
         string rulesetVersion,
         string schemaVersion,
         IReadOnlyList<ExpansionVersion> expansions,
         IReadOnlyList<ContentHash> contentHashes)
     {
-        CoreBuild = coreBuild;
+        CoreBuild = CurrentCoreBuild;
         RulesetVersion = rulesetVersion;
         SchemaVersion = schemaVersion;
         Expansions = expansions;
@@ -54,14 +54,18 @@ public sealed record CampaignIdentity
 
     /// <summary>
     /// The core build identifier of the running library: its informational version, which the .NET
-    /// SDK stamps with the source revision. A build from modified source gets its own identifier.
+    /// SDK stamps with the commit it was built from, so builds from different commits differ. A
+    /// build with uncommitted changes is not told apart from its commit (ENG-017).
     /// </summary>
     public static string CurrentCoreBuild { get; } =
         typeof(CampaignIdentity).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
         ?? throw new InvalidOperationException("The core library has no informational version.");
 
-    /// <summary>The core build identifier.</summary>
-    public string CoreBuild { get => _coreBuild; init => _coreBuild = value ?? throw new ArgumentNullException(nameof(value)); }
+    /// <summary>
+    /// The core build identifier: always <see cref="CurrentCoreBuild"/>, so a replay on another build is
+    /// refused. Only tests set another, to stand for a different build.
+    /// </summary>
+    public string CoreBuild { get => _coreBuild; internal init => _coreBuild = value ?? throw new ArgumentNullException(nameof(value)); }
 
     /// <summary>The simulation ruleset version.</summary>
     public string RulesetVersion { get => _rulesetVersion; init => _rulesetVersion = value ?? throw new ArgumentNullException(nameof(value)); }
@@ -130,22 +134,13 @@ public sealed record CampaignIdentity
         writer.WriteString(CoreBuild);
         writer.WriteString(RulesetVersion);
         writer.WriteString(SchemaVersion);
-        WriteExpansions(writer);
-        WriteContentHashes(writer);
-    }
-
-    internal void WriteExpansions(CanonicalWriter writer)
-    {
         writer.WriteCount(Expansions.Count);
         foreach (var expansion in Expansions)
         {
             writer.WriteString(expansion.Id);
             writer.WriteString(expansion.Version);
         }
-    }
 
-    internal void WriteContentHashes(CanonicalWriter writer)
-    {
         writer.WriteCount(ContentHashes.Count);
         foreach (var hash in ContentHashes)
         {

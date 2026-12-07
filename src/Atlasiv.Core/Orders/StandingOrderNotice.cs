@@ -1,3 +1,5 @@
+using System;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Orders;
@@ -25,4 +27,16 @@ public enum NoticeKind
 /// <param name="At">When it happened.</param>
 /// <param name="State">The order's state afterwards.</param>
 /// <param name="Reason">Why, for a paused or failed order; null otherwise.</param>
-public sealed record StandingOrderNotice(NoticeKind Kind, ulong OrderId, Instant At, StandingOrderState State, OrderReason? Reason);
+public sealed record StandingOrderNotice(NoticeKind Kind, ulong OrderId, Instant At, StandingOrderState State, OrderReason? Reason) : ICanonicalForm
+{
+    /// <summary>Writes the kind, order, instant, state and reason.</summary>
+    public void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteInt32((int)Kind);
+        writer.WriteUInt64(OrderId);
+        writer.WriteInstant(At);
+        writer.WriteInt32((int)State);
+        writer.WriteOptionalInt32((int?)Reason);
+    }
+}

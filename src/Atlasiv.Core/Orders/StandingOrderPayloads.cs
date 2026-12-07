@@ -64,15 +64,7 @@ public sealed record StandingOrderEvent(StandingOrderNotice Notice) : EventPaylo
     public InterruptionClass Interruption => StopCategory is null ? InterruptionClass.Informational : InterruptionClass.DecisionCritical;
 
     /// <inheritdoc/>
-    public override void WriteCanonical(CanonicalWriter writer)
-    {
-        ArgumentNullException.ThrowIfNull(writer);
-        writer.WriteInt32((int)Notice.Kind);
-        writer.WriteUInt64(Notice.OrderId);
-        writer.WriteInstant(Notice.At);
-        writer.WriteInt32((int)Notice.State);
-        writer.WriteOptionalInt32((int?)Notice.Reason);
-    }
+    public override void WriteCanonical(CanonicalWriter writer) => Notice.WriteCanonical(writer);
 }
 
 /// <summary>

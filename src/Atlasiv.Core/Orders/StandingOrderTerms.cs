@@ -73,7 +73,6 @@ public sealed record StandingOrderTerms(
         writer.WriteInt32((int)ExceptionPolicy.OnUnauthorised);
         writer.WriteOptionalInstant(Expiry);
         writer.WriteOptionalInt32((int?)ExpiryPolicy);
-        writer.WriteBoolean(Fallback is not null);
-        Fallback?.WriteCanonical(writer);
+        writer.WriteOptional(Fallback);
     }
 }
