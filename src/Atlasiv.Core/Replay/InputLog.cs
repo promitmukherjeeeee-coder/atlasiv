@@ -16,16 +16,19 @@ namespace Atlasiv.Core.Replay;
 /// log was written (spec section 6: simultaneous orders never resolve by internal list order).
 /// </para>
 /// <para>
-/// J6a builds only what the run needs. J8 adds the campaign manifest at the head of the log, its
-/// serialization and the replay verifier.
+/// The campaign manifest heads the log: the first run started from the log writes it, and any later
+/// run from the same log (a replay) must have an identical one (spec section 11; ADR-039).
 /// </para>
 /// </remarks>
 public sealed class InputLog
 {
     private static readonly IReadOnlyList<Order> NoOrders = [];
 
-    // Looked up by (turn, phase) only, never iterated (hard rule 5).
-    private readonly Dictionary<(long Turn, int Phase), List<Order>> _byPhase = [];
+    // Kept in ascending (turn, phase) order, so it can be written canonically (hard rule 5).
+    private readonly SortedDictionary<(long Turn, int Phase), List<Order>> _byPhase = [];
+
+    /// <summary>The campaign manifest at the head of the log; null until a run has started from it.</summary>
+    public CampaignManifest? Manifest { get; private set; }
 
     /// <summary>Records <paramref name="order"/> for phase <paramref name="phase"/> of turn <paramref name="turn"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The turn or phase is below 1.</exception>
@@ -58,6 +61,48 @@ public sealed class InputLog
     /// <summary>The orders for phase <paramref name="phase"/> of turn <paramref name="turn"/>, by issuer and then sequence number.</summary>
     public IReadOnlyList<Order> OrdersFor(long turn, int phase) =>
         _byPhase.TryGetValue((turn, phase), out var orders) ? orders.AsReadOnly() : NoOrders;
+
+    /// <summary>
+    /// Writes the log canonically: the manifest (0 if there is none yet, otherwise 1 and the
+    /// manifest), then the number of phases with orders, then each such phase in ascending (turn,
+    /// phase) order with its orders in canonical order: issuer, sequence number and tagged payload.
+    /// </summary>
+    public void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteBoolean(Manifest is not null);
+        Manifest?.WriteCanonical(writer);
+        writer.WriteCount(_byPhase.Count);
+        foreach (var ((turn, phase), orders) in _byPhase)
+        {
+            writer.WriteInt64(turn);
+            writer.WriteInt32(phase);
+            writer.WriteCount(orders.Count);
+            foreach (var order in orders)
+            {
+                writer.WriteUInt64(order.IssuerId);
+                writer.WriteUInt64(order.Sequence);
+                writer.WriteTagged(order.Payload);
+            }
+        }
+    }
+
+    // Called by a run as it starts: records the manifest, or refuses a run whose manifest differs.
+    internal void Begin(CampaignManifest manifest)
+    {
+        if (Manifest is null)
+        {
+            Manifest = manifest;
+            return;
+        }
+
+        if (Manifest.FirstDifference(manifest) is { } field)
+        {
+            throw new CampaignManifestMismatchException(
+                field,
+                "This input log was recorded with a different campaign manifest (first difference: " + field + "). A replay requires an identical manifest.");
+        }
+    }
 
     private sealed class CanonicalOrder : IComparer<Order>
     {

@@ -12,6 +12,9 @@ internal static class RunHarness
 {
     public const ulong Seed = 0x5EED;
 
+    /// <summary>The campaign identity every test run uses.</summary>
+    public static readonly CampaignIdentity Identity = new("test build", "test ruleset", "test schema", [], []);
+
     public static Instant Date(long year, int month, int day) => Instant.FromDate(new CalendarDate(year, month, day));
 
     public static TimeInterval Span(Instant start, Instant end) => new(start, end);
@@ -24,7 +27,10 @@ internal static class RunHarness
         Start(new ScriptedLeadingEdge(step), new InputLog(), systems);
 
     public static SimulationRun Start(ILeadingEdge edge, InputLog log, params ISimulationSystem[] systems) =>
-        new(new SimulationSetup(Seed, edge, ReferenceUndertaking.Uncalibrated, systems, log));
+        Start(Seed, edge, log, systems);
+
+    public static SimulationRun Start(ulong seed, ILeadingEdge edge, InputLog log, params ISimulationSystem[] systems) =>
+        new(new SimulationSetup(seed, edge, ReferenceUndertaking.Uncalibrated, systems, log, Identity));
 }
 
 /// <summary>
@@ -83,7 +89,14 @@ internal sealed class ScriptedSystem(
 
         onResolve(resolved, context);
     }
+
+    public void WriteState(CanonicalWriter writer)
+    {
+    }
 }
 
 /// <summary>A test event payload carrying a label.</summary>
-internal sealed record Note(string Text) : EventPayload;
+internal sealed record Note(string Text) : EventPayload
+{
+    public override void WriteCanonical(CanonicalWriter writer) => writer.WriteString(Text);
+}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Orders;
@@ -55,6 +56,58 @@ public sealed class StandingOrderBook
 
     /// <summary>Every change of state or reason, in the order it happened.</summary>
     public IReadOnlyList<StandingOrderTransition> History => _history;
+
+    /// <summary>
+    /// Writes the whole book for the state hash (spec section 11): every order in ascending ID with
+    /// its terms, state, reason, times, committed cost and progress, then the history in the order it
+    /// happened.
+    /// </summary>
+    public void WriteState(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteCount(_orders.Count);
+        foreach (var order in _orders)
+        {
+            order.WriteState(writer);
+        }
+
+        writer.WriteCount(_history.Count);
+        foreach (var transition in _history)
+        {
+            WriteTransition(writer, transition);
+        }
+    }
+
+    /// <summary>
+    /// Writes the orders' lifecycle as of <paramref name="asOf"/>: the projection that owner decision
+    /// J7-Q6 compares between the 1-year and 50-year steps. For each order in ascending ID: its ID,
+    /// state, reason, issue and end instants, active seconds, current terms, and its transitions with
+    /// their instants. It leaves out committed cost and anything that counts commits, which depend on
+    /// the number of phases.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="asOf"/> is before a live order's last change.</exception>
+    public void WriteLifecycle(CanonicalWriter writer, Instant asOf)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteCount(_orders.Count);
+        foreach (var order in _orders)
+        {
+            writer.WriteUInt64(order.OrderId);
+            writer.WriteInt32((int)order.State);
+            writer.WriteOptionalInt32((int?)order.Reason);
+            writer.WriteInstant(order.IssuedAt);
+            writer.WriteOptionalInstant(order.EndedAt);
+            writer.WriteInt64(order.ActiveSecondsAt(asOf));
+            order.Terms.WriteCanonical(writer);
+
+            var transitions = _history.FindAll(t => t.OrderId == order.OrderId);
+            writer.WriteCount(transitions.Count);
+            foreach (var transition in transitions)
+            {
+                WriteTransition(writer, transition);
+            }
+        }
+    }
 
     /// <summary>The order with ID <paramref name="orderId"/>, or null if there is none.</summary>
     public StandingOrder? Find(ulong orderId)
@@ -559,6 +612,15 @@ public sealed class StandingOrderBook
         }
 
         return ~lo;
+    }
+
+    private static void WriteTransition(CanonicalWriter writer, StandingOrderTransition transition)
+    {
+        writer.WriteUInt64(transition.OrderId);
+        writer.WriteInstant(transition.At);
+        writer.WriteOptionalInt32((int?)transition.From);
+        writer.WriteInt32((int)transition.To);
+        writer.WriteOptionalInt32((int?)transition.Reason);
     }
 
     private static StandingOrderNotice Notice(NoticeKind kind, StandingOrder order, Instant at) =>

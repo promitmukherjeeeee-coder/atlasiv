@@ -1,4 +1,5 @@
 using Atlasiv.Core.Events;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Scheduling;
@@ -20,4 +21,12 @@ public interface ISimulationSystem
 
     /// <summary>Resolves <paramref name="resolved"/>, an event this system scheduled, at its timestamp and stage.</summary>
     void Resolve(SimulationEvent<EventPayload> resolved, SystemContext context);
+
+    /// <summary>
+    /// Writes the system's authoritative state for the state hash (spec section 11): every field in a
+    /// fixed order, entities in ascending stable-ID order (hard rule 5). Called after every phase
+    /// and turn end, and once when the run starts. It must not change anything. Caches that can be
+    /// rebuilt from the state, such as a propagator cache (ENG-014), are left out.
+    /// </summary>
+    void WriteState(CanonicalWriter writer);
 }

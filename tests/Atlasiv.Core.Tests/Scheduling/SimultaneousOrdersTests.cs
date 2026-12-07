@@ -133,5 +133,12 @@ public sealed class SimultaneousOrdersTests
         return decisions;
     }
 
-    private sealed record Claim(ulong Province, long Bid) : OrderPayload;
+    private sealed record Claim(ulong Province, long Bid) : OrderPayload
+    {
+        public override void WriteCanonical(CanonicalWriter writer)
+        {
+            writer.WriteUInt64(Province);
+            writer.WriteInt64(Bid);
+        }
+    }
 }

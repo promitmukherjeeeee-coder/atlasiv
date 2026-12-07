@@ -4,6 +4,7 @@ using System.Globalization;
 using Atlasiv.Core.Events;
 using Atlasiv.Core.Integration;
 using Atlasiv.Core.Orders;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Scheduling;
@@ -39,6 +40,12 @@ namespace Atlasiv.Core.Scheduling;
 /// </remarks>
 public sealed class SimulationRun
 {
+    /// <summary>
+    /// The version of the state's canonical form. It changes whenever the run changes what it writes,
+    /// so hashes from different forms never match by accident.
+    /// </summary>
+    public const uint StateFormatVersion = 1;
+
     private static readonly IReadOnlyList<Order> NoOrders = [];
 
     private readonly SimulationSetup _setup;
@@ -56,6 +63,9 @@ public sealed class SimulationRun
     private readonly int[][] _turnEndStageMembers;
 
     private readonly EventQueue<EventPayload> _queue = new();
+
+    // Reused for every state hash.
+    private readonly CanonicalWriter _stateWriter = new();
 
     // One event-ID sequence per system for the current turn and slot, made on first use; [0] is the clock's.
     private readonly EventIdSequence?[] _sequences;
@@ -91,12 +101,14 @@ public sealed class SimulationRun
 
     /// <summary>Starts a run at the epoch, on the candidate step the leading edge gives there.</summary>
     /// <exception cref="ArgumentException">Two systems share an ID.</exception>
+    /// <exception cref="CampaignManifestMismatchException">The input log is headed by a different campaign manifest.</exception>
     public SimulationRun(SimulationSetup setup)
     {
         ArgumentNullException.ThrowIfNull(setup);
         ArgumentNullException.ThrowIfNull(setup.LeadingEdge);
         ArgumentNullException.ThrowIfNull(setup.Systems);
         ArgumentNullException.ThrowIfNull(setup.InputLog);
+        ArgumentNullException.ThrowIfNull(setup.Identity);
         ArgumentOutOfRangeException.ThrowIfLessThan(setup.SubstepBudget, 1);
         _setup = setup;
 
@@ -137,7 +149,16 @@ public sealed class SimulationRun
         _turnEndStageMembers = Members(stage => stage.IsTurnEnd, ResolutionStage.TurnEndStageCount);
         _sequences = new EventIdSequence?[count + 1];
         _controller = new StepController(setup.LeadingEdge, setup.Undertaking);
+        InitialStateHash = HashState();
+        Manifest = new CampaignManifest(setup.Identity, new ExecutionConfiguration(setup.SubstepBudget), setup.WorldSeed, InitialStateHash);
+        setup.InputLog.Begin(Manifest);
     }
+
+    /// <summary>The campaign manifest, which the run wrote at the head of its input log or found identical there.</summary>
+    public CampaignManifest Manifest { get; }
+
+    /// <summary>The hash of the state the run starts from, before turn 1: the initial conditions (spec section 11).</summary>
+    public UInt128 InitialStateHash { get; }
 
     /// <summary>The current turn's number.</summary>
     public long TurnNumber => _controller.TurnNumber;
@@ -322,7 +343,61 @@ public sealed class SimulationRun
     }
 
     private TimelineEntry EndSlot(TimeInterval span, EraTransition? announced) =>
-        new(_slotTurn, _slot, _slotTurnDates.Step, span, _runs, _resolved, _escalations, _fallbacks, announced);
+        new(_slotTurn, _slot, _slotTurnDates.Step, span, _runs, _resolved, _escalations, _fallbacks, announced, HashState());
+
+    /// <summary>
+    /// Writes the whole authoritative state canonically (spec section 11; ENG-017), in this fixed order:
+    /// <list type="number">
+    /// <item>the state format version;</item>
+    /// <item>the slot last completed (0 before the first);</item>
+    /// <item>the step controller (ENG-011);</item>
+    /// <item>each system in ascending ID: its ID, the end of the time it has covered, its next period
+    /// boundary, then its own state, delimited by its length;</item>
+    /// <item>the waiting events in key order (ENG-012): key, interruption class and tagged payload.</item>
+    /// </list>
+    /// The setup (seed, substep budget) is in the campaign manifest, not here. The timeline, the
+    /// input log and caches are records or inputs, not state.
+    /// </summary>
+    public void WriteState(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteUInt32(StateFormatVersion);
+        writer.WriteUInt32(_slot.Value);
+        _controller.WriteState(writer);
+
+        writer.WriteCount(_systems.Length);
+        for (var i = 0; i < _systems.Length; i++)
+        {
+            writer.WriteUInt32(_ids[i]);
+            writer.WriteInstant(_coveredUntil[i]);
+            writer.WriteInstant(_nextBoundary[i]);
+            writer.WriteDelimited(_systems[i].WriteState);
+        }
+
+        var waiting = _queue.InKeyOrder();
+        writer.WriteCount(waiting.Length);
+        foreach (var queued in waiting)
+        {
+            var key = queued.Key;
+            writer.WriteInstant(key.Timestamp);
+            writer.WriteBoolean(key.Stage.IsTurnEnd);
+            writer.WriteInt32(key.Stage.Number);
+            writer.WriteInt32(key.Priority);
+            writer.WriteUInt32(key.Id.SystemId);
+            writer.WriteInt64(key.Id.Turn);
+            writer.WriteUInt32(key.Id.Slot.Value);
+            writer.WriteUInt64(key.Id.Sequence);
+            writer.WriteInt32((int)queued.Interruption);
+            writer.WriteTagged(queued.Payload);
+        }
+    }
+
+    private UInt128 HashState()
+    {
+        _stateWriter.Clear();
+        WriteState(_stateWriter);
+        return _stateWriter.XxHash128();
+    }
 
     private void RunStage(
         ResolutionStage stage, int[] members, TimeInterval slotSpan, Instant now, Instant coverEnd, IReadOnlyList<Order> orders)

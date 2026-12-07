@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Atlasiv.Core.Events;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Scheduling;
 using Atlasiv.Core.Time;
 
@@ -117,6 +118,12 @@ public sealed class StandingOrderSystem : ISimulationSystem
             }
         }
     }
+
+    /// <summary>
+    /// Writes the book (<see cref="StandingOrderBook.WriteState"/>). <see cref="Commands"/> is a record of what
+    /// happened, like the timeline, and is left out; the executor's effects belong to their owners.
+    /// </summary>
+    public void WriteState(CanonicalWriter writer) => Book.WriteState(writer);
 
     private static void Publish(SystemContext context, IReadOnlyList<StandingOrderNotice> notices)
     {
