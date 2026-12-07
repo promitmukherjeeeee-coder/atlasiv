@@ -16,7 +16,7 @@ ATLASIV is a single-player grand-strategy simulation of real Earth from 10,000 B
 
 ## Current pass: Pass 1, Time and Resolution
 
-Jobs J1 to J6 are done. Job 7 is next.
+Jobs J1 to J7 are done. Job 8 is next.
 
 In scope: clock and calendar, steps and phases, step transitions, the event queue, resolution order, standing-order and Advance Until hooks, fixed-point numerics, counter-based random streams, adaptive-integration hooks, the input log, the replay hash, tests and benchmarks.
 
