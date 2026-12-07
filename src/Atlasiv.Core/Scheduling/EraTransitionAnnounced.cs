@@ -1,4 +1,5 @@
 using Atlasiv.Core.Events;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Scheduling;
@@ -14,4 +15,7 @@ public sealed record EraTransitionAnnounced(EraTransition Transition) : EventPay
 {
     /// <inheritdoc/>
     public StopCategory? StopCategory => Events.StopCategory.EraTransition;
+
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer) => Transition.WriteCanonical(writer);
 }

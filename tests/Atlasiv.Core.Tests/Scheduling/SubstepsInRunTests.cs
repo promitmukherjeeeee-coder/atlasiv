@@ -77,7 +77,7 @@ public sealed class SubstepsInRunTests
         var system = new ScriptedSystem(7, ResolutionStage.TurnEnd(3), Yearly, (context, covered) =>
             context.Substeps(covered, 6));
         var run = new SimulationRun(new SimulationSetup(
-            Seed, new ScriptedLeadingEdge(TurnStep.OneYear), ReferenceUndertaking.Uncalibrated, [system], new InputLog(), SubstepBudget: 8));
+            Seed, new ScriptedLeadingEdge(TurnStep.OneYear), ReferenceUndertaking.Uncalibrated, [system], new InputLog(), Identity, SubstepBudget: 8));
 
         var timeline = run.RunTurns(1);
 
@@ -88,7 +88,7 @@ public sealed class SubstepsInRunTests
     public void A_budget_below_1_is_refused()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new SimulationRun(new SimulationSetup(
-            Seed, new ScriptedLeadingEdge(TurnStep.OneYear), ReferenceUndertaking.Uncalibrated, [], new InputLog(), SubstepBudget: 0)));
+            Seed, new ScriptedLeadingEdge(TurnStep.OneYear), ReferenceUndertaking.Uncalibrated, [], new InputLog(), Identity, SubstepBudget: 0)));
     }
 
     [Fact]

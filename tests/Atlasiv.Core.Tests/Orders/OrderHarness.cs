@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Atlasiv.Core.Orders;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Tests.Orders;
@@ -53,7 +54,10 @@ internal static class OrderHarness
 }
 
 /// <summary>A test command carrying a label.</summary>
-internal sealed record Work(string Label) : StandingOrderCommand;
+internal sealed record Work(string Label) : StandingOrderCommand
+{
+    protected override void WriteFields(CanonicalWriter writer) => writer.WriteString(Label);
+}
 
 /// <summary>An authority the test can grant and withdraw.</summary>
 internal sealed class Authority : IOrderAuthority
@@ -63,6 +67,8 @@ internal sealed class Authority : IOrderAuthority
     public static Authority Granted() => new() { Held = true };
 
     public bool Holds(StandingOrder order, Instant at) => Held;
+
+    public void WriteCanonical(CanonicalWriter writer) => writer.WriteBoolean(Held);
 }
 
 /// <summary>A switch the test flips, used as a start condition or a suspension rule.</summary>
@@ -73,12 +79,18 @@ internal sealed class Switch : IStartCondition, ISuspensionRule
     public bool Holds(StandingOrder order, Instant at) => On;
 
     public bool Suspends(StandingOrder order, Instant at) => On;
+
+    public void WriteCanonical(CanonicalWriter writer) => writer.WriteBoolean(On);
 }
 
 /// <summary>A constraint that forbids irreversible steps.</summary>
 internal sealed class NoIrreversibleSteps : IOrderConstraint
 {
     public bool Allows(StandingOrder order, OrderStep step) => !step.Irreversible;
+
+    public void WriteCanonical(CanonicalWriter writer)
+    {
+    }
 }
 
 /// <summary>

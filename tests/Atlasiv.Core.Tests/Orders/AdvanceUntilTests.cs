@@ -261,6 +261,8 @@ public sealed class AdvanceUntilTests
     private sealed record Categorised(StopCategory Category) : EventPayload, IStopCategorised
     {
         public StopCategory? StopCategory => Category;
+
+        public override void WriteCanonical(CanonicalWriter writer) => writer.WriteInt32((int)Category);
     }
 
     private sealed class ScriptedCheck(Func<TimelineEntry, string?> check) : IConsistencyCheck

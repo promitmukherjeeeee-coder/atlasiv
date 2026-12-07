@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Atlasiv.Core.Replay;
 
 namespace Atlasiv.Core.Time;
 
@@ -18,8 +20,19 @@ namespace Atlasiv.Core.Time;
 /// <param name="AnnouncedAt">The turn boundary at which the switch was decided and announced.</param>
 /// <param name="EffectiveTurn">The number of the first turn on the new step.</param>
 /// <param name="FirstTurn">The first turn on the new step.</param>
-public sealed record EraTransition(TurnStep OldStep, Instant AnnouncedAt, long EffectiveTurn, TurnDates FirstTurn)
+public sealed record EraTransition(TurnStep OldStep, Instant AnnouncedAt, long EffectiveTurn, TurnDates FirstTurn) : ICanonicalForm
 {
+    /// <summary>Writes the old step, the announcement instant, the effective turn, and the first new turn's step and start.</summary>
+    public void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteInt32((int)OldStep);
+        writer.WriteInstant(AnnouncedAt);
+        writer.WriteInt64(EffectiveTurn);
+        writer.WriteInt32((int)FirstTurn.Step);
+        writer.WriteInstant(FirstTurn.Start);
+    }
+
     /// <summary>The step after the switch.</summary>
     public TurnStep NewStep => FirstTurn.Step;
 

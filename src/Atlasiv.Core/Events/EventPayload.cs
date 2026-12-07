@@ -1,3 +1,5 @@
+using Atlasiv.Core.Replay;
+
 namespace Atlasiv.Core.Events;
 
 /// <summary>
@@ -5,4 +7,12 @@ namespace Atlasiv.Core.Events;
 /// so the simulation run's single event queue holds every system's events while keeping each
 /// payload typed.
 /// </summary>
-public abstract record EventPayload;
+/// <remarks>
+/// An event waiting in the queue is part of the authoritative state, so every payload writes its
+/// canonical form for the state hash (spec section 11).
+/// </remarks>
+public abstract record EventPayload : ICanonicalForm
+{
+    /// <inheritdoc/>
+    public abstract void WriteCanonical(CanonicalWriter writer);
+}

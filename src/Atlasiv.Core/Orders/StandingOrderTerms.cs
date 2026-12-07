@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Orders;
@@ -37,4 +39,40 @@ public sealed record StandingOrderTerms(
     ExceptionPolicy ExceptionPolicy,
     Instant? Expiry,
     ExpiryPolicy? ExpiryPolicy,
-    StandingOrderTerms? Fallback);
+    StandingOrderTerms? Fallback) : ICanonicalForm
+{
+    /// <summary>
+    /// Writes the terms in their declared order. Open types (the hooks and the command) are tagged with
+    /// their type; lists keep the order the issuer gave, which is the order they are checked in.
+    /// </summary>
+    public void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteUInt64(OrderId);
+        writer.WriteUInt64(Issuer);
+        writer.WriteTagged(Authority);
+        writer.WriteUInt64(Target);
+        writer.WriteTagged(Command);
+        writer.WriteOptionalInt64(Limits.SpendingCap);
+        writer.WriteTagged(StartCondition);
+        writer.WriteCount(Constraints.Count);
+        foreach (var constraint in Constraints)
+        {
+            writer.WriteTagged(constraint);
+        }
+
+        writer.WriteInt32(Priority);
+        writer.WriteCount(SuspensionRules.Count);
+        foreach (var rule in SuspensionRules)
+        {
+            writer.WriteTagged(rule);
+        }
+
+        writer.WriteInt32((int)ExceptionPolicy.OnImpossible);
+        writer.WriteInt32((int)ExceptionPolicy.OnUnaffordable);
+        writer.WriteInt32((int)ExceptionPolicy.OnUnauthorised);
+        writer.WriteOptionalInstant(Expiry);
+        writer.WriteOptionalInt32((int?)ExpiryPolicy);
+        writer.WriteOptional(Fallback);
+    }
+}
