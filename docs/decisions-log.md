@@ -992,7 +992,7 @@ Related: ENG-012, ENG-013.
 
 ## ENG-017: Input log, canonical serializer and replay hash
 
-- **Status:** Proposed (Pass 1, J8, 7 Dec 2026). Decisions 3, 4 and 6 rest on readings recorded for the owner as J8-Q3, J8-Q1 and J8-Q2 in `design/registry/registries/outstanding.yaml`.
+- **Status:** Proposed (Pass 1, J8, 7 Dec 2026). Decisions 3, 4 and 6 rest on owner rulings J8-Q3, J8-Q1 and J8-Q2 of 17 Dec 2026, recorded in `design/registry/registries/outstanding.yaml`.
 - **Context:** Spec section 11 (Confirmed) asks for:
   - a campaign manifest, with replay refusing a different one;
   - an ordered input log of each phase's validated orders;
@@ -1032,18 +1032,18 @@ Related: ENG-012, ENG-013.
    - the timeline, the order system's command record and the executors' effects, which are records or belong to other owners;
    - propagator caches (ENG-014).
 
-   The hash is of state, not history: two runs that reach the same state have the same hash. The test with a waiting event shows this. An event changes the hash while it waits and stops changing it once it has resolved. **Reading for the owner (J8-Q3):** the acceptance line "any single changed order or seed changes a hash from the affected phase onward" holds for every order or seed that changes the state. An order that is refused, or has no effect, changes no state and so no hash; the input log is still protected by the replay record's seal.
+   The hash is of state, not history: two runs that reach the same state have the same hash. The test with a waiting event shows this. An event changes the hash while it waits and stops changing it once it has resolved. **Owner ruling (J8-Q3, 17 Dec 2026, as proposed):** the acceptance line "any single changed order or seed changes a hash from the affected phase onward" holds for every order or seed that changes the state. An order that is refused, or has no effect, changes no state and so no hash; the input log is still protected by the replay record's seal.
 4. **The campaign manifest** (`CampaignIdentity`, `CampaignManifest`, `ExecutionConfiguration`).
    - The core build identifier is always the running build's (`CampaignIdentity.CurrentCoreBuild`, the library's informational version, which the SDK stamps with the commit). The caller cannot choose it, so a replay on a different build is refused. A build with uncommitted changes is not told apart from its commit; marking a dirty tree would need a build step, and is left until a release process exists.
    - The caller supplies the ruleset and schema versions, the expansions in load order (no repeated ID), and the content hashes. Content hashes are kept in name order, so the order they are given in does not matter.
    - The run adds the execution configuration, the world seed and the initial-conditions hash (its state hash before turn 1).
-   - **Execution configuration (J8-Q1):** Pass 1 records only the substep budget. The worker count is left out, because hard rule 1 says it never changes a result, so a replay on any number of workers must be accepted.
+   - **Execution configuration (J8-Q1, owner ruling 17 Dec 2026, as proposed):** Pass 1 records only the substep budget. The worker count is left out, because hard rule 1 says it never changes a result, so a replay on any number of workers must be accepted.
 5. **The manifest heads the input log.** The first run started from a log writes its manifest there. A later run from the same log must have an identical manifest, or it throws `CampaignManifestMismatchException`, naming the first field that differs (`ManifestField`). The log now keeps its phases in a `SortedDictionary`, so it is written in (turn, phase) order with no unordered iteration.
 6. **Replay record and verifier** (`ReplayRecord`, `ReplayVerifier`).
    - A record holds the input log (with its manifest) and every recorded hash, and is sealed with SHA-256 over its canonical form.
    - The verifier checks four things, in order: the seal, then the manifest (by starting a run from the record's log with the caller's setup factory, that is, the initial state and seed), then each phase and turn end one at a time, against the recorded place and hash. It stops at the first difference.
    - A record with no hashes is refused, because it would prove nothing. The verifier refuses a setup factory that does not start the run from the record's log, because the manifest and the orders would then go unchecked.
-   - **Save integrity (J8-Q2):** Pass 1 has no state store, so a "save" is this replay record. Restoring a state snapshot arrives with the Pass 2 save envelope (roadmap Pass 2: "snapshot save and load"), which can reuse the canonical form.
+   - **Save integrity (J8-Q2, owner ruling 17 Dec 2026, as proposed):** Pass 1 has no state store, so a "save" is this replay record. Restoring a state snapshot arrives with the Pass 2 save envelope (roadmap Pass 2: "snapshot save and load"), which can reuse the canonical form.
 7. **Parallel reductions** (`Numerics.ParallelReduction`).
    - The items are cut into fixed chunks of 1,024. The cut depends only on the item count. Each chunk folds on any thread into its own slot, and the slots are combined in chunk order on one thread.
    - So the grouping, and with it any overflow, is identical for 1, 2 and 8 workers. If several chunks fail, the lowest chunk's error is the one thrown.
