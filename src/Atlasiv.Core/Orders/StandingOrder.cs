@@ -1,4 +1,5 @@
 using System;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Orders;
@@ -116,6 +117,20 @@ public sealed class StandingOrder
         }
 
         Reason = reason;
+    }
+
+    // The whole order, for the state hash: terms, state, reason, times, committed cost and progress.
+    internal void WriteState(CanonicalWriter writer)
+    {
+        Terms.WriteCanonical(writer);
+        writer.WriteInt32((int)State);
+        writer.WriteOptionalInt32((int?)Reason);
+        writer.WriteInstant(IssuedAt);
+        writer.WriteOptionalInstant(EndedAt);
+        writer.WriteInt128(CommittedCost);
+        writer.WriteBoolean(Started);
+        writer.WriteInt64(_activeSecondsBefore);
+        writer.WriteInstant(_progressingSince);
     }
 
     internal void AddCommitted(long cost) => CommittedCost = checked(CommittedCost + cost);

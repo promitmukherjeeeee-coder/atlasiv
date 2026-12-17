@@ -1,21 +1,45 @@
+using System;
 using Atlasiv.Core.Events;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 
 namespace Atlasiv.Core.Orders;
 
 /// <summary>Issue a standing order (CMD-ORDER-ISSUE), as logged in the input log.</summary>
 /// <param name="Terms">The order's terms.</param>
-public sealed record IssueStandingOrder(StandingOrderTerms Terms) : OrderPayload;
+public sealed record IssueStandingOrder(StandingOrderTerms Terms) : OrderPayload
+{
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer) => Terms.WriteCanonical(writer);
+}
 
 /// <summary>Revise a standing order (CMD-ORDER-REVISE), as logged in the input log.</summary>
 /// <param name="OrderId">The order to revise.</param>
 /// <param name="Command">Its new command; null to keep the current one.</param>
 /// <param name="Expiry">Its new expiry; null to keep the current one.</param>
-public sealed record ReviseStandingOrder(ulong OrderId, StandingOrderCommand? Command, Instant? Expiry) : OrderPayload;
+public sealed record ReviseStandingOrder(ulong OrderId, StandingOrderCommand? Command, Instant? Expiry) : OrderPayload
+{
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteUInt64(OrderId);
+        writer.WriteTagged(Command);
+        writer.WriteOptionalInstant(Expiry);
+    }
+}
 
 /// <summary>Cancel a standing order (CMD-ORDER-CANCEL), as logged in the input log.</summary>
 /// <param name="OrderId">The order to cancel.</param>
-public sealed record CancelStandingOrder(ulong OrderId) : OrderPayload;
+public sealed record CancelStandingOrder(ulong OrderId) : OrderPayload
+{
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteUInt64(OrderId);
+    }
+}
 
 /// <summary>
 /// The payload of the events the standing-order book publishes: EV-ORDER-ISSUED, EV-ORDER-REVISED
@@ -38,6 +62,9 @@ public sealed record StandingOrderEvent(StandingOrderNotice Notice) : EventPaylo
 
     /// <summary>Whether the event halts Advance Until by default.</summary>
     public InterruptionClass Interruption => StopCategory is null ? InterruptionClass.Informational : InterruptionClass.DecisionCritical;
+
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer) => Notice.WriteCanonical(writer);
 }
 
 /// <summary>
@@ -46,4 +73,12 @@ public sealed record StandingOrderEvent(StandingOrderNotice Notice) : EventPaylo
 /// order at that instant.
 /// </summary>
 /// <param name="OrderId">The order something is due for.</param>
-public sealed record StandingOrderDue(ulong OrderId) : EventPayload;
+public sealed record StandingOrderDue(ulong OrderId) : EventPayload
+{
+    /// <inheritdoc/>
+    public override void WriteCanonical(CanonicalWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.WriteUInt64(OrderId);
+    }
+}

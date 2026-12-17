@@ -93,6 +93,17 @@ public sealed class EventQueue<TPayload>
     public SimulationEvent<TPayload> Dequeue() =>
         TryDequeue(out var next) ? next : throw new InvalidOperationException("The event queue is empty.");
 
+    /// <summary>
+    /// A copy of the waiting events in the order they will resolve, for the state hash (ENG-012).
+    /// The heap's own layout depends on insertion order, so it is never written as it is.
+    /// </summary>
+    internal SimulationEvent<TPayload>[] InKeyOrder()
+    {
+        var events = _heap.ToArray();
+        Array.Sort(events, static (a, b) => a.Key.CompareTo(b.Key));
+        return events;
+    }
+
     private bool Before(int a, int b) => _heap[a].Key.CompareTo(_heap[b].Key) < 0;
 
     private void Swap(int a, int b) => (_heap[a], _heap[b]) = (_heap[b], _heap[a]);

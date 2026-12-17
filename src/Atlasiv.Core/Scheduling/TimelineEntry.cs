@@ -22,8 +22,10 @@ public sealed class TimelineEntry
         IReadOnlyList<SimulationEvent<EventPayload>> events,
         IReadOnlyList<SubstepEscalation> substepEscalations,
         IReadOnlyList<SolverFallback> solverFallbacks,
-        EraTransition? announced)
+        EraTransition? announced,
+        UInt128 stateHash)
     {
+        StateHash = stateHash;
         Turn = turn;
         Slot = slot;
         Step = step;
@@ -74,6 +76,9 @@ public sealed class TimelineEntry
     /// <summary>At a turn end, the step switch decided at the boundary after it, if any; always null for a phase.</summary>
     public EraTransition? Announced { get; }
 
-    /// <summary>The state hash after this phase or turn end. Empty until J8 adds the canonical serializer.</summary>
-    public UInt128? StateHash { get; internal set; }
+    /// <summary>
+    /// The XxHash128 of the whole authoritative state, serialized canonically, after this phase or
+    /// turn end (spec section 11). A replay passes only if it gives the same hash here.
+    /// </summary>
+    public UInt128 StateHash { get; }
 }

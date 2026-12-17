@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using Atlasiv.Core.Numerics;
 using Atlasiv.Core.Orders;
+using Atlasiv.Core.Replay;
 using Atlasiv.Core.Time;
 using Xunit;
 using static Atlasiv.Core.Tests.Orders.OrderHarness;
@@ -39,6 +40,50 @@ public sealed class StandingOrderBookTests
         Assert.Equal(500, order.CommittedCost);
         Assert.Equal([q1.Start, q2.Start], _executor.Applied.Select(a => a.At));
         Assert.Equal([new StandingOrderNotice(NoticeKind.Issued, 1, q1.Start, StandingOrderState.Active, null)], outcome.Notices);
+    }
+
+    // ---- State hash and the J7-Q6 lifecycle projection ----------------------------------------
+
+    [Fact]
+    public void The_lifecycle_projection_leaves_out_committed_cost_and_the_state_includes_it()
+    {
+        var free = new ScriptedExecutor();
+        var paid = new ScriptedExecutor { Default = new OrderStep(Fulfilment.Full, cost: 250, irreversible: false) };
+        var (a, b) = (new StandingOrderBook(free), new StandingOrderBook(paid));
+        foreach (var book in new[] { a, b })
+        {
+            book.Issue(Issuer, Terms(1), Quarter(-9999, 1).Start);
+            book.Commit(Quarter(-9999, 1));
+        }
+
+        var at = Quarter(-9999, 4).Start;
+        Assert.Equal(Lifecycle(a, at), Lifecycle(b, at));
+        Assert.NotEqual(State(a), State(b));
+    }
+
+    [Fact]
+    public void The_lifecycle_projection_covers_the_orders_terms_and_active_time()
+    {
+        var (a, b) = (NewBook(), NewBook());
+        a.Issue(Issuer, Terms(1, label: "dig"), Quarter(-9999, 1).Start);
+        b.Issue(Issuer, Terms(1, label: "build"), Quarter(-9999, 1).Start);
+
+        Assert.NotEqual(Lifecycle(a, Quarter(-9999, 4).Start), Lifecycle(b, Quarter(-9999, 4).Start));
+        Assert.NotEqual(Lifecycle(a, Quarter(-9999, 4).Start), Lifecycle(a, Quarter(-9999, 7).Start));
+    }
+
+    private static byte[] Lifecycle(StandingOrderBook book, Instant at)
+    {
+        var writer = new CanonicalWriter();
+        book.WriteLifecycle(writer, at);
+        return writer.ToArray();
+    }
+
+    private static byte[] State(StandingOrderBook book)
+    {
+        var writer = new CanonicalWriter();
+        book.WriteState(writer);
+        return writer.ToArray();
     }
 
     // ---- Start condition and suspension rules -------------------------------------------------

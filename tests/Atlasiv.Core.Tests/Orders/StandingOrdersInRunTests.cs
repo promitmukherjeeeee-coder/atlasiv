@@ -196,6 +196,7 @@ public sealed class StandingOrdersInRunTests
 
         Assert.Equal(oneYearOrders.Book.History, fiftyOrders.Book.History);
         Assert.Equal(Summary(oneYearOrders.Book), Summary(fiftyOrders.Book));
+        Assert.Equal(LifecycleHash(oneYearOrders.Book), LifecycleHash(fiftyOrders.Book));        // owner decision J7-Q6
         Assert.Equal(
             [(1ul, StandingOrderState.Expired, (Instant?)expiry), (2ul, StandingOrderState.Completed, Instant.Epoch.AddSeconds(required)), (3ul, StandingOrderState.Expired, expiry), (4ul, StandingOrderState.Completed, expiry.AddSeconds(required))],
             fiftyOrders.Book.Orders.Select(o => (o.OrderId, o.State, o.EndedAt)));
@@ -234,6 +235,14 @@ public sealed class StandingOrdersInRunTests
     }
 
     // ---- Helpers ------------------------------------------------------------------------------
+
+    // The projection owner decision J7-Q6 compares between steps, hashed. Every order here has ended, so the instant only bounds the active time.
+    private static System.UInt128 LifecycleHash(StandingOrderBook book)
+    {
+        var writer = new CanonicalWriter();
+        book.WriteLifecycle(writer, Date(-9949, 1, 1));
+        return writer.XxHash128();
+    }
 
     private static Order Issue(StandingOrderTerms terms) => new(Issuer, terms.OrderId, new IssueStandingOrder(terms));
 

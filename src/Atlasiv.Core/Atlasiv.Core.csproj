@@ -5,6 +5,10 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <!-- XxHash128 for the per-phase state hash (spec section 11; ENG-017). -->
+    <PackageReference Include="System.IO.Hashing" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Lets the tests check internal numerics helpers against their test vectors (hard rule 4). -->
     <InternalsVisibleTo Include="Atlasiv.Core.Tests" />
   </ItemGroup>

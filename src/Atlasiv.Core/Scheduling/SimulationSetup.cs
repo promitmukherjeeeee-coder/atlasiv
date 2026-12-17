@@ -10,7 +10,8 @@ namespace Atlasiv.Core.Scheduling;
 /// <param name="LeadingEdge">Where the step controller reads the leading edge's strategic time (scripted in Pass 1).</param>
 /// <param name="Undertaking">The reference undertaking the leading edge is timed on.</param>
 /// <param name="Systems">The registered systems, in any order; each must have its own ID.</param>
-/// <param name="InputLog">The orders for each phase.</param>
+/// <param name="InputLog">The orders for each phase, headed by the campaign manifest once a run has started from it.</param>
+/// <param name="Identity">The build, versions, expansions and content hashes for the campaign manifest (spec section 11).</param>
 /// <param name="SubstepBudget">
 /// How many substeps a system may ask for before the run logs an escalation (spec section 10,
 /// clarification 13); at least 1.
@@ -21,4 +22,5 @@ public sealed record SimulationSetup(
     ReferenceUndertaking Undertaking,
     IReadOnlyList<ISimulationSystem> Systems,
     InputLog InputLog,
+    CampaignIdentity Identity,
     int SubstepBudget = SubstepDriver.DefaultBudget);

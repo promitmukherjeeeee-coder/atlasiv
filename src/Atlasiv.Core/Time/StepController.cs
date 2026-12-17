@@ -1,4 +1,5 @@
 using System;
+using Atlasiv.Core.Replay;
 
 namespace Atlasiv.Core.Time;
 
@@ -101,6 +102,22 @@ public sealed class StepController
         }
 
         return announced;
+    }
+
+    /// <summary>
+    /// Writes the controller's state for the state hash (ENG-011): the turn number, the current
+    /// turn's step and start, the turn the step took effect, the direction and count, and any
+    /// pending switch. The leading edge and the reference undertaking are inputs, not state.
+    /// </summary>
+    internal void WriteState(CanonicalWriter writer)
+    {
+        writer.WriteInt64(TurnNumber);
+        writer.WriteInt32((int)Turn.Step);
+        writer.WriteInstant(Turn.Start);
+        writer.WriteInt64(_lastSwitchTurn);
+        writer.WriteInt32(_direction);
+        writer.WriteInt32(_count);
+        writer.WriteOptional(PendingSwitch);
     }
 
     private void Observe(TurnStep candidate)
